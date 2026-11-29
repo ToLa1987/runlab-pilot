@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),G=require('./pilot-gps.js');assert(G.ready(1000,20,11000));assert(!G.ready(1000,20,11001));assert(!G.ready(0,10,1000));assert(!G.ready(1000,21,1000));const p=new G.Pace();p.add(2,1000);p.add(10,2000);p.add(3,3000);assert.equal(p.value(3000),10.8);assert.equal(p.value(14000),null);console.log('GPS tests OK');
