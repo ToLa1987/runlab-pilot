@@ -1,0 +1,9 @@
+'use strict';
+const UnifiedHistory=(()=>{
+const names={'RX-001':'Reaktionstraining','FIT-001':'Liegestütze','FIT-002':'Kniebeugen','FIT-003':'Unterarmstütz','FIT-004':'Bird Dog','FIT-005':'Beckenheben','FIT-006':'Seitstütz','CIR-001':'Football Full Body 01'};
+const num=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0?x:null;
+function normalize(runs,fitness){const valid=r=>r&&Number.isFinite(Date.parse(r.started));return [...runs.filter(valid).map(r=>({category:'run',name:'Lauf · '+(r.workout||'free'),started:r.started,status:'recorded',seconds:num(r.seconds),meters:num(r.meters),method:'GPS'})),...fitness.filter(valid).map(r=>({category:/^CIR-/.test(r.id)?'circuit':'fitness',name:names[r.id]||(typeof FitnessPrograms!=='undefined'?FitnessPrograms.find(p=>p.id===r.id)?.title:null)||'Fitness',id:r.id,started:r.started,status:['completed','aborted'].includes(r.status)?r.status:'unknown',seconds:num(r.seconds),repetitions:num(r.repetitions),signals:num(r.signals),method:typeof r.method==='string'?r.method:'unknown',steps:Array.isArray(r.steps)?r.steps.map(s=>({name:String(s.name||''),repetitions:num(s.repetitions),seconds:num(s.seconds)})):undefined}))].sort((a,b)=>Date.parse(b.started)-Date.parse(a.started));}
+function period(rows,from,to){return rows.filter(r=>Date.parse(r.started)>=+from&&Date.parse(r.started)<+to)}
+function stats(rows){return {count:rows.length,completed:rows.filter(r=>r.status==='completed').length,aborted:rows.filter(r=>r.status==='aborted').length,recorded:rows.filter(r=>r.status==='recorded').length,seconds:rows.reduce((a,r)=>a+(r.seconds??0),0),unknownDuration:rows.filter(r=>r.seconds==null).length,days:new Set(rows.map(r=>new Date(r.started).toDateString())).size}}
+return {normalize,period,stats};})();
+if(typeof module!=='undefined')module.exports=UnifiedHistory;

@@ -1,1 +1,21 @@
-{"name":"RunLab – Football Running","short_name":"RunLab","start_url":"./","display":"standalone","background_color":"#101b30","theme_color":"#101b30","icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Fitness-Lab \u2013 Football Performance",
+  "short_name": "Fitness-Lab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1627",
+  "theme_color": "#0c1627",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./"
+}

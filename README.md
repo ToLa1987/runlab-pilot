@@ -45,3 +45,145 @@ Lokales letztes Referenzprotokoll unter Entwicklung mit Abschnittsstatus, Soll/I
 
 ## V0.16
 Geräteprüfung und Installationsanleitung in LIVE-TEST.md. GPS-Basis bei ungültigem Fix zurückgesetzt. Smartphone-Tests offen.
+
+## V0.17 – Pocket Mode
+Referenzstart aktiviert den schwarzen Berührungsschutz automatisch. Zwei Sekunden halten zum Öffnen. Kein echter Sperrbildschirm: iOS kann GPS und Sprache bei Sperre weiterhin stoppen. Sichtbarkeitsverlust pausiert auch normale Läufe; bewusst fortsetzen. Bei Sicherheitsabfragen wird der Schutz geöffnet. Wake Lock wird bei sichtbarer aktiver App erneut angefordert. Auf iPhone testen; bei fehlender Wachhaltung automatische Sperre vorübergehend manuell deaktivieren und danach zurückstellen. Kein Nachweis geringeren Akkuverbrauchs.
+
+## V0.18
+Neue Startseite und getrennte Trainingsansichten. Fitness ist nur Vorschau. Installationsname RunLab bleibt zur Update-Kontinuität erhalten. Keine Änderungen an Speicherkeys oder Trainingsengine. Smartphone-Regressionstest erforderlich.
+
+## V0.19 – Übungsbibliothek
+Training → Kraft & Stabilität: sechs lokale Übungsanleitungen mit eigenen schematischen SVG-Posen. Noch keine aktive Fitnessmessung. SVGs sind didaktische Entwürfe, keine anatomisch validierten Illustrationen. Offline nach erfolgreichem Service-Worker-Update. Smartphone- und fachliche Bildprüfung stehen aus.
+
+## V0.20 – Sprachtest
+Im geführten Lauf: Sprachablauf testen (30 s). Drei zeitgesteuerte Ansagen und Abschluss, ohne GPS oder Laufhistorie. Abbruch über dieselbe Taste, beim Verlassen der sichtbaren App oder Start des geführten Laufs. Kurze Vorwarnungen unterbrechen keine laufende Ansage; sie können dadurch entfallen. Phasenwechsel haben Vorrang. iOS-Hörbarkeit, Offline-Stimmen und Pocket Mode bleiben praktisch zu prüfen.
+
+## V0.21 Liegestütz-Pilot
+Training > Kraft & Stabilität: unter der Bibliothek Testprogramm starten. 2×5, 60 s Pause, zweiter Satz bewusst starten. 900 ms Mindestabstand zwischen akzeptierten Berührungen. Bei Hintergrundwechsel oder Timerlücke Pause, bewusst fortsetzen. Lokale Fitnesshistorie (max. 100) separat, noch keine Cloud/Verlaufsansicht. Berührung ist kein Nachweis korrekter Ausführung. iPhone-Test offen; Bildschirm nicht sperren. Bei Schmerzen abbrechen. 
+
+## V0.22 Kniebeugen-Sensortest
+Experimenteller Test mit fünf Wiederholungen, iOS-Sensorfreigabe per Startknopf, Ruhekalibrierung und manueller Alternative. Projektion der linearen Beschleunigung auf die kalibrierte Schwerkraftachse; Vorzeichen und Schwellen müssen am echten Gerät geprüft werden. Keine Tiefen- oder Technikkontrolle. Bei Hintergrundwechsel wird abgebrochen. Ergebnisse lokal, Methode separat gespeichert. Keine Rohsensordaten gespeichert.
+
+## V0.23 – Rumpf und Stabilität
+Vier lokale Testprogramme: Plank 20 s, Seitstütz 15 s je Seite mit 20 s Wechselpause, Bird Dog 6 alternierende Bewegungszyklen (4 s / 3 s), Beckenheben 6 Zyklen (3 s / 3 s). Zeitführung ist kein Nachweis der Ausführung. Bei Hintergrundwechsel oder Tick-Lücke über 2 s pausiert der Ablauf. Bewusst fortsetzen. Sprachansagen und Wake Lock sind geräteabhängig. Bestehende schematische Bilder werden verwendet. Keine Cloud-Übertragung. Testdosierungen, keine allgemeine Jugendtrainingsempfehlung.
+
+## Fitness-Lab V0.24
+Neuer sichtbarer Name und Manifest. Bestehende Speicher- und Datenbankschlüssel bleiben unverändert. Der Zirkel CIR-001 führt neun Stationen einschließlich Aufwärmen und Erholung. Jede Station benötigt eine Bereitschaftsbestätigung; Zeitstationen enden automatisch, Wiederholungen werden manuell bestätigt (keine Sensorintegration im Zirkel). Hintergrundwechsel pausiert. Lokales Protokoll abgeschlossener Stationen, keine Cloud-Übertragung. Bestehendes Home-Screen-Symbol kann den alten Namen behalten. Gerätetest erforderlich.
+
+## V0.25 – Fitness-Sprachführung
+Gemeinsame Sprachausgabe für Liegestütze, Kniebeugen, Core und Zirkel. Deutsche lokale Stimme bevorzugt, sofern verfügbar. Optionale Fünf-Sekunden-Hinweise werden bei laufender Ansage übersprungen. Zirkel kündigt Technikhinweis und Umfang an. Schalter gilt für Fitness, nicht GPS-Lauftraining. Keine Garantie für Offline-Stimmen oder Hörbarkeit; Anzeige bleibt maßgeblich. Schalter wird beim Neuladen zurückgesetzt. Keine Änderung an gespeicherten Ergebnissen.
+
+## V0.26
+Gemeinsame lokale Historie unter Fortschritt, Zeitraum- und Modulfilter, JSON-Zusammenfassung ohne GPS-Punkte. Laufzielstatus unbekannt; letzter Pilotbericht bleibt separat. Keine Rekonstruktion fehlender Zeiten. Bestehende Speichergrenzen unverändert.
+
+## V0.27 – Fitness-Aufgaben (Pilot)
+Nach schema.sql und tasks.sql zusätzlich program-tasks.sql einmal im Supabase SQL Editor ausführen. Bestehende Konfiguration beibehalten. Trainer: Fitness-Planung laden, Empfänger und Zeitraum wählen. Spieler: Training > Aufgaben > Fitness-Aufgaben laden, CIR-001 unter Kraft & Stabilität absolvieren, anschließend lokalen Abschluss melden. Nur Startzeit, Dauer, Konto und Aufgaben-ID werden übertragen. Keine GPS-Daten. Abschluss ist eine Eigenangabe, kein Bewegungsnachweis. Ein Abschluss kann serverseitig nur einmal pro Konto verwendet werden. Nur CIR-001 unterstützt; keine automatische Zuordnung beim Start, keine automatische Synchronisation. Trainer sehen alle Spieler dieses Vereinsprojekts. SQL/RLS und echte Anmeldung noch nicht live getestet. Ausschließlich Testkonten bis Datenschutz- und Zugriffstests abgeschlossen sind.
+
+## V0.28
+Neue visuelle Gestaltung, Navigationssymbole und App-Icons. Bestehende IDs, Datenbank und Speicherschlüssel unverändert. Browser- und iPhone-Sichtprüfung noch erforderlich.
+
+## V0.29 – Übungsillustrationen
+Sechs lokal gespeicherte SVGs überarbeitet: kontrastreiche Phasenfelder, gestreifte Trikots, differenzierte Gliedmaßen und Bodenkontakt. Es handelt sich um schematische Vektorentwürfe, nicht um fachlich validierte anatomische Illustrationen. Keine Änderung an Trainingslogik oder Datenbank. Vor Einsatz mit Jugendlichen fachlich und auf kleinen Displays prüfen.
+
+## V0.30
+Sechs lokal ausführbare Zirkelprogramme, zentrale Programmdaten in programs.js. Auswahl unter Kraft & Stabilität. Neue Programme sind Entwürfe, nur CIR-001 ist cloud-zuweisbar. Wiederholungen im Zirkel manuell. Laufbibliothek bleibt separat; gemischte GPS-Zirkel noch nicht unterstützt.
+
+## V0.31 – Startanimation
+Drei animierte Leitsätze, automatische Schließung nach 3,2 Sekunden, jederzeit per Klick/Touch oder Escape überspringbar. Bei reduzierter Bewegung statische Anzeige für 1,2 Sekunden. Nur beim Laden der Seite, nicht bei interner Navigation. Offline-Cache erweitert. Keine Änderung an Trainingsdaten. Die Übungsbibliothek folgt in der nächsten Version.
+
+## V0.32
+20 Übungen, Kategorienfilter, 14 neue Textentwürfe. Neue Übungen noch ohne Bilder und Trainingssteuerung. Keine Freigabe für unbeaufsichtigtes Jugendtraining. Daily Training bleibt geplant (10–15 Minuten ohne Lauftraining).
+
+## V0.33 – Mobility
+24 Übungen, drei neue zeitgeführte Programme (CIR-007–009), jeweils 600 Sekunden Stationszeit. Bereitschaft und Erklärungen verlängern die Gesamtdauer. Seitenwechsel ausdrücklich benannt. Keine automatische Technikprüfung, neue Bilder fehlen. Vor Einsatz sportfachlich prüfen. Cloud weiterhin nur CIR-001. Live-Test: Auswahl, Seitenwechsel, Pause, Abbruch, Offline, Speicherung und fehlende Bilder prüfen.
+
+## V0.34
+Local recurring weekly plan; default team Tue/Thu, match Sat. Settings on home. Daily completion matches completed circuit ID and local start date, not a separate assignment. All daily programs 600 seconds of stations; preparation adds time. No cloud synchronization. Rest days supported.
+
+## V0.35
+Sechs neue Gleichgewichts- und Koordinationsübungen FIT-025–030; CIR-012 und CIR-013 mit je 600 Sekunden Stationszeit. Lokal als freiwillige Programme auswählbar, bestehender Wochenplan unverändert. Keine automatische Bewegungskontrolle; neue Bilder und sportfachliche Prüfung offen.
+
+
+## V0.36 – Prävention
+FIT-031 bis FIT-036, CIR-014 (600 s Stationszeit, manuelle Bereitschaft je Station). Optional, Wochenplan unverändert. Keine Sprünge, keine Partnerfixierung. Bei Schmerzen abbrechen. Sportfachliche Freigabe und Smartphone-Test ausstehend. Test: alle Stationen, Seitenwechsel, Pause/Abbruch, lokale Historie und Offlinebetrieb prüfen. Neue Übungen ohne eigene Bilder.
+
+## V0.37 – Oberkörper
+FIT-037–044 und CIR-015, optional, Wochenplan unverändert. 600 Sekunden Stationszeit. Eigenwiderstand nur leicht, keine Maximalkraft. Stabile Wand erforderlich. Keine automatische Wiederholungszählung oder neuen Bilder. Sportfachliche Prüfung und Gerätetest offen. Test: Seitenwechsel, Sprachführung, Abbruch, Historie und Offlinebetrieb.
+
+V0.38: Six explosiveness exercises FIT-045–050; optional CIR-016/017, 600 seconds each. Jump training only on a safe surface after supervised technique introduction. Daily plan unchanged.
+
+### V0.39 – Beinkraft
+FIT-051–058, CIR-018/019: freiwillige Programme mit je 600 Sekunden Stationszeit. Bei Schmerzen stoppen, keine Belastung bis zur Ermüdungsgrenze. Smartphone-Test: Seitenwechsel, Pausen, Sprachansagen, Speicherung und Abbruch prüfen. Neue Bilder und sportfachliche Freigabe offen. Wochenplan unverändert.
+
+## V0.40
+FIT-059–066, CIR-020/021: Rumpf und Rücken, je 600 Sekunden Stationszeit. Freiwillig, keine Änderung am Wochenplan. Praktisch prüfen: Hinweise, Seitenwechsel, Pausen, Abbruch, Speicherung, schmerzfreie Ausführung. Bilder und sportfachliche Freigabe offen.
+
+## V0.41
+Reaktionstraining: vier Kommandomodi, drei Signalabstände, 60 Sekunden, lokale Speicherung, Pause bei Hintergrundwechsel. Keine Reaktionszeitmessung. Start/Stopp alterniert mit zufälligem Abstand.
+
+
+## V0.42
+FIT-067–074 und CIR-022/023: Beweglichkeit, je 600 Sekunden Stationszeit. Neue Übungen ohne eigene Bilder oder automatische Erkennung. Schmerzfrei, keine erzwungene Dehnung. Smartphone-Test: beide Programme öffnen, Seitenwechsel, Sprache, Abbruch und Speicherung prüfen. Wochenplan unverändert.
+
+V0.43: Fünf zeitbasierte Kraftprogramme mit drei Stufen; nur explizit freigegebene Stationen +5/+10 s, Ausgleich durch letzte Erholungsphase (mindestens 60 s). Alle Pausen und Seitenwechsel bleiben. Stufe lokal im Rohdatensatz. Keine automatische Progression.
+
+### V0.44 – Wochenrotation
+Vier kalenderbasierte Wochen (Anker Montag 30.11.2026), lokale Wochentagseinstellungen bleiben erhalten. Freie Tage rotieren zwischen Kraft, Rumpf und Prävention/Koordination. Freie Tage unmittelbar vor/nach einem regelmäßig eingestellten Spieltag werden zu Vorbereitung/Regeneration; bei Konflikt hat Vorbereitung Vorrang. Mannschaftstage rotieren leichte Mobility-Einheiten. Ruhetage bleiben frei. Keine automatische Erkennung tatsächlicher Spieltermine, keine individuelle Belastungsdiagnostik. Stationszeit 600 Sekunden, Bedienzeit zusätzlich. Bei Müdigkeit Basisprogramm auslassen. Bei Änderung der Einstellungen kann sich die Zuordnung bereits vergangener Tage ändern. Keine neue Cloud-Funktion.
+
+## V0.45
+Eight selectable guided running programs share the pilot engine. Latest report identifies program; ordinary run history remains unchanged. Distance phases wait for GPS; screen must remain unlocked. No cloud assignment or automatic intensity verification.
+
+### V0.46 – Kombinierte Outdoor-Programme
+RL-P009–015 ergänzen sieben zeitgesteuerte Lauf-/Fitnessprogramme (20–30 Minuten reine Phasenzeit). Vor jedem Bewegungsblock anhalten und sichere Fläche bestätigen; andernfalls gleich lange lockere Vorwärtsbewegung. Nur stehende Übungen, keine Bodenübungen oder maximalen Sprints. Antritt & Fußarbeit enthält feste Kommandos, keine zufällige Reaktion. Freiwillig, täglicher Plan unverändert. GPS-Distanz während Standübungen kann Messrauschen enthalten. Protokoll weiterhin nur letzter geführter Lauf im Detail. Keine sportfachliche oder Gerätefreigabe.
+
+## V0.47
+Ten local development plans replace eligible free-day daily programs, with lighter every fourth week. Calendar-based, no automatic intensity escalation, no cloud assignment. Existing schedule protections remain.
+
+## V0.48
+Lokales Dashboard: acht Kalenderwochen, getrennte Fitness-/Laufaktivität, bekannte Minuten, Übungszählungen getrennt nach Methode, kalendarischer Planfortschritt. Keine Leistungsdiagnostik, keine Rangliste. Historische Speichergrenzen unverändert.
+
+### V0.49
+Eight additional offline schematic exercise illustrations (FIT-007,008,009,013,014,067,068,070). Fourteen illustrated exercises total. These are draft joint-coordinate diagrams, not professionally validated anatomy; 60 exercises remain without illustrations. Existing library and circuit image lookup uses the same asset field.
+
+## V0.50 Alpha
+Static integration audit: unique HTML IDs, referenced assets and offline cache entries checked. Free-run start now rejects concurrent fitness sessions; invalid/non-array run history is filtered on startup; week-goal read is guarded. Privacy text distinguishes local GPS routes, user export and optional cloud summaries. No schema changes. Chromium localhost smoke test attempted but blocked by administrator policy; no browser, device, cloud or sports-science approval claimed.
+
+## V0.51
+Seven capped voluntary manual comparison tests; separate local history, no cloud, no validated diagnostic norms. Not integrated into daily completion or charts yet.
+
+## V0.52
+Lokales Leistungsprofil: sieben Testreihen, getrennte Varianten, Erst-/Letztwert und Differenz, letzte zwölf Messungen als Balken. Keine Normwerte oder Cloud-Übertragung.
+
+### V0.53 – Lokale Trainingsempfehlungen
+Frei gewählter Schwerpunkt und Tagesform auf der Startseite. An freien Tagen ohne aktiven Entwicklungsplan oder Spielanpassung wird ein zuletzt seltener absolviertes Schwerpunktprogramm vorgeschlagen (7 Tage). Tagesform kann eine lockere Einheit oder Pause empfehlen; keine medizinische Bewertung. Wochenplan bleibt unverändert; alternative Programme werden nicht rückwirkend als Planerfüllung markiert. Bereits absolviertes Fitnessprogramm am selben Tag unterdrückt weitere Basisempfehlung. Keine Auswertung von Testwerten zur automatischen Belastungssteigerung, keine Cloud oder KI. Tagesform wird nicht dauerhaft gespeichert. 
+
+## V0.54
+46 neue Bibliotheksentwürfe FIT-075 bis FIT-120. Keine neuen geführten Programme oder Bilder. Schnelle Läufe und Sprünge nur optional auf geeigneter Fläche. Sportfachliche Prüfung offen.
+
+## V0.55
+20 zusätzliche geführte 10-Minuten-Zirkel (CIR-024–043), ohne Lauf- oder Sprungstationen. 600 Sekunden Stationszeit plus manuelle Übergänge. Keine neue Cloud-Zuweisung.
+
+## V0.56
+42 optionale Zirkel CIR-044–085, davon 35 kontrollierte Einheiten (600 s) und 7 beaufsichtigte Außenprogramme (780 s, 300 s Aufwärmen). Außenprogramme erfordern Sicherheitsbestätigung. Keine automatische Aufnahme in den Tagesplan. Manuelle Stationsfreigaben verlängern die Dauer. Sportfachliche Freigabe und Gerätetest offen. Prüfen: Abbruch der Sicherheitsbestätigung, Stationswechsel, lokale Speicherung, keine automatische Tagesplanänderung.
+
+## V0.57
+31 Fitnessprogramme mit drei Stufen, 147 Fitnessvarianten plus 15 Laufprogramme. Nur ausgewählte Kraftstationen +5/+10 s; Abschlussphase entsprechend kürzer (mindestens 60 s). Pausen, Aufwärmen und Seitenwechsel unverändert. Keine automatische Steigerung. Sportfachliche Freigabe offen.
+
+## V0.58
+Trainer can assign 78 indoor fitness circuits with supported levels to existing audiences. Run `program-tasks-v058.sql` once after the original `program-tasks.sql` before using this version. Existing tasks default to level 1. Reports match program, level and Berlin date; self-reported, not verified performance. No automatic assignment on login, no recurring plans or running assignment expansion. Use test accounts only until live RLS and privacy review. Outdoor circuits excluded. Existing clients must be updated.
+
+## V0.59
+Trainer-Aufgabenauswertung: Filter nach aktueller Mannschaft, Spieler und überlappendem Aufgabenzeitraum, Status und Kategorien, CSV. Keine neue SQL-Migration; V0.58 erforderlich. Nur Eigenmeldungen, keine GPS- oder Testwerte. CSV enthält personenbezogene Daten, geschützt speichern. Keine historischen Mannschaftszuordnungen.
+
+## V0.60 – Beta-Kandidat (keine Freigabe)
+Cloud-Laufansicht wird bei Kontowechsel/Abmeldung geleert; verspätete Antworten werden verworfen. Ein verspäteter Token-Refresh darf eine geänderte Sitzung nicht wiederherstellen. Trainerexport wird beim Leeren der Auswertung deaktiviert. Cache-Version aktualisiert. Keine neue SQL-Migration. 25 vorhandene Testdateien und JS-Syntaxprüfung bestanden. Chromium-Dateitest lief in ein Timeout; keine Browserfreigabe. Lokale Daten bleiben auf dem Gerät, auch nach Logout: nur persönliche Geräte verwenden. Keine echten Jugenddaten vor Berechtigungs- und Datenschutzprüfung.
+
+### V0.61
+Startseite mit direktem Zugang zu Traineraufgaben, Fitnessprogrammen, Übungsbibliothek, Reaktion, Leistungstests und Laufmodi. Tagesempfehlung und Sicherheitsabfrage bleiben unverändert. Traineraufgaben werden weiterhin manuell nach Anmeldung geladen. Keine SQL-Migration.
+
+## V0.62
+Fitness-Zirkel: getrennte Auswahl und aktive Trainingsansicht, Stationsfortschritt, große Zeitanzeige, nächste Station, Abbruchbestätigung. Manuelle Bereitschaft bleibt erhalten. Auf Smartphone prüfen: Start, Pause, Fortsetzen, Abbruch (auch Abbrechen des Dialogs), Abschluss, erneuter Start, Bildwechsel, kleine Displays. Kein neuer Cloud-Schemawechsel.
+
+
+### V0.67 – Bildentwürfe
+Sechs WebP-Entwürfe FIT-001–006, 1200 × 800, offline. Bibliothek, Zirkel, Core und Kniebeugenansicht verwenden neue Bilder. Acht weitere SVGs unverändert. Sportfachliche Freigabe offen (insbesondere Bird Dog diagonal, Schulterposition bei Stützen, dominante Markierungen). Auf iOS/Android online und nach Offline-Neustart prüfen. Keine SQL-Migration.

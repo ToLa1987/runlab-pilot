@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),C=require('./squat.js');let c=new C();for(let t=100;t<=3000;t+=100){let a=t===100?-1:t===600?1:t===1300?1:t===1800?-1:0;c.feed(a,t)}assert.equal(c.reps,1);c=new C();for(let t=100;t<3000;t+=100)c.feed(0,t);assert.equal(c.reps,0);c.feed(-1,3100);c.feed(1,4000);assert.equal(c.reps,0);console.log('squat synthetic tests passed');
