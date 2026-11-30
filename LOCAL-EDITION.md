@@ -1,0 +1,2 @@
+# V1.00.9 – Local Edition
+Cloud scripts are not loaded or precached. Trainer and team views are hidden. Existing cloud source and SQL remain for future development. No local storage keys are deleted. Backup import works without cloud account checks. Navigation stays on active training tab while busy. First installation requires network; offline availability depends on service worker cache. No browser/device or live server test performed. Existing legacy planning code remains.

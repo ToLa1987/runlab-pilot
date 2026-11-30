@@ -14,7 +14,8 @@ for i in ids:
     if f.stat().st_size>500000: raise ValueError(f'Image exceeds 500 KB: {f}')
 # Validate all inputs before changing files.
 for i in ids: shutil.copyfile(a.source/(i+'.webp'),root/'fitness'/(i+'.webp'))
-f=root/'fitness.js'; s=f.read_text(); m=re.search(r'const illustratedDrafts=new Set\(\[([^]]*)\]',s); nums=sorted(set(map(int,m[1].split(',')))|{int(i[4:]) for i in ids}); s=s[:m.start(1)]+', '.join(map(str,nums))+s[m.end(1):]; f.write_text(s)
+f=root/'fitness.js'; s=f.read_text(); m=re.search(r'const approvedIllustrations=new Set\(\[([^]]*)\]',s); import json
+approved=set(json.loads('['+m[1]+']'))|set(ids); s=s[:m.start(1)]+json.dumps(sorted(approved))[1:-1]+s[m.end(1):]; f.write_text(s)
 f=root/'sw.js'; s=f.read_text(); old=re.search(r"const cache='runlab-v(\d+)';",s); s=s[:old.start(1)]+str(int(old[1])+1).zfill(3)+s[old.end(1):];
 for i in ids:
     path="'./fitness/"+i+".webp'"
