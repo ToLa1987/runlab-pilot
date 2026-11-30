@@ -1,0 +1,4 @@
+# V0.99.2 – Trainingsprüfung
+Automatisierte Struktur- und Plausibilitätsprüfung, keine sportmedizinische Freigabe.
+120 Übungsdatensätze, 85 Fitnessprogramme einschließlich verfügbarer Stufen, 15 Laufprogramme geprüft. Basisplanpfade über vier Rotationswochen, vier Beispielwochenkonfigurationen, alle Ziele, Tagesformoptionen, Saison- und Entwicklungspläne geprüft. Basisstationen ergeben 600 Sekunden einschließlich Pausen; manuelle Übergänge kommen hinzu. CIR-001 bis 006 sind kürzere freie Einheiten. CIR-079 bis 085 sind freiwillige 780-Sekunden-Einheiten draußen. Distanzläufe haben keine feste Gesamtdauer.
+CIR-016 jetzt freiwillig und beaufsichtigt; maximal drei Sprünge pro Station. Allgemeiner Sicherheitshinweis vor Zirkelstart. Keine automatische Intensitätssteigerung. Bestätigung ersetzt keine Aufsicht. Einzelübungen und Bilder benötigen weiterhin fachliche Einzelabnahme; tatsächliche Belastung, Ausführung und Dauer im Live-Test prüfen.

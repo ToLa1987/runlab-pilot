@@ -154,3 +154,113 @@ Fitness-Zirkel: getrennte Auswahl und aktive Trainingsansicht, Stationsfortschri
 
 ### V0.67 – Bildentwürfe
 Sechs WebP-Entwürfe FIT-001–006, 1200 × 800, offline. Bibliothek, Zirkel, Core und Kniebeugenansicht verwenden neue Bilder. Acht weitere SVGs unverändert. Sportfachliche Freigabe offen (insbesondere Bird Dog diagonal, Schulterposition bei Stützen, dominante Markierungen). Auf iOS/Android online und nach Offline-Neustart prüfen. Keine SQL-Migration.
+
+V0.68: Bildentwürfe in Bibliothek und Zirkel prüfen, insbesondere FIT-017/020; Offline-Neustart nach Cache-Update; Lesbarkeit auf kleinem Smartphone. Vorläufige Bilder nicht als alleinige Anleitung nutzen.
+
+## V0.69 – Vereinsidentität
+Originalwappen TV Kemnat proportional verkleinert, transparent, lokal und offline eingebunden: Startanimation, Kopfzeile, Profil; Wochenplan mit dezenter Textkennung. App-Icon und Übungsbilder unverändert. Smartphone-Test: Wappen, Kontrast, schmale Displays, Intro überspringen und Offline-Start prüfen.
+
+### V0.70
+- Heute: Normal/locker/Pause wählen, Titel und geöffnetes Programm vergleichen.
+- Wochenplan, Trainingstage, Ziel, Entwicklungsplan und Zusatztraining öffnen; alle sechs Schnellzugriffe prüfen.
+- Nach Abschluss zurück zu Heute: kein zusätzliches Basisprogramm anbieten.
+- Wappen, Startanimation und Offline-Neustart auf iPhone/Android prüfen.
+
+## V0.71
+Check weekly calendar on iPhone/Android: date rollover, current day highlight, rest day, completed planned program, alternative program, narrow screen and offline reload.
+
+V0.72: Test combined filters, empty results, reset, level selection, daily/assigned program opening after filtering, exercise search and offline reload on iPhone/Android. Verify no training can start from an empty result.
+
+### V0.73
+Fitnesszirkel starten, Bereitschaft, Wiederholungen, Countdown, Pause/Fortsetzen und Abbruch prüfen. Auf kleinem iPhone und Android sicherstellen, dass alle Tasten durch Scrollen erreichbar sind, auch im Querformat. App wechseln: automatische Pause prüfen. Nach Abschluss Navigation und lokale Speicherung prüfen.
+
+## V0.74
+Fitnesszirkel abschließen und abbrechen; Wappen, Stationszahlen, Zeit, freiwillige RPE, lokale Speicherung und Rückkehr prüfen. Smartphone-Test offen.
+
+## V0.75
+Auf Smartphone Fortschritt öffnen, leere Daten prüfen, Zirkel mit RPE abschließen, Wochenübersicht und RPE-Anzeige prüfen. Planwechsel und Ruhetag prüfen.
+
+## V0.76
+Mit Testkonten prüfen: Empfängeranzahl bei Mannschaft und Einzelspieler, Abbruch der Bestätigung, erfolgreiche Zuweisung, Logout und Auswertung.
+
+## V0.77
+Profil öffnen, beide Sprachoptionen ändern, neu laden und Übereinstimmung mit Trainingsansicht prüfen. Wochenplan- und Ziel-Verknüpfungen prüfen. Gerätehinweise sind keine Berechtigungsprüfung.
+
+### V0.78 – Designprüfung
+Auf iPhone und Android bei schmaler und breiter Ansicht prüfen: Wappen und Titel, Navigation, lange Programmnamen, Formularfelder, Wochenkalender, Trainer-Tabellen, Trainingsmodus und Abschluss. Auch große Systemschrift und Querformat testen. Keine Überlagerungen oder abgeschnittenen Bedienelemente akzeptieren.
+
+## V0.79 – Freigabegates
+- Lauf starten, unterbrechen, neu laden, wiederherstellen, fortsetzen und speichern. Mit Testdaten Speicherfehler simulieren: pausierter Lauf muss erhalten bleiben; erneut speichern.
+- Offline nach erfolgreicher Erstinstallation neu starten; Update von V0.78 prüfen, lokale Historie und Einstellungen erhalten.
+- iPhone/Android: GPS, Wachhaltung, Sprachansagen, Sensorberechtigungen, Unterbrechungen, Fitnesszirkel und Abschluss.
+- Supabase ausschließlich mit Testkonten: Trainerzuweisung, Spielerabschluss, fremde Datenzugriffe verweigert, Logout, keine GPS-Koordinaten übertragen.
+- Bildbibliothek: fehlende und provisorische Bilder vor breiter Freigabe prüfen.
+
+## V0.80
+Zentraler Testplan: BETA-TESTPLAN.tsv. Alle Einträge zunächst offen; automatisierte Tests ersetzen keine Geräte- oder Cloud-Freigabe.
+
+## V0.81
+Prüfen: Basisprogramm öffnen und abschließen, Alternative abschließen, Zusatzprogramm wählen, Traineraufgabe öffnen, Plan nach Tageswechsel ändern. Herkunft und Wochenübersicht kontrollieren. Kein Browser-Praxistest erfolgt.
+
+V0.82: Empfehlung nach RPE 9 am Vortag, nach Beintraining und bei fehlender RPE prüfen. Keine medizinische Freigabe.
+
+V0.83: Open exercise details and verify movement focus; after a completed leg/hip program on the previous day, check a free-day leg recommendation changes to mobility. Verify a mobility-only session does not trigger the leg rule. Check offline after update. Review tags with a qualified coach.
+
+V0.84: test trainer assignment, player isolation, deletion, overlap, logout, reload, protected match days.
+
+## V0.85 Trainingsgruppen
+Nach schema.sql optional training-groups.sql einmal ausführen. Trainer können Gruppen erstellen, löschen und aktive Spieler mehrfach zuordnen. Fitnessaufgaben und Entwicklungspläne nutzen Gruppen als Empfängerauswahl; Zuweisungen sind Momentaufnahmen, spätere Gruppenänderungen ändern bestehende Aufgaben nicht. Listen nach Änderungen neu laden. Live-Test: zwei Teams, überlappende Gruppen, Zuweisung, Löschung, Spielerzugriff verweigert, Sitzungswechsel. Ohne Migration bleiben bisherige Empfänger verfügbar. Keine Live-Cloud-Prüfung.
+
+### V0.86 – Saisonplanung
+Manuelle lokale Saisonphase unter Wochenplan > Trainingstage einstellen. Sechs Phasen; keine automatische Kalenderzuordnung. Nur freie, nicht spielnahe Tage ohne Entwicklungsplan werden angepasst. Sommerpause: dort kein Basisprogramm. Tagesform bleibt vorrangig. Historische Tage bleiben erhalten. Praxistest: Phase wechseln, neu laden, Spieltag und Entwicklungsplan prüfen. Keine SQL-Migration.
+
+V0.87: Neue vier Tests mit erwachsener Begleitung prüfen: Vorbereitung, Abbruch, Obergrenzen, manuelle Eingabe, getrennte Varianten und Seiten, Anzeige im Athletikprofil, Offline-Speicherung. Keine Maximalversuche.
+
+V0.88: Profil mit leeren Daten, beiden Testvarianten und abgeschlossenen/abgebrochenen Einheiten prüfen. Smartphone-Test offen.
+
+V0.89: Neue Techniklevel auswählen, Vorschau und Sprachansage prüfen, gleiche Stationszeiten und Pausen bestätigen. Bei Beschwerden abbrechen.
+
+V0.90: Erholungscheck auf Smartphone prüfen: leer, mittel, stark, manuelle Pause, Tageswechsel, Löschen, Offline-Neustart. Keine Übertragung der Angaben.
+
+## V0.91
+Übungsbibliothek öffnen, Übungen verschiedener Kategorien wählen, Trainingswissen auf- und zuklappen; offline nach vollständigem Cache prüfen. Inhalte sportfachlich prüfen.
+
+## V0.92
+Academy auf Startseite öffnen, Suche und Themenfilter prüfen, richtige/falsche Antworten testen, offline erneut öffnen. Keine Speicherung der Antworten erwarten.
+
+
+## V0.93 – Fokus Training
+Academy bleibt ein freiwilliges Nachschlagewerk mit 12 Lernkarten. Quizdaten und Quizbedienung entfernt. Athletikprofil zeigt die Anzahl vergleichbarer Wiederholungsmessungen; keine Abzeichen, Serien oder zusätzlichen Speicherfelder. Praxistest: Lernkarten öffnen, Suche und Filter prüfen, keine Quizbedienung; Athletikprofil mit und ohne Messwerte öffnen.
+
+
+## V0.94 – Trainerübersicht
+Alphabetische Aufgabenübersicht je aktivem Spieler, einschließlich Spieler ohne Aufgaben. Bestehende Mannschafts-, Spieler- und Zeitraumfilter gelten. Zeitraum bedeutet Überschneidung der Aufgabenlaufzeit, nicht Meldedatum. Keine neuen personenbezogenen Daten oder SQL-Migration. Praxistest: Trainer laden, Filter wechseln, Null-Aufgaben prüfen, abmelden und kontrollieren, dass die Übersicht geleert ist.
+
+V0.95: Auf iOS/Android Export, Dateiablage, Import auf frischem Gerät, erneuten Import, fehlerhafte Datei, Speichergrenze und Cloud-Sperre prüfen.
+
+## V0.96 Offline-Praxistest
+Online vollständig laden, alle Fenster schließen, erneut öffnen, Offline-Dateiprüfung im Profil ausführen. Flugmodus aktivieren, App neu öffnen, Fitnessprogramm starten und speichern, Bilder prüfen. Update während Training bereitstellen: keine erzwungene Aktivierung; nach Speichern alle Fenster schließen und erneut öffnen. Historie prüfen. GPS und lokale Stimme separat testen.
+
+V0.97: Bildbestand im Profil prüfen (19/120). Übungsbibliothek und geführte Station mit und ohne Bild testen. Nach freigegebenem Bildimport Offline-Cache und neue Zuordnung prüfen; keine automatische fachliche Freigabe.
+
+V0.98: Auf iPhone und Android prüfen: Heute → Tagestraining vorbereiten → richtige Übungsauswahl auf Level 1 → Sicherheitsbestätigung → Start. Pause muss die Tagesaktion ausblenden; Erholungscheck muss weiterhin Empfehlungen aktualisieren. Traineraufgaben, Wochenplaneinstellungen und Profil-Verweise prüfen. Trainingsnavigation während aktiver Einheit gesperrt. Kleine Bildschirmbreiten prüfen.
+
+
+## V0.99 Release-Kandidat
+46 automatisierte Node-Testdateien und Syntaxprüfung aller JS-Dateien bestanden. Backup-Import prüft jetzt die individuellen Testgrenzen und unbekannte Test-IDs; Kontobindung wird nach asynchronem Dateilesen erneut geprüft. BETA-TESTPLAN.tsv enthält 23 offene Praxistests. Keine neue SQL-Migration. Keine Freigabe für Jugendbetrieb ohne Geräte-, Cloud-, Datenschutz- und Fachprüfung. 101 Übungen ohne Illustration; vorhandene Bilder teilweise Entwürfe. Keine vollständige Sicherheitsprüfung.
+
+## V0.99.1
+Gezielte Cloud- und CSV-Härtung; offene Datenschutz- und Live-Prüfungen siehe PRIVACY-REVIEW.md.
+
+## V0.99.2
+Trainingsprüfung: siehe TRAINING-REVIEW.md. Sprungzirkel CIR-016 freiwillig und beaufsichtigt; Sicherheitsbestätigung vor Zirkelstart. Live prüfen: Übergangszeiten, Pausen, Aufsicht und Belastung.
+
+
+## V0.99.3
+Fünf zusätzliche Technikvarianten-Programme (CIR-012, 042, 053, 076, 077), jeweils Level 2 und 3. 179 Fitnessvarianten + 15 Laufprogramme = 194. Zeiten, Pausen und Übungs-IDs unverändert. Live prüfen: Hinweise verständlich, Balance mit sicherer Abstützmöglichkeit, keine automatische Steigerung.
+
+### V0.99.4 – Bilddarstellung
+Vorläufige Bilder bleiben unverändert. Gemeinsame Bildsteuerung für Bibliothek, Core und Zirkel: fehlende oder nicht ladbare Bilder werden ausgeblendet, Textanleitung bleibt sichtbar. Keine wiederholte src-Zuweisung pro Timer-Update. Live prüfen: kleine Displays, Offline-Bilder, Stationswechsel und fehlende Bilder. Keine fachliche Bildfreigabe.
+
+## V0.99.5 – Live-Testkandidat
+Keine neue Trainingslogik oder SQL-Migration. Einstieg über LIVE-START.md; 26 offene Prüfpunkte in BETA-TESTPLAN.tsv. Keine Freigabe für echte Jugenddaten.

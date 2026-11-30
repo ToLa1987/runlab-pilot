@@ -1,0 +1,27 @@
+﻿ID	Priorität	Bereich	Umgebung	Soll-Ergebnis	Status	Ist-Ergebnis	Gerät/Version	Datum	Fehler-ID
+BT-001	P0	Installation	iPhone/Android	HTTPS, Installation, V0.99.5 sichtbar	Offen				
+BT-002	P0	Update	iPhone/Android	Vorhandene Testhistorie bleibt nach Update erhalten	Offen				
+BT-003	P0	Offline	iPhone/Android	Nach Online-Erststart Flugmodus; Fitnessprogramm und Bilder öffnen	Offen				
+BT-004	P0	Fitness	iPhone/Android	Zirkel starten, pausieren, fortsetzen, abschließen; genau ein lokaler Eintrag	Offen				
+BT-005	P0	Unterbrechung	iPhone/Android	App wechseln; Training pausiert, keine ungewollte Zeit	Offen				
+BT-006	P0	GPS	iPhone/Android	Bekannte Strecke begleitet messen; Abweichung dokumentieren	Offen				
+BT-007	P0	GPS Wiederherstellung	iPhone/Android	Lauf unterbrechen, neu laden, pausiert wiederherstellen und speichern	Offen				
+BT-008	P0	Sprache	iPhone/Android	Ansagen, Pause, Stummschaltung, Offline prüfen	Offen				
+BT-009	P0	Sensor	iPhone/Android	Kniebeugen kalibrieren; Fehlzählungen und manuelle Alternative prüfen	Offen				
+BT-010	P0	Cloud Rollen	Supabase Test	Spieler A darf Daten von B nicht lesen/ändern; Trainerzugriff prüfen	Offen				
+BT-011	P0	Cloud Aufgaben	Supabase Test	Trainer weist Aufgabe zu, Spieler meldet Abschluss, doppelte Meldung abweisen	Offen				
+BT-012	P0	Cloud Datenschutz	Supabase Test	Netzwerkpayload ohne GPS-Koordinaten; Logout und Kontowechsel prüfen	Offen				
+BT-013	P1	Wochenplan	iPhone/Android	Ruhetage, Planwechsel, Tagesform und Abschluss prüfen	Offen				
+BT-014	P1	Design	iPhone/Android	Kleiner Bildschirm, große Schrift, Querformat, alle Tasten erreichbar	Offen				
+BT-015	P1	Bilder	Fachprüfung	Übung, Anatomie, Logos, fehlende Bilder dokumentieren	Offen				
+BT-016	P0	Trainingsfreigabe	Fachprüfung	Altersgerechte Belastung und sichere Ausführung prüfen	Offen				
+BT-017	P0	Datenschutzfreigabe	Verein	Rechtsgrundlage, Informationspflichten, Löschung und Zugriff klären	Offen				
+BT-018	P0	Datensicherung	iPhone/Android	Eigene Testdaten exportieren und auf ungebundenem Testgerät importieren; Duplikate und ungültige Datei prüfen	Offen				
+BT-019	P0	Offline-Update	iPhone/Android	Update während Training vorbereiten; alte Version bleibt bis alle Fenster geschlossen sind	Offen				
+BT-020	P0	Kontowechsel	Supabase Test	Trainerdaten nach Logout nicht sichtbar; Gruppen und Entwicklungspläne mit zwei Testkonten prüfen	Offen				
+BT-021	P1	Erholungscheck	iPhone/Android	Freiwillig, lokal, Tageswechsel, Pause hat Vorrang	Offen				
+BT-022	P1	Bildintegration	Fachprüfung	Alle 120 FIT-Nummern prüfen; Entwürfe nicht als freigegeben behandeln	Offen				
+BT-023	P1	Navigation	iPhone/Android	Heute, Fitness, Zusatztraining, Profil und Traineraufgaben erreichbar; kein Quiz	Offen				
+BT-024	P0	Basisdauer	iPhone/Android	Tagesprogramm inklusive Übergängen messen; Ziel 10–15 Minuten, Pausen jederzeit möglich	Offen				
+BT-025	P1	Intro	iPhone/Android	Startanimation vollständig und per Antippen überspringbar	Offen				
+BT-026	P0	Bildfehler	iPhone/Android	Fehlendes Bild blockiert Anleitung und Timer nicht	Offen				

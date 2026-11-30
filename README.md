@@ -187,3 +187,118 @@ Fitness-Zirkel: getrennte Auswahl und aktive Trainingsansicht, Stationsfortschri
 
 ### V0.67 – Bildentwürfe
 Sechs WebP-Entwürfe FIT-001–006, 1200 × 800, offline. Bibliothek, Zirkel, Core und Kniebeugenansicht verwenden neue Bilder. Acht weitere SVGs unverändert. Sportfachliche Freigabe offen (insbesondere Bird Dog diagonal, Schulterposition bei Stützen, dominante Markierungen). Auf iOS/Android online und nach Offline-Neustart prüfen. Keine SQL-Migration.
+
+### V0.68 – Kombinierte Bildentwürfe
+14 quadratische Bildentwürfe FIT-001–012, 017, 020 mit Muskelgrafik; 5 weitere SVG-Übungen bleiben bebildert (19 insgesamt). Vorläufige Illustrationen, teilweise Restlogos und vereinfachte Muskelzuordnung; keine fachliche Freigabe. FIT-018/019/022 nicht integriert, da die dargestellten Varianten von der Anleitung abweichen. Native Einzelauflösung 627 × 627, auf 1024 × 1024 skaliert. Keine neue SQL-Migration. Navigation unverändert.
+
+## V0.69 – Vereinsidentität
+Originalwappen TV Kemnat proportional verkleinert, transparent, lokal und offline eingebunden: Startanimation, Kopfzeile, Profil; Wochenplan mit dezenter Textkennung. App-Icon und Übungsbilder unverändert. Smartphone-Test: Wappen, Kontrast, schmale Displays, Intro überspringen und Offline-Start prüfen.
+
+### V0.70 – Fokus Heute
+Startseite priorisiert das Basisprogramm. Angezeigter Titel entspricht der tatsächlich empfohlenen Einheit; Trainingsziel, Wochenplan-Einstellungen, freiwilliges Zusatztraining und Laufstatistik sind einklappbar. Bestehende Daten, Vereinswappen und Trainingsmodule bleiben unverändert. Stationszeit ist nicht gleich Gesamtzeit. Smartphone-Test offen.
+
+## V0.71
+Visual weekly calendar with local dates, today highlight, planned-program completion and rest status. Alternative programs do not count as completion of the original plan. No historical plan snapshots.
+
+### V0.72
+Fitness program filters for category, name/ID, timed station duration and available level; exercise search. Running programs retain their separate selector. Timed durations exclude manual readiness and transitions; repetition-based durations are unknown. Daily and assigned programs reset filters before opening. Browser/device interaction remains to be tested.
+
+### V0.73 – Trainingsfokus
+Aktive Fitnesszirkel verwenden dieselben Bedienelemente in einer bildschirmfüllenden, scrollbaren Ansicht. Navigation ausgeblendet, große Zähler und Tasten, vorhandene Bilder und Sprachführung. Nach Abschluss oder Abbruch normale Ansicht. Kein natives Browser-Vollbild; GPS und Einzeltests unverändert. Smartphone-Test offen.
+
+## V0.74
+Fitnessabschluss mit Originalwappen, Stationsübersicht, aktiver Stationszeit (inkl. Erholungsstationen), Trainingsbereich und freiwilliger lokal gespeicherter RPE 1–10. Keine Cloud-Übertragung. Abbruch getrennt.
+
+## V0.75
+Lokale Wochenübersicht: aktive Tage, passende Basisprogramme bis heute, abgeschlossene Fitnessabläufe und aufgezeichnete Läufe. Letzte 12 freiwillige Zirkel-RPE-Angaben. Keine historische Plansicherung oder eindeutige Zusatztraining-Zuordnung.
+
+## V0.76
+Trainer-Cockpit: Aufgaben zuerst, Auswertung und ältere Bereiche einklappbar. Empfängervorschau und Bestätigung vor Zuweisung. Keine neue SQL-Migration. Gruppen weiterhin über bestehende Mannschaftszuordnung.
+
+## V0.77
+Profil bündelt Trainingsalltag, lokale Sprachoptionen, Datenschutz und Gerätehinweise. Cloud und lokale Mannschaftsentwürfe einklappbar. Keine SQL-Migration.
+
+### V0.78 – Design-Finalisierung
+Gemeinsame Designvariablen, konsistente Karten und Eingabefelder, sichtbarer Tastaturfokus, aktive Navigation, lesbare Zahlen, kompakte Darstellung bis 380 px und Safe-Area-Abstände. Keine Änderung der Trainingslogik oder Datenbank. Visuelle Prüfung auf realen Geräten bleibt erforderlich.
+
+## V0.79 – Releaseprüfung
+32 automatisierte Testdateien und Syntaxprüfung aller JS-Dateien bestanden. Zusätzliche Prüfung aller Fitnessprogramm-Übungsreferenzen, Manifest-Icon-Abmessungen und leerer Cloud-Auslieferungskonfiguration. Ungültige Laufentwürfe werden nicht wiederhergestellt; bei fehlgeschlagener Lauf-Endspeicherung bleibt die Einheit pausiert und kann erneut gespeichert werden. Kein neues SQL. Browser-/Geräte- und echte Cloud-Tests bleiben Freigabebedingung. 19 von 120 Übungen besitzen derzeit Bilder (teilweise schematisch/provisorisch).
+
+## V0.80 – Beta-Kandidat 1
+Funktionsstand V0.79 unverändert; aktuelle Installation und Freigabegates in BETA-START.md und BETA-TESTPLAN.tsv. Keine neue SQL-Migration. Praxistests offen.
+
+## V0.81
+Lokale Herkunftszuordnung für Fitnesszirkel (BASIC, EXTRA, COACH), GPS RUN und unbekannte Altdaten. Wochenplan-Snapshots ab erster Anzeige; vergangene nicht erfasste Tage bleiben rekonstruiert. Keine Cloud-Migration. Einzelübungen und Diagnostik noch nicht separat klassifiziert.
+
+## V0.82
+Konservative lokale Empfehlungen: RPE 8–10 innerhalb 24 Stunden führt zur Erholungsempfehlung; ausgewählte Bein-/Sprungprogramme innerhalb 36 Stunden führen bei erneutem Beinfokus an freien Tagen zu Mobilität. Keine validierte Belastungsmessung, keine Sperre freiwilliger Programme, keine vollständige Muskelgruppen- oder Laufbelastungsauswertung.
+
+### V0.83
+120 exercises have broad movement-focus tags; program profiles derive from station IDs. The existing 36-hour leg/hip precaution now recognizes all 85 fitness programs and tagged individual exercises rather than five hardcoded programs. Tags are qualitative, not muscle activation or measured load; mobility is not counted as leg strength. No cloud migration. Running, team load and actual intensity are not inferred. Smartphone and sport-specific review pending.
+
+## V0.84
+Optional central-plans.sql after schema.sql. Trainer assigns plans, player explicitly loads them; latest active start wins. Session-only cache; reload required after restart. No live Supabase test.
+
+## V0.85 Trainingsgruppen
+Nach schema.sql optional training-groups.sql einmal ausführen. Trainer können Gruppen erstellen, löschen und aktive Spieler mehrfach zuordnen. Fitnessaufgaben und Entwicklungspläne nutzen Gruppen als Empfängerauswahl; Zuweisungen sind Momentaufnahmen, spätere Gruppenänderungen ändern bestehende Aufgaben nicht. Listen nach Änderungen neu laden. Live-Test: zwei Teams, überlappende Gruppen, Zuweisung, Löschung, Spielerzugriff verweigert, Sitzungswechsel. Ohne Migration bleiben bisherige Empfänger verfügbar. Keine Live-Cloud-Prüfung.
+
+### V0.86 – Saisonplanung
+Manuelle lokale Saisonphase unter Wochenplan > Trainingstage einstellen. Sechs Phasen; keine automatische Kalenderzuordnung. Nur freie, nicht spielnahe Tage ohne Entwicklungsplan werden angepasst. Sommerpause: dort kein Basisprogramm. Tagesform bleibt vorrangig. Historische Tage bleiben erhalten. Praxistest: Phase wechseln, neu laden, Spieltag und Entwicklungsplan prüfen. Keine SQL-Migration.
+
+### V0.87 – Diagnostik
+Vier zusätzliche lokale, begrenzte Beobachtungstests: Wadenheben links/rechts (max. 12 in 30 s), Kreuzkoordination (max. 20 in 30 s), Beckenheben halten (max. 30 s). Bestehendes Speicherformat und Profil bleiben kompatibel. Keine Normwerte, keine automatische Messung. Varianten nur bei gleicher Durchführung vergleichen. Sprint-Lab-Anbindung, Beweglichkeits- und Sprungmessung bleiben offen; keine GPS-Sprintzeit als Ersatz. Sportfachliche Prüfung erforderlich.
+
+## V0.88
+Persönliches Athletikprofil: Messabdeckung nach fünf Bereichen, wiederholte vergleichbare Tests, lokale Trainingsschwerpunkte der letzten 28 Tage. Keine Leistungsnoten oder gemessene Muskelbelastung.
+
+## V0.89 – Technikvarianten
+Elf weitere Fitnessprogramme mit Level 2/3: gleichmäßige langsame Ausführung bzw. kurze Stabilisierung nach vollständiger Bewegung. Alle Zeiten, Übungs-IDs und Pausen unverändert. 169 Fitnessvarianten plus 15 Laufprogramme = 184. Bestehende 31 zeitbasierte Level unverändert. Keine automatische Steigerung; sportfachliche und Smartphone-Prüfung offen.
+
+## V0.90
+Freiwilliger lokaler Tagescheck: Schlaf, Müdigkeit, Muskelkater, Mannschaftstraining, Spiel und Wohlbefinden. Nur aktueller Tag; alte Angaben werden beim nächsten Öffnen entfernt. Keine Cloud-Übertragung. Konservative qualitative Regeln, nicht validiert. Manuelle Pause hat Vorrang.
+
+## V0.91
+Freiwilliges Trainingswissen in allen 120 Übungsdetails: 13 Kategorie-Grundlagen, vorhandene Nutzen- und Ausführungshinweise. Neu formulierte Entwürfe, keine Übernahme aus dem Buch; sportfachliche Prüfung offen. Offline gecacht. Keine Cloud-Daten oder Trainingszeitänderung.
+
+## V0.92 Academy
+12 freiwillige Lernkarten mit Suche, Themenfilter und je einer Quizfrage. Keine Speicherung der Antworten. Offline-Cache erweitert. Neu formulierte Inhalte, keine Buchübernahme; fachliche Prüfung offen. Schlaforientierung: AASM-Konsens 2016, doi:10.5664/jcsm.5866 (nicht erneut recherchiert).
+
+
+## V0.93 – Fokus Training
+Academy bleibt ein freiwilliges Nachschlagewerk mit 12 Lernkarten. Quizdaten und Quizbedienung entfernt. Athletikprofil zeigt die Anzahl vergleichbarer Wiederholungsmessungen; keine Abzeichen, Serien oder zusätzlichen Speicherfelder. Praxistest: Lernkarten öffnen, Suche und Filter prüfen, keine Quizbedienung; Athletikprofil mit und ohne Messwerte öffnen.
+
+
+## V0.94 – Trainerübersicht
+Alphabetische Aufgabenübersicht je aktivem Spieler, einschließlich Spieler ohne Aufgaben. Bestehende Mannschafts-, Spieler- und Zeitraumfilter gelten. Zeitraum bedeutet Überschneidung der Aufgabenlaufzeit, nicht Meldedatum. Keine neuen personenbezogenen Daten oder SQL-Migration. Praxistest: Trainer laden, Filter wechseln, Null-Aufgaben prüfen, abmelden und kontrollieren, dass die Übersicht geleert ist.
+
+## V0.95
+Lokale JSON-Sicherung ausgewählter persönlicher Daten inklusive GPS. Import nur ohne Cloud-Bindung; bestehende Einträge/Einstellungen gewinnen. Keine Tokens, Tagesform, Entwürfe oder Trainerdaten. Formatprüfung, Deduplizierung, bestmögliche Rücknahme bei Speicherfehlern. Unverschlüsselt; privat aufbewahren.
+
+## V0.96
+Offline-Dateiprüfung im Profil; Updates warten auf das Schließen alter App-Fenster. Nur explizite App-Dateien werden aus dem Cache bedient. Kein automatischer Reload. Browser kann Cache löschen; GPS und Stimmen bleiben geräteabhängig.
+
+## V0.97 – Bildintegration
+19 Übungen mit vorhandenen Darstellungen (14 WebP-Entwürfe, 5 SVG). Keine neue fachliche Freigabe. Profil zeigt den zugeordneten Bestand. Import nur nach visueller Freigabe gemäß Masterstandard V4: in einer Arbeitskopie `python integrate-images.py PFAD --approved freigaben.txt` (Python mit Pillow). Freigabeliste enthält eine FIT-ID pro Zeile. Erwartet exakt 1024×1024, statisches WebP, maximal 500 KB je Datei. Import aktualisiert Zuordnung und Cache-Liste sowie Cache-Version. Danach alle `*test.cjs` mit Node ausführen. Originale separat behalten; Arbeitskopie erst nach Prüfung veröffentlichen. Bei Fehlern Arbeitskopie verwerfen. Technische Prüfung ersetzt keine Prüfung von Anatomie, Text oder Bewegung. Vorhandene Entwurfskennzeichnung bleibt bis zur Gesamtfreigabe bestehen.
+
+### V0.98 – Bedienbarkeit
+Fitness ist der Standard-Trainingsbereich (außer bei wiederhergestelltem Lauf). Tagestraining-Aktion vor optionalem Erholungscheck; Sicherheitsauswahl bleibt sichtbar. Profilbereiche standardmäßig geschlossen. Trainingsziel und Laufstatistik nach den primären Angeboten. Keine neue Trainingslogik, kein Quiz, keine Migration. Stationszeit schließt manuelle Übergänge nicht ein.
+
+
+## V0.99 Release-Kandidat
+46 automatisierte Node-Testdateien und Syntaxprüfung aller JS-Dateien bestanden. Backup-Import prüft jetzt die individuellen Testgrenzen und unbekannte Test-IDs; Kontobindung wird nach asynchronem Dateilesen erneut geprüft. BETA-TESTPLAN.tsv enthält 23 offene Praxistests. Keine neue SQL-Migration. Keine Freigabe für Jugendbetrieb ohne Geräte-, Cloud-, Datenschutz- und Fachprüfung. 101 Übungen ohne Illustration; vorhandene Bilder teilweise Entwürfe. Keine vollständige Sicherheitsprüfung.
+
+## V0.99.1
+Gezielte Cloud- und CSV-Härtung; offene Datenschutz- und Live-Prüfungen siehe PRIVACY-REVIEW.md.
+
+## V0.99.2
+Trainingsprüfung: siehe TRAINING-REVIEW.md. Sprungzirkel CIR-016 freiwillig und beaufsichtigt; Sicherheitsbestätigung vor Zirkelstart. Live prüfen: Übergangszeiten, Pausen, Aufsicht und Belastung.
+
+
+## V0.99.3
+Fünf zusätzliche Technikvarianten-Programme (CIR-012, 042, 053, 076, 077), jeweils Level 2 und 3. 179 Fitnessvarianten + 15 Laufprogramme = 194. Zeiten, Pausen und Übungs-IDs unverändert. Live prüfen: Hinweise verständlich, Balance mit sicherer Abstützmöglichkeit, keine automatische Steigerung.
+
+### V0.99.4 – Bilddarstellung
+Vorläufige Bilder bleiben unverändert. Gemeinsame Bildsteuerung für Bibliothek, Core und Zirkel: fehlende oder nicht ladbare Bilder werden ausgeblendet, Textanleitung bleibt sichtbar. Keine wiederholte src-Zuweisung pro Timer-Update. Live prüfen: kleine Displays, Offline-Bilder, Stationswechsel und fehlende Bilder. Keine fachliche Bildfreigabe.
+
+## V0.99.5 – Live-Testkandidat
+Keine neue Trainingslogik oder SQL-Migration. Einstieg über LIVE-START.md; 26 offene Prüfpunkte in BETA-TESTPLAN.tsv. Keine Freigabe für echte Jugenddaten.

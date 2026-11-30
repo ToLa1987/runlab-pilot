@@ -2,4 +2,4 @@ const assert=require('node:assert/strict');const programs=require('./programs.js
 
 for(const p of programs.slice(6)){assert.equal(p.steps.reduce((a,s)=>a+s.seconds,0),p.outdoor?780:600);assert(p.steps.every(s=>s.seconds&&!s.reps));}
 
-assert.equal(programs.filter(p=>p.optional).length,42);assert.equal(programs.filter(p=>p.outdoor).length,7);assert.equal(new Set(programs.map(p=>p.title)).size,85);
+assert.equal(programs.filter(p=>p.optional).length,43);assert.equal(programs.filter(p=>p.outdoor).length,7);assert.equal(new Set(programs.map(p=>p.title)).size,85);

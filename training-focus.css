@@ -1,0 +1,19 @@
+/* In-app full-screen training; no browser fullscreen API required. */
+body.circuit-active{overflow:hidden;overscroll-behavior:none}
+body.circuit-active #ci-stage{position:fixed;inset:0;z-index:90;background:#0c1627;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+body.circuit-active #ci-stage>*{width:100%;max-width:540px;flex-shrink:0;margin:0}
+body.circuit-active #ci-stage [hidden]{display:none!important}
+body.circuit-active #ci-title{color:#68b9ff;font-weight:700;font-size:15px}
+body.circuit-active #ci-step{font-size:14px}
+body.circuit-active #ci-name{font-size:clamp(22px,5vw,30px);line-height:1.15}
+body.circuit-active #ci-image{width:min(100%,36dvh);max-width:420px;object-fit:contain;aspect-ratio:1;border-radius:12px;background:white}
+body.circuit-active #ci-hint{font-size:16px;line-height:1.4;color:#e0eafa}
+body.circuit-active .ci-clock{padding:10px;background:#1a3454;border-radius:16px}
+body.circuit-active #ci-count{font-size:clamp(42px,12vw,76px);line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
+body.circuit-active .ci-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.circuit-active .ci-actions button{min-height:54px;width:100%}
+body.circuit-active #ci-ready,body.circuit-active #ci-hit,body.circuit-active #ci-resume{grid-column:1/-1;min-height:64px}
+body.circuit-active #ci-stop{background:#263951;color:#fff;border:1px solid #8191a6}
+body.circuit-active #ci-next{font-size:14px;color:#aabbd2}
+body.circuit-active .nav{visibility:hidden}
+#ci-completion{background:#142239;border:1px solid #355575;border-radius:20px;padding:20px;text-align:center;margin:12px 0}#ci-completion[hidden],#ci-effort-wrap[hidden]{display:none!important}#ci-completion img{object-fit:contain}#ci-completion button{width:100%;margin-top:10px}#ci-completion .summary b{font-size:22px}#ci-completion .summary div:last-child{grid-column:1/-1}#ci-completion details{text-align:left;margin:16px 0}#ci-completion label{display:block;margin:16px 0 8px}#ci-completion .completion-motto{font-weight:800;line-height:1.6;color:#68b9ff}

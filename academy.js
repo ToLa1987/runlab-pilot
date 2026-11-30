@@ -1,0 +1,19 @@
+'use strict';
+const Academy=(()=>{
+const lessons=[
+['muscle','Körper','Muskeln und Kraft','Muskeln erzeugen Zugkräfte. Über Sehnen wirken diese auf Knochen und bewegen Gelenke.','Beim Schuss arbeiten mehrere Muskelgruppen zusammen.','Muskeln können aktiv ziehen, nicht drücken.'],
+['joint','Körper','Gelenke und Beweglichkeit','Gelenke ermöglichen Bewegung zwischen Knochen. Muskeln und andere Gewebe beeinflussen den Bewegungsumfang.','Eine kontrollierte Hüftbewegung hilft bei Ballaktionen.','Bewege dich kontrolliert und ohne Schmerzen.'],
+['nerve','Körper','Nervensystem und Koordination','Das Nervensystem verarbeitet Sinnesinformationen und steuert Muskelaktivität. Übung hilft, Bewegungen besser abzustimmen.','Beim Dribbling stimmen Augen und Füße ihre Arbeit ab.','Übe neue Bewegungen zuerst langsam.'],
+['energy','Körper','Energie beim Fußball','Muskeln benötigen ATP als unmittelbar nutzbare Energie. Der Körper stellt ATP über mehrere zusammenwirkende Wege bereit.','Antritte und längere Laufphasen stellen unterschiedliche Anforderungen.','Wechsle Belastung und Erholung passend zur Aufgabe.'],
+['warm','Training','Aufwärmen','Ein schrittweises Aufwärmen bereitet Kreislauf und Bewegungsapparat auf Belastung vor.','Vor schnellen Antritten beginnst du mit lockerer Bewegung.','Steigere das Tempo allmählich.'],
+['adapt','Training','Training und Anpassung','Der Körper kann sich an angemessene wiederholte Belastungen anpassen. Dafür braucht er auch Erholung.','Regelmäßige kurze Einheiten können Grundlagen verbessern.','Erhöhe Anforderungen nicht allein wegen einer Trainingsserie.'],
+['strength','Training','Krafttraining im Jugendalter','Altersgerechtes Krafttraining setzt auf passende Belastung, gute Technik und geeignete Betreuung.','Kontrollierte Kniebeugen trainieren grundlegende Bewegungsmuster.','Beende eine Übung, wenn die Technik nicht mehr kontrolliert gelingt.'],
+['speed','Training','Schnelligkeit und Pausen','Schnelle Bewegungen verlangen koordinierte Kraftentwicklung. Ausreichende Pausen helfen, die Bewegungsqualität zu erhalten.','Kurze Antritte können gezielt geübt werden.','Übe schnelle Läufe nur auf freier sicherer Fläche.'],
+['sleep','Erholung','Schlaf und Entwicklung','Schlaf unterstützt Erholung, Lernen und körperliche Entwicklung. Jugendliche von 13 bis 18 Jahren benötigen regelmäßig etwa 8 bis 10 Stunden Schlaf.','Ausgeruht fällt Konzentration im Training oft leichter.','Plane regelmäßige Schlafzeiten; bei anhaltenden Problemen sprich mit einer Vertrauensperson.'],
+['food','Erholung','Essen und Trinken','Eine abwechslungsreiche und ausreichende Ernährung liefert Energie und Nährstoffe für Wachstum und Sport.','Trinken und regelmäßige Mahlzeiten unterstützen den Trainingsalltag.','Trinke regelmäßig Wasser und iss ausreichend; keine Diäten für die App.'],
+['rest','Erholung','Regeneration','Erholung umfasst Schlaf, Pausen und ausreichende Versorgung mit Energie und Flüssigkeit.','Nach einem anstrengenden Spiel kann ein Ruhetag sinnvoll sein.','Bei Schmerzen oder Krankheit pausieren und einer erwachsenen Vertrauensperson Bescheid sagen.'],
+['stretch','Erholung','Mobilisieren und Dehnen','Mobilisation bewegt Gelenke kontrolliert. Dehnen kann den Bewegungsumfang beeinflussen, ist aber kein sicherer Verletzungsschutz.','Vor dem Spiel eignen sich kontrollierte dynamische Bewegungen.','Dehne sanft und nicht in Schmerzen hinein.']
+].map(([id,category,title,wissen,verstehen,handeln])=>({id,category,title,wissen,verstehen,handeln}));
+function filter(category='',query=''){const q=String(query).trim().toLocaleLowerCase('de');return lessons.filter(l=>(!category||l.category===category)&&[l.title,l.wissen,l.verstehen,l.handeln].join(' ').toLocaleLowerCase('de').includes(q));}
+return {lessons,filter};})();
+if(typeof module!=='undefined')module.exports=Academy;
