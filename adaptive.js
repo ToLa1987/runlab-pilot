@@ -9,17 +9,16 @@ function value(r,levels){return Math.min(r.limit,Math.max(1,levels[r.id]?.value?
 function estimate(r,v){return (r.timed?v:v*4)*(r.side?2:1)+r.rest+15}
 function variant(n,levels){const path=paths.find(p=>p.includes(n));if(!path)return n;const i=path.indexOf(n),r=rule(idOf(n));return i<path.length-1&&levels[r.id]?.value>=r.limit&&levels[r.id]?.streak>=2?path[i+1]:n}
 function plan(date,records=[],extra=false,levels={}){
-const day=new Date(date+'T12:00:00').getDay(),order=[6,1,0,4,2,3,7];let g=order[day];
-const recent=records.filter(x=>{const delta=Date.parse(date)-Date.parse(x.date);return delta>=0&&delta<=86400000&&x.done>0});
+const day=Math.floor(Date.parse(date)/86400000), recent=records.filter(x=>Date.parse(date)-Date.parse(x.date)>=0&&Date.parse(date)-Date.parse(x.date)<=86400000);
 const used=new Set(recent.flatMap(x=>(x.answers||[]).filter(a=>a.feedback!=='skip').map(a=>a.id)));
-const loaded=new Set([...used].map(id=>rule(id).g));for(const x of recent)if(!(x.answers||[]).length)loaded.add(x.group);
-const strenuous=[0,1,2,5,7];if(extra||loaded.has(g)&&strenuous.includes(g)||g===7&&loaded.has(1)||g===1&&loaded.has(7))g=4;
-const target=extra?420:720,max=extra?600:900,min=extra?300:600;let seconds=0;const ids=[];let jumps=0;
-function add(n,repeat=false){const id=idOf(n),r=rule(id);if(!r.eligible||ids.includes(id)||(!repeat&&used.has(id))||r.g===7&&jumps>=3)return;const cost=estimate(r,value(r,levels));if(seconds+cost>max)return;ids.push(id);seconds+=cost;if(r.g===7)jumps++}
-add(67,true);add(72,true);
-const pool=groups[g],offset=((Math.floor(Date.parse(date)/86400000)%pool.length)+pool.length)%pool.length;
-for(let i=0;i<pool.length;i++){if(seconds>=target-120||ids.length>=10)break;let n=pool[(offset+i)%pool.length];const path=paths.find(p=>p.includes(n));if(path){let k=0;while(k<path.length-1&&variant(path[k],levels)!==path[k])k++;n=path[k];if(ids.some(id=>path.includes(Number(id.slice(-3)))))continue;}add(n)}
-add(15,true);add(20,true);
-for(const n of [...groups[4],...groups[6]]){if(seconds>=min)break;add(n,true)}
-return {group:g,ids,seconds};}
+const loaded=new Set([...used].map(id=>rule(id).g));
+const ids=[];let seconds=0;const max=extra?420:600;
+function add(n){const id=idOf(n),r=rule(id),cost=estimate(r,value(r,levels));if(ids.includes(id)||seconds+cost>max)return false;ids.push(id);seconds+=cost;return true}
+function pick(g){const pool=groups[g],offset=((day%pool.length)+pool.length)%pool.length;const candidates=pool.map((_,i)=>pool[(i+offset)%pool.length]);for(const n of [...candidates.filter(n=>!used.has(idOf(n))),...candidates]){if(add(n))return true}return false}
+const light=extra||day%3===0||[0,1,2].every(g=>loaded.has(g));
+for(const g of light?[4,3,5,6,2]:[1,0,2,3,4])pick(g);
+if(!light&&!loaded.has(7)&&day%2===0)pick(7);
+for(const g of [4,5,6,3,4,6,5]){if(seconds>=max-55)break;pick(g)}
+const g=-1;
+return {group:g,ids,seconds,light,warmup:extra?0:180,cooldown:extra?0:120};}
 return {rule,next,plan,value,estimate,variant};})();if(typeof module!=='undefined')module.exports=Adaptive;

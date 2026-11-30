@@ -1,0 +1,1 @@
+Prototyp 03: 60 Wissensimpulse, 50 Motivationssprüche, täglicher Wechsel anhand des Datums. Keine Speicherung eines individuellen Abspielverlaufs. Bestehende Sprachführung bleibt unverändert. Fachreview und Browser-/Smartphone-Test offen.
