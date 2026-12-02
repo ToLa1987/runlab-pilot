@@ -1,4 +1,4 @@
-(()=>{const home=document.getElementById('home'),root=document.createElement('div');root.id='adaptive-home';home.prepend(root);const key='fitnesslab-adaptive-v1';let db={levels:{},sessions:[]};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.levels&&Array.isArray(x.sessions))db=x}catch{}let session=db.draft||null;let ticker=null;let activeSince=null;let lastCheckpoint=0;let captureTimer=null;let pauseTimer=null;function activeStart(){if(activeSince===null)activeSince=performance.now()}function checkpoint(){if(!session)return;const now=performance.now();if(now-lastCheckpoint<5000)return;lastCheckpoint=now;if(activeSince!==null){activeStop();activeStart()}save()}function activeStop(){if(activeSince!==null&&session){session.activeMs=(session.activeMs||0)+Math.max(0,performance.now()-activeSince)}activeSince=null}let motivation=PersonalMotivation.create(Date.now());const clock=guidedTimer(()=>performance.now());const coach=SmartVoice.create(window.FitnessVoice,()=>{try{return localStorage.getItem("fitnesslab-coach-mode")||"full"}catch{return "full"}});function stopTimer(){captureTimer=null;pauseTimer=null;activeStop();clearInterval(ticker);ticker=null;clock.reset();coach.reset()}function coachMode(){try{return localStorage.getItem("fitnesslab-coach-mode")||"full"}catch{return "full"}}function speak(t,priority="high"){coach.say(t,priority)}function timerState(seconds,side){
+(()=>{const formatTrainingClock=seconds=>typeof TrainingMode!=='undefined'?TrainingMode.clock(seconds):Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');const confirmTrainingEnd=fn=>typeof TrainingMode!=='undefined'?TrainingMode.confirmEnd(fn):confirm('Training jetzt beenden?')&&fn();const home=document.getElementById('home'),root=document.createElement('div');root.id='adaptive-home';home.prepend(root);const key='fitnesslab-adaptive-v1';let db={levels:{},sessions:[]};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.levels&&Array.isArray(x.sessions))db=x}catch{}let session=db.draft||null;let ticker=null;let activeSince=null;let lastCheckpoint=0;let captureTimer=null;let pauseTimer=null;function activeStart(){if(activeSince===null)activeSince=performance.now()}function checkpoint(){if(!session)return;const now=performance.now();if(now-lastCheckpoint<5000)return;lastCheckpoint=now;if(activeSince!==null){activeStop();activeStart()}save()}function activeStop(){if(activeSince!==null&&session){session.activeMs=(session.activeMs||0)+Math.max(0,performance.now()-activeSince)}activeSince=null}let motivation=PersonalMotivation.create(Date.now());const clock=guidedTimer(()=>performance.now());const coach=SmartVoice.create(window.FitnessVoice,()=>{try{return localStorage.getItem("fitnesslab-coach-mode")||"full"}catch{return "full"}});function stopTimer(){captureTimer=null;pauseTimer=null;activeStop();clearInterval(ticker);ticker=null;clock.reset();coach.reset()}function coachMode(){try{return localStorage.getItem("fitnesslab-coach-mode")||"full"}catch{return "full"}}function speak(t,priority="high"){coach.say(t,priority)}function timerState(seconds,side){
   const stored=session.timer;
   if(stored?.phase!==session.phase||!Number.isFinite(stored.remainingMs)
     ||stored.remainingMs<0||stored.remainingMs>seconds*1000)return null;
@@ -9,7 +9,7 @@
 function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starten"}={}){
   const stored=timerState(seconds,side);
   if(stored)clock.restore(stored.remainingMs);
-  const display=el("h2",(stored?clock.remaining():seconds)+" Sek.",parent);
+  const display=el("h2",formatTrainingClock(stored?clock.remaining():seconds),parent);
   display.setAttribute("role","timer");
   let started=stored!==null;
   const timerIdentity=side===undefined?{phase:session.phase}:{phase:session.phase,index:session.index,side};
@@ -38,7 +38,7 @@ function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starte
   },parent);
   pauseTimer=()=>{
     clock.pause();
-    display.textContent=clock.remaining()+" Sek.";
+    display.textContent=formatTrainingClock(clock.remaining());
     activeStop();
     control.textContent="Fortsetzen";
     coach.reset();
@@ -47,7 +47,7 @@ function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starte
   ticker=setInterval(()=>{
     if(!clock.running)return;
     const remaining=clock.remaining();
-    display.textContent=remaining+" Sek.";
+    display.textContent=formatTrainingClock(remaining);
     if(session.phase!=='warmup'&&previous>5&&remaining<=5&&remaining>0)speak("Noch fünf Sekunden.");
     for(const [at,message,priority] of cues){
       if(previous>at&&remaining<=at&&remaining>6){
@@ -119,11 +119,11 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   root.prepend(progress);
   const choices=el('section',''); choices.className='start-choices';
   el('h2','Was möchtest du trainieren?',choices);
-  const fitness=btn('Körperfitness',()=>{card.hidden=false;card.scrollIntoView({block:'start'});},choices);
+  const fitness=btn('Körperfitness',()=>{choices.hidden=true;progress.hidden=true;card.hidden=false;fitnessPage.hidden=false;window.scrollTo(0,0);},choices);
   fitness.className='area-fitness';el('small','Kraft · Stabilität · Beweglichkeit',fitness);
   const run=btn('Lauftraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalRun?.();},choices);
   run.className='area-run';el('small','Antritt · Tempo · Ausdauer',run);
-  root.append(card);card.hidden=true;
+  const fitnessPage=el('section','');fitnessPage.hidden=true;btn('← Startseite',()=>show(),fitnessPage).className='redesign-back';el('h2','Körperfitness',fitnessPage);root.append(fitnessPage,card);card.hidden=true;for(const [label,index] of [['Zusatztraining',1],['Übungsbibliothek',2]])btn(label,()=>{document.querySelector('[data-tab=training]').click();document.querySelectorAll('.redesign-menu [data-training-entry]')[index]?.click()},card).className='local-primary';
 }
 function showProgress(today){
   const fitness=db.sessions.filter(record=>record?.done>0&&typeof record.date==='string');
@@ -140,7 +140,7 @@ function showProgress(today){
   progress.className='today-progress';
   el('h3','Dein Fortschritt',progress);
   const basis=Achievements.weeklyBasis(today,fitness);
-  el('p',`Basisprogramm: ${basis.done} von ${basis.due} Tagen bis heute abgeschlossen.`,progress);
+  el('p',`Basisprogramm: ${basis.done} von ${basis.due} Tagen bis heute abgeschlossen.`,progress);const bar=el('progress','',progress);bar.max=7;bar.value=basis.done;bar.setAttribute('aria-label','Wochenziel: '+basis.done+' von 7');const week=el('div','',progress);week.className='week-dots';const start=Date.parse(Achievements.weekStart(today));DailyPlan.names.forEach((name,i)=>{const day=new Date(start+i*86400000).toISOString().slice(0,10);const done=fitness.some(s=>s.date===day&&Achievements.basisComplete(s));const item=el('div','',week);el('small',name.slice(0,2),item);const dot=el('span',done?'✓':day===today?'●':'–',item);dot.className=done?'done':day===today?'current':'';dot.setAttribute('aria-label',name+': '+(done?'abgeschlossen':day===today?'heute':'offen'))});
   if(!days.length&&!fitness.length){
     el('p','Starte deine erste Einheit.',progress);
     return;
@@ -244,7 +244,7 @@ function warmup(resuming=false){
   if(!resuming){control.click();speak('Wärme dich mit lockeren Bewegungen auf.')}
   btn('Weiter zur ersten Übung',draw);
   appendPlan(session,root,true);
-  btn('Training beenden',finish);
+  btn('Training beenden',()=>confirmTrainingEnd(finish));
   addInterruptButton();
 }
 function draw(){
@@ -268,8 +268,9 @@ function draw(){
     .filter(answer=>answer.id===id&&answer.feedback!=='skip'&&answer.confirmed===true&&Number.isFinite(answer.value));
   const profile=ExerciseCoaching.profile(e);
   const focus=ExerciseCoaching.technique(e,past.length);
-  const hint=profile.technique||profile.execution;
-  if(hint)el('p',hint).className='exercise-cue';
+  const pilot=typeof ExercisePilot!=='undefined'?ExercisePilot.get(id):null;
+  const hint=profile.execution||profile.technique;
+  if(hint&&!pilot)el('p',hint).className='exercise-cue';
 
   const target=v+(r.timed?' Sekunden':' Wiederholungen')+(r.side?' je Seite':'');
   if(!r.timed)el('p',target).className='exercise-target';
@@ -283,10 +284,19 @@ function draw(){
   setFitnessImage(img,e);
   const zoom=btn('Bild vergrößern',()=>img.click(),visual);
   zoom.className='exercise-zoom';
+  const hasAnimation=typeof ExerciseMedia!=='undefined'&&ExerciseMedia.mount(visual,id,img,zoom);
+  if(pilot){
+    const guide=el('section','');guide.className='pilot-guide';
+    el('h3',"So geht’s",guide);
+    const steps=el('ol','',guide);for(const step of pilot.steps)el('li',step,steps);
+    el('p',pilot.count,guide);el('p',pilot.cue,guide);
+    const explain=btn('Übung erklären lassen',()=>{coach.reset();speak(ExercisePilot.narration(pilot,v));},guide);explain.className='local-quiet';
+    if(!hasAnimation)el('p','Bewegungsanimation noch nicht verfügbar – vorläufiges Übungsbild.',guide).className='pilot-media-note';
+  }
   const more=el('div','');
   const instructions=el('details','',more);
-  el('summary','Ausführung und Technik',instructions);
-  if(profile.execution&&profile.execution!==hint)el('p',profile.execution,instructions);
+  el('summary',pilot?'Muskeln und Trainingsnutzen':'Ausführung und Technik',instructions);
+  if(profile.technique&&profile.technique!==hint)el('p',profile.technique,instructions);
   el('strong','Häufige Fehler vermeiden',instructions);
   el('p',profile.mistakes,instructions);
   if(focus&&focus!==hint){
@@ -296,7 +306,7 @@ function draw(){
   el('strong','Beanspruchte Muskeln',instructions);
   el('p',profile.muscles,instructions);
   el('strong','Trainingsnutzen',instructions);
-  el('p',profile.benefit,instructions);
+  el('p',pilot?pilot.benefit:profile.benefit,instructions);
   if(past.length){
     const history=el('details','',more);
     el('summary','Bisherige Werte',history);
@@ -306,7 +316,7 @@ function draw(){
     for(const [label,value] of values)el('p',label+' · '+value+unit,history);
   }
 
-  speak(e[1]+'. '+target+'.'+(coachMode()!=="signals"?" "+ExerciseCoaching.intro(e,past.length):""));
+  speak(e[1]+'. '+target+'.'+(coachMode()!=="signals"?" "+(pilot?ExercisePilot.narration(pilot,v):ExerciseCoaching.intro(e,past.length)):""));
   const personal=PersonalMotivation.exercise(past,v,r.timed,r.side);
   if(personal)speak(personal,"normal");
   const cues=SmartVoice.cues(v,focus,motivation.pick("effort"));
@@ -390,10 +400,10 @@ function draw(){
     btn('Vorgabe zu schwer',()=>record('hard')).className='local-quiet';
   }
   btn('Übung überspringen',()=>record('skip')).dataset.feedback='skip';
-  btn('Training beenden',()=>{if(confirm('Training jetzt beenden?'))finish()}).className='local-quiet';
+  btn('Training beenden',()=>confirmTrainingEnd(finish)).className='local-quiet';
   addInterruptButton();
 }
-function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();el('h2','Erholungspause');el('p','Als Nächstes: '+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]);const c=timerUI(seconds,draw);if(!resuming)c.click();if(!resuming&&seconds>=20)speak("Atme ruhig weiter. Bereite dich auf die nächste Übung vor.","medium");btn('Training beenden',finish);addInterruptButton()}
+function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();el('h2','Erholungspause');el('p','Als Nächstes: '+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]);const c=timerUI(seconds,draw);if(!resuming)c.click();if(!resuming&&seconds>=20)speak("Atme ruhig weiter. Bereite dich auf die nächste Übung vor.","medium");btn('Training beenden',()=>confirmTrainingEnd(finish));addInterruptButton()}
 function cooldown(resuming=false){phase('cooldown');root.dataset.screen='cooldown';stopTimer();root.replaceChildren();el('h2','Lockerer Abschluss');el('p','Ruhig bewegen, Schultern und Beine lockern.');const c=timerUI(session.cooldown??120,finish);if(!resuming){c.click();speak('Bewege dich zum Abschluss locker.')}btn('Training abschließen',finish);addInterruptButton()}
 function finish(){if(!session)return;root.dataset.screen='finish';stopTimer();const s=session;const gains=Achievements.improvements(db.sessions,s.answers,recordEligible);const before=db.sessions.filter(x=>x.done>0).length;session=null;db.sessions.unshift({id:s.id,date:s.date,group:s.group,extra:s.extra,kind:s.kind,finishedPlan:s.index===s.ids.length&&s.done>0,done:s.done,total:s.ids.length,answers:s.answers,seconds:Math.round((s.activeMs||0)/1000),timeBasis:"active"});const ok=save();if(!ok){db.sessions.shift();session=s;db.draft=s;root.replaceChildren();el("h2","Speicherung fehlgeschlagen");el("p","Dein Training bleibt im Arbeitsspeicher. Bitte Speicher freigeben und erneut speichern.");btn("Erneut speichern",finish);return}if(ok)window.dispatchEvent(new Event("fitness-adaptive-saved"));root.replaceChildren();el('h2',s.done===s.ids.length?'Training geschafft!':'Training beendet');el('p',s.done+' von '+s.ids.length+' Übungen · '+(ok?'Lokal gespeichert':'Speicherung fehlgeschlagen'));speak(PersonalMotivation.finish(s.done,s.ids.length),"medium");if(ok&&s.done>0){const milestone=PersonalMotivation.milestone(before,before+1);if(milestone){el("p",milestone);speak(milestone,"medium")}}if(ok&&gains.length){el('h3','Neue persönliche Bestleistungen');for(const g of gains){const name=fitnessExercises.find(e=>e[0]===g.id)?.[1]||g.id;const unit=Adaptive.rule(g.id).timed?' Sekunden':' Wiederholungen';el('p',name+': '+g.before+' → '+g.value+unit);speak(name+'. Neue persönliche Bestleistung: '+g.value+unit+'.','medium')}}btn('Für heute fertig',show).className='local-primary';if(!s.extra&&s.index===s.ids.length&&s.done>0)offerExtension(s.date)}
 setInterval(()=>{if(session&&activeSince!==null&&!document.hidden)checkpoint()},1000);function suspendTraining(){

@@ -1,0 +1,12 @@
+body.fitness-focus #adaptive-home [role=timer],#pilotLeft{font-size:clamp(44px,11vw,76px);font-weight:800;font-variant-numeric:tabular-nums;color:#174c80;text-align:center;margin:12px 0}
+body.fitness-focus #adaptive-home button:not(.local-quiet):not(.exercise-zoom):not([data-feedback=skip]),body.guided-focus #pause{background:#174c80;color:white;text-align:center;min-height:48px}
+body.fitness-focus #adaptive-home button:disabled{background:#dce2e7!important;color:#526477!important}
+body.fitness-focus #adaptive-home .exercise-cue{font-size:1.05rem;line-height:1.5}
+body.fitness-focus #adaptive-home progress{width:100%;height:12px;accent-color:#174c80}
+body.guided-focus #runPreview,body.guided-focus #pilotStart,body.guided-focus #mode-pilot .run-safety,body.guided-focus #mode-pilot>label,body.guided-focus #mode-pilot>p:not([id]),body.guided-focus #training>.redesign-back{display:none!important}
+body.guided-focus #pilotPhase{text-align:center;font-size:clamp(24px,5vw,36px)}
+body.guided-focus #pilotCount{text-align:center;color:#435b72}
+.training-dialog{width:min(90%,420px);box-sizing:border-box;border:1px solid #b9cedf;border-radius:18px;background:white;color:#17334e;padding:22px;box-shadow:0 12px 40px #0003}.training-dialog::backdrop{background:#132a4388}.training-dialog button{display:block;width:100%;margin-top:12px;min-height:48px}.training-dialog .local-primary{background:#174c80;color:white}.training-dialog .local-quiet{background:white;color:#174c80;border:1px solid #174c80}
+.pilot-guide{background:#fff;color:#17334e;border:1px solid #cbdce8;border-radius:14px;padding:16px;margin:12px 0;line-height:1.5}.pilot-guide h3{margin:0 0 8px}.pilot-guide ol{padding-left:24px}.pilot-guide li{padding:5px 0}.pilot-guide .pilot-media-note{font-size:.85rem;color:#476781}.pilot-guide button{width:100%}
+
+.exercise-animation{display:block;width:100%;max-height:60vh;object-fit:contain;background:#fff;border-radius:12px}.exercise-media-dialog{width:min(96vw,800px);max-height:94vh;padding:12px;border:0;border-radius:12px;background:#fff;color:#174b78}.exercise-media-dialog .exercise-animation{max-height:75vh}.exercise-visual [hidden]{display:none!important}

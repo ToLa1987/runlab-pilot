@@ -1,0 +1,3 @@
+# V2.04.5 – Bewegungsmedien
+Die adaptive Tagestrainingsansicht unterstützt lokale MP4/WebM-Videos mit nativen Wiedergabesteuerelementen, stummer Schleife, Inline-Wiedergabe und Vergrößerung. Bei reduzierter Bewegung kein Autostart. Bei fehlendem Eintrag bleibt das Bild; bei Medienfehler ebenfalls. Noch keine Animation registriert.
+Integration: geprüfte Datei fitness/animations/FIT-015.mp4 ablegen, catalog in exercise-media.js um 'FIT-015':'fitness/animations/FIT-015.mp4' ergänzen, dieselbe Datei in assets in sw.js aufnehmen, Cache-Version erhöhen. Danach Offline-Installation und Wiedergabe in Safari/Chrome praktisch testen. Andere Trainingsansichten noch nicht angebunden. Keine Änderung der Belastung oder Trainingsdaten.

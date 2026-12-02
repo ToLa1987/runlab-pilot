@@ -1,0 +1,2 @@
+# V2.04.4 – Pilot FIT-015
+Neue direkt sichtbare Schrittfolge, Zählweise (ein Seitenwechsel = eine Wiederholung), Sprachansage und optionale Zusatzinformationen im adaptiven Tagestraining. Keine Änderung der Trainingsziele oder anderer Übungen. Vorhandenes Bild bleibt; media ist bewusst null, noch kein Animationsplayer. Sprachansage nutzt vorhandene Coach-Einstellungen. 82 automatisierte Testskripte bestanden; Browser-, Audio- und Kinder-Praxistest offen. Zählweise ist eine neue didaktische Festlegung, vor Freigabe prüfen.

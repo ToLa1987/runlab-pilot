@@ -1,0 +1,2 @@
+# V2.04.2 – Design und Navigation
+Basis V2.04.1. Gleichwertige blaue Auswahlkacheln, separate Körperfitness-Ansicht, Wochenfortschritt mit echten lokalen Daten, Laufprogramm-Namen und Zeitberechnung einschließlich Bestätigungsschritten, Rücknavigation, Kontrast und Hinweis bei gesperrter Navigation. Keine Änderung der Belastungsphasen oder Datenformate. Schriftdateien nicht eingebettet; Trainingsmodus und FIT-015 Pilot folgen. Browser-/iPhone-Praxistest offen.

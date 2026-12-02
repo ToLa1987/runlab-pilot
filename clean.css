@@ -151,3 +151,19 @@ main input:focus,main select:focus,main textarea:focus{background:#fff!important
 .run-steps{list-style:none;padding:0;display:grid;gap:10px}.run-steps li{background:white;border:1px solid #c3d3e2;border-radius:12px;padding:12px}.run-steps strong{display:block;color:#185ba4;margin-bottom:8px}.run-step{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0}.run-step b{white-space:nowrap;color:#174c80}.run-step span{font-size:14px}
 .history-cards{display:grid;gap:10px;margin-top:12px}.history-cards h3{margin:12px 0 0}.history-cards .history-entry{padding:14px;border-radius:12px}.history-entry p{margin:6px 0}.history-entry small{color:#435b72}
 .clean-run-menu details button{display:block;width:100%;margin-block:8px}.clean-run-menu button small{color:inherit!important}.run-safety summary{font-size:14px}.run-safety p{font-size:14px}.start-choices button:focus-visible{outline-offset:3px}
+/* V2.04.2 – action hierarchy */
+#adaptive-home .start-choices button,main .redesign-menu button,main .redesign-menu button:first-of-type,main #pilotStart{background:#174c80!important;color:#fff!important;border-color:#174c80!important}
+#adaptive-home .start-choices button,main .redesign-menu button{position:relative;text-align:left;padding:14px 42px 14px 16px;min-height:64px}
+#adaptive-home .start-choices button::after,main .redesign-menu button::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:white;font-size:25px}
+main .redesign-menu .run-list-back{background:white!important;color:#174c80!important}.run-list-back::after{display:none}
+#training:has(.clean-run-menu:not([hidden]))>.redesign-back,#training:has(.clean-run-menu:not([hidden]))>h2,#training:has(#mode-pilot:not([hidden]))>h2,#mode-pilot>h2,#mode-pilot label:has(#runProgram){display:none!important}
+#training:has(.clean-run-menu:not([hidden])) #modeNotice{display:none!important}
+#adaptive-home .today-progress progress{width:100%;height:12px}.week-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.week-dots span{display:grid;place-items:center;margin:4px auto;width:28px;height:28px;border-radius:50%;background:#e5edf5;color:#34516e}.week-dots .done{background:#174c80;color:white}.week-dots .current{outline:2px solid #174c80}
+main button:disabled,#adaptive-home button:disabled{background:#dce2e7!important;color:#526477!important;border-color:#c4cdd5!important;opacity:1}main button:disabled::after{color:#526477!important}
+#adaptive-home [data-feedback=skip]{background:#fff!important;color:#174c80!important;border:1px solid #174c80!important}
+.nav:has(button:disabled)::before{content:'Training läuft – zum Wechseln zuerst unterbrechen oder beenden.';display:block;position:absolute;bottom:100%;left:0;right:0;background:#e0efff;color:#174c80;text-align:center;font-size:12px;padding:5px 10px;border-top:1px solid #b6d0e9}
+
+/* Release candidate: prevent long labels and grid content from widening mobile panels. */
+.redesign-menu, .redesign-menu > *, .redesign-menu button, .clean-run-menu small {min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+input:not([type=checkbox]):not([type=radio]),select,textarea {max-width:100%;box-sizing:border-box}
+button:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid #2783c5;outline-offset:2px}
