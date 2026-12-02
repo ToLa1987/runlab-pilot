@@ -21,8 +21,8 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       this.dataset = {};
       this.style = {};
     }
-    append(child) { this.children.push(child); }
-    prepend(child) { this.children.unshift(child); }
+    append(child) { this.children = this.children.filter(x=>x!==child); this.children.push(child); }
+    prepend(child) { this.children = this.children.filter(x=>x!==child); this.children.unshift(child); }
     replaceChildren() { this.children = []; }
     click() { if (!this.disabled) this.onclick?.(); }
     setAttribute(name, value) { this[name] = value; }
@@ -115,7 +115,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
 const draft = () => JSON.parse(storage.get(key)).draft;
 let app = loadApp();
 assert.ok(app.contains('Starte deine erste Einheit.'));
-assert.equal(app.contains('Lauftraining'),false);
+assert.equal(app.contains('Lauftraining'),true);
 app.click('Training starten');
 assert.ok(app.contains('Das steht heute an'));
 assert.ok(app.contains('FIT-001 · 8 Wdh.'));
@@ -362,7 +362,7 @@ async function verifyImportedBackup(){
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
   assert.ok(app.contains('Diese Woche: 3 aktive Tage.'));
   assert.ok(app.contains('FIT-003: 10 → 12 Sek.'));
-  assert.equal(app.contains('Lauftraining'),false);
+  assert.equal(app.contains('Lauftraining'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');
 
   storage.clear();

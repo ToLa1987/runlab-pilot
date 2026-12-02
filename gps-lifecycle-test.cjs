@@ -86,7 +86,7 @@ function boot(){
     Event: class Event { constructor(type){ this.type=type; } },
     renderAnalysis(){}, renderProgress(){}, initProgress(){},
     RunPrograms: {list:[{id:'RL-P001', name:'Testlauf'}],get:id=>({id})},
-    CleanRun: {level:()=>1,plan:p=>({...p,phases:[{unit:'seconds',value:1,speech:'Laufen'}]})},
+    CleanRun: {...require("./clean-run.js"),level:()=>1,plan:p=>({...p,phases:[{unit:'seconds',value:1,speech:'Laufen'}]})},
     RunningCoach: {create:()=>({cue(){}}),start:()=>'',finish:()=>''}
   });
   el('runProgram').value='RL-P001';

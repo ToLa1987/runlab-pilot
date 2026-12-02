@@ -132,3 +132,22 @@ body.circuit-active #ci-title, body.circuit-active #ci-hint { color: #34516e; }
 /* Shared image controls; legend remains in the illustration. */
 .exercise-illustration[hidden]+.exercise-zoom,#ci-image[hidden]+.exercise-zoom{display:none!important}
 .exercise-zoom{min-height:44px;max-width:420px;margin-inline:auto}
+
+/* V2.04.1 – consistent light controls and sports hierarchy */
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+main h1,main h2,main h3,main [role=timer]{font-family:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:-.025em;font-weight:750}
+main .brand h1{font-size:clamp(23px,5vw,34px);letter-spacing:.025em}
+main .brand>img:first-child{display:none}
+main .brand .club-crest{width:64px;height:76px;object-fit:contain}
+main input:not([type=checkbox]):not([type=radio]),main textarea,main select{background:#fff!important;color:#132943!important;-webkit-text-fill-color:#132943!important;border:1px solid #9db6cc!important;font-size:16px;min-height:48px;color-scheme:light}
+main input::placeholder,main textarea::placeholder{color:#526b82!important;-webkit-text-fill-color:#526b82!important;opacity:1}
+main input:focus,main select:focus,main textarea:focus{background:#fff!important;color:#132943!important}
+#adaptive-home [hidden]{display:none!important}
+.start-choices{display:grid;gap:12px}.start-choices h2{margin:4px 0!important}
+#adaptive-home .start-choices button{min-height:104px;text-align:left;padding:18px;font-size:23px;border-radius:16px;line-height:1.2}
+#adaptive-home .start-choices .area-fitness{background:#174c80;color:white;border-color:#174c80}
+#adaptive-home .start-choices .area-run{background:white;color:#174c80}
+.start-choices small,.clean-run-menu button small{display:block;font-size:14px;font-weight:400;margin-top:8px;color:inherit;line-height:1.4}
+.run-steps{list-style:none;padding:0;display:grid;gap:10px}.run-steps li{background:white;border:1px solid #c3d3e2;border-radius:12px;padding:12px}.run-steps strong{display:block;color:#185ba4;margin-bottom:8px}.run-step{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0}.run-step b{white-space:nowrap;color:#174c80}.run-step span{font-size:14px}
+.history-cards{display:grid;gap:10px;margin-top:12px}.history-cards h3{margin:12px 0 0}.history-cards .history-entry{padding:14px;border-radius:12px}.history-entry p{margin:6px 0}.history-entry small{color:#435b72}
+.clean-run-menu details button{display:block;width:100%;margin-block:8px}.clean-run-menu button small{color:inherit!important}.run-safety summary{font-size:14px}.run-safety p{font-size:14px}.start-choices button:focus-visible{outline-offset:3px}

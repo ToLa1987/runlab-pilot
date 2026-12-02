@@ -115,6 +115,15 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
     if(index===plan.weekday)day.setAttribute('aria-current','date');
   });
   showProgress(today);
+  const progress=root.children[root.children.length-1];
+  root.prepend(progress);
+  const choices=el('section',''); choices.className='start-choices';
+  el('h2','Was möchtest du trainieren?',choices);
+  const fitness=btn('Körperfitness',()=>{card.hidden=false;card.scrollIntoView({block:'start'});},choices);
+  fitness.className='area-fitness';el('small','Kraft · Stabilität · Beweglichkeit',fitness);
+  const run=btn('Lauftraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalRun?.();},choices);
+  run.className='area-run';el('small','Antritt · Tempo · Ausdauer',run);
+  root.append(card);card.hidden=true;
 }
 function showProgress(today){
   const fitness=db.sessions.filter(record=>record?.done>0&&typeof record.date==='string');
