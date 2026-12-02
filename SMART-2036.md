@@ -1,0 +1,2 @@
+# V2.02.16
+Adaptive training measures elapsed time in started phases, including scheduled recovery, excluding explicit timer pauses and hidden page periods after visibility event. Not a movement sensor. Older drafts have no active time baseline. Rest resumes from beginning. Timers pause when hidden. Duplicate finish guard and safe coaching preference read. Remaining: exact timer persistence, storage failure recovery, countdown, legacy flows, actual iPhone/browser tests, final illustrations. Automated tests include static source guards, not browser interaction.

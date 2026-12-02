@@ -1,0 +1,2 @@
+# V2.03.6
+Adaptive Fitness: monotone Timeruhr, aktive Zeit etwa alle fünf Sekunden lokal gesichert, pagehide-Sicherung, fehlgeschlagener Abschluss bleibt im Arbeitsspeicher und kann erneut gespeichert werden. Checkpoint speichert keine sekundengenaue Timerposition; Wiederaufnahme startet die Phase neu. Keine Änderungen an GPS- oder Altprogramm-Timern, keine Sicherung laufender Entwürfe im Export. Browser/iPhone und reale Speicherfehler nicht praktisch getestet; neuer Test ist statisch.

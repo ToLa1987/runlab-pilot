@@ -1,0 +1,16 @@
+﻿ID	Prüfpunkt	Gerät/OS	Erwartet	Tatsächlich	Status
+01	Intro und Überspringen				Offen
+02	Startseite und Erfolgsübersicht				Offen
+03	Vier Hauptmenüs				Offen
+04	Tagesplan und Übungsvorgaben				Offen
+05	Aufwärmen und Sprachcoach				Offen
+06	Bildgröße und Vergrößerung				Offen
+07	Timer und Pause				Offen
+08	App schließen und Training fortsetzen				Offen
+09	Auslaufen und Abschluss				Offen
+10	Historie ohne Doppeleintrag				Offen
+11	Zusatztraining				Offen
+12	Offline nach vollständigem Cache				Offen
+13	Export und Import mit Testdaten				Offen
+14	GPS bei aktivem Bildschirm				Offen
+15	Profil und lokale Nutzung				Offen

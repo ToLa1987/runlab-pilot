@@ -21,3 +21,6 @@ main{padding-top:calc(20px + env(safe-area-inset-top,0px))} .panel{min-width:0;o
 #daily-open{width:100%;min-height:52px;font-weight:700;margin:8px 0 12px}#daily-open[hidden]{display:none}#home .hero details{margin-top:8px}#home .hero details summary{font-size:14px}#modePicker button{min-height:64px}#modePicker button small{display:block}#home .hero label{display:block}#home .hero select{width:100%}
 
 .exercise-illustration,#core-image{display:block;width:100%;max-width:420px;height:auto;object-fit:contain;margin-inline:auto;background:white;border-radius:12px}.exercise-illustration[hidden],#core-image[hidden],#ci-image[hidden]{display:none!important}
+
+/* Stable square card area for drafts, blanks and final images. */
+.exercise-illustration,#core-image,#ci-image{aspect-ratio:1 / 1;object-fit:contain;}

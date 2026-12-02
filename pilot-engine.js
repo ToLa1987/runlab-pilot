@@ -11,5 +11,29 @@ advance(status='durchlaufen'){this.log.push({index:this.index,status,progress:th
 step(seconds,meters){let p=this.phase;if(!p||p.unit==='confirm')return;if(p.area&&!this.safe)return;let delta=p.unit==='seconds'?seconds:meters;if(!Number.isFinite(delta)||delta<0)return;this.progress+=delta;if(this.progress>=p.value)this.advance();}
 confirm(safe){if(this.phase?.unit!=='confirm')return;this.safe=safe;this.advance(safe?'bestätigt':'Alternative');if(!safe){while(this.phase?.area)this.advance('sicherheitsbedingt ersetzt');this.plan=[...this.plan.slice(0,this.index),t(this.plan.slice(0,this.index).filter((p,i)=>this.log.some(l=>l.index===i&&l.status==='sicherheitsbedingt ersetzt')).reduce((a,p)=>a+p.value,0),'Locker vorwärts gehen oder traben'),...this.plan.slice(this.index)];}}
 }
-return {phases,Engine};})();
+function restore(plan,id,snapshot){
+  if(!snapshot||!Array.isArray(snapshot.log)||snapshot.log.length>plan.length*2
+    ||!Number.isFinite(snapshot.progress)||snapshot.progress<0)return null;
+  const engine=new Engine(plan,id);
+  const sameEntry=(a,b)=>a?.index===b.index&&a.status===b.status&&a.progress===b.progress;
+  for(let i=0;i<snapshot.log.length;){
+    const row=snapshot.log[i], phase=engine.phase;
+    if(!row||!phase||row.index!==engine.index||!Number.isFinite(row.progress)||row.progress<0)return null;
+    if(phase.unit==='confirm'){
+      if(!['bestätigt','Alternative'].includes(row.status)||row.progress!==0)return null;
+      engine.confirm(row.status==='bestätigt');
+    }else{
+      if(row.status!=='durchlaufen'||row.progress<phase.value||(phase.area&&!engine.safe))return null;
+      engine.step(phase.unit==='seconds'?row.progress:0,phase.unit==='meters'?row.progress:0);
+    }
+    const next=engine.log.length;
+    if(next<=i||next>snapshot.log.length)return null;
+    for(;i<next;i++)if(!sameEntry(snapshot.log[i],engine.log[i]))return null;
+  }
+  const phase=engine.phase;
+  if((!phase||phase.unit==='confirm')?snapshot.progress!==0:snapshot.progress>=phase.value)return null;
+  engine.progress=snapshot.progress;
+  return engine;
+}
+return {phases,Engine,restore};})();
 if(typeof module!=='undefined')module.exports=Pilot;

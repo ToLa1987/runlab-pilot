@@ -1,0 +1,3 @@
+const A=require('./adaptive.js'),assert=require('node:assert/strict');
+for(let i=1;i<=120;i++){const r=A.rule('FIT-'+String(i).padStart(3,'0'));let old={value:r.initial};for(let j=0;j<100;j++){const n=A.next(r,old,'right');assert.equal(n.value,r.fixed?old.value:Math.min(r.limit,old.value+(r.timed?2:1)));assert.equal(A.next(r,n,'skip').value,n.value);old=n;}}
+const fs=require('fs');const ui=fs.readFileSync('adaptive-ui.js','utf8');assert(ui.includes('Übung geschafft'));assert(!ui.includes('Zu leicht'));assert(!ui.includes('Zu schwer'));console.log('120 progression rules and simplified controls passed');

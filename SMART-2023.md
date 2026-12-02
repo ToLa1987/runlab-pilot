@@ -1,0 +1,1 @@
+V2.02.3: gemeinsame lokale Stimmeinstellungen für Fitness, Pilot und freies Laufen. Deutsche Stimmen nach URI, lokale Standardwahl, Tempo 80–120 %, Tonhöhe 80–120 %, Vorschau. Online-Stimmen können Netz benötigen. Geräteabhängige Stimmen und iOS-Audio praktisch noch nicht getestet. Keine Cloud. Übungsspezifische neue Texte folgen.

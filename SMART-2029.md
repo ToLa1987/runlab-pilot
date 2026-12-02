@@ -1,0 +1,1 @@
+Startseite: vier Kennzahlen, letzter bestätigter Fortschritt (Vergleich mit vorherigem Bestwert), Tagesmotto, gleichwertige Trainingswahl. Keine Zeitstatistik auf Startseite, da aktive Fitnesszeit noch nicht exakt erfasst wird. iPhone-Touch-Blockade offen, vor Freigabe prüfen. Keine Cloud.

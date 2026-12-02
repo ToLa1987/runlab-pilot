@@ -1,0 +1,413 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const key = 'fitnesslab-adaptive-v1';
+const storage = new Map();
+let failWrites = false;
+const plan = {
+  ids: ['FIT-001', 'FIT-002'], seconds: 100, warmup: 180, cooldown: 120
+};
+
+function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
+  let now = 0;
+  let nextInterval = 0;
+  const intervals = new Map();
+  const events = {};
+  const elements = {};
+  class Element {
+    constructor() {
+      this.children = [];
+      this.dataset = {};
+      this.style = {};
+    }
+    append(child) { this.children.push(child); }
+    prepend(child) { this.children.unshift(child); }
+    replaceChildren() { this.children = []; }
+    click() { if (!this.disabled) this.onclick?.(); }
+    setAttribute(name, value) { this[name] = value; }
+    addEventListener() {}
+    querySelector(selector) {
+      assert.equal(selector, "button:disabled");
+      return [...this.descendants()].find(child => child.tag === "button" && child.disabled);
+    }
+    *descendants() {
+      for (const child of this.children) {
+        yield child;
+        yield* child.descendants();
+      }
+    }
+  }
+  const document = {
+    hidden: false,
+    createElement(tag) { return Object.assign(new Element(), { tag }); },
+    getElementById(id) { return elements[id] ??= new Element(); },
+    querySelector() { return new Element(); },
+    addEventListener(name, callback) { events[name] = callback; }
+  };
+  let downloaded;
+  let reloaded = false;
+  const localStorage = {
+    getItem: k => storage.get(k) ?? null,
+    setItem(k, v) {
+      if (failWrites) throw new Error('QuotaExceededError');
+      storage.set(k, v);
+    }
+  };
+  const ctx = vm.createContext({
+    document, localStorage,
+    FitnessBackup: require('./backup.js'),
+    Blob: class Blob { constructor(parts) { this.text = parts.join(''); } },
+    URL: { createObjectURL(blob) { downloaded = blob.text; return 'blob:test'; }, revokeObjectURL() {} },
+    setTimeout() {},
+    confirm: () => true,
+    location: { reload() { reloaded = true; } },
+    Event: class Event {},
+    window: { dispatchEvent() {}, addEventListener(name, callback) { events[name] = callback; } },
+    performance: { now: () => now },
+    setInterval(callback) { intervals.set(++nextInterval, callback); return nextInterval; },
+    clearInterval(id) { intervals.delete(id); },
+    state: 'idle',
+    tab() {},
+    Date: class TestDate extends Date {
+      constructor(...args) { super(...(args.length?args:['2026-12-02T12:00:00Z'])); }
+    },
+    DailyPlan: { ...require('./daily.js'), key: date => date.toISOString().slice(0,10) },
+    Adaptive: { weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
+    Achievements: require('./achievements.js'),
+    CleanContent: { motivation: () => '', knowledge: () => '' },
+    PersonalMotivation: { create: () => ({ pick: () => '' }), start: () => '', exercise: () => '', finish: () => '', milestone: () => '' },
+    SmartVoice: { create: () => ({ reset() {}, say() {} }), cues: () => [] },
+    ExerciseCoaching: { profile: () => ({ technique:'Kurzer Technikhinweis', execution:'Ausführliche Anleitung' }), technique: () => '', intro: () => '' },
+    setFitnessImage() {},
+    fitnessExercises: trainingPlan.ids.map(id => [id, id]),
+    crypto: { randomUUID: () => 'test-session' }
+  });
+  for (const file of ['backup-ui.js', 'guided-timer.js', 'adaptive-ui.js']) {
+    vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+  }
+  const root = elements.home.children[0];
+  return {
+    click(label, parent = root) {
+      const button = [...parent.descendants()].find(child => child.tag === 'button' && child.textContent === label);
+      assert.ok(button, label);
+      button.click();
+    },
+    advance(ms) { now += ms; for (const tick of [...intervals.values()]) tick(); },
+    event(name, hidden = true) {
+      if (name === 'visibilitychange') document.hidden = hidden;
+      events[name]();
+    },
+    async importBackup(text) {
+      elements['backup-file'] = { files: [{ size: text.length, text: async () => text }] };
+      await elements['backup-import'].onclick();
+      assert.equal(reloaded, true, elements['backup-status'].textContent);
+    },
+    get download() { return downloaded; },
+    openExercise(id) { ctx.window.openFitnessExercise(id); },
+    get choices() { return root.children.find(child => child.className === 'clean-choices'); },
+    contains(label) { return [...root.descendants()].some(child => child.textContent === label); },
+    get nodes() { return [...root.descendants()]; },
+    get display() { return [...root.descendants()].find(child => child.role === 'timer')?.textContent; }
+  };
+}
+
+const draft = () => JSON.parse(storage.get(key)).draft;
+let app = loadApp();
+assert.ok(app.contains('Starte deine erste Einheit.'));
+assert.equal(app.contains('Lauftraining'),false);
+app.click('Training starten');
+assert.ok(app.contains('Das steht heute an'));
+assert.ok(app.contains('FIT-001 · 8 Wdh.'));
+assert.ok(app.contains('FIT-002 · 8 Wdh.'));
+assert.equal(app.nodes.find(node=>node.tag==='details').open,true);
+app.advance(12450);
+app.event('pagehide');
+assert.equal(draft().timer.remainingMs, 167550);
+assert.equal(draft().activeMs, 12450);
+
+app = loadApp();
+app.click('Training fortsetzen');
+assert.equal(app.display, '168 Sek.');
+assert.ok(app.contains('FIT-001 · 8 Wdh.'));
+app.advance(30000);
+assert.equal(app.display, '168 Sek.');
+app.click('Fortsetzen');
+app.advance(1000);
+app.click('Pause');
+assert.equal(draft().timer.remainingMs, 166550);
+app.click('Weiter zur ersten Übung');
+assert.equal(draft().timer, undefined);
+app.click('Übung starten');
+app.click('Übung geschafft');
+app.advance(4500);
+app.event('visibilitychange');
+assert.equal(draft().timer.remainingMs, 25500);
+
+app = loadApp();
+app.click('Training fortsetzen');
+assert.equal(app.display, '26 Sek.');
+app.click('Fortsetzen');
+app.advance(25500);
+assert.equal(draft().phase, 'exercise');
+assert.equal(draft().index, 1);
+assert.equal(draft().timer, undefined);
+
+app.click('Übung starten');
+app.click('Übung geschafft');
+app.advance(1100);
+app.event('pagehide');
+assert.equal(draft().timer.remainingMs, 118900);
+app = loadApp();
+app.click('Training fortsetzen');
+assert.equal(app.display, '119 Sek.');
+
+const legacy = JSON.parse(storage.get(key));
+delete legacy.draft.timer;
+storage.set(key, JSON.stringify(legacy));
+app = loadApp();
+app.click('Training fortsetzen');
+assert.equal(app.display, '120 Sek.');
+app.click('Timer starten');
+assert.equal(draft().timer.remainingMs, 120000);
+app.advance(5100);
+assert.equal(draft().timer.remainingMs, 114900);
+app = loadApp();
+app.click('Training fortsetzen');
+assert.equal(app.display, '115 Sek.');
+
+failWrites = true;
+app.click('Training abschließen');
+assert.equal(JSON.parse(storage.get(key)).sessions.length, 0);
+failWrites = false;
+app.click('Erneut speichern');
+const saved = JSON.parse(storage.get(key));
+assert.equal(saved.draft, null);
+assert.equal(saved.sessions.length, 1);
+assert.equal(saved.sessions[0].done, 2);
+assert.equal(saved.sessions[0].finishedPlan, true);
+assert.equal(saved.sessions[0].total, 2);
+assert.equal(saved.sessions[0].answers.length, 2);
+assert.ok(app.contains('Training geschafft!'));
+assert.ok(app.contains('2 von 2 Übungen · Lokal gespeichert'));
+app.click('Für heute fertig');
+app = loadApp();
+assert.equal(JSON.parse(storage.get(key)).sessions.length, 1);
+assert.equal(draft(), null);
+assert.ok(app.contains('Dein Fortschritt'));
+console.log('Adaptive UI: phased timer persistence across reloads passed');
+
+// Use the production rules for a two-sided hold and a one-sided hold.
+const adaptive = require('./adaptive.js');
+const timedPlan = { ...plan, ids: ['FIT-006', 'FIT-003'], warmup: 0, cooldown: 0 };
+const loadTimed = () => loadApp(timedPlan, adaptive.rule);
+storage.clear();
+app = loadTimed();
+app.click('Training starten');
+assert.ok(app.contains('Erste Seite'));
+app.click('Übung geschafft');
+assert.equal(draft().done, 0);
+app.click('Übung starten');
+app.advance(2100);
+app.click('Pause');
+assert.equal(draft().timer.remainingMs, 5900);
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.ok(app.contains('Erste Seite'));
+assert.equal(app.display, '6 Sek.');
+app.click('Fortsetzen');
+app.advance(5900);
+assert.deepEqual(draft().timer, {phase: 'exercise', index: 0, side: 2, remainingMs: 8000});
+
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.ok(app.contains('Zweite Seite'));
+app.click('Zweite Seite starten');
+app.advance(3250);
+app.event('visibilitychange');
+assert.equal(draft().timer.remainingMs, 4750);
+assert.ok(app.contains('Fortsetzen'));
+assert.equal(app.display, '5 Sek.');
+app.event('visibilitychange', false);
+app.advance(9000);
+assert.equal(app.display, '5 Sek.');
+assert.equal(draft().timer.remainingMs, 4750);
+
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.ok(app.contains('Zweite Seite'));
+assert.equal(app.display, '5 Sek.');
+app.advance(20000);
+assert.equal(app.display, '5 Sek.');
+assert.equal(draft().activeMs, 11250);
+app.click('Fortsetzen');
+app.advance(4750);
+assert.equal(draft().timer.remainingMs, 0);
+assert.equal(draft().done, 0);
+
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.ok(app.contains('Zweite Seite'));
+assert.ok(app.contains('Zeit abgelaufen. Bestätige deinen Abschluss.'));
+assert.equal(app.display, undefined);
+app.click('Übung geschafft');
+assert.equal(draft().done, 1);
+assert.equal(draft().index, 1);
+assert.equal(draft().timer.phase, 'rest');
+app.advance(adaptive.rule('FIT-006').rest * 1000);
+
+app.click('Übung starten');
+app.advance(1200);
+app.event('pagehide');
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.equal(app.display, '7 Sek.');
+app.click('Fortsetzen');
+app.advance(6800);
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.ok(app.contains('Zeit abgelaufen. Bestätige deinen Abschluss.'));
+app.click('Übung geschafft');
+const timedSaved = JSON.parse(storage.get(key));
+assert.equal(timedSaved.draft, null);
+assert.equal(timedSaved.sessions.length, 1);
+assert.deepEqual(timedSaved.sessions[0].answers.map(answer => answer.id), timedPlan.ids);
+
+storage.clear();
+app = loadTimed();
+app.click('Training starten');
+app.click('Übung starten');
+app.advance(1300);
+app.click('Übung überspringen');
+assert.equal(draft().index, 1);
+assert.equal(draft().timer, undefined);
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.equal(app.display, '8 Sek.');
+assert.ok(app.contains('Übung starten'));
+app.click('Übung starten');
+app.advance(5250);
+assert.deepEqual(draft().timer, {phase: 'exercise', index: 1, side: 1, remainingMs: 2750});
+app = loadTimed();
+app.click('Training fortsetzen');
+assert.equal(app.display, '3 Sek.');
+assert.ok(app.contains('Fortsetzen'));
+console.log('Adaptive UI: timed sides, reload, completion and skip passed');
+
+// Export via the adaptive UI and import into a separate empty test store.
+storage.clear();
+app = loadTimed();
+app.click('Training starten');
+app.click('Übung starten');
+app.advance(8000);
+app.click('Zweite Seite starten');
+app.advance(3250);
+app.click('Training unterbrechen');
+assert.ok(app.contains('Unterbrochenes Training'));
+app.click('Datensicherung herunterladen');
+const backup = app.download;
+assert.equal(JSON.parse(JSON.parse(backup).data[key]).draft.timer.remainingMs, 4750);
+storage.clear();
+async function verifyImportedBackup(){
+  await loadTimed().importBackup(backup);
+  app = loadTimed();
+  app.click('Training fortsetzen');
+  assert.ok(app.contains('Zweite Seite'));
+  assert.equal(app.display, '5 Sek.');
+  app.click('Fortsetzen');
+  app.advance(4750);
+  assert.ok(app.contains('Zeit abgelaufen. Bestätige deinen Abschluss.'));
+  console.log('Adaptive UI: download and restore of a paused second side passed');
+
+  storage.clear();
+  app = loadTimed();
+  app.openExercise('FIT-003');
+  assert.equal(draft().kind,'single');
+  const startIndex=app.nodes.findIndex(node=>node.tag==='button'&&node.textContent==='Übung starten');
+  const imageIndex=app.nodes.findIndex(node=>node.tag==='img');
+  const detailsIndex=app.nodes.findIndex(node=>node.tag==='details');
+  assert(startIndex>=0&&startIndex<imageIndex&&imageIndex<detailsIndex);
+  assert.ok(app.contains('Kurzer Technikhinweis'));
+  assert.ok([...app.nodes[detailsIndex].descendants()].some(node=>node.textContent==='Ausführliche Anleitung'));
+  assert.ok(!app.nodes[detailsIndex].open);
+  assert.equal(app.nodes.find(node=>node.textContent==='Übung geschafft').hidden,true);
+  assert.deepEqual(draft().ids,['FIT-003']);
+  app.click('Übung starten');
+  app.advance(8000);
+  assert.equal(app.nodes.find(node=>node.textContent==='Übung geschafft').hidden,false);
+  app.click('Übung geschafft');
+  assert.equal(JSON.parse(storage.get(key)).sessions[0].kind,'single');
+
+  app = loadTimed();
+  app.click('Training starten');
+  app.click('Übung überspringen');
+  app.click('Übung starten');
+  app.advance(8000);
+  app.click('Übung geschafft');
+  app.click('Training verlängern');
+  app.click('Zusatzübungen starten');
+  assert.equal(draft().kind,'extension');
+  assert.equal(draft().ids.length,1);
+  console.log('Adaptive UI: free exercise and daily extension passed');
+
+  storage.clear();
+  const answer=value=>({id:'FIT-003',feedback:'right',confirmed:true,value});
+  storage.set(key,JSON.stringify({levels:{},sessions:[
+    {date:'2026-12-02',done:1,finishedPlan:true,answers:[answer(12)]},
+    {date:'2026-12-01',done:1,finishedPlan:false,answers:[]},
+    {date:'2026-11-29',done:1,answers:[answer(10)]}
+  ]}));
+  storage.set('runlab-history',JSON.stringify([{started:'2026-11-30T12:00:00Z',seconds:120}]));
+  storage.set('athletilab-fitness-history',JSON.stringify([{started:'2026-12-01T12:00:00Z',status:'completed'}]));
+  app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
+  assert.ok(app.contains('Diese Woche: 3 aktive Tage.'));
+  assert.ok(app.contains('FIT-003: 10 → 12 Sek.'));
+  assert.equal(app.contains('Lauftraining'),false);
+  console.log('Adaptive UI: compact weekly progress and personal improvement passed');
+
+  storage.clear();
+  storage.set('fitnesslab-daily-settings',JSON.stringify(['free','free','rest','free','free','free','free']));
+  storage.set('fitnesslab-daily-overrides',JSON.stringify({'2026-12-02':'match'}));
+  app=loadTimed();
+  assert.ok(app.contains('7-Tage-Plan'));
+  assert.ok(app.contains('Mittwoch · Beweglichkeit und Regeneration'));
+  assert.ok(app.contains('Training starten'));
+  assert.equal(app.contains('Ruhetag'),false);
+  app.click('Training starten');
+  app.click('Vorgabe zu schwer');
+  assert.equal(draft().done,0);
+  assert.equal(draft().answers[0].feedback,'hard');
+  assert.equal(draft().phase,'rest');
+  console.log('Adaptive UI: fixed weekly plan remains available regardless of calendar settings');
+}
+verifyImportedBackup().then(()=>{
+// Home hierarchy: direct start, visible scope, secondary actions collapsed.
+storage.clear();
+app=loadApp();
+assert.ok(app.contains('2 Übungen · ohne Lauftraining'));
+assert.ok(app.contains('Training starten'));
+assert.ok(app.contains('Dein Fortschritt'));
+app.click('Training starten');
+app=loadApp();
+assert.ok(app.contains('Training fortsetzen'));
+const options=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.textContent==='Weitere Optionen'));
+assert.ok(options&&!options.open);
+assert.ok([...options.descendants()].some(n=>n.textContent==='Training beenden'));
+assert.ok([...options.descendants()].some(n=>n.textContent==='Datensicherung herunterladen'));
+console.log('Home hierarchy checks passed');
+storage.clear();
+app=loadApp({...plan,ids:['FIT-001','FIT-001'],warmup:0});
+app.click('Training starten');
+const oldSkip=app.nodes.find(n=>n.textContent==='Übung überspringen');
+oldSkip.click();
+assert.equal(draft().index,1);
+oldSkip.click();
+assert.equal(draft().index,1);
+console.log('Stale confirmation cannot advance repeated exercise');
+
+
+}).catch(error=>{
+  console.error(error);
+  process.exitCode = 1;
+});
+

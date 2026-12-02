@@ -4,3 +4,131 @@
 #profile [hidden]{display:none!important}#profile section>button{display:block;width:100%;margin:12px 0}#profile input[type=checkbox]{width:auto;accent-color:#68b9ff;margin-right:8px}#profile section>label{display:block;margin:14px 0}#profile section>p{line-height:1.5}
 
 #home>[hidden],#training>[hidden],#development>[hidden]{display:none!important}.clean-exercise-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.clean-exercise-stats>div{padding:8px;text-align:center}.clean-exercise-stats strong{font-size:21px}.clean-exercise-stats small{font-size:11px}#adaptive-home [data-feedback]{min-height:48px}#adaptive-home [data-feedback=skip]{background:#233750;color:#fff}#adaptive-home[data-screen=exercise]>p:first-child{margin:0;font-size:13px}#adaptive-home[data-screen=exercise]>h2{margin:4px 0} .brand small{font-size:11px}
+
+#shield,#shield *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unlock{touch-action:none;position:relative;min-height:64px;overflow:hidden;border:1px solid #60758d;--hold-progress:0%}#unlock::after{content:'';position:absolute;bottom:0;left:0;height:5px;width:var(--hold-progress);background:#68b9ff;pointer-events:none} .build-version{text-align:center;color:#aabbd2;font-size:12px;margin:18px 0}
+
+.clean-home-record{border-left:3px solid #80c7ff;padding:8px 12px;margin:10px 0;font-weight:600}.clean-choices button{min-height:64px}
+.training-preview{margin:0;padding-left:1.6rem;line-height:1.45}.training-preview li{padding:.5rem .15rem;border-bottom:1px solid rgba(140,170,210,.2)}
+
+#shield:not(.on){display:none!important;pointer-events:none!important} #shield.on{pointer-events:auto} #unlockEmergency{touch-action:manipulation;min-height:48px}
+
+/* Training menus and readings on light surfaces. The intro and pocket lock retain their own colors. */
+:root {
+  color-scheme: light;
+  --ink: #132943;
+  --muted: #435b72;
+  --accent: #185ba4;
+  --surface: #fff;
+  --line: #c3d3e2;
+}
+body { background: #edf4fa; color: var(--ink); }
+main .brand h1, main [role=timer], main .clean-stats strong { color: #174c80; }
+main details, main .card, main .tile, main .clean-stats > div,
+main .summary > div, main .modePicker button, main .fitness-list button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+main details { border-radius: 12px; margin-block: 10px; padding: 10px 12px; }
+main summary { color: #20486e; cursor: pointer; min-height: 28px; font-weight: 650; }
+main input:not([type=checkbox]), main select {
+  color: var(--ink);
+  background: #fff;
+  border-color: #a4bad0;
+}
+main .clean-stats strong, #adaptive-home [role=timer] { color: #174c80; }
+main button { color: #132943; background: #d3e7f8; }
+#adaptive-home button, main .redesign-back, main .redesign-menu button,
+main .fitness-list button {
+  color: #163758;
+  background: #fff;
+  border: 1px solid #aebfd2;
+}
+main .redesign-menu button::after { color: #185ba4; }
+#adaptive-home .local-primary, #adaptive-home [data-feedback=right],
+#adaptive-home .clean-choices button:first-child, main .clean-run-menu button:first-of-type {
+  color: #fff;
+  background: #185ba4 !important;
+  border-color: #185ba4;
+}
+#adaptive-home .clean-choices button { background: #fff !important; color: #163758; }
+#adaptive-home [data-feedback=skip], #adaptive-home .local-quiet { color: #34516e; }
+main .clean-motto, main .build-version { color: var(--muted); }
+main progress { accent-color: #185ba4; }
+main .training-preview li { border-color: #d5e0ea; }
+main :is(button,input,select,summary):focus-visible, .nav button:focus-visible {
+  outline: 3px solid #185ba4;
+  outline-offset: 3px;
+}
+.nav { background: #fff; border-top: 1px solid var(--line); }
+.nav button { color: #34516e; background: transparent; }
+.nav button[aria-selected=true] { color: #174c80; background: #e0efff; }
+body.circuit-active #ci-stage { background: #edf4fa; color: var(--ink); }
+body.circuit-active #ci-stage .ci-clock { background: #d9eaf9; }
+body.circuit-active #ci-title, body.circuit-active #ci-hint { color: #34516e; }
+#shield { color: #f3f7ff; color-scheme: dark; }
+#shield p, #shield small { color: #bdd2e5; }
+
+.today-plan {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: #e0efff;
+  border: 1px solid #b6d0e9;
+  border-radius: 16px;
+}
+#adaptive-home .today-plan details { margin: 0; }
+#adaptive-home .today-plan .local-primary { min-height: 52px; }
+.today-progress {
+  display: grid;
+  gap: 5px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+
+#adaptive-home .exercise-cue {
+  color: #20486e;
+  line-height: 1.4;
+}
+#adaptive-home .exercise-target {
+  color: #174c80;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+#adaptive-home .exercise-actions [role=timer] { margin: 4px 0; }
+#adaptive-home .exercise-actions .local-primary { min-height: 52px; }
+#adaptive-home [data-feedback=right][hidden] { display: none; }
+#adaptive-home[data-screen=exercise] img {
+  background: #fff;
+  border-radius: 12px;
+  max-height: min(30vh, 250px) !important;
+}
+
+#adaptive-home[data-screen=warmup] .training-preview { text-align: left; }
+#training .redesign-menu details button { width: 100%; margin-top: 8px; }
+
+#daily-settings { display: grid; gap: 8px; }
+#daily-settings label { display: grid; gap: 4px; }
+
+#adaptive-home .today-meta{font-size:.875rem;color:var(--muted)}
+#adaptive-home .today-complete{font-weight:700;color:#216345}
+#adaptive-home[data-screen=home] details>summary{min-height:44px;align-content:center}
+#adaptive-home .today-plan .local-primary{min-height:60px}
+
+/* V2.03.6.26: primary training image and compact controls */
+#adaptive-home[data-screen=exercise] .exercise-visual{display:grid;justify-items:center;gap:4px;min-width:0}
+#adaptive-home[data-screen=exercise] .exercise-visual img{width:min(100%,420px,46vh);width:min(100%,420px,46dvh);height:auto;aspect-ratio:1;object-fit:contain;max-height:none!important}
+#adaptive-home[data-screen=exercise] .exercise-visual img[hidden]{display:none}
+#adaptive-home[data-screen=exercise] .exercise-visual img[hidden]+button{display:none}
+#adaptive-home[data-screen=exercise] .exercise-zoom{width:auto;min-height:44px;padding:6px 14px;text-align:center;background:transparent}
+#adaptive-home[data-screen=exercise] .exercise-cue{font-size:.95rem;margin:0}
+#adaptive-home[data-screen=exercise] .exercise-actions{display:grid;gap:4px}
+#adaptive-home[data-screen=exercise] .exercise-actions button{text-align:center}
+#adaptive-home[data-screen=exercise] .exercise-visual{margin-block:4px}
+
+/* Shared image controls; legend remains in the illustration. */
+.exercise-illustration[hidden]+.exercise-zoom,#ci-image[hidden]+.exercise-zoom{display:none!important}
+.exercise-zoom{min-height:44px;max-width:420px;margin-inline:auto}
