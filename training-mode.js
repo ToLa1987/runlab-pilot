@@ -8,8 +8,9 @@
   const end=document.createElement('button');end.textContent='Training beenden';end.className='local-quiet';
   d.append(h,p,cancel,end);document.body.append(d);d.addEventListener('close',()=>d.remove());cancel.onclick=()=>d.close();end.onclick=()=>{d.close();action()};d.showModal();cancel.focus();
  }
- const api={clock,confirmEnd};if(typeof module!=='undefined')module.exports=api;root.TrainingMode=api;
+ const isFocusPhase=phase=>['warmup','exercise','rest','cooldown'].includes(phase);
+ const api={clock,confirmEnd,isFocusPhase};if(typeof module!=='undefined')module.exports=api;root.TrainingMode=api;
  if(typeof document==='undefined')return;
- const update=()=>{const active=['warmup','exercise','rest','cooldown'].includes(document.getElementById('adaptive-home')?.dataset.screen);document.body.classList.toggle('fitness-focus',active);document.body.classList.toggle('guided-focus',typeof state!=='undefined'&&state!=='idle'&&!!guidedProgram);};
+ const update=()=>{const active=isFocusPhase(document.getElementById('adaptive-home')?.dataset.screen)&&!document.getElementById('home')?.hidden;document.body.classList.toggle('fitness-focus',active);document.body.classList.toggle('guided-focus',typeof state!=='undefined'&&state!=='idle'&&!!guidedProgram);};
  setInterval(update,150);update();
 })(typeof window==='undefined'?globalThis:window);

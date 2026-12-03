@@ -1,0 +1,2 @@
+# V2.17.1 – Wochenplan
+Dienstag: FIT-118 (lockeres Ausschütteln) durch FIT-114 (Fußgewölbe aktivieren) ersetzt. Einstieg 20 Sekunden insgesamt, sanft aktivieren und lösen, Zehen nicht krallen. Sieben Positionen bleiben; geschätzte Dauer 894 statt 889 Sekunden. Donnerstag und Samstag behalten FIT-118. Keine neue Übung, keine Änderung an Bildern, Datenformat oder Progressionslogik. Fußgewölbeaktivierung ersetzt kein gezieltes Fußhebertraining. Sportfachliche externe Validierung und Gerätetest offen.

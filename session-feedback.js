@@ -1,0 +1,8 @@
+(function(root){
+ const labels=['Sehr leicht','Leicht','Genau richtig','Schwer','Sehr schwer'];
+ const valid=v=>Number.isInteger(v)&&v>=1&&v<=5;
+ const label=v=>valid(v)?labels[v-1]:'';
+ function set(record,value,persist){if(!record||!valid(value))return false;const old=record.sessionEffort;record.sessionEffort=value;try{if(persist()===true)return true}catch{}if(old===undefined)delete record.sessionEffort;else record.sessionEffort=old;return false;}
+ function mount(parent,record,persist){const panel=document.createElement('section');panel.className='card session-feedback';const h=document.createElement('h3');h.textContent='Wie anstrengend war dein Training?';const note=document.createElement('p');note.textContent='Freiwillig · Deine Rückmeldung bleibt auf diesem Gerät.';const group=document.createElement('div');group.setAttribute('role','group');group.setAttribute('aria-label','Empfundene Belastung');const status=document.createElement('p');status.setAttribute('role','status');const buttons=labels.map((text,i)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{const ok=set(record,i+1,persist);status.textContent=ok?'Rückmeldung gespeichert.':'Speicherung fehlgeschlagen. Bitte erneut versuchen.';refresh()};group.append(b);return b});function refresh(){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(record.sessionEffort===i+1)))}refresh();panel.append(h,note,group,status);parent.append(panel);return panel;}
+ const api={valid,label,set,mount};if(typeof module!=='undefined')module.exports=api;else root.SessionFeedback=api;
+})(globalThis);

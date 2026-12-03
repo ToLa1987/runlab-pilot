@@ -1,0 +1,2 @@
+# V2.10.9 – Produktionsgrundlage
+120 Datensätze aus den tatsächlich wirksamen Übungsanleitungen und Muskelprofilen, mit Bildpfad und vorläufiger Bildanzahl. JSON und TSV sind Produktionsunterlagen, keine neuen App-Menüs. Bildanzahlen sind Vorschläge, keine fachliche Freigabe. Visueller/anatomischer Abgleich und individuelle Bewegungsphasen noch offen; alle Status pending. Keine Änderung der Trainingslogik oder Medienwiedergabe. Bestehende Pilotanimation bleibt unverändert.

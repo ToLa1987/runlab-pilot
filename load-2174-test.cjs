@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'), C=require('./clean-run');
+const now=Date.parse('2026-12-03T18:00:00Z'), day=x=>new Date(x).toISOString().slice(0,10), f=(date,sessionEffort=3)=>({date,done:1,sessionEffort}), r=(started,sessionEffort=3)=>({started,seconds:600,sessionEffort});
+const check=(runs,fitness)=>C.contextualRecommendation(runs,now,[],fitness,day);
+assert.equal(check([r('2026-12-02T12:00Z')],[f('2026-12-03')]).id,null);
+assert.equal(check([], [f('2026-12-02'),f('2026-12-03')]).id,null);
+assert.equal(check([r('2026-12-02T12:00Z'),r('2026-12-03T12:00Z')],[]).id,null);
+assert.ok(check([], [f('2026-12-03'),f('2026-12-03')]).id);
+assert.ok(check([], [f('2026-12-02',2),f('2026-12-03')]).id);
+assert.ok(check([r('2026-12-04T12:00Z')],[f('2026-12-03')]).id);
+assert.ok(check([], [f('2026-12-01'),f('2026-12-03')]).id);
+console.log('Moderate load recommendation checks passed');

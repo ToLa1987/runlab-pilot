@@ -1,0 +1,2 @@
+# V2.07.2 – Tagesform
+Optionale Tagesform unter Training anpassen. Müde: lockere Mobilität, bestehende reduzierte Pläne bleiben erhalten. Erschöpft: kein Start des Tagesprogramms. Keine Zusatzempfehlung nach einem wegen Tagesform reduzierten Programm. Auswahl gilt für die aktuelle Ansicht, nicht für manuell gestartete Programme. Keine medizinische Beurteilung. 102 automatisierte Testskripte bestanden; Browser/iPhone-Test ausstehend.

@@ -1,0 +1,2 @@
+# V2.15.0 – Technischer Freigabekandidat
+Basis V2.14.6. Nur Versions-/Cachekennung, zugehörige Test-Erwartungen und Dokumentation geändert. Keine neue Trainingslogik, Medien oder Datenformate. ABNAHME-2150.md enthält 22 offene praktische Prüfpunkte. Automatisierte Tests sind keine praktische oder sportfachliche Freigabe. Kein GitHub-Deployment, keine Trainer-Anbindung. Pilotanimation FIT-015 ist nicht final.

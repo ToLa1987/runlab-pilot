@@ -12,3 +12,25 @@ body.guided-focus #pilotCount{text-align:center;color:#435b72}
 .exercise-animation{display:block;width:100%;max-height:60vh;object-fit:contain;background:#fff;border-radius:12px}.exercise-media-dialog{width:min(96vw,800px);max-height:94vh;padding:12px;border:0;border-radius:12px;background:#fff;color:#174b78}.exercise-media-dialog .exercise-animation{max-height:75vh}.exercise-visual [hidden]{display:none!important}
 
 #fitnessLibrary [hidden]{display:none!important}
+/* Dedicated in-app focus surface, preserving the original controls and state. */
+body.fitness-focus,body.guided-focus{overflow:hidden;overscroll-behavior:none}
+body.fitness-focus .nav,body.guided-focus .nav{visibility:hidden}
+body.fitness-focus #adaptive-home,body.guided-focus #training{position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;background:#eaf2f8;color:#17334e;padding:calc(16px + env(safe-area-inset-top)) max(16px,calc((100vw - 540px)/2)) calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;margin:0;border:0;border-radius:0;max-width:none;width:100%;height:100%;text-align:left}
+body.fitness-focus #adaptive-home::before,body.guided-focus #training::before{content:'FITNESS-LAB · TRAINING';display:block;color:#174c80;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:16px}
+body.fitness-focus #adaptive-home h2,body.guided-focus #training h2{color:#174c80}
+body.fitness-focus #adaptive-home p,body.guided-focus #training p{color:#34516e}
+body.fitness-focus #adaptive-home button,body.guided-focus #runControls button{min-height:48px}
+body.guided-focus #training>h2,body.guided-focus #modePicker,body.guided-focus #modeNotice,body.guided-focus #pilotVoiceTest,body.guided-focus #voiceDemo,body.guided-focus #voiceDemoStatus{display:none!important}
+body.guided-focus #shield.on{z-index:100}
+body.fitness-focus #adaptive-home .exercise-animation{max-height:42dvh}
+
+/* V2.13.6: consistent secondary actions on light training surfaces. */
+#adaptive-home button.local-quiet:not(:disabled),
+.training-dialog button.local-quiet:not(:disabled){background:#fff;color:#174c80;border:1px solid #174c80;min-height:44px;text-align:center;border-radius:12px}
+#adaptive-home button.local-quiet:focus-visible,
+.training-dialog button:focus-visible{outline:3px solid #2783c5;outline-offset:3px}
+
+/* V2.13.7: fit focus surfaces and dialogs to narrow, dynamic viewports. */
+body.fitness-focus #adaptive-home,body.guided-focus #training{height:100%;height:100dvh;padding-left:max(16px,env(safe-area-inset-left,0px),calc((100vw - 540px)/2));padding-right:max(16px,env(safe-area-inset-right,0px),calc((100vw - 540px)/2));overflow-wrap:anywhere}
+.exercise-media-dialog,.training-dialog{box-sizing:border-box;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:380px){body.fitness-focus #adaptive-home,body.guided-focus #training{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}body.fitness-focus #adaptive-home[data-screen=exercise] .exercise-visual img{width:min(100%,420px,55vh);width:min(100%,420px,55dvh)} }

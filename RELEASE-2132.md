@@ -1,0 +1,2 @@
+# V2.13.2
+Startübersicht: Aktivität statt Ruhetagstatus. Erfasste adaptive Einheiten mit mindestens einer absolvierten Übung, abgeschlossene klassische Fitness-Einheiten und gespeicherte Läufe mit positiver Dauer zählen. Basisprogramm-Ziel und Regenerationslogik bleiben separat unverändert. Übungsvorschau standardmäßig geöffnet. 144 automatisierte Testskripte bestanden; keine praktische iPhone-Prüfung. Keine Erfassung externer Vereinsaktivität ohne App-Eintrag.

@@ -21,7 +21,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       this.dataset = {};
       this.style = {};
     }
-    append(child) { this.children = this.children.filter(x=>x!==child); this.children.push(child); }
+    append(...children) { for(const child of children){this.children = this.children.filter(x=>x!==child); this.children.push(child);} }
     prepend(child) { this.children = this.children.filter(x=>x!==child); this.children.unshift(child); }
     replaceChildren() { this.children = []; }
     click() { if (!this.disabled) this.onclick?.(); }
@@ -73,17 +73,19 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       constructor(...args) { super(...(args.length?args:['2026-12-02T12:00:00Z'])); }
     },
     DailyPlan: { ...require('./daily.js'), key: date => date.toISOString().slice(0,10) },
-    Adaptive: { weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
+    Adaptive: { ...require('./adaptive.js'), weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
     Achievements: require('./achievements.js'),
+    CleanEvaluation: require('./clean-evaluation.js'),
     CleanContent: { motivation: () => '', knowledge: () => '' },
-    PersonalMotivation: { create: () => ({ pick: () => '' }), start: () => '', exercise: () => '', finish: () => '', milestone: () => '' },
+    PersonalMotivation: require('./personal-motivation.js'),
     SmartVoice: { create: () => ({ reset() {}, say() {} }), cues: () => [] },
-    ExerciseCoaching: { profile: () => ({ technique:'Kurzer Technikhinweis', execution:'Ausführliche Anleitung' }), technique: () => '', intro: () => '' },
+    ExerciseCoaching: { profile: () => ({ technique:'Kurzer Technikhinweis', execution:'Ausführliche Anleitung' }), technique: () => '', intro: () => '', spokenIntro: () => '' },
     setFitnessImage() {},
+    mountAnatomyLegend() {},
     fitnessExercises: trainingPlan.ids.map(id => [id, id]),
     crypto: { randomUUID: () => 'test-session' }
   });
-  for (const file of ['backup-ui.js', 'guided-timer.js', 'adaptive-ui.js']) {
+  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'adaptive-ui.js']) {
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
   }
   const root = elements.home.children[0];
@@ -360,8 +362,8 @@ async function verifyImportedBackup(){
   storage.set('runlab-history',JSON.stringify([{started:'2026-11-30T12:00:00Z',seconds:120}]));
   storage.set('athletilab-fitness-history',JSON.stringify([{started:'2026-12-01T12:00:00Z',status:'completed'}]));
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
-  assert.ok(app.contains('Diese Woche: 3 aktive Tage.'));
-  assert.ok(app.contains('FIT-003: 10 → 12 Sek.'));
+  assert.ok(app.contains('Diese Woche: 3 aktive Tage · 2 Fitnesseinheiten · 1 Läufe · 2 erfasste Min.'));
+  assert.ok(app.contains('Bestätigte Übungsvorgabe: FIT-003: 10 → 12 Sek.'));
   assert.equal(app.contains('Lauftraining'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');
 
@@ -404,10 +406,29 @@ assert.equal(draft().index,1);
 oldSkip.click();
 assert.equal(draft().index,1);
 console.log('Stale confirmation cannot advance repeated exercise');
+storage.clear();
+app=loadApp({...plan,warmup:0});
+app.click('Training starten');
+app.click('Übung starten');
+app.advance(2000);
+app.event('visibilitychange');
+assert.equal(draft().activeMs,2000);
+app.event('visibilitychange',false);
+app.advance(30000);
+app.click('Übung geschafft');
+assert.equal(draft().done,0);
+app.click('Übung erneut starten');
+app.advance(1000);
+app.click('Übung geschafft');
+assert.equal(draft().done,1);
+assert.equal(draft().activeMs,3000);
+console.log('Repetition exercise explicit restart passed');
+
 
 
 }).catch(error=>{
   console.error(error);
   process.exitCode = 1;
 });
+
 

@@ -1,11 +1,23 @@
 'use strict';
 const Adaptive=(()=>{
 const groups=[[1,37,38,39,40,41,42,43,44,103,104,105,106],[2,5,7,9,12,14,51,52,53,54,55,56,57,58],[3,4,6,10,11,59,60,61,62,63,64],[8,13,25,26,27,28,29,30,97,98,99,100,101,102],[15,16,17,18,19,20,21,22,23,24,65,66,67,68,69,70,71,72,73,74,107,108,109,110,111,112],[31,32,33,34,35,36,113,114,115,116],[117,118,120],[45,46,47,48,49,50,91,92,93,94,95,96],[75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,119]];
-const holds=new Set([3,6,8,13,25,33,44,59,62,63,104,113,114]);const stretches=new Set([16,20,22,23,69,70,73,110,111]);const sides=new Set([4,6,7,8,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,29,30,31,32,34,36,47,50,51,56,57,58,60,62,70,73,74,106,109,110,113,115,116]);
+const holds=new Set([3,6,8,13,25,33,44,59,62,63,104,113,114]);const stretches=new Set([16,20,22,23,69,70,73,110,111]);const sides=new Set([4,6,7,8,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,29,30,31,32,34,36,42,43,47,50,51,56,57,58,60,62,69,70,73,74,106,108,109,110,113,115,116]);
 const paths=[[37,38,1],[5,58,12],[25,13,26,8],[62,6],[2,52]];const idOf=n=>'FIT-'+String(n).padStart(3,'0');
+// Historical doses remain in the journal. Only records for the current movement feed progression.
+const revisedMovements=new Set([29, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 89, 90, 98, 99, 100, 102, 109, 112, 119].map(idOf));
+function current(id,record){return !revisedMovements.has(id)||record?.movementRevision===1;}
+function revisedDraft(draft){
+  if(!draft||draft.movementRevision===1)return draft;
+  const targets={...draft.targets};
+  const pending=draft.ids.slice(draft.index);
+  for(const id of pending)if(!current(id,draft))targets[id]=Math.min(targets[id]??rule(id).initial,rule(id).initial);
+  return {...draft,targets,movementRevision:1,timer:draft.phase!=='exercise'||current(pending[0],draft)?draft.timer:undefined};
+}
 function rule(id){const n=Number(id.slice(-3)),g=groups.findIndex(a=>a.includes(n)),timed=holds.has(n)||stretches.has(n)||g===6||[67,72,48,93,94].includes(n),side=sides.has(n),fixed=[4,6,7,8].includes(g)||g===3&&!timed;const initial=timed?([6,8,62].includes(n)?15:g===6?30:20):g===7?([45,91].includes(n)?3:4):side?6:n===2||n===9?12:8;return {id,g,fixed,timed,side,initial,limit:g===7?(timed?20:6):timed?40:side?12:20,eligible:g>=0&&g!==8,rest:g===7?60:[0,1,2,5].includes(g)?30:15};}
-function next(r,old={},feedback){let v=Math.min(r.limit,Math.max(1,old.value??r.initial));if(feedback==='skip'||feedback==='hard'||r.fixed||!['easy','right','done'].includes(feedback))return {value:v,streak:old.streak??0};return {value:Math.min(r.limit,v+(r.timed?2:1)),streak:v>=r.limit?Math.min(2,(old.streak??0)+1):0};}
-function value(r,levels){return Math.min(r.limit,Math.max(1,levels[r.id]?.value??r.initial))}
+function counting(r){if(r.timed)return r.side?"Haltezeit oder Bewegungszeit gilt je Seite. Nach dem Signal die Seite wechseln.":"Die Zeit gilt insgesamt. Bei Ermüdung früher aufhören.";if(r.id==='FIT-015')return "Jeder Wechsel auf die andere Seite zählt einmal.";return r.side?"Die Wiederholungszahl gilt für jede Seite. Bei abwechselnder Bewegung beide Seiten gleich oft ausführen.":"Die Wiederholungszahl gilt insgesamt. Kontrolliert ausführen und bei Ermüdung aufhören.";}
+function next(r,old={},feedback){if(!current(r.id,old))old={};return {...nextDose(r,old,feedback),...(revisedMovements.has(r.id)?{movementRevision:1}:{})};}
+function nextDose(r,old,feedback){let v=Math.min(r.limit,Math.max(1,old.value??r.initial));if(feedback==='skip'||feedback==='hard'||r.fixed||!['easy','right','done'].includes(feedback))return {value:v,streak:old.streak??0};return {value:Math.min(r.limit,v+(r.timed?2:1)),streak:v>=r.limit?Math.min(2,(old.streak??0)+1):0};}
+function value(r,levels){return Math.min(r.limit,Math.max(1,(current(r.id,levels[r.id])?levels[r.id]?.value:undefined)??r.initial))}
 function estimate(r,v){return (r.timed?v:v*4)*(r.side?2:1)+r.rest+15}
 function variant(n,levels){const path=paths.find(p=>p.includes(n));if(!path)return n;const i=path.indexOf(n),r=rule(idOf(n));return i<path.length-1&&levels[r.id]?.value>=r.limit&&levels[r.id]?.streak>=2?path[i+1]:n}
 // Only comparable movement families are promoted automatically.
@@ -35,13 +47,13 @@ if(gentle){
 const g=-1;
 return {group:g,ids,seconds,light,warmup:extra?0:180,cooldown:extra?0:Math.max(120,720-seconds)};}
 const weekly = [
-  {focus:'Oberkörper und Rumpf', exercises:[37,40,3,4,19,66,117]},
-  {focus:'Beine und Gleichgewicht', exercises:[2,5,9,13,17,20,118]},
-  {focus:'Beweglichkeit und Regeneration', exercises:[15,16,18,22,65,120,117]},
-  {focus:'Oberkörper und Körperspannung', exercises:[38,39,44,6,10,19,118]},
-  {focus:'Beinachsen und Hüftstabilität', exercises:[7,12,32,34,36,23,120]},
-  {focus:'Koordination und Gleichgewicht', exercises:[25,26,27,28,29,30,118]},
-  {focus:'Lockere Mobilität', exercises:[16,17,19,20,22,120,117]}
+  {focus:'Oberkörper und Rumpf', exercises:[37,40,3,4,19,66,117,109,112]},
+  {focus:'Beine und Gleichgewicht', exercises:[2,33,9,13,17,20,114,21,65]},
+  {focus:'Beweglichkeit und Regeneration', exercises:[15,16,18,22,65,120,117,19,20,109]},
+  {focus:'Oberkörper und Körperspannung', exercises:[38,39,105,6,10,19,118,109,112]},
+  {focus:'Beinachsen und Hüftstabilität', exercises:[7,54,32,55,36,23,120,17,20]},
+  {focus:'Koordination und Gleichgewicht', exercises:[25,26,27,28,29,30,118,17,19,102]},
+  {focus:'Lockere Mobilität', exercises:[16,17,19,20,22,120,117,15,65,109]}
 ];
 function weeklyPlan(date,records=[],levels={}){
   const weekday=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
@@ -50,14 +62,23 @@ function weeklyPlan(date,records=[],levels={}){
   const latest={};
   const history={};
   for(const record of records){
-    if(record.kind!=='daily'||typeof record.date!=='string'||record.date>date)continue;
+    if(record.kind!=='daily'||typeof record.date!=='string'||record.date>date||!/^\d{4}-\d{2}-\d{2}$/.test(record.date)||!Number.isFinite(Date.parse(record.date+'T12:00:00Z')))continue;
     for(const answer of record.answers||[]){
+      if(!current(answer.id,answer))continue;
       const confirmed=answer.confirmed===true&&['easy','right'].includes(answer.feedback);
+      const heavySession=Number.isInteger(record.sessionEffort)&&record.sessionEffort>=4&&record.sessionEffort<=5;
       if((confirmed||answer.feedback==='hard')&&ids.includes(answer.id)&&
         Number.isFinite(answer.value)&&answer.value>0){
-        const entry={date:record.date,confirmed,value:answer.value};
-        (history[answer.id]??=[]).push(entry);
-        if(!latest[answer.id]||record.date>latest[answer.id].date)latest[answer.id]=entry;
+        const entry={date:record.date,confirmed:confirmed&&!heavySession,value:answer.value,effort:record.sessionEffort};
+        const entries=history[answer.id]??=[];
+        const same=entries.findIndex(a=>a.date===entry.date);
+        if(same<0)entries.push(entry);
+        else {
+          // Repeated sessions on one day are one exposure; conflicting feedback cannot grant progression.
+          const old=entries[same];
+          entries[same]={date:entry.date,confirmed:old.confirmed&&entry.confirmed&&old.value===entry.value,value:Math.min(old.value,entry.value),effort:Math.max(old.effort||0,entry.effort||0)||undefined};
+        }
+        latest[answer.id]=entries.reduce((a,b)=>a.date>b.date?a:b);
       }
     }
   }
@@ -75,13 +96,18 @@ function weeklyPlan(date,records=[],levels={}){
       if(gap>=28)target=Math.min(target,exercise.initial);
       else if(gap>=14)target=Math.min(target,Math.max(exercise.initial,target-step));
       else if(gap>0&&!previous.confirmed&&earlier&&!earlier.confirmed)target=Math.max(1,target-step);
-      else if(gap>0&&previous.confirmed)target=next(exercise,{value:target},'right').value;
+      else if(gap>0&&previous.confirmed){
+        // Explicit feedback: require two successful exposures at the same dose before increasing.
+        // Missing session feedback cannot authorize an increase.
+        const explicit=Number.isInteger(previous.effort)&&previous.effort>=1&&previous.effort<=3;
+        if(explicit&&(earlier?.confirmed&&(Date.parse(previous.date)-Date.parse(earlier.date))/86400000<28&&earlier.value===previous.value&&Number.isInteger(earlier.effort)&&earlier.effort>=1&&earlier.effort<=3))target=next(exercise,{value:target},'right').value;
+      }
     }
-    return [id,Math.min(limit,target)];
+    return [id,Math.max(1,Math.min(limit,target))];
   }));
   const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
   const warmup=120;
-  const cooldown=Math.max(75,Math.min(240,900-seconds-warmup));
+  const cooldown=Math.max(75,900-seconds-warmup);
   return {group:-1,ids,targets,seconds,warmup,cooldown,focus:day.focus,weekday};
 }
 const weekFocus=weekly.map(day=>day.focus);
@@ -105,4 +131,41 @@ function extension(records,date,levels,random=Math.random){
   }
   return {group:-1,ids,seconds,warmup:0,cooldown:0};
 }
-return {rule,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;
+function shorten(base,minutes){
+ if(![5,10].includes(minutes)||!base.ids.length)return base;
+ const budget=minutes*60;
+ if(base.warmup+base.seconds+base.cooldown<=budget)return base;
+ const warmup=minutes===5?60:90,cooldown=minutes===5?45:60;
+ const ids=[];let seconds=0;
+ for(const id of base.ids){const cost=estimate(rule(id),base.targets[id]);if(seconds+cost<=budget-warmup-cooldown){ids.push(id);seconds+=cost;}}
+ if(!ids.length)return base;
+ return {...base,ids,targets:Object.fromEntries(ids.map(id=>[id,base.targets[id]])),seconds,warmup,cooldown,requestedMinutes:minutes};
+}
+// Conservative substitutions for the existing daily plan; never increase estimated dose.
+function environment(base,{space=false,quiet=false}={}){
+ if(!space&&!quiet||!base.ids.length)return base;
+ const replacements=space?{ 'FIT-007':'FIT-051','FIT-030':base.ids.includes('FIT-102')?'FIT-101':'FIT-102' }:{};
+ const ids=[],targets={},changes=[];let seconds=0;
+ for(const old of base.ids){
+  const id=replacements[old]||old,r=rule(id),cost=estimate(rule(old),base.targets[old]);
+  // Current daily plans contain no jumps; reject any unsupported future jump or running exercise.
+  if((quiet||space)&&[7,8].includes(r.g))return {...base,environmentUnavailable:true};
+  if(ids.includes(id))return {...base,environmentUnavailable:true};
+  let target=id===old?base.targets[old]:Math.min(r.initial,base.targets[old]);
+  while(target>1&&estimate(r,target)>cost)target--;
+  if(estimate(r,target)>cost)return {...base,environmentUnavailable:true};
+  ids.push(id);targets[id]=target;seconds+=estimate(r,target);
+  if(id!==old)changes.push({from:old,to:id});
+ }
+ return {...base,ids,targets,seconds,cooldown:base.requestedMinutes?base.cooldown:Math.max(base.cooldown,900-base.warmup-seconds),environment:{space,quiet},changes};
+}
+function readiness(base,form){
+ if(!base.ids.length||!['tired','exhausted'].includes(form))return base;
+ if(form==='exhausted')return {...base,ids:[],targets:{},seconds:0,warmup:0,cooldown:0,focus:'Erholung',readiness:form};
+ if(base.context&&base.context!=='normal')return {...base,readiness:form};
+ const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
+ const targets=Object.fromEntries(ids.map(id=>[id,rule(id).initial]));
+ const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
+ return {...base,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',readiness:form};
+}
+return {current,revisedDraft,readiness,environment,shorten,rule,counting,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;

@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'), A=require('./adaptive.js'), C=require('./smart-coach.js');
+for(let i=1;i<=7;i++){const date=`2026-12-0${i}`,p=A.weeklyPlan(date);for(const m of [5,10]){const q=A.shorten(p,m);assert(q.ids.length>0);assert(q.warmup+q.seconds+q.cooldown<=m*60);assert(q.ids.every(id=>p.ids.includes(id)&&q.targets[id]===p.targets[id]));}assert.equal(A.shorten(p,15),p);const rest=C.adapt(p,date,[],Array(7).fill('match'),A);assert.deepEqual(rest,C.adapt(p,date,[],null,A));assert(A.shorten(rest,5).ids.length>0);assert(A.shorten(rest,5).warmup+A.shorten(rest,5).seconds+A.shorten(rest,5).cooldown<=300);}
+console.log('Flexible daily plan checks passed');

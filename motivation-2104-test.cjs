@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),M=require('./personal-motivation'); const row=date=>({date,done:1}); a.equal(M.activeDays([row('2026-12-01'),row('2026-12-01'),{date:'2026-12-02',done:0}]),1); a.equal(M.dayMilestone(1,1),''); a.match(M.dayMilestone(4,5),/5 verschiedenen Tagen/); a.equal(M.dayMilestone(5,6),'');

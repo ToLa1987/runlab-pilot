@@ -33,6 +33,8 @@ function boot(){
     }
     append(...children) { this.children.push(...children); }
     replaceChildren() { this.children = []; }
+    after(...children) { this.children.push(...children); }
+    remove() {}
     click() { if(!this.disabled)this.onclick?.(); }
     addEventListener() {}
     querySelectorAll() { return []; }
@@ -90,7 +92,7 @@ function boot(){
     RunningCoach: {create:()=>({cue(){}}),start:()=>'',finish:()=>''}
   });
   el('runProgram').value='RL-P001';
-  for(const file of ['training.js','pilot-engine.js','pilot-gps.js','pilot-report.js','pilot-voice.js','app.js','pilot-ui.js','navigation.js']){
+  for(const file of ['training.js','pilot-engine.js','pilot-gps.js','pilot-report.js','pilot-voice.js','session-feedback.js','app.js','pilot-ui.js','navigation.js']){
     vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:file});
   }
   return {

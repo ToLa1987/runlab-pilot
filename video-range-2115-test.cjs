@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const scope='https://example.test/app/',handlers={};let network=0;
+const self={registration:{scope},location:{origin:'https://example.test'},addEventListener:(n,f)=>handlers[n]=f};
+vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,URL,Request,Response,caches:{open:async()=>({match:async()=>new Response('0123456789',{headers:{'Content-Type':'video/mp4'}})})},fetch:async()=>{network++;return new Response('network')}});
+async function get(range){let p;handlers.fetch({request:new Request(scope+'fitness/animations/FIT-015.mp4',{headers:range?{Range:range}:{}}),respondWith:x=>p=x});return p;}
+(async()=>{for(const [range,body,header] of [['bytes=0-1','01','bytes 0-1/10'],['bytes=7-','789','bytes 7-9/10'],['bytes=-3','789','bytes 7-9/10'],['bytes=8-99','89','bytes 8-9/10']]){const r=await get(range);assert.equal(r.status,206);assert.equal(r.headers.get('Content-Range'),header);assert.equal(await r.text(),body);}for(const range of ['bytes=10-','bytes=5-3','bytes=-0'])assert.equal((await get(range)).status,416);assert.equal(await (await get()).text(),'0123456789');assert.equal(network,0);assert.equal(await (await get('bytes=0-1,3-4')).text(),'network');console.log('Video range checks passed');})().catch(e=>{console.error(e);process.exitCode=1});

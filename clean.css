@@ -167,3 +167,42 @@ main button:disabled,#adaptive-home button:disabled{background:#dce2e7!important
 .redesign-menu, .redesign-menu > *, .redesign-menu button, .clean-run-menu small {min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
 input:not([type=checkbox]):not([type=radio]),select,textarea {max-width:100%;box-sizing:border-box}
 button:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid #2783c5;outline-offset:2px}
+
+.week-dots .rest{background:#e2eee9;color:#245947}.week-dots .future{opacity:.7}
+
+.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calendar-nav button{min-width:44px;min-height:44px}.training-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.training-calendar button{min-width:0;padding:4px 0;min-height:44px;background:#edf3f8;color:#174b78;border:1px solid #cbd9e5;border-radius:8px;display:grid;place-content:center;gap:1px}.training-calendar button.calendar-active{background:#174b78;color:white}.training-calendar button small{color:inherit;font-size:10px}.training-calendar button[aria-pressed=true]{outline:2px solid #397eaf;outline-offset:1px}
+
+#development .evaluation-group{margin:18px 0 0}
+#development .evaluation-group h3{margin:0 0 8px}
+#development .evaluation-group .redesign-menu{margin:0;gap:8px}
+#development .evaluation-group button{min-height:48px;width:100%;text-align:left}
+
+/* V2.08.2: mobile layout and consistent action hierarchy. */
+main .redesign-menu button::after{color:#fff}
+main .redesign-menu .run-list-back::after{display:none}
+main .redesign-back,main .redesign-menu .run-list-back{min-height:44px;background:#fff!important;color:#174c80!important;border:1px solid #aebfd2!important}
+main .clean-stats>div,main .summary>div,main .po-grid>div{min-width:0;overflow-wrap:anywhere;background:#fff;color:var(--ink)}
+main .po-grid strong{color:#174c80}
+main .run-step{flex-wrap:wrap;gap:4px 12px}
+main .run-step span{min-width:0;overflow-wrap:anywhere}
+main .calendar-nav{flex-wrap:wrap}
+main .calendar-nav button{flex:none}
+main .training-calendar button{font-variant-numeric:tabular-nums}
+main .redesign-menu button small{color:inherit}
+main .evaluation-group button{min-height:54px}
+main .panel,main .clean-stats,main .po-grid,main .today-plan,main .today-progress{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:360px){
+  main .week-dots span{width:24px;height:24px}
+  main .clean-exercise-stats>div{padding:6px 3px}
+  main .clean-exercise-stats strong{font-size:18px}
+  main .training-calendar{gap:2px}
+  main .training-calendar button small{font-size:9px}
+}
+
+/* V2.11.1: concise training menu descriptions. */
+main .redesign-menu .menu-hint{display:block;font-size:12px;font-weight:400;line-height:1.4;margin-top:4px;color:inherit}
+main #training .redesign-menu details summary{min-height:44px;padding:12px 0;cursor:pointer}
+
+.week-dots .done{background:#27834d;color:white}.week-dots .open{background:#a83e3e;color:white}.week-dots .current{background:#174c80;color:white}
+
+.anatomy-legend{box-sizing:border-box;width:100%;margin:8px 0;padding:10px 12px;border:1px solid #c8d6e5;border-radius:10px;background:#fff;color:#152b45;font-size:16px;line-height:1.5;text-align:left}.anatomy-legend summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600}.anatomy-legend div{display:flex;align-items:center;gap:8px;margin:6px 0;overflow-wrap:anywhere}.anatomy-dot{width:16px;height:16px;flex:0 0 16px;border-radius:4px}.anatomy-red{background:#d52222}.anatomy-orange{background:#e99a00}.anatomy-blue{background:#245bd4}.anatomy-gray{background:#aaa}

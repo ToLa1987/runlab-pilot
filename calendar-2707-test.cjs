@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),E=require('./clean-evaluation');
+const rows=[{date:'2026-02-01',kind:'Basisprogramm'},{date:'2026-02-01T23:00:00Z',kind:'Lauftraining'},{date:'2026-03-01',kind:'Fitnesstest'},{date:'bad'}];
+const m=E.calendar(rows,2026,1,v=>v.includes('T')?'2026-02-02':null);assert.equal(m.offset,6);assert.equal(m.days.length,28);assert.equal(m.days[0].rows.length,1);assert.equal(m.days[1].rows.length,1);assert.equal(m.days.flatMap(d=>d.rows).length,2);assert.equal(E.calendar([],2024,1,()=>null).days.length,29);assert.equal(E.calendar([],2026,0,()=>null).days.length,31);console.log('Calendar checks passed');

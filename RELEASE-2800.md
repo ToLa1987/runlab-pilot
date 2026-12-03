@@ -1,0 +1,2 @@
+# V2.08.0 – Konsolidierung
+Automatische Laufempfehlungen werden nun auch in der Regenerationswoche und nach zwei zuletzt schwer bewerteten vollständigen Tagestrainings an verschiedenen Tagen innerhalb der letzten sieben Tage unterdrückt. Manuelle Programme bleiben verfügbar. Keine Änderung der Speicherformate oder Navigation. 110 automatisierte Testskripte bestanden; kein Browser- oder iPhone-Test. Tagesform bleibt sitzungsbezogen; visuelle Gesamtprüfung und fachliche Validierung offen.

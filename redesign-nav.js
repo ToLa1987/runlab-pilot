@@ -10,6 +10,10 @@ extras.append(extrasTitle);
 for(const [index,g] of groups.entries()){
   const b=document.createElement('button');
   b.textContent=g[0];
+  const hint=document.createElement('small');
+  hint.className='menu-hint';
+  hint.textContent=['Antritt, Tempo und Ausdauer','Zusätzliche Fitnessprogramme','Übungen ansehen und lernen','Deine Leistung überprüfen','Schnell auf Signale reagieren'][index];
+  b.append(hint);
   b.dataset.trainingEntry=g[1];
   b.onclick=()=>show(g);
   (index<3?landing:extras).append(b);

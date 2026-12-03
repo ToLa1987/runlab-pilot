@@ -1,0 +1,3 @@
+# Fußballtransfer V2.12.5
+Drei bestehende Übungserklärungen (FIT-003, FIT-033, FIT-046) unterscheiden nun deutlicher zwischen körperlicher Vorbereitung und der Anwendung im Spiel. Die Texte erscheinen über die bestehende Wissensfunktion. Keine neue Navigation, keine Änderung an Belastung, Wochenplan, Medien oder Datenformaten.
+Die übrigen 117 individuellen Fußballbezüge bleiben unverändert. Die Texte sind didaktische Hinweise, kein Nachweis einer Leistungssteigerung. Technik, Wahrnehmung und Entscheidungen müssen im Fußballtraining geübt werden. Praktische und unabhängige sportfachliche Prüfung offen.

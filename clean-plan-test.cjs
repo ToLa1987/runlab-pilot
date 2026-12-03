@@ -55,8 +55,8 @@ const completed={kind:'daily',date:fixedDays[0],answers:[
 ]};
 const nextWeek=A.weeklyPlan('2026-12-14',[completed]);
 assert.deepEqual(nextWeek.ids,strength.ids);
-assert.equal(nextWeek.targets[loaded],strength.targets[loaded]+1);
-assert.equal(nextWeek.targets[hold],strength.targets[hold]+2);
+assert.equal(nextWeek.targets[loaded],strength.targets[loaded]);
+assert.equal(nextWeek.targets[hold],strength.targets[hold]);
 assert.equal(nextWeek.targets[missed],strength.targets[missed]);
 const sameDay=A.weeklyPlan(fixedDays[0],[completed],{[loaded]:{value:strength.targets[loaded]+1}});
 assert.equal(sameDay.targets[loaded],strength.targets[loaded]);
@@ -68,7 +68,7 @@ assert.equal(A.weeklyPlan('2026-12-21',[completed,hardDay]).targets[loaded],next
 const laterSuccess={kind:'daily',date:'2026-12-21',answers:[
   {id:loaded,value:nextWeek.targets[loaded],confirmed:true,feedback:'right'}
 ]};
-assert.equal(A.weeklyPlan('2026-12-28',[laterSuccess,completed,hardDay]).targets[loaded],nextWeek.targets[loaded]+1);
+assert.equal(A.weeklyPlan('2026-12-28',[laterSuccess,completed,hardDay]).targets[loaded],nextWeek.targets[loaded]);
 // Fixed mobility/recovery prescriptions must not inherit reduced legacy targets.
 for(const date of fixedDays){
   const baseline=A.weeklyPlan(date);

@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),A=require('./adaptive.js'),S=require('./smart-coach.js');
+for(let i=1;i<=7;i++){const day='2026-12-0'+i,p=A.weeklyPlan(day);for(const type of ['free','team','match']){const b=S.adapt(p,day,[],Array(7).fill(type),A);assert.equal(A.readiness(b,'fit'),b);const t=A.readiness(b,'tired');assert(t.seconds+t.warmup+t.cooldown<=b.seconds+b.warmup+b.cooldown);assert.equal(A.readiness(b,'exhausted').ids.length,0);assert.deepEqual(b,S.adapt(p,day,[],null,A));assert(t.warmup+t.seconds+t.cooldown>=900);assert(t.ids.every(id=>[4,6].includes(A.rule(id).g))); for(const m of [5,10,15])assert(A.environment(A.shorten(t,m),{space:true,quiet:true}).seconds<=t.seconds);}}
+console.log('Readiness checks passed');

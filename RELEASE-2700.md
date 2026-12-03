@@ -1,0 +1,2 @@
+# V2.07.0 – Flexibles Tagestraining
+Ausgangsbasis V2.06.7. Zeitwahl 15/10/5 Minuten nur bei regulärem Tagesplan. Verkürzung anhand geschätzter Übungskosten in vorhandener Reihenfolge, unveränderte Zielwerte, kürzeres Aufwärmen und Abschluss. Vollständig absolviertes Kurzprogramm zählt als Tagesabschluss. Keine neuen Menüs. Tatsächliche Dauer kann abweichen; keine unabhängige sportwissenschaftliche oder iPhone-Prüfung. 100 Node-Testskripte ohne Fehler ausgeführt.

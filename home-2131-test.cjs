@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('adaptive-ui.js','utf8');
+const fn=src.slice(src.indexOf('function formSummary('),src.indexOf('function showProgress('));
+let saved=null;const ctx={localStorage:{getItem:()=>JSON.stringify(saved)}};vm.createContext(ctx);vm.runInContext(fn,ctx);
+const plan={focus:'Kraft'};const day='2026-12-03';
+assert.equal(ctx.formSummary(plan,day,15),'Heute: Kraft · ca. 15 Min.');
+saved={date:day,form:'tired'};assert.equal(ctx.formSummary(plan,day,15),'Heute: lockere Beweglichkeit');
+saved.form='exhausted';assert.equal(ctx.formSummary(plan,day,15),'Heute: Erholung');
+saved.date='2026-12-02';assert.equal(ctx.formSummary(plan,day,15),'Heute: Kraft · ca. 15 Min.');
+assert(src.includes('Heute: Basisprogramm geschafft'));assert(src.includes("el('small',todaySummary,fitness)"));console.log('Home summary checks passed');

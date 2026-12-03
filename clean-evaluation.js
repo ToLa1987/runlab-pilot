@@ -1,12 +1,13 @@
 'use strict';
 (function(root){
-const arr=x=>Array.isArray(x)?x.filter(Boolean):[];const num=x=>Number.isFinite(x)&&x>=0?x:0;
+const arr=x=>Array.isArray(x)?x.filter(r=>r!==null&&typeof r==='object'&&!Array.isArray(r)):[];const num=x=>Number.isFinite(x)&&x>=0?x:0;
+const effort=r=>Number.isInteger(r.sessionEffort)&&r.sessionEffort>=1&&r.sessionEffort<=5?' · Belastung: '+['Sehr leicht','Leicht','Genau richtig','Schwer','Sehr schwer'][r.sessionEffort-1]:'';
 function summarize(db,runs,fitness,tests){
- const sessions=arr(db?.sessions).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s.date));const run=arr(runs).filter(r=>Number.isFinite(Date.parse(r.started)));const old=arr(fitness).filter(r=>Number.isFinite(Date.parse(r.started)));const test=arr(tests).filter(r=>Number.isFinite(Date.parse(r.date))&&r.protocol===1&&r.method==='manual'&&Number.isFinite(r.value));
+ const sessions=arr(db?.sessions).filter(s=>typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date));const run=arr(runs).filter(r=>Number.isFinite(Date.parse(r.started)));const old=arr(fitness).filter(r=>Number.isFinite(Date.parse(r.started)));const test=arr(tests).filter(r=>Number.isFinite(Date.parse(r.date))&&[1,2].includes(r.protocol)&&r.method==='manual'&&Number.isFinite(r.value));
  const active=sessions.filter(s=>s.done>0), completed=old.filter(r=>r.status==='completed');const exercises={};
  for(const s of [...sessions].reverse().sort((a,b)=>a.date.localeCompare(b.date)))for(const a of arr(s.answers))if(a.confirmed===true&&['easy','right'].includes(a.feedback)&&/^FIT-\d{3}$/.test(a.id)&&Number.isFinite(a.value)&&a.value>0)(exercises[a.id]??=[]).push({date:s.date,value:a.value});
- const rows=[...sessions.filter(s=>num(s.done)>0||num(s.seconds)>0).map(s=>({status:s.finishedPlan===true&&s.done===s.total?"Abgeschlossen":"Unterbrochen",date:s.date,kind:s.kind==='single'?'Einzelübung':s.kind==='daily'?'Basisprogramm':s.extra?'Zusatztraining':'Ganzkörpertraining',detail:`${num(s.done)}/${num(s.total)} Übungen · ${Math.round(num(s.seconds)/60)} Min.`})),...run.map(r=>({date:r.started,kind:'Lauftraining',detail:`${(num(r.meters)/1000).toFixed(2)} km · ${Math.round(num(r.seconds)/60)} Min.`})),...old.map(r=>({date:r.started,kind:r.source==='BASIC'?'Früheres Basisprogramm':r.source==='COACH'?'Frühere Traineraufgabe':/^CIR-/.test(r.id)?'Freier Zirkel':'Früheres Fitnesstraining',detail:r.status==='completed'?'Abgeschlossen':r.status==='aborted'?'Abgebrochen':'Status unbekannt'})),...test.map(r=>({date:r.date,kind:'Fitnesstest',detail:r.id+' · '+r.value}))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
- return {fitness:active.length+completed.length,runs:run.length,tests:test.length,seconds:[...active,...completed,...run].reduce((n,r)=>n+num(r.seconds),0),done:active.reduce((n,s)=>n+num(s.done),0),meters:run.reduce((n,r)=>n+num(r.meters),0),longest:Math.max(0,...run.map(r=>num(r.meters))),exercises,rows,run,test};
+ const rows=[...sessions.filter(s=>num(s.done)>0||num(s.seconds)>0).map(s=>({storageKey:'fitnesslab-adaptive-v1',record:s,status:s.finishedPlan===true&&s.done===s.total?"Abgeschlossen":"Unterbrochen",date:s.date,kind:s.kind==='single'?'Einzelübung':s.kind==='daily'?'Basisprogramm':s.extra?'Zusatztraining':'Ganzkörpertraining',detail:`${num(s.done)}/${num(s.total)} Übungen · ${Math.round(num(s.seconds)/60)} Min.${effort(s)}`})),...run.map(r=>({storageKey:'runlab-history',record:r,date:r.started,kind:'Lauftraining',detail:`${(num(r.meters)/1000).toFixed(2)} km · ${Math.round(num(r.seconds)/60)} Min.${effort(r)}`})),...old.map(r=>({storageKey:'athletilab-fitness-history',record:r,date:r.started,kind:r.source==='BASIC'?'Früheres Basisprogramm':r.source==='COACH'?'Frühere Traineraufgabe':/^CIR-/.test(r.id)?'Freier Zirkel':'Früheres Fitnesstraining',detail:r.status==='completed'?'Abgeschlossen':r.status==='aborted'?'Abgebrochen':'Status unbekannt'})),...test.map(r=>({storageKey:'fitnesslab-diagnostics-v1',record:r,date:r.date,kind:'Fitnesstest',detail:r.id+' · '+r.value}))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ return {fitness:active.length+completed.length,runs:run.length,tests:test.length,seconds:[...active,...completed,...run].reduce((n,r)=>n+num(r.seconds),0),done:active.reduce((n,s)=>n+num(s.done),0),meters:run.reduce((n,r)=>n+num(r.meters),0),longest:run.reduce((max,r)=>Math.max(max,num(r.meters)),0),exercises,rows,run,test};
 }function series(points){return arr(points).filter(p=>Number.isFinite(Date.parse(p.date))&&Number.isFinite(p.value)&&p.value>=0).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).slice(-20);}
 function geometry(points){const p=series(points);const max=Math.max(1,...p.map(x=>x.value));return p.map((x,i)=>({...x,x:24+i*272/Math.max(1,p.length-1),y:126-100*x.value/max}));}
 function weekly(db,runs,fitness,start,today,localDay){
@@ -20,5 +21,17 @@ function weekly(db,runs,fitness,start,today,localDay){
   minutes:Math.round([...adaptive,...circuits,...running].reduce((sum,row)=>sum+num(row.seconds),0)/60)
  };
 }
-const api={summarize,series,geometry,weekly};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
+function activeDays(db,runs,fitness,start,today,localDay){
+ const days=[...arr(db?.sessions).filter(r=>r.done>0).map(r=>r.date),...arr(runs).filter(r=>num(r.seconds)>0).map(r=>localDay(r.started)),...arr(fitness).filter(r=>r.status==='completed').map(r=>localDay(r.started))];
+ return new Set(days.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=start&&d<=today)).size;
+}
+function calendar(rows,year,month,localDay){
+ const first=new Date(year,month,1), count=new Date(year,month+1,0).getDate(), offset=(first.getDay()+6)%7;
+ const prefix=year+'-'+String(month+1).padStart(2,'0')+'-';
+ const days=Array.from({length:count},(_,i)=>({date:prefix+String(i+1).padStart(2,'0'),rows:[]}));
+ const lookup=new Map(days.map(d=>[d.date,d]));
+ for(const row of arr(rows)){const day=/^\d{4}-\d{2}-\d{2}$/.test(row.date)?row.date:localDay(row.date);if(lookup.has(day))lookup.get(day).rows.push(row);}
+ return {offset,days};
+}
+const api={summarize,series,geometry,weekly,activeDays,calendar};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
 })(globalThis);

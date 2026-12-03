@@ -1,0 +1,2 @@
+# V2.13.6 – Designkonsistenz
+Sekundäre Aktionen im Tagestraining und Trainingsdialog erhalten einen weißen Hintergrund, dunkelblaue Schrift und Rahmen, mindestens 44 px Höhe sowie sichtbaren Tastaturfokus. Deaktivierte Elemente bleiben ausgenommen. Keine Änderung an Trainingslogik, Medien oder Datenformaten. CSS-Vertrag automatisiert geprüft; tatsächliche Darstellung und Bedienung auf iPhone nicht geprüft. Keine vollständige visuelle Abnahme aller Menüs.

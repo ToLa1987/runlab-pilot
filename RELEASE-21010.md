@@ -1,0 +1,2 @@
+# V2.10.10 – Animationswiedergabe
+Statisches Übungsbild standardmäßig sichtbar; expliziter Wechsel zum lokal registrierten Video, Endlosschleife, native Pause, 0,5×/1×, Dialogvergrößerung und Rückfall auf Bild bei Medienfehler. Bestehende Pilotdatei FIT-015 unverändert; keine neuen Bewegungssequenzen. 131 Node-Testskripte bestanden, einschließlich simuliertem DOM-Wiedergabetest. Reale Browser-/iPhone-Wiedergabe, visuelle und anatomische Abnahme offen. Keine Änderungen an Trainingsdaten oder Trainingssteuerung.

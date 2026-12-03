@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),b=require('./offline-budget.cjs');a.ok(b.total>b.media&&b.media>0);a.equal(b.total,b.rows.reduce((s,r)=>s+r.bytes,0));a.equal(new Set(b.rows.map(r=>r.path)).size,b.rows.length);

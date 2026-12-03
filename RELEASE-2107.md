@@ -1,0 +1,2 @@
+# V2.10.7 – Bildintegration
+120 vom Nutzer als final bereitgestellte PNGs aus Bildpaket V02 in WebP (1500 × 1500, Qualität 90) konvertiert und nach FIT-ID registriert. Original-ZIP unverändert. PNG-Einzelbilder 90.686.387 Bytes, WebP 11.101.320 Bytes. Blanko-Dateien als Reserve im Paket, nicht mehr im Offline-Cache. FIT-015 Pilotvideo unverändert. Freigabestatus entspricht der Nutzerbereitstellung, keine unabhängige anatomische Prüfung. 129 Testskripte bestanden; Smartphone-/Offline-Praxistest offen.

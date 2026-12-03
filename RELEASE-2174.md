@@ -1,0 +1,2 @@
+# V2.17.4 – Belastungssteuerung
+Zwei unterschiedliche lokale Kalendertage (heute und gestern) mit dokumentierter Belastung 3 in Fitness oder Lauftraining unterdrücken die automatische Laufempfehlung. Mehrfache Einträge am selben Tag zählen einmal. Fehlende Rückmeldung zählt nicht. Bestehende Regeln und manuelle Auswahl bleiben unverändert. Konservative Heuristik, nicht sportwissenschaftlich validiert; kein physischer Gerätetest. 160 Node-Testskripte bestanden.
