@@ -1,0 +1,282 @@
+[
+  {
+    "id": "FIT-001",
+    "path": "fitness/animations/FIT-001.mp4",
+    "phases": 6,
+    "seconds": 3.36,
+    "bytes": 215584
+  },
+  {
+    "id": "FIT-002",
+    "path": "fitness/animations/FIT-002.mp4",
+    "phases": 6,
+    "seconds": 3.36,
+    "bytes": 198078
+  },
+  {
+    "id": "FIT-003",
+    "path": "fitness/animations/FIT-003.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 198314
+  },
+  {
+    "id": "FIT-004",
+    "path": "fitness/animations/FIT-004.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 268349
+  },
+  {
+    "id": "FIT-005",
+    "path": "fitness/animations/FIT-005.mp4",
+    "phases": 6,
+    "seconds": 3.36,
+    "bytes": 181237
+  },
+  {
+    "id": "FIT-006",
+    "path": "fitness/animations/FIT-006.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 263191
+  },
+  {
+    "id": "FIT-007",
+    "path": "fitness/animations/FIT-007.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 185843
+  },
+  {
+    "id": "FIT-008",
+    "path": "fitness/animations/FIT-008.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 214019
+  },
+  {
+    "id": "FIT-009",
+    "path": "fitness/animations/FIT-009.mp4",
+    "phases": 6,
+    "seconds": 3.48,
+    "bytes": 137503
+  },
+  {
+    "id": "FIT-010",
+    "path": "fitness/animations/FIT-010.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 168326
+  },
+  {
+    "id": "FIT-011",
+    "path": "fitness/animations/FIT-011.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 236183
+  },
+  {
+    "id": "FIT-012",
+    "path": "fitness/animations/FIT-012.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 226723
+  },
+  {
+    "id": "FIT-013",
+    "path": "fitness/animations/FIT-013.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 137581
+  },
+  {
+    "id": "FIT-014",
+    "path": "fitness/animations/FIT-014.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 228378
+  },
+  {
+    "id": "FIT-015",
+    "path": "fitness/animations/FIT-015.mp4",
+    "phases": 8,
+    "seconds": 4.32,
+    "bytes": 360857
+  },
+  {
+    "id": "FIT-016",
+    "path": "fitness/animations/FIT-016.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 217792
+  },
+  {
+    "id": "FIT-017",
+    "path": "fitness/animations/FIT-017.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 161816
+  },
+  {
+    "id": "FIT-018",
+    "path": "fitness/animations/FIT-018.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 300218
+  },
+  {
+    "id": "FIT-019",
+    "path": "fitness/animations/FIT-019.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 284582
+  },
+  {
+    "id": "FIT-020",
+    "path": "fitness/animations/FIT-020.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 191990
+  },
+  {
+    "id": "FIT-021",
+    "path": "fitness/animations/FIT-021.mp4",
+    "phases": 7,
+    "seconds": 3.24,
+    "bytes": 223338
+  },
+  {
+    "id": "FIT-022",
+    "path": "fitness/animations/FIT-022.mp4",
+    "phases": 8,
+    "seconds": 4.96,
+    "bytes": 244849
+  },
+  {
+    "id": "FIT-023",
+    "path": "fitness/animations/FIT-023.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 213290
+  },
+  {
+    "id": "FIT-024",
+    "path": "fitness/animations/FIT-024.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 190821
+  },
+  {
+    "id": "FIT-025",
+    "path": "fitness/animations/FIT-025.mp4",
+    "phases": 6,
+    "seconds": 4.08,
+    "bytes": 150909
+  },
+  {
+    "id": "FIT-026",
+    "path": "fitness/animations/FIT-026.mp4",
+    "phases": 7,
+    "seconds": 3.72,
+    "bytes": 245143
+  },
+  {
+    "id": "FIT-027",
+    "path": "fitness/animations/FIT-027.mp4",
+    "phases": 7,
+    "seconds": 3.96,
+    "bytes": 156322
+  },
+  {
+    "id": "FIT-028",
+    "path": "fitness/animations/FIT-028.mp4",
+    "phases": 6,
+    "seconds": 3.44,
+    "bytes": 158788
+  },
+  {
+    "id": "FIT-029",
+    "path": "fitness/animations/FIT-029.mp4",
+    "phases": 9,
+    "seconds": 5.2,
+    "bytes": 346956
+  },
+  {
+    "id": "FIT-030",
+    "path": "fitness/animations/FIT-030.mp4",
+    "phases": 4,
+    "seconds": 2.96,
+    "bytes": 153186
+  },
+  {
+    "id": "FIT-031",
+    "path": "fitness/animations/FIT-031.mp4",
+    "phases": 10,
+    "seconds": 4.76,
+    "bytes": 320631
+  },
+  {
+    "id": "FIT-032",
+    "path": "fitness/animations/FIT-032.mp4",
+    "phases": 8,
+    "seconds": 4.04,
+    "bytes": 247073
+  },
+  {
+    "id": "FIT-033",
+    "path": "fitness/animations/FIT-033.mp4",
+    "phases": 6,
+    "seconds": 4.92,
+    "bytes": 168466
+  },
+  {
+    "id": "FIT-034",
+    "path": "fitness/animations/FIT-034.mp4",
+    "phases": 10,
+    "seconds": 4.76,
+    "bytes": 277379
+  },
+  {
+    "id": "FIT-035",
+    "path": "fitness/animations/FIT-035.mp4",
+    "phases": 10,
+    "seconds": 4.76,
+    "bytes": 240592
+  },
+  {
+    "id": "FIT-036",
+    "path": "fitness/animations/FIT-036.mp4",
+    "phases": 8,
+    "seconds": 4.04,
+    "bytes": 187584
+  },
+  {
+    "id": "FIT-037",
+    "path": "fitness/animations/FIT-037.mp4",
+    "phases": 10,
+    "seconds": 4.52,
+    "bytes": 223438
+  },
+  {
+    "id": "FIT-038",
+    "path": "fitness/animations/FIT-038.mp4",
+    "phases": 10,
+    "seconds": 4.52,
+    "bytes": 290611
+  },
+  {
+    "id": "FIT-039",
+    "path": "fitness/animations/FIT-039.mp4",
+    "phases": 8,
+    "seconds": 4.04,
+    "bytes": 266382
+  },
+  {
+    "id": "FIT-040",
+    "path": "fitness/animations/FIT-040.mp4",
+    "phases": 10,
+    "seconds": 4.76,
+    "bytes": 260885
+  }
+]
