@@ -1,0 +1,5 @@
+const fs=require('fs'),assert=require('assert');
+const nav=fs.readFileSync('redesign-nav.js','utf8'),run=fs.readFileSync('clean-run-ui.js','utf8');
+assert(nav.includes("tr.classList.remove('clean-run-landing','clean-free')"));assert(nav.includes('if(runMenu)runMenu.hidden=true'));
+const handler=run.match(/back.onclick=\(\)=>\{if\(busy\(\)\)return;.*?\};document.querySelector/)[0].split(';document.querySelector')[0];
+let calls=[],classes=new Set(),busyFlag=false;const busy=()=>busyFlag,root={classList:{contains:x=>classes.has(x)},dataset:{trainingMode:'pilot'}},window={openLocalRun:()=>calls.push('run')},document={querySelector:()=>({click:()=>calls.push('home')})},originalBack=()=>calls.push('original'),back={};eval(handler);back.onclick();assert.deepEqual(calls,['run']);classes.add('clean-run-landing');back.onclick();assert.deepEqual(calls,['run','home']);busyFlag=true;back.onclick();assert.equal(calls.length,2);busyFlag=false;classes.clear();root.dataset.trainingMode='fitness';back.onclick();assert.equal(calls.at(-1),'original');console.log('Navigation regression OK');

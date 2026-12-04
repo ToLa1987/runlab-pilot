@@ -1,0 +1,2 @@
+# V2.18.12 – Übungstexte
+120 individuelle Nutzenformulierungen mit Fußballbezug; 15 knappe Ausführungen sprachlich präzisiert. Übrige Ausführungen, Technik- und Sicherheitsvorgaben unverändert. Excel-Originalfelder erhalten, Abweichungen dokumentiert; Produktionsmanifest aktualisiert. Keine neue visuelle oder externe sportwissenschaftliche Prüfung. 360 Sprachvarianten folgen separat. Browser/iPhone-Test offen.

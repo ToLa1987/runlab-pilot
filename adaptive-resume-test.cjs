@@ -362,7 +362,7 @@ async function verifyImportedBackup(){
   storage.set('runlab-history',JSON.stringify([{started:'2026-11-30T12:00:00Z',seconds:120}]));
   storage.set('athletilab-fitness-history',JSON.stringify([{started:'2026-12-01T12:00:00Z',status:'completed'}]));
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
-  assert.ok(app.contains('Diese Woche: 3 aktive Tage · 2 Fitnesseinheiten · 1 Läufe · 2 erfasste Min.'));
+  assert.ok(app.contains('Diese Woche: 3 aktive Tage · 2 Fitnesseinheiten · 1 Lauf · 2 erfasste Min.'));
   assert.ok(app.contains('Bestätigte Übungsvorgabe: FIT-003: 10 → 12 Sek.'));
   assert.equal(app.contains('Lauftraining'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');

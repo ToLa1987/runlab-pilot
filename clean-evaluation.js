@@ -25,6 +25,14 @@ function activeDays(db,runs,fitness,start,today,localDay){
  const days=[...arr(db?.sessions).filter(r=>r.done>0).map(r=>r.date),...arr(runs).filter(r=>num(r.seconds)>0).map(r=>localDay(r.started)),...arr(fitness).filter(r=>r.status==='completed').map(r=>localDay(r.started))];
  return new Set(days.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=start&&d<=today)).size;
 }
+function consistency(db,runs,fitness,today,localDay){
+ const end=Date.parse(today+'T12:00:00Z');
+ const day=n=>new Date(end-n*86400000).toISOString().slice(0,10);
+ const current=activeDays(db,runs,fitness,day(6),today,localDay);
+ const previous=activeDays(db,runs,fitness,day(13),day(7),localDay);
+ const month=activeDays(db,runs,fitness,day(27),today,localDay);
+ return {current,previous,month,message:current===0?'Starte mit einer passenden Einheit, wenn du dich fit fühlst.':current>previous?'Du warst häufiger aktiv als in den sieben Tagen davor.': 'Jede passende Einheit zählt. Erholung gehört dazu.'};
+}
 function calendar(rows,year,month,localDay){
  const first=new Date(year,month,1), count=new Date(year,month+1,0).getDate(), offset=(first.getDay()+6)%7;
  const prefix=year+'-'+String(month+1).padStart(2,'0')+'-';
@@ -33,5 +41,5 @@ function calendar(rows,year,month,localDay){
  for(const row of arr(rows)){const day=/^\d{4}-\d{2}-\d{2}$/.test(row.date)?row.date:localDay(row.date);if(lookup.has(day))lookup.get(day).rows.push(row);}
  return {offset,days};
 }
-const api={summarize,series,geometry,weekly,activeDays,calendar};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
+const api={summarize,series,geometry,weekly,activeDays,consistency,calendar};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
 })(globalThis);

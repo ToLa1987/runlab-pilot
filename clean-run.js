@@ -27,7 +27,6 @@ function contextualRecommendation(runs,now=Date.now(),schedule=[],fitness=[],loc
  for(const r of Array.isArray(runs)?runs:[])if(r?.seconds>0&&Date.parse(r.started)<=now&&recent(localDay(r.started))&&r.sessionEffort===3)moderateDays.add(localDay(r.started));
  if(moderateDays.size>=2)return {id:null,reason:'Heute und gestern bereits trainiert: zusätzliche Laufeinheit nur bei guter Erholung wählen.'};
  const coach=typeof SmartCoach2!=='undefined'?SmartCoach2:typeof module!=='undefined'?require('./smart-coach'):null;
- if(coach?.phase(date,Array.isArray(fitness)?fitness:[]).week===4)return {id:null,reason:'Regenerationswoche: heute kein zusätzliches Laufprogramm empfohlen.'};
  return {...recommend(runs,now),reason:'Empfehlung anhand deiner bisherigen Laufeinheiten.'};
 }
 function minutes(p){return p?.phases?.every(x=>['seconds','confirm'].includes(x.unit))?Math.round(p.phases.reduce((n,x)=>n+(x.unit==='seconds'?x.value:0),0)/60):null}

@@ -32,8 +32,9 @@ function validateCircuitDraft(stored,programs,levels){
   if(!base||!Number.isFinite(Date.parse(stored.started))
     ||!levels.available(base).includes(stored.level))return null;
   const program=levels.build(base,stored.level);
-  if(JSON.stringify(program.steps)!==stored.plan)return null;
-  const session=restoreCircuit(program.steps,stored.session);
+  const plan=JSON.stringify(program.steps)===stored.plan?program.steps:stored.level===1&&base.legacySteps&&JSON.stringify(base.legacySteps)===stored.plan?base.legacySteps:null;
+  if(!plan)return null;
+  const session=restoreCircuit(plan,stored.session);
   if(!session||(stored.status===undefined?session.phase==='done'
     :!Number.isFinite(Date.parse(stored.ended))||!['completed','aborted'].includes(stored.status)
       ||(stored.status==='completed')!==(session.phase==='done')))return null;

@@ -13,7 +13,7 @@ for (const [index, row] of comparison.entries()) {
   assert.equal(name,row.excelName);
   assert.equal(name,row.excel.Übungsname);
   assert.equal(category,row.excel.Kategorie);
-  assert.equal(benefit,row.excel['Fußballerischer Nutzen']);
+  assert.equal(benefit,row.differences['Fußballerischer Nutzen']?.app ?? row.excel['Fußballerischer Nutzen']);
   assert.equal(measurement,row.excel['Messmodus (App)']);
   for (const [field, difference] of Object.entries(row.differences)) {
     assert.equal(difference.excel,row.excel[field]);

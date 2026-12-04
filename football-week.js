@@ -14,5 +14,5 @@ if(typeof window!=='undefined')(()=>{
  const inputs=FootballWeek.names.map((name,i)=>{const label=document.createElement('label'),select=document.createElement('select');label.textContent=name;for(const [v,n] of Object.entries(FootballWeek.labels))select.append(new Option(n,v));label.append(select);root.append(label);select.addEventListener('change',()=>status.textContent='Noch nicht gespeichert.');return select;});
  function load(){const a=FootballWeek.read(localStorage);inputs.forEach((s,i)=>s.value=a[i]);status.textContent='';}
  load();
- $('football-week-save').onclick=()=>{const a=inputs.map(s=>s.value);status.textContent=FootballWeek.save(localStorage,a)?`Lokal gespeichert: ${a.filter(v=>v==='team').length} Vereinstrainings · ${a.filter(v=>v==='match').length} Spieltage pro Woche.`:'Speicherung fehlgeschlagen. Bitte erneut versuchen.';};
+ $('football-week-save').onclick=()=>{const a=inputs.map(s=>s.value);const saved=FootballWeek.save(localStorage,a);if(saved)window.dispatchEvent(new Event('football-week-saved'));status.textContent=saved?`Lokal gespeichert: ${a.filter(v=>v==='team').length} Vereinstrainings · ${a.filter(v=>v==='match').length} Spieltage pro Woche.`:'Speicherung fehlgeschlagen. Bitte erneut versuchen.';};
 })();

@@ -1,0 +1,2 @@
+# V2.19.1.2
+Calendar-independent daily load: removed mandatory fourth-week recovery in daily and running recommendations. Recent 2/7 calendar-day recorded minutes (hard effort weighted 1.5) trigger mobility at 60/180 weighted minutes. 28-day history gates restoration of a previously tolerated dose (one strength exercise, one repetition or two seconds, existing weekly cap). No new inputs. Missing duration counts zero; external sport unknown. Thresholds are conservative heuristics, not validated physiological measures. Browser/device testing pending.

@@ -1,0 +1,2 @@
+# V2.19.6 – Animationsintegration
+120 MP4 aus dem gelieferten AnimationsLab-Paket, Zuordnung per Ordner und JSON-ID. Alle 120 H.264 High Level 5.0, 1500×1500, yuv420p; keine Transkodierung. Statische Karten unverändert. Offline-Cache enthält alle Videos. Technische Integration, keine visuelle oder sportfachliche Freigabe; iPhone-Wiedergabe und Speicherbedarf live prüfen. Sprachcoach unverändert. 172 Testskripte bestanden.

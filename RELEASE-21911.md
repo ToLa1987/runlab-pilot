@@ -1,0 +1,2 @@
+# V2.19.1.1
+Calendar-independent recommendations in daily fitness, extra training, running and progress UI. Existing calendar data is retained for backup compatibility; no calendar input required. Optional readiness and recorded app load still influence recommendations. No new weekly exercise sequence or media changes. 169 automated scripts passed, including calendar independence; no iOS test or deployment.

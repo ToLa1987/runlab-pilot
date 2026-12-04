@@ -9,9 +9,9 @@ function phase(date,records=[]){
  if(now-Date.parse(previous+'T12:00:00Z')>=28*86400000)anchor=date;
  const elapsed=Math.max(0,Math.floor((now-Date.parse(anchor+'T12:00:00Z'))/86400000));
  const week=Math.floor(elapsed/7)%4+1;
- return {week,cycle:Math.floor(elapsed/28)+1,label:['Grundlagen','Aufbau','Entwicklung','Regeneration'][week-1]};
+ return {week,cycle:Math.floor(elapsed/28)+1,label:['Grundlagen','Aufbau','Entwicklung','Entwicklung'][week-1]};
 }
-function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String(x).slice(0,10)){
+function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String(x).slice(0,10),circuits=[]){
  const prior=records.filter(r=>r.kind==='daily'&&r.finishedPlan===true&&r.done===r.total&&r.total>0&&r.date<date&&Date.parse(date)-Date.parse(r.date)<=7*86400000&&Number.isInteger(r.sessionEffort)&&r.sessionEffort>=1&&r.sessionEffort<=5).sort((a,b)=>b.date.localeCompare(a.date));
  const byDay=new Map();
  for(const r of prior){const old=byDay.get(r.date);if(!old||r.sessionEffort>old.sessionEffort)byDay.set(r.date,r);}
@@ -22,9 +22,23 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const recentDailyLoad=records.some(r=>r&&r.kind==='daily'&&r.done>0&&recent(r.date)&&hard(r));
  const extraLoad=records.some(r=>r&&r.kind!=='daily'&&r.done>0&&recent(r.date)&&hard(r))||runs.some(r=>r&&Number.isFinite(Date.parse(r.started))&&r.seconds>0&&recent(localDay(r.started))&&hard(r));
  const development=phase(date,records);
- const context=extraLoad?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':development.week===4?'cycleRecovery':'normal';
- if(context==='normal')return {...base,development,context,reason:'Dein regulärer Wochenplan.'};
- const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Ein kürzlich als schwer bewertetes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Zwei zuletzt als schwer bewertete Tagestrainings: heute weniger Belastung.'};
+ const age=d=>(Date.parse(date)-Date.parse(d))/86400000;
+ const entries=[...records.filter(r=>r?.done>0).map(r=>({date:r.date,seconds:r.seconds,effort:r.sessionEffort})),...runs.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:r.sessionEffort})),...circuits.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:r.rpe>=8?4:3}))].filter(r=>age(r.date)>=0&&age(r.date)<28);
+ const load=n=>entries.filter(r=>age(r.date)<n).reduce((sum,r)=>sum+Math.min(180,Math.max(0,Number(r.seconds)||0)/60)*(r.effort>=4?1.5:1),0);
+ const activeDays=new Set(entries.filter(r=>age(r.date)>0).map(r=>r.date)).size;
+ const accumulated=load(2)>=60||load(7)>=180;
+ const context=extraLoad?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':'normal';
+ if(context==='normal'){
+ const ready=activeDays>=6&&entries.some(r=>age(r.date)>0&&age(r.date)<=7)&&load(2)<15&&load(7)<75;
+ const targets={...base.targets};
+ // Only restore previously tolerated doses; never exceed the established weekly target.
+ if(ready){for(const id of base.ids){const rule=api.rule(id);if(rule.fixed||![0,1,2,5].includes(rule.g))continue;
+ const previous=records.filter(r=>age(r.date)>0&&age(r.date)<28&&r.sessionEffort>=1&&r.sessionEffort<=3).flatMap(r=>r.answers||[]).filter(a=>a.id===id&&a.confirmed===true&&['easy','right'].includes(a.feedback)&&api.current(id,a)&&a.value>=targets[id]+(rule.timed?2:1));
+ if(previous.length>=2){const next=Math.min(rule.limit,rule.initial+(rule.timed?8:3),targets[id]+(rule.timed?2:1));if(next>targets[id])targets[id]=next;break;}}}
+ const seconds=base.ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
+ return {...base,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein regulärer Wochenplan.'};
+ }
+ const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Ein kürzlich als schwer bewertetes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,api.rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);

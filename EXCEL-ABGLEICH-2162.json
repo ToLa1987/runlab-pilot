@@ -11,6 +11,10 @@
       "Darauf achten (App)": {
         "app": "Körper gerade halten, Ellenbogen schräg nach hinten führen. Bei Bedarf Hände erhöht aufstützen.",
         "excel": "Hüfte nicht durchhängen lassen. Bei Bedarf Hände erhöht aufstützen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Beim Abschirmen des Balls hilft dir ein kräftiger Oberkörper, stabil zu bleiben.",
+        "excel": "Brust, Arme und Rumpf kräftigen; unterstützt die Stabilität im Zweikampf."
       }
     },
     "excel": {
@@ -55,6 +59,10 @@
       "Darauf achten (App)": {
         "app": "Fersen am Boden lassen, Knie in Fußrichtung führen. Nur kontrolliert tief gehen.",
         "excel": "Fersen am Boden, Knie in Richtung der Fußspitzen. Nur so tief wie kontrollierbar."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Beinkraft hilft dir beim Antritt und beim Abbremsen vor einem Gegner.",
+        "excel": "Kraftgrundlage für Antritt und Sprung."
       }
     },
     "excel": {
@@ -99,6 +107,10 @@
       "Darauf achten (App)": {
         "app": "Ruhig atmen, Hüfte nicht absinken lassen.",
         "excel": "Ruhig weiteratmen, Hüfte weder absinken noch stark anheben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Eine stabile Körpermitte unterstützt deine Haltung beim Schießen.",
+        "excel": "Körperspannung bei Lauf- und Schussbewegungen."
       }
     },
     "excel": {
@@ -143,6 +155,10 @@
       "Darauf achten (App)": {
         "app": "Becken parallel zum Boden halten, Rücken nicht überstrecken.",
         "excel": "Becken gerade halten, Rücken nicht überstrecken."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Kontrolle von Arm und Gegenbein für koordinierte Laufbewegungen.",
+        "excel": "Rumpfkontrolle bei gegengleichen Arm- und Beinbewegungen."
       }
     },
     "excel": {
@@ -187,6 +203,10 @@
       "Darauf achten (App)": {
         "app": "Nicht ins Hohlkreuz drücken, Kopf liegen lassen.",
         "excel": "Nicht ins Hohlkreuz drücken. Kopf entspannt ablegen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kräftige Hüftstrecker unterstützen deinen Abdruck beim Beschleunigen.",
+        "excel": "Kräftigt Gesäß und unterstützt die Hüftstreckung."
       }
     },
     "excel": {
@@ -231,6 +251,10 @@
       "Darauf achten (App)": {
         "app": "Ellenbogen unter der Schulter; leichter mit angewinkelten Knien.",
         "excel": "Schulter stabil halten. Leichtere Variante mit angewinkelten Knien."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Rumpfspannung hilft dir, bei Richtungswechseln stabil zu bleiben.",
+        "excel": "Seitliche Rumpfstabilität bei Richtungswechseln."
       }
     },
     "excel": {
@@ -275,6 +299,10 @@
       "Darauf achten (App)": {
         "app": "Vorderes Knie folgt der Fußrichtung, vordere Ferse bleibt unten.",
         "excel": "Vorderes Knie folgt Fußrichtung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Einbeinige Kraft unterstützt dich beim Abfangen eines langen Schritts.",
+        "excel": "Einbeinige Kraft"
       }
     },
     "excel": {
@@ -319,6 +347,10 @@
       "Darauf achten (App)": {
         "app": "Becken gerade halten, bei Bedarf abstützen.",
         "excel": "Becken gerade halten; bei Bedarf abstützen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Kontrolle deines Standbeins, wenn du dich zum Ball neigst.",
+        "excel": "Hüftkontrolle"
       }
     },
     "excel": {
@@ -363,6 +395,10 @@
       "Darauf achten (App)": {
         "app": "Nicht federn, bei Bedarf an einer Wand abstützen.",
         "excel": "Nicht federn."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kräftige Waden unterstützen deinen Abdruck beim Laufen und Springen.",
+        "excel": "Abdruckkraft"
       }
     },
     "excel": {
@@ -407,6 +443,10 @@
       "Darauf achten (App)": {
         "app": "Rücken ruhig halten, Bewegung verkleinern wenn er sich stark wölbt.",
         "excel": "Rücken nicht ins Hohlkreuz ziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, deinen Rumpf bei gegengleichen Bewegungen ruhig zu halten, wie beim Laufen.",
+        "excel": "Rumpfkontrolle"
       }
     },
     "excel": {
@@ -451,6 +491,10 @@
       "Darauf achten (App)": {
         "app": "Becken ruhig halten, bei Bedarf auf den Knien stützen.",
         "excel": "Becken ruhig halten; Knievariante möglich."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Rumpf- und Schulterkontrolle helfen dir, beim Abschirmen stabil zu bleiben.",
+        "excel": "Stabilität gegen Rotation"
       }
     },
     "excel": {
@@ -495,6 +539,10 @@
       "Darauf achten (App)": {
         "app": "Becken waagerecht halten, nicht ins Hohlkreuz drücken.",
         "excel": "Becken waagerecht halten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Einbeinige Hüftstreckung unterstützt die Kraftübertragung beim Antritt.",
+        "excel": "Hüftstreckung"
       }
     },
     "excel": {
@@ -539,6 +587,10 @@
       "Darauf achten (App)": {
         "app": "Augen offen, nahe einer stabilen Wand üben.",
         "excel": "Nahe einer stabilen Wand üben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein sicherer Einbeinstand hilft dir beim Passen und Schießen.",
+        "excel": "Standbein kontrollieren"
       }
     },
     "excel": {
@@ -583,6 +635,10 @@
       "Darauf achten (App)": {
         "app": "Ganzer Fuß bleibt am Boden, Knie folgt Fußrichtung.",
         "excel": "Fuß vollständig aufsetzen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Beinkraft unterstützt dich beim Abfangen einer Finte.",
+        "excel": "Seitliche Kraft"
       }
     },
     "excel": {
@@ -619,7 +675,16 @@
     "id": "FIT-015",
     "appName": "90/90-Hüftrotation",
     "excelName": "90/90-Hüftrotation",
-    "differences": {},
+    "differences": {
+      "Fußballerischer Nutzen": {
+        "app": "Bewegliche Hüften unterstützen kontrollierte Drehungen bei der Ballannahme.",
+        "excel": "Hüftrotation"
+      },
+      "Ausführung (App)": {
+        "app": "Setze dich mit gebeugten Knien auf den Boden. Führe beide Knie langsam zu einer Seite und anschließend zur anderen Seite.",
+        "excel": "Im Sitz beide Knie gebeugt langsam von einer Seite zur anderen führen."
+      }
+    },
     "excel": {
       "ID": "FIT-015",
       "Übungsname": "90/90-Hüftrotation",
@@ -656,12 +721,16 @@
     "excelName": "Hüftbeugerdehnung",
     "differences": {
       "Ausführung (App)": {
-        "app": "Knie auf einem Knie, anderer Fuß vorne. Kippe das Becken leicht nach hinten und verlagere es sanft nach vorne. Halte bis zum Signal und wechsle.",
+        "app": "Knie dich auf ein Knie und stelle den anderen Fuß vor dir auf. Kippe das Becken leicht nach hinten und verlagere es sanft nach vorne. Halte bis zum Signal und wechsle.",
         "excel": "Im Halbkniestand Becken leicht nach hinten kippen und sanft nach vorne verlagern."
       },
       "Darauf achten (App)": {
         "app": "Kein Hohlkreuz, nicht wippen.",
         "excel": "Kein Hohlkreuz; nicht wippen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein angenehmer Bewegungsumfang der Hüfte hilft dir bei langen Laufschritten.",
+        "excel": "Hüftstreckung"
       }
     },
     "excel": {
@@ -706,6 +775,10 @@
       "Darauf achten (App)": {
         "app": "Vordere Ferse bleibt am Boden.",
         "excel": "Ferse bleibt am Boden."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein bewegliches Sprunggelenk unterstützt kontrolliertes Abbremsen.",
+        "excel": "Beweglichkeit beim Abbremsen"
       }
     },
     "excel": {
@@ -750,6 +823,10 @@
       "Darauf achten (App)": {
         "app": "Nur im schmerzfreien Bereich bewegen.",
         "excel": "Nicht in Schmerzen hinein bewegen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Beweglichkeit der Beininnenseite kann dir bei seitlichen Schritten helfen.",
+        "excel": "Seitliche Hüftbeweglichkeit"
       }
     },
     "excel": {
@@ -794,6 +871,10 @@
       "Darauf achten (App)": {
         "app": "Knie zusammenlassen, nicht in die Drehung zwingen.",
         "excel": "Knie zusammen lassen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Brustkorbdrehung für den Schulterblick vor der Ballannahme.",
+        "excel": "Oberkörperrotation"
       }
     },
     "excel": {
@@ -838,6 +919,10 @@
       "Darauf achten (App)": {
         "app": "Ruhig atmen, hinteres Knie gestreckt lassen.",
         "excel": "Ruhig atmen, Seiten wechseln."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein angenehmer Bewegungsumfang der Wade unterstützt deine Fußbewegung beim Laufen.",
+        "excel": "Sprunggelenkbeweglichkeit"
       }
     },
     "excel": {
@@ -878,6 +963,10 @@
       "Ausführung (App)": {
         "app": "Stütze dich an einer Wand ab. Schwinge ein Bein locker vor und zurück. Ein Vor- und Rückschwingen zählt einmal. Wechsle das Bein.",
         "excel": "An einer stabilen Wand abstützen und ein Bein locker vor und zurück schwingen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrolliertes Beinschwingen bereitet die Hüfte auf Lauf- und Ballbewegungen vor.",
+        "excel": "Aktive Hüftbeweglichkeit"
       }
     },
     "excel": {
@@ -922,6 +1011,10 @@
       "Darauf achten (App)": {
         "app": "Rücken lang halten, nicht wippen.",
         "excel": "Rücken lang, nur sanfter Zug."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Beweglichkeit der hinteren Oberschenkel kann dir beim Erreichen eines Balls helfen.",
+        "excel": "Bewegungsumfang der hinteren Muskelkette"
       }
     },
     "excel": {
@@ -966,6 +1059,10 @@
       "Darauf achten (App)": {
         "app": "Knie nebeneinander, nicht am Fuß reißen.",
         "excel": "Nicht am Fuß reißen, Becken neutral."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein angenehmer Bewegungsumfang der Oberschenkel unterstützt die Beinrückführung beim Laufen.",
+        "excel": "Bewegungsumfang der Hüfte"
       }
     },
     "excel": {
@@ -1010,6 +1107,10 @@
       "Darauf achten (App)": {
         "app": "Knie stabil halten, nur schmerzfrei drehen.",
         "excel": "Knie stabil, kleine schmerzfreie Bewegung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, deinen Brustkorb bei stabiler Schrittstellung zu drehen, etwa für einen Schulterblick.",
+        "excel": "Hüfte und Brustwirbelsäule mobilisieren"
       }
     },
     "excel": {
@@ -1050,6 +1151,10 @@
       "Ausführung (App)": {
         "app": "Stelle einen Fuß direkt vor den anderen. Halte den Stand bis zum Signal und wechsle den vorderen Fuß.",
         "excel": "Einen Fuß direkt vor den anderen stellen, ruhig stehen, dann wechseln."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein schmaler Stand fordert dein Gleichgewicht bei engen Spielsituationen.",
+        "excel": "Standkontrolle"
       }
     },
     "excel": {
@@ -1094,6 +1199,10 @@
       "Darauf achten (App)": {
         "app": "Kleine Reichweite, Standknie in Fußrichtung.",
         "excel": "Kleine Reichweite, bei Bedarf abstützen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, das Standbein zu kontrollieren, während der andere Fuß zum Ball reicht.",
+        "excel": "Standbein und Hüfte kontrollieren"
       }
     },
     "excel": {
@@ -1134,6 +1243,10 @@
       "Ausführung (App)": {
         "app": "Stehe auf beiden Füßen. Hebe beide Fersen, senke sie ab, hebe beide Zehen und senke sie ab. Das zählt einmal.",
         "excel": "Im Stand abwechselnd Fersen und Zehen leicht anheben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Fußbewegungen unterstützen deine Fußarbeit beim Dribbling.",
+        "excel": "Fußkontrolle"
       }
     },
     "excel": {
@@ -1176,8 +1289,12 @@
         "excel": "Kreuzmarsch auf der Stelle"
       },
       "Ausführung (App)": {
-        "app": "Stehe aufrecht. Hebe ein Knie und führe die gegenüberliegende Hand dorthin. Setze den Fuß ab und wechsle. Jeder Kontakt zählt einmal.",
+        "app": "Marschiere auf der Stelle. Führe abwechselnd eine Hand zum gegenüberliegenden angehobenen Knie. Jeder Kontakt zählt einmal.",
         "excel": "Abwechselnd eine Hand zum gegenüberliegenden angehobenen Knie führen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe den Rhythmus von Armen und Beinen für koordinierte Laufbewegungen.",
+        "excel": "Gegengleiche Bewegungen"
       }
     },
     "excel": {
@@ -1216,12 +1333,16 @@
     "excelName": "Vier-Richtungs-Tippen",
     "differences": {
       "Ausführung (App)": {
-        "app": "Stehe auf einem Bein. Tippe mit dem freien Fuß vorne, seitlich, hinten und zur Mitte. Die Folge zählt einmal. Wechsle das Standbein.",
+        "app": "Stehe auf einem Bein. Tippe mit dem freien Fuß nach vorne, außen, hinten und diagonal nach innen. Kehre nach jedem Tipp zur Mitte zurück. Die Folge zählt einmal. Wechsle das Standbein.",
         "excel": "Mit dem freien Fuß nach vorne, außen, hinten und diagonal innen tippen; nach jedem Tipp zur Mitte zurück."
       },
       "Darauf achten (App)": {
         "app": "Standknie leicht beugen, kleine Schritte.",
         "excel": "Standbein leicht beugen, langsam beginnen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein stabiler Stand hilft dir, einen Ball aus verschiedenen Richtungen zu erreichen.",
+        "excel": "Orientierung und Fußarbeit"
       }
     },
     "excel": {
@@ -1262,6 +1383,10 @@
       "Ausführung (App)": {
         "app": "Mache einen kleinen Schritt seitwärts, führe den anderen Fuß nach und stoppe stabil auf beiden Füßen. Wiederhole in beide Richtungen.",
         "excel": "Einen kleinen Schritt seitwärts machen, beide Füße stabil aufsetzen und kurz stoppen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, nach einem Seitwärtsschritt kontrolliert zu stoppen, wie beim Verteidigen.",
+        "excel": "Kontrolliertes Abbremsen"
       }
     },
     "excel": {
@@ -1306,6 +1431,10 @@
       "Darauf achten (App)": {
         "app": "Knie in Fußrichtung führen; bei Bedarf abstützen.",
         "excel": "Knie folgt Fußrichtung; bei Bedarf abstützen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Beinachsen helfen dir beim Abfangen einbeiniger Belastungen.",
+        "excel": "Knieachsenkontrolle"
       }
     },
     "excel": {
@@ -1350,6 +1479,10 @@
       "Darauf achten (App)": {
         "app": "Becken ruhig halten, nicht mit Schwung heben.",
         "excel": "Becken ruhig halten, kleine Bewegung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kräftige Beininnenseiten unterstützen seitliche Bewegungen und die Hüftkontrolle.",
+        "excel": "Innenseite des Oberschenkels kräftigen"
       }
     },
     "excel": {
@@ -1394,6 +1527,10 @@
       "Darauf achten (App)": {
         "app": "Becken am Boden lassen, ruhig atmen, nicht maximal drücken.",
         "excel": "Nicht maximal drücken; ruhig atmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Die hinteren Oberschenkel unterstützen dich beim Abbremsen und bei der Hüftstreckung.",
+        "excel": "Hintere Oberschenkel aktivieren"
       }
     },
     "excel": {
@@ -1438,6 +1575,10 @@
       "Darauf achten (App)": {
         "app": "Nicht federn; bei Bedarf beide Beine nutzen.",
         "excel": "Bei Bedarf beidbeinig ausführen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Einbeinige Wadenkraft unterstützt den Abdruck beim nächsten Laufschritt.",
+        "excel": "Sprunggelenk und Wade kräftigen"
       }
     },
     "excel": {
@@ -1482,6 +1623,10 @@
       "Darauf achten (App)": {
         "app": "Füße bleiben am Boden, Knie folgen der Fußrichtung.",
         "excel": "Leise kontrollierte Bewegung, Knie folgen Fußrichtung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Körperhaltung, mit der du eine Landung nach einem Kopfball abfangen kannst.",
+        "excel": "Kraftaufnahme vorbereiten"
       }
     },
     "excel": {
@@ -1526,6 +1671,10 @@
       "Darauf achten (App)": {
         "app": "Becken nicht nach hinten rollen, Fuß nach vorne ausrichten.",
         "excel": "Becken nicht nach hinten drehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Hüftkraft unterstützt die Kontrolle deines Standbeins.",
+        "excel": "Seitliche Hüftmuskulatur kräftigen"
       }
     },
     "excel": {
@@ -1570,6 +1719,10 @@
       "Darauf achten (App)": {
         "app": "Körper gerade halten, Füße rutschfest, Ellenbogen schräg nach hinten.",
         "excel": "Füße rutschfest, Ellenbogen nicht weit abspreizen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe kontrolliertes Drücken als Grundlage für einen stabilen Oberkörper im Zweikampf.",
+        "excel": "Brust und Trizeps"
       }
     },
     "excel": {
@@ -1614,6 +1767,10 @@
       "Darauf achten (App)": {
         "app": "Nicht ins Hohlkreuz fallen; nur schmerzfrei bewegen.",
         "excel": "Nur schmerzfrei, nicht ins Hohlkreuz."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Diese leichtere Liegestützvariante trainiert die Oberkörperkraft für Zweikämpfe.",
+        "excel": "Brust und Arme"
       }
     },
     "excel": {
@@ -1658,6 +1815,10 @@
       "Darauf achten (App)": {
         "app": "Ellenbogen gestreckt lassen, kleine Bewegung aus den Schulterblättern.",
         "excel": "Ellenbogen gestreckt, kleine Bewegung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Schulterblätter unterstützen einen stabilen Schultergürtel beim Abschirmen.",
+        "excel": "Schulterblattkontrolle"
       }
     },
     "excel": {
@@ -1702,6 +1863,10 @@
       "Darauf achten (App)": {
         "app": "Blick zum Boden, Nacken locker, Brustkorb nicht hochreißen.",
         "excel": "Blick zum Boden, Nacken entspannt."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein kräftiger oberer Rücken unterstützt deine Haltung bei Laufbewegungen.",
+        "excel": "Oberer Rücken"
       }
     },
     "excel": {
@@ -1746,6 +1911,10 @@
       "Darauf achten (App)": {
         "app": "Rippen nicht vorschieben; nur schmerzfrei bewegen, Wandkontakt nicht erzwingen.",
         "excel": "Nur schmerzfreien Bereich nutzen, Rippen nicht vorschieben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Schulterführung für Bewegungen über Kopf, etwa beim Einwurf.",
+        "excel": "Schulterbeweglichkeit"
       }
     },
     "excel": {
@@ -1790,6 +1959,10 @@
       "Darauf achten (App)": {
         "app": "Leichter Eigenwiderstand, Handgelenk gerade, ruhig atmen.",
         "excel": "Leichter Widerstand, ruhig atmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Armbeugerkraft unterstützt die kontrollierte Armarbeit im Zweikampf.",
+        "excel": "Armbeuger"
       }
     },
     "excel": {
@@ -1834,6 +2007,10 @@
       "Darauf achten (App)": {
         "app": "Oberarm ruhig halten, nicht maximal drücken.",
         "excel": "Nicht maximal drücken, Handgelenk neutral."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Armstreckkraft unterstützt die Oberkörperkontrolle beim Abstützen.",
+        "excel": "Armstrecker"
       }
     },
     "excel": {
@@ -1878,6 +2055,10 @@
       "Darauf achten (App)": {
         "app": "Schultern locker lassen und ruhig atmen.",
         "excel": "Ruhig atmen, kein maximaler Druck."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe kontrollierte Brustmuskelspannung für einen stabilen Oberkörper.",
+        "excel": "Brust und Schultergürtel"
       }
     },
     "excel": {
@@ -1922,6 +2103,10 @@
       "Darauf achten (App)": {
         "app": "Nur drei Sprünge pro Satz, keine maximalen Höhen; bei unsicherer Landung stoppen.",
         "excel": "Nur drei Sprünge pro Satz, keine maximalen Höhen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe einen kleinen Abdruck und eine weiche Landung als Grundlage für Sprungbewegungen.",
+        "excel": "Beidbeiniger Abdruck"
       }
     },
     "excel": {
@@ -1960,12 +2145,16 @@
     "excelName": "Sprung mit Landestopp",
     "differences": {
       "Ausführung (App)": {
-        "app": "Springe aus leicht gebeugten Knien ein kleines Stück nach vorne. Lande beidbeinig und halte zwei Sekunden stabil. Richte dich neu aus.",
+        "app": "Springe aus leicht gebeugten Knien höchstens 30 cm nach vorne. Lande beidbeinig und halte zwei Sekunden stabil. Gehe zum Start zurück.",
         "excel": "Maximal 30 cm nach vorne springen, beidbeinig weich landen, zwei Sekunden halten und zum Start zurückgehen."
       },
       "Darauf achten (App)": {
         "app": "Freie rutschfeste Fläche, Knie in Fußrichtung.",
         "excel": "Freie rutschfeste Fläche; Knie folgen Fußrichtung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, nach einem Sprung kontrolliert zum Stand zu kommen, etwa nach einem Kopfball.",
+        "excel": "Kontrollierte Kraftaufnahme"
       }
     },
     "excel": {
@@ -2004,12 +2193,16 @@
     "excelName": "Seitlicher Minimalsprung",
     "differences": {
       "Ausführung (App)": {
-        "app": "Springe mit beiden Füßen ein kleines Stück zur Seite. Lande weich, stabilisiere dich und springe erst dann zurück.",
+        "app": "Springe mit beiden Füßen höchstens 30 cm zur Seite. Lande weich, stabilisiere dich und springe erst dann zurück.",
         "excel": "Beidbeinig maximal 30 cm seitlich springen, stabil landen und zurückspringen."
       },
       "Darauf achten (App)": {
         "app": "Richtungen abwechseln, kein Tempo erzwingen.",
         "excel": "Richtung abwechseln, kein Tempo erzwingen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Sprünge schulen den kontrollierten Abdruck und das Abfangen zur Seite.",
+        "excel": "Seitlicher Abdruck"
       }
     },
     "excel": {
@@ -2054,6 +2247,10 @@
       "Darauf achten (App)": {
         "app": "Ohne Sprung, jederzeit kontrolliert stoppen können.",
         "excel": "Kleine Schritte, jederzeit kontrolliert stoppen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kurze Fußwechsel schulen die Schrittkoordination vor einer Richtungsänderung.",
+        "excel": "Reaktive Fußarbeit"
       }
     },
     "excel": {
@@ -2098,6 +2295,10 @@
       "Darauf achten (App)": {
         "app": "Füße bleiben am Boden, Knie nicht ruckartig durchstrecken.",
         "excel": "Füße bleiben am Boden, kein Durchschlagen der Knie."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe zügige Beinstreckung als Grundlage für den Abdruck beim Antritt.",
+        "excel": "Schnelle Hüft- und Kniestreckung"
       }
     },
     "excel": {
@@ -2142,6 +2343,10 @@
       "Darauf achten (App)": {
         "app": "Kein Sprung; bei Bedarf hinteren Fuß zur Hilfe absetzen.",
         "excel": "Bei Bedarf hinteren Fuß absetzen; keine Sprünge."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, dein Gewicht nach einem Schritt sicher auf einem Bein abzufangen.",
+        "excel": "Standbeinkontrolle"
       }
     },
     "excel": {
@@ -2186,6 +2391,10 @@
       "Darauf achten (App)": {
         "app": "Vordere Ferse unten, Knie in Fußrichtung; bei Bedarf abstützen.",
         "excel": "Vorderes Knie folgt Fußrichtung; bei Bedarf Wand nutzen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kraft in versetzter Stellung unterstützt dich beim Abdrücken aus einer Abwehrposition.",
+        "excel": "Einbeinbetonte Beinkraft"
       }
     },
     "excel": {
@@ -2230,6 +2439,10 @@
       "Darauf achten (App)": {
         "app": "Fersen unten, nur schmerzfreie Tiefe.",
         "excel": "Nur schmerzfreie Tiefe."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, eine gebeugte Beinstellung kontrolliert zu halten und wieder zu verlassen.",
+        "excel": "Kontrollierte Beinkraft"
       }
     },
     "excel": {
@@ -2274,6 +2487,10 @@
       "Darauf achten (App)": {
         "app": "Rücken in natürlicher Position halten, Bewegung aus der Hüfte.",
         "excel": "Rücken neutral halten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Hüftbewegung unterstützt deine Haltung beim Abbremsen.",
+        "excel": "Hintere Muskelkette"
       }
     },
     "excel": {
@@ -2318,6 +2535,10 @@
       "Darauf achten (App)": {
         "app": "Bei Krampf stoppen, Fersen näher heranstellen; kein Hohlkreuz.",
         "excel": "Bei Krampf stoppen; Füße näher heranstellen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Die hintere Muskelkette unterstützt den Abdruck beim Beschleunigen.",
+        "excel": "Hintere Oberschenkel und Gesäß"
       }
     },
     "excel": {
@@ -2362,6 +2583,10 @@
       "Darauf achten (App)": {
         "app": "Kniebeugung beibehalten, nicht federn.",
         "excel": "Knieposition ruhig halten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Wadenkraft bei gebeugtem Knie unterstützt die Kontrolle bei kurzen Schritten.",
+        "excel": "Wadenkraft"
       }
     },
     "excel": {
@@ -2406,6 +2631,10 @@
       "Darauf achten (App)": {
         "app": "Becken nicht nach hinten rollen, Füße zusammenlassen.",
         "excel": "Becken nicht nach hinten drehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Hüftmuskeln helfen dir, das Becken beim Einbeinstand zu stabilisieren.",
+        "excel": "Seitliche Hüftkraft"
       }
     },
     "excel": {
@@ -2450,6 +2679,10 @@
       "Darauf achten (App)": {
         "app": "Nur leichter Druck, ruhig atmen; bei Bedarf abstützen.",
         "excel": "Nur leichter Druck; ruhig atmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe kontrolliertes Knieheben als Grundlage für die Schrittbewegung beim Antritt.",
+        "excel": "Hüftbeuger"
       }
     },
     "excel": {
@@ -2494,6 +2727,10 @@
       "Darauf achten (App)": {
         "app": "Becken waagerecht halten; bei Bedarf normales Beckenheben.",
         "excel": "Becken ruhig halten; bei Bedarf normales Beckenheben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, dein Becken beim Wechsel der Beinbelastung ruhig zu halten.",
+        "excel": "Beckenstabilität"
       }
     },
     "excel": {
@@ -2538,6 +2775,10 @@
       "Darauf achten (App)": {
         "app": "Nicht pressen oder die Luft anhalten.",
         "excel": "Nicht pressen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Bewusste Bauchspannung hilft dir, deine Körpermitte bei Ballaktionen zu kontrollieren.",
+        "excel": "Tiefe Rumpfmuskulatur"
       }
     },
     "excel": {
@@ -2582,6 +2823,10 @@
       "Darauf achten (App)": {
         "app": "Ferse am Boden, Becken ruhig halten.",
         "excel": "Becken ruhig halten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, ein Bein zu bewegen, ohne die Rumpfposition zu verlieren.",
+        "excel": "Beckenkontrolle"
       }
     },
     "excel": {
@@ -2626,6 +2871,10 @@
       "Darauf achten (App)": {
         "app": "Nacken locker halten, nicht am Kopf ziehen; ruhig ausatmen.",
         "excel": "Nicht am Kopf ziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Bauchmuskelkraft unterstützt die Kontrolle des Brustkorbs beim Schießen.",
+        "excel": "Gerade Bauchmuskulatur"
       }
     },
     "excel": {
@@ -2670,6 +2919,10 @@
       "Darauf achten (App)": {
         "app": "Schulter, Hüfte und Knie in einer Linie halten; ruhig atmen.",
         "excel": "Ellenbogen unter Schulter; ruhig atmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe seitliche Rumpfspannung als Grundlage für stabile Richtungswechsel.",
+        "excel": "Seitliche Rumpfstabilität"
       }
     },
     "excel": {
@@ -2714,6 +2967,10 @@
       "Darauf achten (App)": {
         "app": "Rücken ruhig halten, bei Ermüdung sofort absetzen.",
         "excel": "Bei Ermüdung sofort absetzen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, deinen Rumpf bei Belastung von Armen und Beinen stabil zu halten.",
+        "excel": "Rumpfspannung"
       }
     },
     "excel": {
@@ -2758,6 +3015,10 @@
       "Darauf achten (App)": {
         "app": "Blick zum Boden, Becken am Boden lassen, kein Hohlkreuz.",
         "excel": "Blick zum Boden; kein Hohlkreuz."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Schulterbewegung unterstützt deine Oberkörperhaltung beim Laufen.",
+        "excel": "Oberer Rücken"
       }
     },
     "excel": {
@@ -2802,6 +3063,10 @@
       "Darauf achten (App)": {
         "app": "Kleine schmerzfreie Bewegung, ruhig atmen.",
         "excel": "Kleine schmerzfreie Bewegung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Lerne, die Stellung deines Beckens bewusst zu verändern und zu kontrollieren.",
+        "excel": "Becken und Wirbelsäule kontrollieren"
       }
     },
     "excel": {
@@ -2846,6 +3111,10 @@
       "Darauf achten (App)": {
         "app": "Hände am Boden lassen; nur angenehme Bewegungsweite.",
         "excel": "Nur angenehme Bewegungsweite."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Sanfte Hüftbewegung kann dir helfen, dich vor dem Training beweglich zu fühlen.",
+        "excel": "Hüft- und Rückenbeweglichkeit"
       }
     },
     "excel": {
@@ -2890,6 +3159,10 @@
       "Darauf achten (App)": {
         "app": "Kleine schmerzfreie Kreise, Nacken locker.",
         "excel": "Kleine schmerzfreie Kreise."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Lockere Schulterbewegungen bereiten dich auf die Armarbeit beim Laufen vor.",
+        "excel": "Schulterbeweglichkeit"
       }
     },
     "excel": {
@@ -2934,6 +3207,10 @@
       "Darauf achten (App)": {
         "app": "Schultern locker, Rippen nicht nach vorne schieben.",
         "excel": "Rippen nicht nach vorne schieben."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe das Öffnen des Oberkörpers für kontrollierte Armbewegungen.",
+        "excel": "Brust und Schultergürtel"
       }
     },
     "excel": {
@@ -2978,6 +3255,10 @@
       "Darauf achten (App)": {
         "app": "Nur leichtes Ziehen in der Brust, kein Schmerz in der Schulter.",
         "excel": "Nicht in die Schulter hineinziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Beweglichkeit im Brustbereich unterstützt eine freie Armführung beim Laufen.",
+        "excel": "Brustbeweglichkeit"
       }
     },
     "excel": {
@@ -3022,6 +3303,10 @@
       "Darauf achten (App)": {
         "app": "Nicht am Ellenbogen ziehen, Kopf aufrecht halten.",
         "excel": "Nicht am Ellenbogen ziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein angenehmer Bewegungsumfang der Arme unterstützt Bewegungen über Kopf beim Einwurf.",
+        "excel": "Armbeweglichkeit"
       }
     },
     "excel": {
@@ -3062,6 +3347,10 @@
       "Ausführung (App)": {
         "app": "Starte auf Händen und Knien. Runde den Rücken sanft und kehre in eine neutrale bis leicht gestreckte Haltung zurück.",
         "excel": "Im Vierfüßlerstand Rücken sanft runden und wieder in eine angenehme neutrale bis leicht gestreckte Position führen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Sanfte Wirbelsäulenbewegung kann dir beim lockeren Aufwärmen helfen.",
+        "excel": "Wirbelsäulenbeweglichkeit"
       }
     },
     "excel": {
@@ -3106,6 +3395,10 @@
       "Darauf achten (App)": {
         "app": "Füße bleiben stabil, kleine schmerzfreie Kreise.",
         "excel": "Füße bleiben stabil."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Hüftbewegung bereitet dich auf Drehungen und Finten vor.",
+        "excel": "Hüftbeweglichkeit"
       }
     },
     "excel": {
@@ -3150,6 +3443,10 @@
       "Darauf achten (App)": {
         "app": "Kein Druck auf das Knie; nur leichtes Ziehen im Gesäß.",
         "excel": "Kein Druck auf das Knie."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Sanfte Gesäßdehnung kann dir nach einer belastenden Einheit angenehm sein.",
+        "excel": "Hüftbeweglichkeit"
       }
     },
     "excel": {
@@ -3194,6 +3491,10 @@
       "Darauf achten (App)": {
         "app": "Unterschenkel ruhig halten, nur schmerzfrei bewegen.",
         "excel": "Nur schmerzfrei bewegen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Bewegliche Fußgelenke unterstützen deine kontrollierte Fußarbeit am Ball.",
+        "excel": "Sprunggelenkbeweglichkeit"
       }
     },
     "excel": {
@@ -3236,11 +3537,11 @@
         "excel": "Antrittshaltung mit Wandstütz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Antritt aus Vorlage",
+        "app": "Übe die leichte Körpervorlage, die beim Beschleunigen wichtig ist. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Antritt aus Vorlage – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Stehe aufrecht, neige den Körper leicht nach vorne und mache drei zügige Schritte. Laufe kontrolliert aus.",
+        "app": "Stütze beide Hände an einer stabilen Wand ab. Lehne den gestreckten Körper leicht vor, halte fünf Sekunden und löse die Position.",
         "excel": "Hände an eine stabile Wand, Körper leicht vorlehnen und die Antrittshaltung fünf Sekunden halten, dann lösen."
       },
       "Darauf achten (App)": {
@@ -3288,11 +3589,11 @@
         "excel": "Startschritt aus Schrittstellung"
       },
       "Fußballerischer Nutzen": {
-        "app": "Erste Schritte",
+        "app": "Übe den ersten kurzen Schritt, mit dem du auf einen freien Ball reagieren kannst. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Erste Schritte – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Stehe in Schrittstellung. Beschleunige kontrolliert über fünf Meter und laufe danach aus. Wechsle den vorderen Fuß.",
+        "app": "Stehe in kurzer Schrittstellung. Drücke dich zügig ab und setze einen Schritt von höchstens 40 cm. Fange dich stabil ab und gehe zurück.",
         "excel": "Aus kurzer Schrittstellung zügig abdrücken, einen Schritt von maximal 40 cm setzen, stabilisieren und zurückgehen."
       },
       "Darauf achten (App)": {
@@ -3340,11 +3641,11 @@
         "excel": "Drehschritt aus Seitstellung"
       },
       "Fußballerischer Nutzen": {
-        "app": "Körperausrichtung",
+        "app": "Übe die Neuausrichtung deiner Füße, bevor du in eine andere Richtung startest. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Körperausrichtung – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Stehe seitlich zur Laufrichtung. Drehe dich zum Ziel, laufe fünf Meter an und bremse langsam ab. Übe beide Seiten.",
+        "app": "Starte seitlich. Drehe dich mit kleinen Schritten um 90 Grad, setze einen kurzen Schritt und kehre zurück. Übe in beide Richtungen.",
         "excel": "Seitlich stehen, kontrolliert um 90 Grad drehen, einen kleinen Schritt machen und zurück."
       },
       "Darauf achten (App)": {
@@ -3392,11 +3693,11 @@
         "excel": "Tempowechsel auf der Stelle"
       },
       "Fußballerischer Nutzen": {
-        "app": "Tempowechsel",
+        "app": "Übe, deine Schrittfrequenz bewusst zu wechseln, wie vor einem Antritt. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Tempowechsel – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Gehe locker vorwärts. Steigere dein Tempo über fünf Meter und werde danach langsam wieder langsamer.",
+        "app": "Marschiere drei Schritte langsam auf der Stelle. Mache dann drei zügige Kniehubschritte am Platz. Werde wieder langsamer.",
         "excel": "Drei langsame Marschschritte, dann drei zügige Kniehubschritte am Platz; wieder verlangsamen."
       },
       "Darauf achten (App)": {
@@ -3444,11 +3745,11 @@
         "excel": "Reaktionsschritt auf Signal"
       },
       "Fußballerischer Nutzen": {
-        "app": "Startbereitschaft",
+        "app": "Übe, auf einen Startimpuls mit einem kontrollierten Schritt zu reagieren. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Startbereitschaft – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Stehe startbereit. Laufe auf ein vereinbartes akustisches Signal fünf Meter an und danach kontrolliert aus.",
+        "app": "Bitte eine Begleitperson um ein akustisches Signal. Mache auf das Signal einen kleinen Schritt, stabilisiere dich und kehre zurück. Ohne Begleitperson setzt du selbst einen ruhigen Startimpuls.",
         "excel": "Auf ein akustisches Signal einer Begleitperson einen kleinen Schritt machen, stabilisieren und zurückkehren. Ohne Begleitperson selbst einen ruhigen Startimpuls setzen."
       },
       "Darauf achten (App)": {
@@ -3496,11 +3797,11 @@
         "excel": "Sprinttechnik mit Wandstütz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Schrittaufbau",
+        "app": "Übe die Kniebewegung und Körpervorlage als Teil der Antrittstechnik. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Schrittaufbau – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Stehe startbereit und beschleunige über zehn Meter gleichmäßig. Laufe anschließend kontrolliert aus.",
+        "app": "Stütze beide Hände an einer stabilen Wand ab und lehne dich leicht vor. Hebe die Knie abwechselnd zügig an und setze den Fuß kontrolliert unter der Hüfte ab.",
         "excel": "Hände an die Wand, Körper leicht vorlehnen. Knie abwechselnd zügig anheben und Fuß kontrolliert unter der Hüfte absetzen."
       },
       "Darauf achten (App)": {
@@ -3548,11 +3849,11 @@
         "excel": "Schnelle Füße mit Stopp"
       },
       "Fußballerischer Nutzen": {
-        "app": "Bremskontrolle",
+        "app": "Übe, schnelle kleine Schritte kontrolliert zu verlangsamen, wie vor einem Gegner. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Bremskontrolle – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Trabe locker an. Verkürze deine Schritte allmählich, bis du stabil stehst.",
+        "app": "Mache kurze Fußwechsel auf der Stelle. Verringere das Tempo über mehrere Schritte und bleibe stabil stehen.",
         "excel": "Kurze Fußwechsel am Platz, Tempo reduzieren und stabil stehen."
       },
       "Darauf achten (App)": {
@@ -3600,11 +3901,11 @@
         "excel": "Richtungswechsel im Stand"
       },
       "Fußballerischer Nutzen": {
-        "app": "Kurvenlauf",
+        "app": "Übe, deine Füße beim Drehen neu auszurichten, statt das Knie zu verdrehen. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Kurvenlauf – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Laufe einen weiten Bogen in lockerem bis zügigem Tempo. Wiederhole in Gegenrichtung.",
+        "app": "Stehe aufrecht. Drehe dich mit kleinen Schritten um 90 Grad und kehre zurück. Laufe keine schnelle enge Kurve.",
         "excel": "Mit kleinen Schritten um 90 Grad drehen und zurück, ohne schnelle enge Laufkurve."
       },
       "Darauf achten (App)": {
@@ -3654,6 +3955,10 @@
       "Darauf achten (App)": {
         "app": "Aufrecht bleiben, Fuß kontrolliert aufsetzen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Aufrecht bleiben. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe das Zusammenspiel von Knie und Gegenarm für einen koordinierten Laufrhythmus.",
+        "excel": "Gegengleiche Koordination"
       }
     },
     "excel": {
@@ -3696,11 +4001,11 @@
         "excel": "A-Skipping am Platz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Rhythmus",
+        "app": "Übe einen federnden Laufrhythmus mit kleinen kontrollierten Bodenkontakten. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Rhythmus – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Bewege dich mit kleinen federnden Schritten vorwärts. Hebe abwechselnd ein Knie an und führe den Gegenarm mit.",
+        "app": "Mache kleine federnde Schritte am Platz und führe Knie und Gegenarm mit. Bei ungeeignetem Untergrund marschiere stattdessen am Platz.",
         "excel": "Kleine federnde Schritte am Platz; bei ungeeignetem Boden A-Marsch."
       },
       "Darauf achten (App)": {
@@ -3748,11 +4053,11 @@
         "excel": "Fußgelenkarbeit am Platz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Fußaufsatz",
+        "app": "Übe die kontrollierte Bewegung deiner Fußgelenke als Teil der Lauftechnik. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Fußaufsatz – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Gehe mit kleinen Vorwärtsschritten und rolle kontrolliert über den Vorfuß ab.",
+        "app": "Stehe aufrecht am Platz. Hebe abwechselnd die Fersen leicht an und senke sie kontrolliert wieder ab.",
         "excel": "Abwechselnd Fersen leicht heben und senken, ohne Vorwärtsbewegung."
       },
       "Darauf achten (App)": {
@@ -3800,11 +4105,11 @@
         "excel": "Anfersen am Platz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Beinrückführung",
+        "app": "Übe die lockere Beinrückführung für einen rhythmischen Lauf. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Beinrückführung – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Trabe locker und führe abwechselnd eine Ferse Richtung Gesäß. Setze den Fuß wieder unter dem Körper auf.",
+        "app": "Bleibe auf der Stelle. Führe abwechselnd eine Ferse locker Richtung Gesäß und setze den Fuß wieder ab.",
         "excel": "Abwechselnd Fersen locker Richtung Gesäß führen, ohne Ortswechsel."
       },
       "Darauf achten (App)": {
@@ -3852,11 +4157,11 @@
         "excel": "Kniehebelauf am Platz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Kniehub",
+        "app": "Übe den Kniehub und eine aufrechte Haltung bei schnellen Schritten. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Kniehub – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Laufe mit kurzen lockeren Schritten und hebe die Knie abwechselnd moderat an.",
+        "app": "Bleibe auf der Stelle. Hebe abwechselnd die Knie moderat an und setze die Füße kontrolliert wieder ab.",
         "excel": "Knie moderat anheben, ohne Ortswechsel."
       },
       "Darauf achten (App)": {
@@ -3906,6 +4211,10 @@
       "Darauf achten (App)": {
         "app": "Schultern locker, Arme nicht quer vor den Körper ziehen.",
         "excel": "Schultern locker."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Koordinierte Armarbeit unterstützt deinen Laufrhythmus beim Antritt.",
+        "excel": "Laufrhythmus"
       }
     },
     "excel": {
@@ -3948,11 +4257,11 @@
         "excel": "Frequenzsteigerung am Platz"
       },
       "Fußballerischer Nutzen": {
-        "app": "Temposteuerung",
+        "app": "Übe, deine Schrittfrequenz zu steigern und wieder kontrolliert zu senken. Diese Übung am Platz ersetzt keinen Sprint.",
         "excel": "Temposteuerung – Technik am Platz, kein Ersatz für einen Sprint."
       },
       "Ausführung (App)": {
-        "app": "Beginne im Trab und steigere über zwanzig Meter bis zu zügigem Lauf. Laufe anschließend langsam aus.",
+        "app": "Marschiere zunächst langsam auf der Stelle. Steigere das Tempo zu moderat schnellen kleinen Schritten. Werde anschließend wieder langsamer.",
         "excel": "Von langsamem Marschieren zu moderat schnellen kleinen Schritten steigern, dann Tempo senken."
       },
       "Darauf achten (App)": {
@@ -4000,12 +4309,16 @@
         "excel": "Seitliche Nachstellschritte"
       },
       "Ausführung (App)": {
-        "app": "Stehe leicht gebeugt und mache kleine seitliche Nachstellschritte. Bremse kontrolliert ab und wechsle die Richtung.",
+        "app": "Mache einen Seitenschritt von höchstens 40 cm und stelle den anderen Fuß nach. Wiederhole in die andere Richtung, ohne die Füße zu kreuzen.",
         "excel": "Einen Nachstellschritt von maximal 40 cm je Richtung, Füße nicht kreuzen."
       },
       "Darauf achten (App)": {
         "app": "Füße nicht kreuzen, Knie in Fußrichtung führen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Füße nicht kreuzen. Freie, rutschfeste Fläche von etwa 2 × 2 m; nach Aufwärmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Seitliche Nachstellschritte helfen dir, dich vor einem Angreifer auszurichten.",
+        "excel": "Seitliche Fortbewegung"
       }
     },
     "excel": {
@@ -4050,6 +4363,10 @@
       "Darauf achten (App)": {
         "app": "Drei Wiederholungen, dann Pause. Knie in Fußrichtung führen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Drei Wiederholungen, dann Pause. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe einen kontrollierten Abdruck aus ruhiger Position als Grundlage für Sprünge.",
+        "excel": "Abdruck"
       }
     },
     "excel": {
@@ -4094,6 +4411,10 @@
       "Darauf achten (App)": {
         "app": "Nicht maximal springen; vor dem nächsten Sprung stabil stehen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Weich landen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe das Zusammenspiel von Armen und Beinen beim Absprung zum Kopfball.",
+        "excel": "Arm-Bein-Kopplung"
       }
     },
     "excel": {
@@ -4132,12 +4453,16 @@
     "excelName": "Linienhüpfen vor und zurück",
     "differences": {
       "Ausführung (App)": {
-        "app": "Stehe beidbeinig vor einer gedachten Linie. Hüpfe niedrig darüber und wieder zurück. Hin und zurück zählt als ein Zyklus.",
+        "app": "Hüpfe beidbeinig niedrig bis zu 20 cm über eine gedachte Linie und wieder zurück. Hin und zurück zählt als ein Zyklus.",
         "excel": "Über eine gedachte Linie beidbeinig niedrig vor und zurück hüpfen, maximal 20 cm je Sprung."
       },
       "Darauf achten (App)": {
         "app": "Nur drei Zyklen, dann Pause. Leise und weich landen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Nur drei Zyklen, dann Pause. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe kurze rhythmische Bodenkontakte und kontrolliertes Landen.",
+        "excel": "Rhythmischer Abdruck"
       }
     },
     "excel": {
@@ -4176,12 +4501,16 @@
     "excelName": "Linienhüpfen seitlich",
     "differences": {
       "Ausführung (App)": {
-        "app": "Stehe beidbeinig neben einer gedachten Linie. Hüpfe niedrig zur anderen Seite und zurück. Hin und zurück zählt als ein Zyklus.",
+        "app": "Hüpfe beidbeinig niedrig bis zu 20 cm seitlich über eine gedachte Linie und wieder zurück. Hin und zurück zählt als ein Zyklus.",
         "excel": "Über eine gedachte Linie beidbeinig niedrig seitlich hüpfen, maximal 20 cm je Sprung."
       },
       "Darauf achten (App)": {
         "app": "Nur drei Zyklen, dann Pause. Knie in Fußrichtung halten. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Nur drei Zyklen, dann Pause. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe seitlichen Abdruck und weiche Landungen als Grundlage für Richtungswechsel.",
+        "excel": "Seitlicher Abdruck"
       }
     },
     "excel": {
@@ -4220,12 +4549,16 @@
     "excelName": "Schritt und kleiner Sprung",
     "differences": {
       "Ausführung (App)": {
-        "app": "Mache einen Schritt vorwärts, stelle den zweiten Fuß daneben und springe niedrig ab. Lande beidbeinig und stabilisiere dich.",
+        "app": "Mache einen Schritt von höchstens 30 cm nach vorne und stelle den zweiten Fuß daneben. Springe niedrig senkrecht ab. Lande beidbeinig und gehe stabil zurück.",
         "excel": "Einen Schritt von maximal 30 cm machen, beidbeinig sammeln, senkrecht niedrig springen und zum Start zurückgehen."
       },
       "Darauf achten (App)": {
         "app": "Erst beide Füße aufsetzen, dann abspringen. Weich landen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht.",
         "excel": "Stabil landen. Nur auf freier, ebener, rutschfester, verkehrsfreier Fläche nach Aufwärmen; bei Sprüngen und schnellen Läufen mit Aufsicht."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, einen vorbereitenden Schritt mit einem kontrollierten Absprung zu verbinden.",
+        "excel": "Abdruckkoordination"
       }
     },
     "excel": {
@@ -4270,6 +4603,10 @@
       "Darauf achten (App)": {
         "app": "Kein Sprung nötig. Knie in Fußrichtung führen.",
         "excel": "Kein Sprung nötig."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe das Abfangen einer Landung mit Hüfte und Knien, ohne springen zu müssen.",
+        "excel": "Kraftaufnahme"
       }
     },
     "excel": {
@@ -4314,6 +4651,10 @@
       "Darauf achten (App)": {
         "app": "Kontakt nicht erzwingen; ruhig und kontrolliert bewegen.",
         "excel": "Nicht am Rücken ziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die gegengleiche Koordination von Oberkörper und Beinen.",
+        "excel": "Körperkoordination"
       }
     },
     "excel": {
@@ -4352,12 +4693,16 @@
     "excelName": "Schrittfolge vor-seit-zurück",
     "differences": {
       "Ausführung (App)": {
-        "app": "Stehe stabil. Setze einen Fuß nach vorne, dann seitlich und anschließend zurück zur Ausgangsposition. Wiederhole mit dem anderen Fuß.",
+        "app": "Setze vom Mittelpunkt aus je einen Schritt von höchstens 30 cm nach vorne, zur Seite und nach hinten. Kehre nach jedem Schritt zur Mitte zurück. Wiederhole die Folge mit dem anderen Fuß.",
         "excel": "Vom Mittelpunkt je einen Schritt von maximal 30 cm vor, seit und zurück setzen; jeweils zur Mitte zurückkehren."
       },
       "Darauf achten (App)": {
         "app": "Langsam beginnen und ausreichend Platz lassen.",
         "excel": "Langsam beginnen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, dich nach Schritten in verschiedene Richtungen wieder stabil auszurichten.",
+        "excel": "Orientierung"
       }
     },
     "excel": {
@@ -4400,12 +4745,16 @@
         "excel": "Überkreuzschritt am Platz"
       },
       "Ausführung (App)": {
-        "app": "Gehe seitwärts, kreuze einen Fuß vor dem anderen und stelle den anderen Fuß seitlich nach. Wechsle anschließend die Richtung.",
+        "app": "Mache einen kleinen seitlichen Überkreuzschritt. Löse den Schritt langsam und kehre zur Ausgangsposition zurück.",
         "excel": "Je einen kleinen Überkreuzschritt seitlich und zurück, langsam."
       },
       "Darauf achten (App)": {
         "app": "Nicht hasten; Füße kontrolliert aufsetzen.",
         "excel": "Langsam kreuzen und zurückkehren. Freie, rutschfeste Fläche von etwa 2 × 2 m; nach Aufwärmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Koordination deiner Füße bei langsamen seitlichen Kreuzschritten.",
+        "excel": "Seitliche Koordination"
       }
     },
     "excel": {
@@ -4448,12 +4797,16 @@
         "excel": "Achter-Schrittfolge am Platz"
       },
       "Ausführung (App)": {
-        "app": "Gehe eine große gedachte Acht ab. Folge beiden Bögen und wiederhole die Runde.",
+        "app": "Gehe mit kleinen Schritten eine gedachte Acht von höchstens 80 × 60 cm ab. Bleibe langsam und vermeide abrupte Drehungen.",
         "excel": "Mit kleinen Schritten eine gedachte Acht von maximal 80 × 60 cm abgehen, langsam und ohne abrupte Drehung."
       },
       "Darauf achten (App)": {
         "app": "Blick in Bewegungsrichtung, keine engen Wendungen.",
         "excel": "Kleine Acht langsam gehen, ohne abrupte Drehung. Freie, rutschfeste Fläche von etwa 2 × 2 m; nach Aufwärmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Orientierung deiner Füße bei wechselnden Kurvenrichtungen.",
+        "excel": "Richtungsorientierung"
       }
     },
     "excel": {
@@ -4498,6 +4851,10 @@
       "Darauf achten (App)": {
         "app": "Rhythmus vor Tempo; Schultern locker halten.",
         "excel": "Rhythmus vor Tempo."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, Arm- und Beinbewegungen gleichzeitig zu koordinieren.",
+        "excel": "Mehrfachkoordination"
       }
     },
     "excel": {
@@ -4540,12 +4897,16 @@
         "excel": "Wechselseitiges Fersen-Zehen-Tippen"
       },
       "Ausführung (App)": {
-        "app": "Stehe hüftbreit. Hebe beide Zehen bei aufliegenden Fersen an, senke sie und hebe dann beide Fersen. Kehre zum Stand zurück.",
+        "app": "Hebe die rechte Ferse und die linke Fußspitze leicht an. Setze beide ab und wechsle. Beide Seiten zusammen zählen einmal.",
         "excel": "Rechte Ferse und linke Fußspitze leicht anheben, absetzen, dann linke Ferse und rechte Fußspitze anheben. Bei Bedarf Wand nutzen."
       },
       "Darauf achten (App)": {
         "app": "Bei Bedarf an einer stabilen Wand abstützen.",
         "excel": "Bei Bedarf Wand nutzen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe unabhängige Fußbewegungen als Grundlage für vielseitige Fußarbeit.",
+        "excel": "Fußkoordination"
       }
     },
     "excel": {
@@ -4590,6 +4951,10 @@
       "Darauf achten (App)": {
         "app": "Körper gerade halten; Füße rutschfest aufstellen.",
         "excel": "Körper gerade."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Armstreckkraft unterstützt einen kontrollierten Oberkörper beim Abschirmen.",
+        "excel": "Armstreckkraft"
       }
     },
     "excel": {
@@ -4634,6 +4999,10 @@
       "Darauf achten (App)": {
         "app": "Ruhig weiteratmen, nicht maximal drücken.",
         "excel": "Ruhig atmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe stabile Schulterpositionen bei leichtem Druck gegen einen Widerstand.",
+        "excel": "Schulterstabilität"
       }
     },
     "excel": {
@@ -4678,6 +5047,10 @@
       "Darauf achten (App)": {
         "app": "Schultern nicht hochziehen oder ins Hohlkreuz gehen.",
         "excel": "Schultern nicht hochziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Kontrollierte Schulterblätter unterstützen deine aufrechte Haltung beim Laufen.",
+        "excel": "Oberer Rücken"
       }
     },
     "excel": {
@@ -4722,6 +5095,10 @@
       "Darauf achten (App)": {
         "app": "Nur kleiner schmerzfreier Bereich; Ellenbogen am Körper lassen.",
         "excel": "Nur kleiner schmerzfreier Bereich."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die kontrollierte Schulterrotation für vielseitige Armbewegungen.",
+        "excel": "Schulterkontrolle"
       }
     },
     "excel": {
@@ -4766,6 +5143,10 @@
       "Darauf achten (App)": {
         "app": "Keinen Druck ausüben; Unterarme möglichst ruhig halten.",
         "excel": "Kein Druck."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Lockere Handgelenke unterstützen angenehme Handbewegungen beim Einwurf.",
+        "excel": "Handgelenkbeweglichkeit"
       }
     },
     "excel": {
@@ -4810,6 +5191,10 @@
       "Darauf achten (App)": {
         "app": "Nicht verdrehen; beide Füße belastet lassen.",
         "excel": "Nicht verdrehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe seitliche Rumpfbeweglichkeit für kontrollierte Ausweichbewegungen.",
+        "excel": "Seitliche Rumpfbeweglichkeit"
       }
     },
     "excel": {
@@ -4852,12 +5237,16 @@
         "excel": "Brustwirbelsäulenrotation im Sitz"
       },
       "Ausführung (App)": {
-        "app": "Liege seitlich mit gebeugten Knien und Armen nach vorne. Öffne den oberen Arm langsam nach hinten und führe ihn zurück. Wechsle die Seite.",
+        "app": "Setze dich aufrecht in den Schneidersitz und kreuze die Arme vor der Brust. Drehe den Brustkorb langsam zur vorgesehenen Seite und zurück zur Mitte. Wechsle anschließend die Seite.",
         "excel": "Aufrecht im Schneidersitz sitzen, Arme vor der Brust kreuzen und Oberkörper langsam nach links und rechts drehen."
       },
       "Darauf achten (App)": {
         "app": "Knie zusammenlassen; Bewegung nicht erzwingen.",
         "excel": "Becken ruhig halten, nur angenehm weit drehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Brustkorbdrehung für den Schulterblick vor einem Pass.",
+        "excel": "Rotation"
       }
     },
     "excel": {
@@ -4902,6 +5291,10 @@
       "Darauf achten (App)": {
         "app": "Nicht ziehen; nur bis zu einem leichten Dehngefühl.",
         "excel": "Nicht ziehen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Sanfte Beweglichkeit der hinteren Oberschenkel kann dir bei langen Schritten helfen.",
+        "excel": "Beinbeweglichkeit"
       }
     },
     "excel": {
@@ -4946,6 +5339,10 @@
       "Darauf achten (App)": {
         "app": "Nicht auf die Knie drücken; Abstand der Füße bequem wählen.",
         "excel": "Nicht auf Knie drücken."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein angenehmer Bewegungsumfang der Hüfte unterstützt seitliche Ballbewegungen.",
+        "excel": "Hüftbeweglichkeit"
       }
     },
     "excel": {
@@ -4988,12 +5385,16 @@
         "excel": "Schulterflexion im Stand"
       },
       "Ausführung (App)": {
-        "app": "Liege auf dem Rücken mit aufgestellten Füßen. Führe beide Arme langsam über den Kopf und zurück.",
+        "app": "Stehe aufrecht. Führe beide Arme langsam nach vorne über den Kopf und wieder zurück.",
         "excel": "Aufrecht stehen, Arme langsam nach vorne über Kopf führen und zurück. Rippen ruhig halten."
       },
       "Darauf achten (App)": {
         "app": "Rippen ruhig halten; Arme nur schmerzfrei bewegen.",
         "excel": "Rippen ruhig halten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe die Armführung über Kopf als Grundlage für den Einwurf.",
+        "excel": "Schulterbeweglichkeit"
       }
     },
     "excel": {
@@ -5038,6 +5439,10 @@
       "Darauf achten (App)": {
         "app": "Vorderes Knie folgt der Fußrichtung; ruhig atmen.",
         "excel": "Vorderes Knie folgt Fußrichtung."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, eine versetzte Abwehrstellung mit kontrollierter Beinachse zu halten.",
+        "excel": "Beinachsenkontrolle"
       }
     },
     "excel": {
@@ -5082,6 +5487,10 @@
       "Darauf achten (App)": {
         "app": "Bei Bedarf im Sitzen beginnen; Zehen lang lassen.",
         "excel": "Bei Bedarf im Sitzen beginnen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ein aktiv kontrollierter Fuß unterstützt den sicheren Stand beim Schießen.",
+        "excel": "Fußkontrolle"
       }
     },
     "excel": {
@@ -5126,6 +5535,10 @@
       "Darauf achten (App)": {
         "app": "Becken gerade halten; Wand nur als Stütze nutzen.",
         "excel": "Becken gerade."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, dich auf einem Bein kontrolliert zum Ball vorzuneigen.",
+        "excel": "Standbeinkontrolle"
       }
     },
     "excel": {
@@ -5170,6 +5583,10 @@
       "Darauf achten (App)": {
         "app": "Langsam und stabil; Knie folgt Fußrichtung.",
         "excel": "Langsam und stabil."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Übe, das Knie beim seitlichen Schließen eines Passwegs stabil zu führen.",
+        "excel": "Beinachsenkontrolle"
       }
     },
     "excel": {
@@ -5214,6 +5631,10 @@
       "Darauf achten (App)": {
         "app": "Atmung nicht anhalten oder erzwingen.",
         "excel": "Atmung nicht anhalten."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Ruhiges Atmen kann dir helfen, nach einer intensiven Spielsituation zur Ruhe zu kommen.",
+        "excel": "Entspannung"
       }
     },
     "excel": {
@@ -5258,6 +5679,10 @@
       "Darauf achten (App)": {
         "app": "Bei Bedarf an einer Wand abstützen; Schultern locker lassen.",
         "excel": "An Wand abstützen falls nötig."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Lockeres Ausschütteln kann den Übergang in eine Trainingspause angenehm machen.",
+        "excel": "Entspannung"
       }
     },
     "excel": {
@@ -5300,12 +5725,16 @@
         "excel": "Lockeres Gehen am Platz"
       },
       "Ausführung (App)": {
-        "app": "Gehe in angenehmem Tempo mit locker schwingenden Armen.",
+        "app": "Gehe locker auf der Stelle. Atme ruhig und lasse die Arme entspannt mitschwingen.",
         "excel": "Locker am Platz gehen, ruhig atmen."
       },
       "Darauf achten (App)": {
         "app": "Unterhaltung muss möglich bleiben; sichere freie Strecke wählen.",
         "excel": "Locker atmen und Arme entspannen. Freie, rutschfeste Fläche von etwa 2 × 2 m; nach Aufwärmen."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Lockeres Gehen kann dir nach dem Training beim ruhigen Ausklang helfen.",
+        "excel": "Aktive Erholung"
       }
     },
     "excel": {
@@ -5350,6 +5779,10 @@
       "Darauf achten (App)": {
         "app": "Nur angenehme Bewegungsweite; Schultern entspannt lassen.",
         "excel": "Nur angenehme Bewegungsweite."
+      },
+      "Fußballerischer Nutzen": {
+        "app": "Sanftes Kniependeln kann nach dem Training eine angenehme Bewegung für Hüfte und Rücken sein.",
+        "excel": "Sanfte Bewegung"
       }
     },
     "excel": {

@@ -1,0 +1,1 @@
+V2.18.5: Übungsbibliothek für alle 120 Einträge neu strukturiert; bestehende Texte unverändert, Ausführung als Liste, Fehler als Liste, Fußballbezug sichtbar, Muskeln und Wissen aufklappbar. Keine vollständige sprachliche Einzelrevision. 160 bestehende Node-Tests erfolgreich. Kein Browser-/iPhone-Test.

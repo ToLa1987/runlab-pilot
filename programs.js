@@ -92,6 +92,39 @@ items.push(
 {id:"CIR-084",title:"Football Jump & Landing",category:"Schnelligkeit & Explosivität",optional:true,outdoor:true,steps:[t('Aufwärmen: locker gehen und mobilisieren',300),t("Sprung aus Pause – Höchstens 3 niedrige Sprünge insgesamt, dann ruhen",20,"FIT-091"),t('Gehen und erholen',80),t("Sprung mit Armschwung – Höchstens 3 niedrige Sprünge insgesamt, dann ruhen",20,"FIT-092"),t('Gehen und erholen',80),t("Landung aus Zehenstand – Eine kurze kontrollierte Ausführung, kein Maximaltempo, dann ruhen",20,"FIT-096"),t('Gehen und erholen',80),t('Locker bewegen und erholen',180)]},
 {id:"CIR-085",title:"Football Lateral Explosive Control",category:"Schnelligkeit & Explosivität",optional:true,outdoor:true,steps:[t('Aufwärmen: locker gehen und mobilisieren',300),t("Linienhüpfen vor und zurück – Höchstens 3 niedrige Sprünge insgesamt, dann ruhen",20,"FIT-093"),t('Gehen und erholen',80),t("Linienhüpfen seitlich – Höchstens 3 niedrige Sprünge insgesamt, dann ruhen",20,"FIT-094"),t('Gehen und erholen',80),t("Schritt und kleiner Sprung – Höchstens 3 niedrige Sprünge insgesamt, dann ruhen",20,"FIT-095"),t('Gehen und erholen',80),t('Locker bewegen und erholen',180)]}
 );
+// Stable IDs and deterministic plans preserve draft and backup compatibility.
+const timedBases=['CIR-037','CIR-010','CIR-015','CIR-011','CIR-007','CIR-013'];
+const timedNames=['Ganzkörper','Beine','Oberkörper','Rumpf','Beweglichkeit','Koordination'];
+for(const [g,id] of timedBases.entries()){
+ const base=items.find(p=>p.id===id);
+ const groups=[];let group=[];
+ for(const step of base.steps.slice(1,-1)){
+   if(step.id){if(group.length&&group.at(-1).id!==step.id&&group.at(-1).name!=='Seitenwechsel'){groups.push(group);group=[];}group.push(step);}
+   else if(step.name==='Seitenwechsel')group.push(step);
+   else {if(group.length){groups.push(group);group=[];}}
+ }
+ if(group.length)groups.push(group);
+ for(const [j,min] of [5,10,15,20].entries()){
+   const warmup=min===5?60:min===20?180:120, cool=min>=15?120:60;
+   const steps=[t('Aufwärmen: locker gehen und mobilisieren',warmup)];let remaining=min*60-warmup-cool;
+   // Preserve bilateral groups; use generous recovery, never increase individual station dose.
+   for(let round=0;round<(min>=15?2:1);round++)for(const block of groups){
+     const cost=block.reduce((n,s)=>n+s.seconds,0)+40;
+     if(cost>remaining)continue;
+     steps.push(...block.map(s=>({...s})),t('Pause / Positionswechsel',40));remaining-=cost;
+   }
+   steps.push(t('Locker bewegen und erholen',cool+remaining));
+   const legacySteps=Object.freeze(steps.map(s=>Object.freeze({...s})));
+   const extras=[[[53,'Hüftknick im Stand'],[10,'Dead Bug'],[41,'Wall Slides'],[28,'Kreuzmarsch']],[[53,'Hüftknick im Stand'],[5,'Beckenheben'],[35,'Landeposition ohne Sprung']],[[64,'Armheben in Bauchlage'],[105,'Schulterblatt-Zusammenführen'],[68,'Armöffnen']],[[10,'Dead Bug'],[60,'Fersengleiten'],[65,'Becken kippen'],[40,'W-Heben']],[[71,'Katze-Kuh'],[72,'Hüftkreisen'],[67,'Schulterkreisen'],[120,'Kniependeln']],[[98,'Schrittfolge vor-seit-zurück'],[101,'Armkreisen mit Marschieren'],[97,'Gegengleicher Knie-Ellenbogen-Kontakt'],[102,'Fersen-Zehen-Tippen']]][g];
+   const pool=[...groups.map(b=>b.map(s=>g===5&&s.id&&s.seconds>30?{...s,seconds:30}:{...s})),...extras.map(([n,name])=>[t(name,30,'FIT-'+String(n).padStart(3,'0'))])];
+   steps.splice(1);remaining=min*60-warmup-cool;
+   const used=new Map();let cursor=0;
+   while(remaining>=60){let chosen=-1;for(let k=0;k<pool.length;k++){const i=(cursor+k)%pool.length,b=pool[i];if((used.get(b[0].id)||0)>=(min>=15?2:1))continue;if(b.reduce((n,s)=>n+s.seconds,0)+40<=remaining){chosen=i;break;}}if(chosen<0)break;const b=pool[chosen],id=b[0].id;used.set(id,(used.get(id)||0)+1);cursor=(chosen+1)%pool.length;steps.push(...b,t('Pause / Positionswechsel',40));remaining-=b.reduce((n,s)=>n+s.seconds,0)+40;}
+   steps.push(t('Locker bewegen und erholen',cool+remaining));
+   if(g!==5&&steps.at(-1).seconds>legacySteps.at(-1).seconds)steps.splice(0,steps.length,...legacySteps.map(s=>({...s})));
+   items.push({id:'CIR-'+(100+g*4+j),title:timedNames[g]+' – '+min+' Minuten',category:base.category,timedGoal:timedNames[g],timedMinutes:min,legacySteps,steps});
+ }
+}
 const ids=new Set();for(const p of items){if(ids.has(p.id)||!p.steps.length)throw Error('Programm-ID');ids.add(p.id);for(const s of p.steps){if(!s.name||Boolean(s.seconds)===Boolean(s.reps)||!Number.isInteger(s.seconds||s.reps)||(s.seconds||s.reps)<1||s.id&&!/^FIT-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$/.test(s.id))throw Error('Station');Object.freeze(s)}Object.freeze(p.steps);Object.freeze(p)}return Object.freeze(items);
 })();
 if(typeof module!=='undefined')module.exports=FitnessPrograms;

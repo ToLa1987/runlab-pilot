@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),A=require('./adaptive'),C=require('./smart-coach');
+const d='2026-12-01',base=A.weeklyPlan(d),id='FIT-002';
+const row=(date,seconds=300)=>({date,kind:'daily',done:1,seconds,sessionEffort:2,answers:[{id,value:base.targets[id]+1,confirmed:true,feedback:'right'}]});
+const rows=['2026-11-08','2026-11-10','2026-11-12','2026-11-14','2026-11-18','2026-11-27'].map(x=>row(x));
+const plan=(r=[],c=[])=>C.adapt(base,d,r,null,A,[],x=>x.slice(0,10),c);
+assert.equal(plan(rows).targets[id],base.targets[id]+1);
+assert.deepEqual(plan(rows.slice(0,2)).targets,base.targets);
+assert.equal(plan(rows,[{started:d,seconds:3600,rpe:8}]).context,'light');
+assert.equal(plan([...rows,row('2026-11-30',3600)]).context,'light');
+assert.equal(plan(rows).seconds+plan(rows).warmup+plan(rows).cooldown,900);
+assert.equal(plan([...rows,row('2026-12-02',99999)]).context,'normal');
+console.log('Adaptive load checks passed');

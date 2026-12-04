@@ -206,3 +206,34 @@ main #training .redesign-menu details summary{min-height:44px;padding:12px 0;cur
 .week-dots .done{background:#27834d;color:white}.week-dots .open{background:#a83e3e;color:white}.week-dots .current{background:#174c80;color:white}
 
 .anatomy-legend{box-sizing:border-box;width:100%;margin:8px 0;padding:10px 12px;border:1px solid #c8d6e5;border-radius:10px;background:#fff;color:#152b45;font-size:16px;line-height:1.5;text-align:left}.anatomy-legend summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600}.anatomy-legend div{display:flex;align-items:center;gap:8px;margin:6px 0;overflow-wrap:anywhere}.anatomy-dot{width:16px;height:16px;flex:0 0 16px;border-radius:4px}.anatomy-red{background:#d52222}.anatomy-orange{background:#e99a00}.anatomy-blue{background:#245bd4}.anatomy-gray{background:#aaa}
+
+/* V2.18.2: visible release and contrast fixes */
+main .brand .app-version{display:block;color:#365875;font-size:12px;margin-top:3px;letter-spacing:0}
+main #ci-completion{color:#fff}main #ci-completion>h2,main #ci-completion>p{color:#fff}main #ci-completion .completion-motto{color:#68b9ff}main #ci-completion .summary>div{color:#142239;background:#fff}
+main .metrics>.tile:first-child,main .metrics>.tile:first-child b,main .metrics>.tile:first-child small{color:#fff!important}
+main .start-choices>button{min-height:112px}main progress{height:12px;accent-color:#174c80}
+#unlock{touch-action:none;-webkit-touch-callout:none;user-select:none}#unlockEmergency{min-height:48px;color:#fff;background:#303030}
+
+/* V2.18.4: concise running and circuit presentation */
+main .run-safety{font-size:13px;line-height:1.45;color:#365875;margin:8px 0}
+main #ci-preview{padding-left:24px;line-height:1.5}main #ci-preview li{padding:5px 0;border-bottom:1px solid #dce5ee}
+main #pilotGPS,main #pilotPace{font-size:14px;margin:4px 0}
+
+#fitnessLibrary .exercise-reading{display:grid;gap:8px;margin-top:16px}#fitnessLibrary .exercise-reading h4{margin:12px 0 0;color:#174b78;font-size:17px}#fitnessLibrary .exercise-reading p{margin:0;line-height:1.55}#fitnessLibrary .exercise-reading ol,#fitnessLibrary .exercise-reading ul{margin:0;padding-left:24px}#fitnessLibrary .exercise-reading li{padding:4px 0;line-height:1.5}#fitnessLibrary .exercise-reading details{margin-top:8px;padding:12px;border:1px solid #cbd9e6;border-radius:10px}#fitnessLibrary .exercise-reading summary{font-weight:700;color:#174b78;cursor:pointer}
+
+/* V2.18.14: consistent mobile controls and readable training screens. */
+main .brand{position:relative;min-width:0;padding-bottom:18px}
+main .brand .app-version{position:absolute;right:0;bottom:0;font-size:12px;color:#365875}
+main button:not([hidden]),main select,main input:not([type=checkbox]):not([type=radio]){min-height:44px}
+main button{border-radius:12px;line-height:1.35;overflow-wrap:anywhere}
+main select,main input:not([type=checkbox]):not([type=radio]){font-size:16px;max-width:100%}
+main summary{min-height:44px;padding-block:10px;line-height:1.4}
+main .redesign-back,#adaptive-home .local-quiet{background:#fff;color:#174c80;border:1px solid #aebfd2}
+main button:disabled{opacity:.55;cursor:not-allowed}
+main .today-progress progress,main #ci-progress{width:100%;height:14px;accent-color:#174c80}
+main .today-progress{font-variant-numeric:tabular-nums}
+main dialog{max-width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid #aebfd2;border-radius:16px;background:#fff;color:#132943;padding:20px}
+main dialog::backdrop{background:rgba(12,22,39,.55)}
+.nav button{min-width:0;min-height:52px;padding:8px 4px;line-height:1.2}
+@media(max-width:380px){main{padding-inline:12px}main .brand h1{font-size:clamp(18px,5.5vw,25px);letter-spacing:1px}main .brand img{max-width:44px;height:auto}main .fitness-list{grid-template-columns:1fr}.nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){main *, .nav *{scroll-behavior:auto!important;transition:none!important}}

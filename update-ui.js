@@ -1,4 +1,5 @@
 (()=>{
+ const version=document.querySelector('meta[name="fitnesslab-version"]').content;const badge=document.getElementById('app-version');if(badge)badge.textContent='V'+version;
  const sw=navigator.serviceWorker,anchor=document.getElementById('backup-status');
  if(!anchor)return;
  const panel=document.createElement('section');panel.className='card';
@@ -13,10 +14,10 @@
  function lock(on){overlay.hidden=!on;overlay.style.display=on?'grid':'none';for(const el of document.querySelectorAll('main,nav'))el.inert=on;}
  function apply(){if(!safe())return;if(reloadPending){lock(true);location.reload();return;}if(!reg?.waiting||activating||!sw.controller)return;
  activating=true;lock(true);const ch=new MessageChannel();const timer=setTimeout(()=>{ch.port1.close();activating=false;lock(false);status.textContent='Update wartet. Erneute Prüfung folgt.';},8000);
- ch.port1.onmessage=e=>{ch.port1.close();if(!e.data?.accepted){clearTimeout(timer);activating=false;lock(false);status.textContent='Update bereit. Bitte weitere Fitness-Lab-Fenster schließen.';}};
+ ch.port1.onmessage=e=>{ch.port1.close();if(!e.data?.accepted){clearTimeout(timer);activating=false;lock(false);status.textContent='Update bereit. Schließe weitere Fitness-Lab-Ansichten in Safari und auf dem Home-Bildschirm. Öffne anschließend nur eine Ansicht.';}};
  try{reg.waiting.postMessage('activate-update',[ch.port2]);}catch{clearTimeout(timer);activating=false;lock(false);ch.port1.close();}}
  function watch(){if(reg?.waiting){status.textContent=busy()?'Update bereit – nach dem Training.':'Update bereit.';apply();}}
- async function check(manual=false){if(checking||(!manual&&Date.now()-lastCheck<30000))return;if(navigator.onLine===false){status.textContent='Offline – bisherige Version bleibt verfügbar.';return;}checking=true;lastCheck=Date.now();button.disabled=true;try{reg=await sw.register('./sw.js',{updateViaCache:'none'});reg.onupdatefound=()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')watch();});};await reg.update();status.textContent=reg.installing?'Update wird geladen …':'Updateprüfung abgeschlossen.';watch();}catch{status.textContent='Updateprüfung momentan nicht möglich. Bisherige Version bleibt verfügbar.';}finally{checking=false;button.disabled=false;}}
+ async function check(manual=false){if(checking||(!manual&&Date.now()-lastCheck<30000))return;if(navigator.onLine===false){status.textContent='Offline – bisherige Version bleibt verfügbar.';return;}checking=true;lastCheck=Date.now();button.disabled=true;try{reg=await sw.register('./sw.js',{updateViaCache:'none'});reg.onupdatefound=()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')watch();});};await reg.update();status.textContent=reg.installing?'Update wird geladen …':'Updateprüfung abgeschlossen. Geladene Version: V'+version;watch();}catch{status.textContent='Updateprüfung momentan nicht möglich. Bisherige Version bleibt verfügbar.';}finally{checking=false;button.disabled=false;}}
  sw.addEventListener('controllerchange',()=>{if(!hadController){hadController=true;return;}reloadPending=true;apply();});
- button.onclick=()=>check(true);window.addEventListener('online',()=>check(true));window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();apply();}});setInterval(()=>{apply();if(!document.hidden)check();},30000);setInterval(apply,1000);check(true);
+ button.onclick=()=>check(true);window.addEventListener('online',()=>check(true));window.addEventListener('pageshow',()=>check(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden){check(true);apply();}});setInterval(()=>{apply();if(!document.hidden)check();},30000);setInterval(apply,1000);check(true);
 })();
