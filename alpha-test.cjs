@@ -4,4 +4,4 @@ const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Se
 const assets=[...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m=>m[1]).filter(x=>!x.includes(':'));
 for(const a of assets){assert(fs.existsSync(a),a);assert(sw.includes("'./"+a+"'"),a+' not cached');}
 for(const m of sw.matchAll(/'\.\/([^']+)'/g))assert(fs.existsSync(m[1]),m[1]);
-assert(/runlab-v\d+/.test(sw));assert(html.includes('<meta name="fitnesslab-version" content="2.20.0">'));console.log('Alpha static integration checks passed');
+assert(/runlab-v\d+/.test(sw));assert(html.includes('<meta name="fitnesslab-version" content="2.20.1">'));console.log('Alpha static integration checks passed');

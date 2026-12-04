@@ -1,11 +1,11 @@
 (()=>{
  const version=document.querySelector('meta[name="fitnesslab-version"]').content;const badge=document.getElementById('app-version');if(badge)badge.textContent='V'+version;
- const sw=navigator.serviceWorker,anchor=document.getElementById('backup-status');
+ const sw=navigator.serviceWorker,anchor=document.getElementById('profile');
  if(!anchor)return;
- const panel=document.createElement('section');panel.className='card';
- const title=document.createElement('h3');title.textContent='App-Version '+document.querySelector('meta[name="fitnesslab-version"]').content;
+ const panel=document.createElement('section');panel.className='card app-update-panel';panel.id='app-updates';
+ const title=document.createElement('h3');title.textContent='App & Updates';const installed=document.createElement('p');installed.textContent='Installierte Version: V'+version;
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Automatische Updates aktiv.';
- const button=document.createElement('button');button.type='button';button.textContent='Nach Updates suchen';panel.append(title,status,button);anchor.after(panel);
+ const button=document.createElement('button');button.type='button';button.textContent='Nach Updates suchen';panel.append(title,installed,status,button);const privacy=Array.from(anchor.querySelectorAll('details')).find(e=>e.querySelector('summary')?.textContent==='Datenschutz und Gerät');if(privacy)privacy.before(panel);else anchor.append(panel);
  if(!sw){status.textContent='Updates werden von diesem Browser nicht unterstützt.';button.disabled=true;return;}
  let reg,checking=false,activating=false,reloadPending=false,lastCheck=0,hadController=!!sw.controller;
  const busy=()=>typeof state==='undefined'||state!=='idle'||!!window.fitnessBusy?.();
