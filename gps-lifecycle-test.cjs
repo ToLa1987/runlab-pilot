@@ -12,6 +12,7 @@ function boot(){
   let now = 0;
   let wall = 1796202000000;
   let gps;
+  let gpsError;
   let failKey;
   const elements = new Map();
   const listeners = new Map();
@@ -65,7 +66,7 @@ function boot(){
     document,
     window: { addEventListener:listen, dispatchEvent:event=>events.push(event.type) },
     navigator: { geolocation:{
-      watchPosition(callback){ gps=callback;return 0; },
+      watchPosition(callback,error){ gps=callback;gpsError=error;return 0; },
       clearWatch(){ gps=null; }
     }},
     isSecureContext: true,
@@ -100,6 +101,9 @@ function boot(){
     get state(){return vm.runInContext('state',ctx);},
     get tab(){return document.querySelector().dataset.tab;},
     get watching(){return !!gps;},
+    callback(){return gps;},
+    error(){gpsError({message:"Test"});},
+    freeze(){for(const callback of listeners.get("freeze"))callback();},
     advance(ms){now+=ms;wall+=ms;},
     changeClock(ms){wall+=ms;},
     sample(lon){gps({timestamp:wall,coords:{latitude:48,longitude:lon,accuracy:4,speed:3}});},
@@ -219,3 +223,14 @@ assert.equal(alternative.phase.speech,'Locker vorwärts gehen oder traben');
 assert.equal(alternative.progress,2.5);
 assert.equal(Pilot.restore(safetyPlan,engine.id,{...engine,progress:99}),null);
 console.log('Guided restart: distance, confirmation and substitute phase passed');
+
+// V2.23.0: old watch callbacks, GPS error, freeze and recovery.
+data.clear();
+app=boot();app.el('start').click();app.sample(9);app.advance(2000);app.sample(9.00008);
+const old=app.callback();app.error();const before=load(draftKey).meters;
+app.advance(2000);app.sample(9.001);app.tick(3000);assert.equal(load(draftKey).meters,before);
+app.freeze();assert.equal(app.state,'paused');app.el('pause').click();
+old({timestamp:1796202005000,coords:{latitude:48,longitude:9.002,accuracy:4,speed:3}});
+app.advance(2000);app.sample(9.003);app.tick(3000);assert.equal(load(draftKey).meters,before);
+app.advance(16000);app.tick(500);assert.equal(load(draftKey).meters,before);
+console.log('GPS interruption tests passed');

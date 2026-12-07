@@ -41,5 +41,26 @@ function calendar(rows,year,month,localDay){
  for(const row of arr(rows)){const day=/^\d{4}-\d{2}-\d{2}$/.test(row.date)?row.date:localDay(row.date);if(lookup.has(day))lookup.get(day).rows.push(row);}
  return {offset,days};
 }
-const api={summarize,series,geometry,weekly,activeDays,consistency,calendar};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
+// Counts confirmed exercise entries, not muscle load or measured ability.
+function focus(db,catalog,today,fitness=[],localDay=x=>String(x).slice(0,10)){
+ const start=new Date(Date.parse(today+'T12:00:00Z')-13*86400000).toISOString().slice(0,10);
+ const lookup=new Map(catalog.map(e=>[e[0],e[2]]));
+ const counts=new Map([...new Set(lookup.values())].map(c=>[c,0]));
+ for(const row of arr(db?.sessions))if(typeof row.date==='string'&&row.date>=start&&row.date<=today)
+ for(const a of arr(row.answers))if(a.confirmed===true&&a.feedback==='right'&&lookup.has(a.id)){
+ const c=lookup.get(a.id);counts.set(c,counts.get(c)+1);}
+ for(const row of arr(fitness)){
+ const stamp=row.ended||row.started;if(!Number.isFinite(Date.parse(stamp)))continue;
+ const day=localDay(stamp);if(!day||day<start||day>today)continue;
+ if(!["completed","aborted"].includes(row.status))continue;
+ for(const a of arr(row.steps))if(a.skipped!==true&&lookup.has(a.id)&&(num(a.repetitions)>0||num(a.seconds)>0)){const c=lookup.get(a.id);counts.set(c,counts.get(c)+1);}
+ }
+ return [...counts].map(([label,count])=>({label,count})).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,'de'));
+}
+function runningWindow(runs,today,localDay){
+ const day=n=>new Date(Date.parse(today+'T12:00:00Z')-n*86400000).toISOString().slice(0,10);
+ function period(from,to){const rows=arr(runs).filter(r=>Number.isFinite(Date.parse(r.started))&&num(r.seconds)>0&&localDay(r.started)>=from&&localDay(r.started)<=to);return {count:rows.length,meters:rows.reduce((n,r)=>n+num(r.meters),0),minutes:Math.round(rows.reduce((n,r)=>n+num(r.seconds),0)/60),completed:rows.filter(r=>r.guided?.completed===true).length};}
+ return {current:period(day(6),today),previous:period(day(13),day(7))};
+}
+const api={summarize,series,geometry,weekly,activeDays,consistency,calendar,focus,runningWindow};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
 })(globalThis);

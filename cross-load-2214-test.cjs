@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),R=require('./clean-run'),C=require('./smart-coach'),A=require('./adaptive');
+const d='2026-12-03',now=Date.parse(d+'T12:00Z'),day=x=>new Date(x).toISOString().slice(0,10),started=d+'T09:00Z';
+const rec=(f=[],c=[])=>R.contextualRecommendation([],now,[],f,day,null,c);
+assert.equal(rec([{date:d,done:1,answers:[{id:'FIT-002',feedback:'right'}]}]).id,'RL-P006');
+assert.notEqual(rec([{date:d,done:1,answers:[{id:'FIT-002',feedback:'skip'}]}]).id,'RL-P006');
+assert.equal(rec([],[{started,seconds:300,rpe:8}]).id,null);
+assert.equal(rec([],[{started,seconds:300,steps:[{id:'FIT-002'}]}]).id,'RL-P006');
+assert.equal(C.adapt(A.weeklyPlan(d),d,[],null,A,[{started,seconds:300,guided:{id:'RL-P007'}}],day).context,'extraRecovery');
+assert.equal(C.adapt(A.weeklyPlan(d),d,[],null,A,[{started,seconds:300,guided:{id:'RL-P006'}}],day).context,'normal');
+assert.equal(C.adapt(A.weeklyPlan(d),d,[],null,A,[],day,[{started,seconds:300,rpe:8}]).context,'extraRecovery');
+console.log('Cross-mode checks passed');

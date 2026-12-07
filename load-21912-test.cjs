@@ -5,7 +5,7 @@ const rows=['2026-11-08','2026-11-10','2026-11-12','2026-11-14','2026-11-18','20
 const plan=(r=[],c=[])=>C.adapt(base,d,r,null,A,[],x=>x.slice(0,10),c);
 assert.equal(plan(rows).targets[id],base.targets[id]+1);
 assert.deepEqual(plan(rows.slice(0,2)).targets,base.targets);
-assert.equal(plan(rows,[{started:d,seconds:3600,rpe:8}]).context,'light');
+assert.equal(plan(rows,[{started:d,seconds:3600,rpe:8}]).context,'extraRecovery');
 assert.equal(plan([...rows,row('2026-11-30',3600)]).context,'light');
 assert.equal(plan(rows).seconds+plan(rows).warmup+plan(rows).cooldown,900);
 assert.equal(plan([...rows,row('2026-12-02',99999)]).context,'normal');

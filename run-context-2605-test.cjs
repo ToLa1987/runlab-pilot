@@ -5,5 +5,5 @@ A.equal(rec().id,'RL-P002');for(const [i,v] of [[3,'match'],[3,'team'],[2,'match
 A.equal(rec(week,[{date:'2026-12-02',done:2,sessionEffort:4}]).id,null);
 A.equal(rec(week,[{date:'2026-12-01',done:2,sessionEffort:4}]).id,'RL-P002');
 const run={started:'2026-12-02T12:00:00Z',seconds:600,guided:{id:'RL-P007',level:0,completed:true},sessionEffort:5};
-A.equal(rec(week,[],[run]).id,null);A.equal(R.level([run],'RL-P007',now),0);A.equal(R.level([{...run,sessionEffort:3}],'RL-P007',now),1);
+A.equal(rec(week,[],[run]).id,null);A.equal(R.level([run],'RL-P007',now),0);A.equal(R.level([{...run,sessionEffort:3}],'RL-P007',now),0);
 console.log('Run context checks passed');

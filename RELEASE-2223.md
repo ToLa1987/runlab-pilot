@@ -1,0 +1,2 @@
+# V2.22.3 – Geschwindigkeit
+Gemeinsame Anzeige für freien und geführten Lauf; Median aus drei Messungen innerhalb vier Sekunden, bis dahin Rohwert. Null sofort, fehlende Geschwindigkeit ohne ausreichende Bewegung als unbekannt. Anzeige nach fünf Sekunden ohne gültigen Fix ausblenden. Filter bei Pause, Neustart und ungültigem Signal zurücksetzen. Streckenfilter unverändert. Grenzwerte heuristisch, kurze Spitzen können verloren gehen; reale Smartphone- und Vergleichstests offen. 185 automatisierte Testdateien bestanden.

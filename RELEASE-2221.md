@@ -1,0 +1,2 @@
+# V2.22.1 GPS-Datenvalidierung
+Basis V2.21.6. Validierung von Koordinaten, Genauigkeit, Zeitstempeln und Geschwindigkeit in der gemeinsamen GPS-Funktion. Ungenaue Position trennt Streckenabschnitt. Bestehende Grenzen 20 m, 10 s, 15 s, 12 m/s und Mindestbewegung unverändert. Kein adaptiver Bewegungsfilter, keine Änderung der Hintergrundfunktion. 183 Testdateien bestanden. Reale Vergleichsläufe und Smartphone-Test offen.

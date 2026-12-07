@@ -27,7 +27,9 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const load=n=>entries.filter(r=>age(r.date)<n).reduce((sum,r)=>sum+Math.min(180,Math.max(0,Number(r.seconds)||0)/60)*(r.effort>=4?1.5:1),0);
  const activeDays=new Set(entries.filter(r=>age(r.date)>0).map(r=>r.date)).size;
  const accumulated=load(2)>=60||load(7)>=180;
- const context=extraLoad?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':'normal';
+ const todayIntenseRun=runs.some(r=>r?.seconds>0&&localDay(r.started)===date&&['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018'].includes(r.guided?.id));
+ const hardCircuit=circuits.some(r=>r?.seconds>0&&recent(localDay(r.ended||r.started))&&r.rpe>=8);
+ const context=(extraLoad||todayIntenseRun||hardCircuit)?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':'normal';
  if(context==='normal'){
  const ready=activeDays>=6&&entries.some(r=>age(r.date)>0&&age(r.date)<=7)&&load(2)<15&&load(7)<75;
  const targets={...base.targets};
@@ -38,7 +40,7 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const seconds=base.ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
  return {...base,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein regulärer Wochenplan.'};
  }
- const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Ein kürzlich als schwer bewertetes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
+ const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Kürzlich belastendes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,api.rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);

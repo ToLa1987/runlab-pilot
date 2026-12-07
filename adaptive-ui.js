@@ -93,7 +93,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const plan=coachPlan(today);
   const card=el('section','');
   card.className='today-plan';
-  el('h2','Dein Tagestraining',card);
+  el('h2','Dein Tagestraining',card);card.append(FeatureHelp.create('daily'),FeatureHelp.create('load'));
   const minutes=Math.round((plan.warmup+plan.seconds+plan.cooldown)/60);
   const description=el('p','Ca. '+minutes+' Min. · '+plan.focus,card);
   if(plan.reason)el('p',plan.reason,card);

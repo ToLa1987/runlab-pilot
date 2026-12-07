@@ -1,0 +1,2 @@
+# V2.22.5
+Wake Lock wird bei laufendem Training auch außerhalb des Taschenmodus erneut angefordert, höchstens alle 15 Sekunden. Beim Start/Fortsetzen wird die Wartefrist zurückgesetzt. Taschenmodus: schwarzer Hintergrund, drei Sekunden Halten, direkter Notausgang bleibt. Bestehende Unterbrechungspause unverändert. Keine echte Hintergrundmessung garantiert. 187 automatisierte Testdateien bestanden; reale iOS-/Android- und Akkuprüfung offen.

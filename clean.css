@@ -257,3 +257,23 @@ main #warning{font-size:.8rem;margin:6px 0}
 #adaptive-home[data-screen=exercise] .exercise-visual>button.exercise-zoom{width:100%;max-width:none;padding:6px;font-size:.82rem;margin:0;min-height:44px;background:#d4e6f4;color:#163758}
 #profile .app-update-panel{margin-block:12px;padding:12px}
 #profile .app-update-panel h3{margin:0 0 6px}
+
+#extra-goals{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}#extra-goals button{min-width:0;min-height:44px;background:#e1effc!important;color:#163858!important;border:2px solid #a9c8e5!important;text-align:left;padding:8px;font-size:14px}#extra-goals button::before{content:'☐ ';}#extra-goals button[aria-pressed=true]{background:#175ca5!important;color:white!important;border-color:#175ca5!important}#extra-goals button[aria-pressed=true]::before{content:'☑ ';}#extra-goals button:last-child{grid-column:1/-1}
+#extra-time[hidden]{display:none!important}#extra-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}#extra-times button{min-width:0;min-height:44px;padding:5px;font-size:13px;background:#e1effc!important;color:#163858!important;border:1px solid #a9c8e5!important}#extra-times button[aria-pressed=true]{background:#175ca5!important;color:white!important}
+
+.run-knowledge{padding:12px;border:1px solid #6d91b7;border-radius:12px;margin:12px 0}.run-knowledge summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}.run-knowledge strong{display:block;margin-top:10px}.run-knowledge p{margin:4px 0 10px;line-height:1.5}
+
+.feature-help{margin:8px 0;padding:10px 12px;border:1px solid #7899bd;border-radius:10px;background:transparent;color:inherit}.feature-help summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600}.feature-help p{margin:4px 0 8px;line-height:1.5;color:inherit}
+.run-intensity-bar{display:flex;gap:2px;height:18px;margin:12px 0}.run-intensity-bar span{min-width:2px;border-radius:2px;background:var(--run-tone,#64748b)}
+[data-tone=walk]{--run-tone:#64748b}[data-tone=easy]{--run-tone:#24834c}[data-tone=brisk]{--run-tone:#b77912}[data-tone=fast]{--run-tone:#c65c17}[data-tone=technique]{--run-tone:#2163a5}[data-tone=neutral]{--run-tone:#64748b}.run-step[data-tone],#pilotPhase[data-tone]{border-left:5px solid var(--run-tone);padding-left:10px}#pilotNow{font-weight:800;font-size:1.2rem}#pilotNext{font-size:.95rem;line-height:1.45}
+.run-goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.run-goal-grid button{width:100%;text-align:left;min-height:88px;background:#2163a5!important;color:white!important;padding:12px}.run-goal-grid button:last-child{grid-column:1/-1}.run-goal-grid button small{margin-top:5px;font-size:13px}.run-goal-grid button:focus-visible{outline-offset:3px}
+main .redesign-menu .run-goal-grid button{padding:12px 25px 12px 12px}main .redesign-menu .run-goal-grid button::after{right:8px;font-size:19px}
+
+.evaluation-focus{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0}.evaluation-focus progress{grid-column:1/-1;width:100%;height:8px;accent-color:#2163a5}
+.gps-warmup{font-size:.9rem;line-height:1.45;margin:8px 0;color:inherit}.gps-warmup[hidden]{display:none!important}.controls>.gps-warmup{grid-column:1/-1}
+
+/* Pocket mode: OLED black, subdued metrics, readable controls. */
+#shield.on{background:#000;overscroll-behavior:none} #shield.on b,#shield.on p,#shield.on small{color:#aaa} #shield.on button{background:#171717;color:#ddd} #shield.on #unlockEmergency{background:#000;color:#aaa;font-size:14px}
+
+#shield.on{background:#000;color:#aaa} #shield.on b,#shield.on p,#shield.on small{color:#999} #shield.on button{background:#171717;color:#bbb} #shield.on #unlockEmergency{font-size:12px;margin-top:24px;min-height:44px}
+.route-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.route-controls button{min-height:44px;padding:8px 12px}.route-controls+ p{font-size:.85rem}

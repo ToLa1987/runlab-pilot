@@ -8,7 +8,7 @@ function stats(parent,values){
     el('small',label,tile);
   }
 }
-function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,1,2,5].includes(r.g)}function draw(){failed=false;const db=read('fitnesslab-adaptive-v1',{}),runs=read('runlab-history',[]),fitness=read('athletilab-fitness-history',[]);const s=CleanEvaluation.summarize(db,runs,fitness,read('fitnesslab-diagnostics-v1',[]));panel.replaceChildren();if(failed)el('p','Ein Teil der lokalen Daten konnte nicht gelesen werden.');if(page)btn('← Gesamtübersicht',()=>{page='';draw();root.scrollIntoView?.({block:'start'})});el('h2',page||'Dein Fortschritt');const ids=Object.keys(s.exercises).sort((a,b)=>name(a).localeCompare(name(b),'de'));if(!page){
+function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,1,2,5].includes(r.g)}function draw(){failed=false;const db=read('fitnesslab-adaptive-v1',{}),runs=read('runlab-history',[]),fitness=read('athletilab-fitness-history',[]);const s=CleanEvaluation.summarize(db,runs,fitness,read('fitnesslab-diagnostics-v1',[]));panel.replaceChildren();if(failed)el('p','Ein Teil der lokalen Daten konnte nicht gelesen werden.');if(page)btn('← Gesamtübersicht',()=>{page='';draw();root.scrollIntoView?.({block:'start'})});el('h2',page||'Dein Fortschritt');panel.append(FeatureHelp.create('progress'));const ids=Object.keys(s.exercises).sort((a,b)=>name(a).localeCompare(name(b),'de'));if(!page){
   const today=DailyPlan.key(new Date());
   const localDay=value=>{
     const timestamp=Date.parse(value);
@@ -21,6 +21,28 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
   el('h3','Deine Regelmäßigkeit');
   stats(panel,[[consistency.current+'/7','Aktive Tage zuletzt'],[consistency.previous+'/7','Sieben Tage davor'],[consistency.month+'/28','Letzte 28 Tage']]);
   el('p',consistency.message);
+  const focus=CleanEvaluation.focus(db,fitnessExercises,today,fitness,localDay);
+  el('h3','Deine Trainingsschwerpunkte');
+  el('small','Letzte 14 Tage · bestätigte Übungen und abgeschlossene Zirkelstationen. Keine Messung deiner Fähigkeiten.');
+  const trained=focus.filter(x=>x.count>0);
+  if(!trained.length)el('p','Noch keine bestätigten Übungen in diesem Zeitraum.');
+  for(const x of trained){const line=el('div','');line.className='evaluation-focus';el('span',x.label,line);el('strong',String(x.count),line);const bar=el('progress','',line);bar.max=trained[0].count;bar.value=x.count;bar.setAttribute('aria-label',x.label+' – bestätigte Übungen');}
+  const missing=focus.filter(x=>!x.count);if(missing.length){const more=el('details','');el('summary','Nicht erfasste Schwerpunkte',more);el('p',missing.map(x=>x.label).join(' · '),more);el('small','Das bedeutet nicht, dass du diese Fähigkeiten im Verein nicht trainiert hast.',more);}
+  const running=CleanEvaluation.runningWindow(runs,today,localDay);
+  el('h3','Dein Lauftraining');
+  stats(panel,[[running.current.count,'Läufe · letzte 7 Tage'],[(running.current.meters/1000).toFixed(2),'GPS-km · letzte 7 Tage'],[running.current.minutes,'Laufprogramm-Minuten · letzte 7 Tage'],[running.current.completed,'Geführte Programme abgeschlossen']]);
+  el('p','Sieben Tage davor: '+running.previous.count+' Läufe · '+(running.previous.meters/1000).toFixed(2)+' km · '+running.previous.minutes+' Min.');
+  el('small','Aufgezeichneter Umfang, kein Geschwindigkeitsvergleich. GPS-Lücken können die Distanz beeinflussen.');
+  const route=el('details','');el('summary','Laufstrecke auf der Karte',route);const routeRuns=(Array.isArray(runs)?runs:[]).filter(r=>r&&Array.isArray(r.points)&&r.points.length&&Number.isFinite(Date.parse(r.started)));if(!routeRuns.length)el('p','Noch keine Laufstrecke mit GPS-Daten gespeichert.',route);else{const pick=el('select','',route);pick.setAttribute('aria-label','Laufstrecke auswählen');routeRuns.forEach((r,i)=>{const o=el('option',new Date(r.started).toLocaleString('de-DE'),pick);o.value=String(i)});const view=el('div','',route);const show=()=>{view.replaceChildren();if(route.open)RouteMap.mount(view,routeRuns[Number(pick.value)||0].points)};route.ontoggle=show;pick.onchange=show;}
+  const diagnostic=el('details','');el('summary','GPS-Diagnose und Streckenvergleich',diagnostic);
+  const records=(Array.isArray(runs)?runs:[]).filter(r=>r&&Number.isFinite(r.meters)&&r.meters>=0&&Number.isFinite(r.seconds)&&r.seconds>0&&Number.isFinite(Date.parse(r.started)));
+  if(!records.length)el('p','Noch keine gespeicherten Läufe.',diagnostic);else{
+    const picker=el('select','',diagnostic);picker.setAttribute('aria-label','Lauf auswählen');records.forEach((r,i)=>{const o=el('option',new Date(r.started).toLocaleString('de-DE')+' · '+Math.round(r.meters)+' m',picker);o.value=String(i);});
+    const report=el('div','',diagnostic);const label=el('label','Bekannte Referenzstrecke in Metern',diagnostic);const reference=el('input','',label);reference.type='number';reference.min='1';reference.step='any';reference.placeholder='z. B. 400';const result=el('p','',diagnostic);
+    function compare(){const r=records[Number(picker.value)||0],ref=Number(reference.value);result.textContent=Number.isFinite(ref)&&ref>0?('Abweichung: '+(r.meters-ref).toFixed(1)+' m · '+((r.meters-ref)/ref*100).toFixed(2)+' %'):'Referenzstrecke optional eingeben.';}
+    function show(){const r=records[Number(picker.value)||0],d=r.gpsDiagnosis;report.replaceChildren();el('p','GPS-Strecke: '+Math.round(r.meters)+' m · '+(r.gaps??0)+' Unterbrechungen',report);if(d&&['accepted','rejected','accuracySum','goodSeconds'].every(k=>Number.isFinite(d[k])&&d[k]>=0)){stats(report,[[d.accepted,'Akzeptierte Messwerte'],[d.rejected,'Verworfene Messwerte'],[d.accepted?(d.accuracySum/d.accepted).toFixed(1)+' m':'–','Mittlere gemeldete Genauigkeit'],[Math.min(100,Math.round(d.goodSeconds/r.seconds*100))+' %','Aktive Zeit mit bestätigtem gutem Empfang']]);}else el('p','Für diesen älteren Lauf liegen keine Diagnosedaten vor.',report);compare();}
+    picker.onchange=show;reference.oninput=compare;show();el('small','Guter Empfang: gemeldete Genauigkeit bis 10 m; nur bestätigte Intervalle bis 5 Sekunden. Keine tatsächliche Fehlergarantie. Referenzvergleich wird nicht gespeichert.',diagnostic);
+  }
   const total=el('details','');
   el('summary','Gesamtstatistik',total);
   stats(total,[[s.fitness,'Fitnesseinheiten'],[s.runs,'Laufeinheiten'],[s.done,'Absolvierte Übungen'],

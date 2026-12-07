@@ -85,8 +85,9 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     fitnessExercises: trainingPlan.ids.map(id => [id, id]),
     crypto: { randomUUID: () => 'test-session' }
   });
-  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'adaptive-ui.js']) {
+  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'feature-help.js', 'adaptive-ui.js']) {
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+    if(file==='feature-help.js')ctx.FeatureHelp=ctx.window.FeatureHelp;
   }
   const root = elements.home.children[0];
   return {

@@ -1,0 +1,2 @@
+# V2.23.0 – technischer Veröffentlichungskandidat
+Basis V2.22.9. GPS-Bereitschaft: Genauigkeit muss positiv sein; Vorprüfung sortiert Zeitstempel, entfernt Duplikate und verlangt mindestens zwei Sekunden zwischen den letzten drei Messungen. Auswertung bezeichnet gemischte Laufprogrammzeit präziser. Versionskennung und Cache aktualisiert. 191 automatisierte Testdateien erfolgreich. Keine neuen externen Dienste. Kartenabruf, iPhone, Akku, reale Referenzstrecken, sportfachliche Endabnahme und Handbuchaktualisierung offen. Keine Veröffentlichung durchgeführt.

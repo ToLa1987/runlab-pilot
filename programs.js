@@ -125,6 +125,21 @@ for(const [g,id] of timedBases.entries()){
    items.push({id:'CIR-'+(100+g*4+j),title:timedNames[g]+' – '+min+' Minuten',category:base.category,timedGoal:timedNames[g],timedMinutes:min,legacySteps,steps});
  }
 }
+// Deterministic combinations: one warm-up, one cool-down, intact exercise blocks.
+const mixNames=timedNames.slice(1);
+for(let mask=1;mask<32;mask++){
+ const names=mixNames.filter((_,i)=>mask&(1<<i));if(names.length<2)continue;
+ for(const min of [5,10,15,20]){
+  const warmup=min===5?60:min===20?180:120,cool=min>=15?120:60;
+  let remaining=min*60-warmup-cool;const steps=[t('Aufwärmen: locker gehen und mobilisieren',warmup)];
+  const pools=names.map(name=>{const p=items.find(p=>p.timedGoal===name&&p.timedMinutes===20);const blocks=[];let b=[];for(const s of p.steps.slice(1,-1)){if(s.name==='Pause / Positionswechsel'||s.name==='Pause'){if(b.length)blocks.push(b);b=[];}else b.push(s);}return blocks.filter(b=>b.some(s=>s.id));});
+  const used=new Set();let covered=0;
+  for(let round=0;round<12;round++){let added=false;for(let k=0;k<pools.length;k++){const b=pools[k].find(b=>!used.has(b[0].id)&&b.reduce((n,s)=>n+s.seconds,0)+40<=remaining);if(!b)continue;used.add(b[0].id);covered|=1<<k;steps.push(...b.map(s=>({...s})),t('Pause / Positionswechsel',40));remaining-=b.reduce((n,s)=>n+s.seconds,0)+40;added=true;}if(!added)break;}
+  if(covered!==(1<<names.length)-1)continue;
+  steps.push(t('Locker bewegen und erholen',cool+remaining));
+  items.push({id:'MIX-'+mask+'-'+min,title:names.join(' + ')+' – '+min+' Minuten',category:'Ganzkörper',timedGoal:names.join(' + '),timedMinutes:min,steps});
+ }
+}
 const ids=new Set();for(const p of items){if(ids.has(p.id)||!p.steps.length)throw Error('Programm-ID');ids.add(p.id);for(const s of p.steps){if(!s.name||Boolean(s.seconds)===Boolean(s.reps)||!Number.isInteger(s.seconds||s.reps)||(s.seconds||s.reps)<1||s.id&&!/^FIT-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$/.test(s.id))throw Error('Station');Object.freeze(s)}Object.freeze(p.steps);Object.freeze(p)}return Object.freeze(items);
 })();
 if(typeof module!=='undefined')module.exports=FitnessPrograms;

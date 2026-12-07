@@ -1,0 +1,2 @@
+# V2.22.7 GPS-Diagnose
+Optionale Auswertung gespeicherter Läufe: akzeptierte/verwarfene Positionscallbacks, mittlere gemeldete Genauigkeit, Unterbrechungen, konservativer Anteil aktiver Zeit zwischen akzeptierten Messwerten bis 10 m und höchstens 5 s Abstand. Fehlercallbacks sind keine Positionsmesswerte. Referenzvergleich in Metern und Prozent, ohne Speicherung der Referenz. Diagnose wird lokal mit Lauf und Entwurf gespeichert; ältere Entwürfe haben nur Daten ab Wiederaufnahme. Keine Änderung am Streckenfilter. Reale Geräteprüfung offen.

@@ -1,0 +1,2 @@
+# V2.22.8 Energieverbrauch
+Periodische Laufanzeige nur bei aktivem sichtbarem Lauf; Navigation schreibt nur bei Zustandsänderung oder expliziter Auswahl. GPS-Vorprüfung endet nach 60 Sekunden, erneute Prüfung durch Verlassen und erneutes Öffnen. Aktive GPS-Abtastung, Sprachcoach und Sicherungsintervall unverändert. Energieeinsparung nicht auf Geräten gemessen; neuer Test statische Integration, bestehende Tests erneut ausgeführt.
