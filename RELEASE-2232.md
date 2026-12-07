@@ -1,0 +1,2 @@
+# V2.23.2
+Gemeinsames CSS-Farbsystem, einheitliche Körperfitness-Kacheln, gleich hohe Laufziel-Kacheln, weiße Beenden- und Zurück-Aktionen, hellblaue Pause. Semantische Anatomie- und Intensitätsfarben sowie Taschenmodus bleiben erhalten. Offline-Cache enthält das neue Stylesheet. 193 automatisierte Testdateien bestanden; neue Designprüfung ist statisch, visuelle Geräteabnahme offen. Keine Änderung der Trainingslogik oder Medien.

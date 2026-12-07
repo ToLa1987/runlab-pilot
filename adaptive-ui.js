@@ -93,7 +93,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const plan=coachPlan(today);
   const card=el('section','');
   card.className='today-plan';
-  el('h2','Dein Tagestraining',card);card.append(FeatureHelp.create('daily'),FeatureHelp.create('load'));
+  el('h2','Dein Tagestraining',card);
   const minutes=Math.round((plan.warmup+plan.seconds+plan.cooldown)/60);
   const description=el('p','Ca. '+minutes+' Min. · '+plan.focus,card);
   if(plan.reason)el('p',plan.reason,card);
@@ -132,11 +132,12 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
       description.textContent=!selected.ids.length?'Heute Erholung': 'Ca. '+Math.round((selected.warmup+selected.seconds+selected.cooldown)/60)+' Min. · '+selected.focus;
       if(form==='tired')status.textContent+=' Heute nur lockere Übungen für deine Beweglichkeit.';
       notice.hidden=!status.textContent.trim();
-      meta.textContent=selected.ids.length+' Übungen · ohne Lauftraining';preview.remove();preview=appendPlan(selected,card);
+      meta.textContent=selected.ids.length+' Übungen · ohne Lauftraining';const wasOpen=preview.open;preview.remove();preview=appendPlan(selected,card);preview.open=wasOpen;
     }
     if(form!=='fit')refresh();
 
   }
+  card.append(FeatureHelp.create('daily'),FeatureHelp.create('load'));
   const week=el('details','',card);
   el('summary','7-Tage-Plan',week);
   const list=el('ol','',week);
@@ -211,7 +212,7 @@ function targetsFor(plan){
 }
 function appendPlan(plan,parent=root,duringWarmup=false){
   const preview=el('details','',parent);
-  preview.open=true;
+  preview.open=duringWarmup;
   el('summary',duringWarmup?'Das steht heute an':'Übungen im Plan',preview);
   const list=el('ol','',preview);
   list.className='training-preview';

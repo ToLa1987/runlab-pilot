@@ -1,0 +1,2 @@
+# V2.23.6 – Bewegungsbeschreibungen
+120 aktualisierte Anleitungen aus Zwischenstand integriert. Produktionsreferenz MOVEMENT-PRODUCTION-2109.json synchronisiert; FIT-075 sprachlich präzisiert, FIT-026 Test auf gleichwertige Zählformulierung angepasst. Versionsanzeige und Cache aktualisiert. 196 Testdateien bestanden. 335 Fitness-Mediendateien unverändert. Visuelle Einzelprüfung, Smartphone-Praxistest und unabhängige fachliche Freigabe offen.

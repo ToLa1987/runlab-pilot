@@ -1,0 +1,2 @@
+# V2.23.4 – Kompakte Trainingsvorschauen
+Tagestraining: Start vor optionalem Trainingswissen, Plan zunächst geschlossen, während Aufwärmen offen; Auswahlzustand bei Anpassungen erhalten. Lauftraining: Wissen und detaillierte Phasen aufklappbar, Sicherheitsinformation und Zeit-/Streckenübersicht sichtbar. CSS kompakter. Keine Änderungen an Trainingslogik oder Medien. 195 Testdateien bestanden; bisherige statische Vorschauprüfung an bewusst geändertes Verhalten angepasst. Smartphone- und Browser-Sichtprüfung offen.

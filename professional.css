@@ -1,0 +1,32 @@
+/* V2.23.2 – shared light interface; pocket mode and semantic colors retained. */
+:root{--fl-primary:#174B78;--fl-soft:#D4E6F8;--fl-bg:#EAF2F8;--fl-white:#FFFFFF;--fl-ink:#17334D;--fl-muted:#64748B;--ink:var(--fl-ink);--accent:var(--fl-primary);--surface:var(--fl-white);--muted:var(--fl-muted)}
+body{background:var(--fl-bg);color:var(--fl-ink)}
+main h1,main h2,main h3,main h4{color:var(--fl-ink);line-height:1.3;letter-spacing:0}
+main .brand h1{color:var(--fl-primary);letter-spacing:1px}
+main p,main small{line-height:1.5}
+main button{border-radius:12px;line-height:1.35;min-height:44px}
+main .redesign-menu button:not(.run-list-back),#adaptive-home .fitness-menu-2201>button.local-primary,#adaptive-home .start-choices>button,main #pilotStart,#adaptive-home .local-primary{background:var(--fl-primary)!important;color:var(--fl-white)!important;border-color:var(--fl-primary)!important}
+#adaptive-home .fitness-menu-2201>button.local-primary{width:100%;min-height:76px;margin:0 0 10px;padding:12px 16px;text-align:center;justify-content:center}
+main .run-goal-grid{gap:10px;grid-auto-rows:1fr;align-items:stretch}
+main .redesign-menu .run-goal-grid button{height:100%;min-height:112px;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:4px;padding:12px 25px 12px 12px}
+main .run-goal-grid button small{display:block;margin:0;line-height:1.4;font-weight:400;color:inherit!important}
+main .redesign-back,main .redesign-menu .run-list-back{background:var(--fl-white)!important;color:var(--fl-primary)!important;border:1px solid #aebfd2!important;min-height:44px;text-align:left;padding:10px 14px}
+main .redesign-back::after,main .redesign-menu .run-list-back::after{display:none!important}
+main #stop,main #ci-stop,main #core-stop,#adaptive-home button[data-action=end]{background:var(--fl-white)!important;color:var(--fl-primary)!important;border:1px solid var(--fl-primary)!important}
+main #pause,main #lock,#adaptive-home button[data-action=pause],#adaptive-home button.exercise-zoom{background:var(--fl-soft)!important;color:var(--fl-ink)!important;border:1px solid #b6cce0!important}
+main .today-plan{background:var(--fl-soft)}
+main .metrics>.tile:first-child{background:var(--fl-primary);color:white}
+.nav button[aria-selected=true]{background:var(--fl-soft);color:var(--fl-primary)}
+main progress{accent-color:var(--fl-primary)}
+main button:focus-visible,.nav button:focus-visible{outline:3px solid var(--fl-primary);outline-offset:3px}
+main button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:350px){main .redesign-menu .run-goal-grid button{padding-inline:9px 22px;font-size:14px}}
+
+/* Library goal selection */
+#fitnessLibrary [hidden]{display:none!important}#fitnessLibrary .library-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}#fitnessLibrary .library-goals button{background:var(--fl-primary);color:white;min-height:100px;margin:0;text-align:left;padding:12px;overflow-wrap:anywhere}#fitnessLibrary .library-goals small{display:block;color:white;font-weight:400;margin-top:5px;font-size:12px}#fitnessLibrary .library-goals .library-all{grid-column:1/-1;background:white;color:var(--fl-primary);min-height:48px;border:1px solid var(--fl-primary)}#fitnessLibrary .library-toolbar button{background:white;color:var(--fl-primary);border:1px solid var(--fl-primary)}#fitnessLibrary input[type=search]{background:white;color:var(--fl-ink);border:1px solid #aebfd2}#fitnessLibrary .fitness-list{grid-template-columns:1fr}#fitnessLibrary .fitness-list button{text-align:left}
+
+/* Compact previews, with safety information outside collapsed sections. */
+#adaptive-home .today-plan>details,#runPreview>details{margin-block:8px;padding:8px 12px;border:1px solid #b6cce0;border-radius:12px;background:white}
+#adaptive-home .today-plan>details>summary,#runPreview>details>summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--fl-primary);font-weight:600}
+#runPreview .run-steps{margin:8px 0;gap:6px}#runPreview .run-steps li{padding:8px 10px}#runPreview .run-step span{min-width:0;overflow-wrap:anywhere}
+#adaptive-home .today-plan>p{margin-block:6px}#adaptive-home .today-plan>button.local-primary{width:100%;margin-block:10px}

@@ -250,7 +250,7 @@ main .controls{gap:8px;margin-top:8px}
 main .controls button{min-height:44px;padding:8px 12px}
 main .controls #lock{grid-column:1/-1}
 main #warning{font-size:.8rem;margin:6px 0}
-#adaptive-home button[data-action=end]{background:#492d3b!important;color:white!important;border-color:#492d3b!important}
+#adaptive-home button[data-action=end]{background:#fff!important;color:#174B78!important;border-color:#174B78!important}
 #adaptive-home button[data-action=pause]{background:#185ba4!important;color:white!important;border-color:#185ba4!important}
 #adaptive-home[data-screen=exercise] .exercise-visual{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #adaptive-home[data-screen=exercise] .exercise-visual>:not(button){grid-column:1/-1}
