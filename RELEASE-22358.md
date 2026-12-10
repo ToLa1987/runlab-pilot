@@ -1,0 +1,2 @@
+# V2.23.58 – Design-Nachprüfung
+Zirkelabschluss auf helle Gestaltung umgestellt, sekundäre Buttons weiß/blau, Belastungsbewertung primär. Uhr box-sizing, flexible Aktionsspalten, einspaltige Auswertung bis 360px. Keine Änderung der Trainings- oder Speicherlogik. 244 Testdateien bestanden; neuer Test statisch. Chromium-Start mit about:blank nach 5 Sekunden abgebrochen (Timeout); keine tatsächliche visuelle Gesamtprüfung, iPhone-Abnahme offen. Einspaltige Darstellung bis 360px als Designentscheidung.

@@ -11,6 +11,7 @@ function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starte
   if(stored)clock.restore(stored.remainingMs);
   const display=el("h2",formatTrainingClock(stored?clock.remaining():seconds),parent);
   display.setAttribute("role","timer");
+  display.className="training-clock";
   let started=stored!==null;
   const timerIdentity=side===undefined?{phase:session.phase}:{phase:session.phase,index:session.index,side};
   const complete=()=>{
@@ -77,7 +78,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   showProgress(date());
   const options=el('details','');
   el('summary','Weitere Optionen',options);
-  btn('Training beenden',finish,options).className='local-quiet';
+  btn('Training beenden',()=>confirmTrainingEnd(finish),options).className='local-quiet';
   const backupStatus=el('p','',options);
   backupStatus.setAttribute('role','status');
   btn('Datensicherung herunterladen',()=>{
@@ -165,12 +166,15 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const openPlan=()=>{choices.hidden=true;progress.hidden=true;card.hidden=false;window.scrollTo(0,0);};
   btn(directStart?'Plan ansehen / anpassen':'Tagesplan ansehen',openPlan,coach).className='coach-plan-link';
   el('h2','Weitere Trainingsmöglichkeiten',choices);
-  const extraHome=btn('Zusatztraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},choices);extraHome.className='area-extra';
-  const run=btn('Lauftraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalRun?.();},choices);
+  const trainingTiles=el('div','',choices);trainingTiles.className='home-tiles';
+  const extraHome=btn('Zusatztraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},trainingTiles);extraHome.className='area-extra';
+  const run=btn('Lauftraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalRun?.();},trainingTiles);
   run.className='area-run';el('small','Antritt · Tempo · Ausdauer',run);
-  const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},choices);combo.className='area-combo';el('small','Laufen und Körperfitness',combo);
-  el('h2','Leistung messen',choices);const testsHome=btn('Leistungstests',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalTests?.();},choices);testsHome.className='area-tests';el('small','Fitness überprüfen',testsHome);
-  const reaction=btn('Reaktionstraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.();},choices);reaction.className='area-reaction';el('small','Wahrnehmen und schnell reagieren',reaction);
+  const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';el('small','Laufen und Körperfitness',combo);
+  const reaction=btn('Reaktionstraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.();},trainingTiles);reaction.className='area-reaction';el('small','Wahrnehmen und schnell reagieren',reaction);
+  el('h2','Leistung messen',choices);const testTiles=el('div','',choices);testTiles.className='home-tiles';
+  const testsHome=btn('Leistungstests',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalTests?.();},testTiles);testsHome.className='area-tests';
+  const reactionTest=btn('Reaktionstest',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReactionTest?.();},testTiles);reactionTest.className='area-reaction-test';
   root.append(card);card.hidden=true;btn('← Startseite',()=>show(),card).className='redesign-back';
 }
 function coachExplanation(plan,completed=false,processed=false){
@@ -214,11 +218,11 @@ function showProgress(today){
   
   const week=el('div','',progress);week.className='week-dots';
   const labels={done:'Aktivität erfasst',open:'Keine Aktivität',today:'Heute noch keine Aktivität',future:'Zukünftiger Tag'};
-  basis.days.forEach((day,i)=>{const status=activityDayStatus(day.date,today,days);const item=el('div','',week);el('small',DailyPlan.names[i].slice(0,2),item);const dot=el('span',({done:'✓',open:'×',today:'●',future:'·'})[status],item);dot.className=status==='today'?'current':status;dot.setAttribute('aria-label',DailyPlan.names[i]+': '+labels[status]);});
+  basis.days.forEach((day,i)=>{const status=activityDayStatus(day.date,today,days);const item=el('div','',week);el('small',DailyPlan.names[i].slice(0,2),item);const dot=el('span',({done:'✓',open:'·',today:'●',future:'·'})[status],item);dot.className=status==='today'?'current':status;dot.setAttribute('aria-label',DailyPlan.names[i]+': '+labels[status]);});
   
   const count=Achievements.weekCount(today,days);
   const totals=CleanEvaluation.weekly(db,readHistory('runlab-history'),readHistory('athletilab-fitness-history'),Achievements.weekStart(today),today,localDay);
-  el('p',`${basis.done}/${basis.due} Tagestrainings · ${totals.runs} ${totals.runs===1?'Lauf':'Läufe'} · ${count} ${count===1?'aktiver Tag':'aktive Tage'}`,progress);
+  el('p',`${count} ${count===1?'aktiver Tag':'aktive Tage'} · ${totals.runs} ${totals.runs===1?'Lauf':'Läufe'}`,progress);
 }
 function recordEligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,1,2,5].includes(r.g)}
 function readHistory(key){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch{return []}}
@@ -332,7 +336,7 @@ function warmup(resuming=false){
   const control=timerUI(session.warmup??180,draw,cues);
   if(!resuming){control.click();speak('Wärme dich mit lockeren Bewegungen auf.')}
   btn('Weiter zur ersten Übung',draw);
-  appendPlan(session,root,true);
+  appendPlan(session,root,true).open=false;
   btn('Training beenden',()=>confirmTrainingEnd(finish));
   addInterruptButton();
 }
@@ -347,11 +351,6 @@ function draw(){
   const r=Adaptive.rule(id);
   const v=s.targets?.[id]??Adaptive.value(r,db.levels);
   trainingTimeline(s);
-  el('p',`Übung ${s.index+1} von ${s.ids.length}`);
-  const progress=el('progress','');
-  progress.max=s.ids.length;
-  progress.value=s.index;
-  progress.setAttribute('aria-label','Trainingsfortschritt');
   el('h2',e[1]);
 
   const past=db.sessions.slice().reverse().flatMap(record=>record.answers||[])
@@ -366,8 +365,8 @@ function draw(){
   if(confirmed.length){
     const unit=(r.timed?' Sek.':' Wdh.')+(r.side?' je Seite':'');
     const first=confirmed[0].value,last=confirmed.at(-1).value;
-    const panel=el('section','');panel.className='exercise-personal-progress';
-    el('strong','Deine bestätigten Trainingswerte',panel);
+    const panel=el('details','');panel.className='exercise-personal-progress';
+    el('summary','Deine bestätigten Trainingswerte',panel);
     el('p','Zuletzt: '+last+unit,panel);
     if(confirmed.length>1)el('p','Seit Beginn: '+first+' → '+last+unit,panel);
     el('small','Heutige Vorgabe: '+v+unit+' · noch nicht bestätigt',panel);
@@ -401,7 +400,9 @@ function draw(){
     el('strong','Vermeide diese Fehler',guide);
     el('p',profile.mistakes,guide);
   }
-  mountAnatomyLegend(visual);
+  const anatomy=el('details','',visual);
+  el('summary','Muskel-Farblegende',anatomy);
+  mountAnatomyLegend(anatomy);
   const more=el('div','');
   const instructions=el('details','',more);
   el('summary',pilot?'Muskeln und Trainingsnutzen':'Ausführung und Technik',instructions);
@@ -532,9 +533,9 @@ function draw(){
   btn('Training beenden',()=>confirmTrainingEnd(finish)).className='local-quiet';
   addInterruptButton();
 }
-function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Erholungspause');const previousExercise=fitnessExercises.find(x=>x[0]===session.ids[session.index-1]);const knowledge=!resuming&&previousExercise?TrainingKnowledge.nextCue(previousExercise,ExerciseCoaching.profile(previousExercise),seconds,coachMode(),localStorage,{feedback:session.answers.at(-1)?.feedback,improved:Achievements.improvements(db.sessions,session.answers.slice(-1),recordEligible).length>0}):null;const c=timerUI(seconds,draw,knowledge?[[knowledge.at,()=>{if(speak(knowledge.text,"normal"))knowledge.commit()},"normal"]]:[]);if(!resuming)c.click();if(!resuming)speak("Erholungspause. Als Nächstes: "+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]+".");btn('Training beenden',()=>confirmTrainingEnd(finish)).className='local-quiet';addInterruptButton()}
+function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Erholungspause');const previousExercise=fitnessExercises.find(x=>x[0]===session.ids[session.index-1]);const knowledge=!resuming&&previousExercise?TrainingKnowledge.nextCue(previousExercise,ExerciseCoaching.profile(previousExercise),seconds,coachMode(),localStorage,{feedback:session.answers.at(-1)?.feedback,improved:Achievements.improvements(db.sessions,session.answers.slice(-1),recordEligible).length>0}):null;const restSession=session,restIndex=session.index;const advanceRest=()=>{if(session!==restSession||session.phase!=='rest'||session.index!==restIndex)return;stopTimer();draw()};const c=timerUI(seconds,advanceRest,knowledge?[[knowledge.at,()=>{if(speak(knowledge.text,"normal"))knowledge.commit()},"normal"]]:[]);btn('Pause überspringen',advanceRest).className='local-quiet';if(!resuming)c.click();if(!resuming)speak("Erholungspause. Als Nächstes: "+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]+".");btn('Training beenden',()=>confirmTrainingEnd(finish)).className='local-quiet';addInterruptButton()}
 function cooldown(resuming=false){phase('cooldown');root.dataset.screen='cooldown';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Lockerer Abschluss');el('p','Ruhig bewegen, Schultern und Beine lockern.');const c=timerUI(session.cooldown??120,finish);if(!resuming){c.click();speak('Bewege dich zum Abschluss locker.')}btn('Training abschließen',finish);addInterruptButton()}
-function finish(){if(!session)return;root.dataset.screen='finish';stopTimer();const s=session;const gains=Achievements.improvements(db.sessions,s.answers,recordEligible);const readRows=key=>{try{const rows=JSON.parse(localStorage.getItem(key));return Array.isArray(rows)?rows:[]}catch{return []}};const runs=readRows("runlab-history"),circuits=readRows("athletilab-fitness-history");const awards=()=>Achievements.awards(date(),db.sessions,null,runs,circuits,fitnessExercises,v=>Number.isFinite(Date.parse(v))?DailyPlan.key(new Date(v)):null);const before=new Set(awards().filter(a=>a.earned).map(a=>a.id));session=null;db.sessions.unshift({id:s.id,date:s.date,group:s.group,extra:s.extra,kind:s.kind,requestedMinutes:s.requestedMinutes,environment:s.environment,readiness:s.readiness,finishedPlan:s.index===s.ids.length&&s.done>0,done:s.done,total:s.ids.length,answers:s.answers,seconds:Math.round((s.activeMs||0)/1000),timeBasis:"active"});const ok=save();if(!ok){db.sessions.shift();session=s;db.draft=s;root.replaceChildren();el("h2","Speicherung fehlgeschlagen");el("p","Dein Training ist noch nicht gespeichert. Lass die App geöffnet, gib Speicherplatz frei und versuche es erneut.");btn("Erneut speichern",finish);return}if(ok)window.dispatchEvent(new Event("fitness-adaptive-saved"));root.replaceChildren();el('h2',s.done===s.ids.length?'Training geschafft!':'Training beendet');const summary=el('section','');summary.className='finish-summary';el('p',s.done+' von '+s.ids.length+' Übungen · Lokal gespeichert',summary);el('strong',formatTrainingClock(db.sessions[0].seconds)+' min:s · aktive Trainingszeit',summary);el('p',s.done>0?'Saubere Bewegung und regelmäßiges Üben helfen dir auf dem Fußballplatz. Erholung gehört dazu.':'Keine absolvierte Übung erfasst.',summary);speak(PersonalMotivation.finish(s.done,s.ids.length),"medium");const earned=awards().filter(a=>a.earned&&!before.has(a.id));if(earned.length){const panel=el('section','');panel.className='finish-awards';el('h3','Neue Meilensteine',panel);for(const award of earned)el('p',award.title+' – '+award.description,panel)}if(ok&&gains.length){el('h3','Neue bestätigte Trainingswerte');for(const g of gains){const name=fitnessExercises.find(e=>e[0]===g.id)?.[1]||g.id;const unit=Adaptive.rule(g.id).timed?' Sekunden':' Wiederholungen';el('p',name+': '+g.before+' → '+g.value+unit);speak(name+'. Neuer bestätigter Trainingswert: '+g.value+unit+'.','medium')}}if(s.done===s.ids.length&&s.index===s.ids.length)SessionFeedback.mount(root,db.sessions[0],()=>{const saved=save();if(saved)window.dispatchEvent(new Event('fitness-adaptive-saved'));return saved});btn('Für heute fertig',show).className='local-primary';if(['daily','extension'].includes(s.kind)&&s.index===s.ids.length&&s.done>0)offerExtension(s.date)}
+function finish(){if(!session)return;root.dataset.screen='finish';stopTimer();const s=session;const gains=Achievements.improvements(db.sessions,s.answers,recordEligible);const readRows=key=>{try{const rows=JSON.parse(localStorage.getItem(key));return Array.isArray(rows)?rows:[]}catch{return []}};const runs=readRows("runlab-history"),circuits=readRows("athletilab-fitness-history");const awards=()=>Achievements.awards(date(),db.sessions,null,runs,circuits,fitnessExercises,v=>Number.isFinite(Date.parse(v))?DailyPlan.key(new Date(v)):null);const before=new Set(awards().filter(a=>a.earned).map(a=>a.id));session=null;db.sessions.unshift({id:s.id,date:s.date,group:s.group,extra:s.extra,kind:s.kind,requestedMinutes:s.requestedMinutes,environment:s.environment,readiness:s.readiness,finishedPlan:s.index===s.ids.length&&s.done>0,done:s.done,total:s.ids.length,answers:s.answers,seconds:Math.round((s.activeMs||0)/1000),timeBasis:"active"});const ok=save();if(!ok){db.sessions.shift();session=s;db.draft=s;root.replaceChildren();el("h2","Speicherung fehlgeschlagen");el("p","Dein Training ist noch nicht gespeichert. Lass die App geöffnet, gib Speicherplatz frei und versuche es erneut.");btn("Erneut speichern",finish);return}if(ok)window.dispatchEvent(new Event("fitness-adaptive-saved"));root.replaceChildren();el('h2',s.done===s.ids.length?'Training geschafft!':'Training beendet');const summary=el('section','');summary.className='finish-summary';el('p',s.done+' von '+s.ids.length+' Übungen · Lokal gespeichert',summary);el('strong',formatTrainingClock(db.sessions[0].seconds)+' min:s · erfasste Trainingszeit inkl. Pausen',summary);el('p',s.done>0?'Saubere Bewegung und regelmäßiges Üben helfen dir auf dem Fußballplatz. Erholung gehört dazu.':'Keine absolvierte Übung erfasst.',summary);speak(PersonalMotivation.finish(s.done,s.ids.length),"medium");const earned=awards().filter(a=>a.earned&&!before.has(a.id));if(earned.length){const panel=el('section','');panel.className='finish-awards';el('h3','Neue Meilensteine',panel);for(const award of earned)el('p',award.title+' – '+award.description,panel)}if(ok&&gains.length){el('h3','Neue bestätigte Trainingswerte');for(const g of gains){const name=fitnessExercises.find(e=>e[0]===g.id)?.[1]||g.id;const unit=Adaptive.rule(g.id).timed?' Sekunden':' Wiederholungen';el('p',name+': '+g.before+' → '+g.value+unit);speak(name+'. Neuer bestätigter Trainingswert: '+g.value+unit+'.','medium')}}if(s.done===s.ids.length&&s.index===s.ids.length)SessionFeedback.mount(root,db.sessions[0],()=>{const saved=save();if(saved)window.dispatchEvent(new Event('fitness-adaptive-saved'));return saved});btn('Für heute fertig',show).className='local-primary';if(['daily','extension'].includes(s.kind)&&s.index===s.ids.length&&s.done>0)offerExtension(s.date)}
 setInterval(()=>{if(session&&activeSince!==null&&!document.hidden)checkpoint()},1000);function suspendTraining(){
   if(!session)return;
   if(clock.running)pauseTimer();

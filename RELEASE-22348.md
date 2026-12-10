@@ -1,0 +1,2 @@
+# V2.23.48 – Reaktion
+Modusspezifische Anleitung, ruhiges Standardtempo, weitere Tempi aufklappbar, Sicherheitsbestätigung bei Moduswechsel zurückgesetzt. Setup während aktiver Einheit ausgeblendet. Große Signale und einheitliche Bedienelemente. Nach Ende absolvierte statt verbleibende Zeit. Reaktionstest: Median verständlicher erklärt, größeres Zielfeld. Messprotokoll und Trainingslogik unverändert. 234 bestehende Testdateien plus neuer simulierter UI-Zustandstest. Keine Browser-/iPhone-Abnahme; tatsächliche Sprachsignale und Navigation praktisch prüfen.

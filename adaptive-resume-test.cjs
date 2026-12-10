@@ -125,7 +125,7 @@ app.click('Jetzt trainieren');
 assert.ok(app.contains('Das steht heute an'));
 assert.ok(app.contains('FIT-001') && app.contains('8 Wdh.'));
 assert.ok(app.contains('FIT-002') && app.contains('8 Wdh.'));
-assert.equal(app.nodes.find(node=>node.tag==='details').open,true);
+assert.equal(app.nodes.find(node=>node.tag==='details').open,false);
 app.advance(12450);
 app.event('pagehide');
 assert.equal(draft().timer.remainingMs, 167550);
@@ -330,7 +330,7 @@ async function verifyImportedBackup(){
   assert.equal(draft().kind,'single');
   const startIndex=app.nodes.findIndex(node=>node.tag==='button'&&node.textContent==='Übung starten');
   const imageIndex=app.nodes.findIndex(node=>node.tag==='img');
-  const detailsIndex=app.nodes.findIndex(node=>node.tag==='details');
+  const detailsIndex=app.nodes.findIndex(node=>node.tag==='details'&&[...node.descendants()].some(n=>n.textContent==='Kurzer Technikhinweis'));
   assert(startIndex>=0&&startIndex<imageIndex&&imageIndex<detailsIndex);
   assert.ok(app.contains('Ausführliche Anleitung'));
   assert.ok([...app.nodes[detailsIndex].descendants()].some(node=>node.textContent==='Kurzer Technikhinweis'));
@@ -375,7 +375,7 @@ async function verifyImportedBackup(){
   storage.set('runlab-history',JSON.stringify([{started:'2026-11-30T12:00:00Z',seconds:120}]));
   storage.set('athletilab-fitness-history',JSON.stringify([{started:'2026-12-01T12:00:00Z',status:'completed'}]));
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
-  assert.ok(app.nodes.some(n=>typeof n.textContent==='string'&&n.textContent.endsWith('1 Lauf · 3 aktive Tage')));
+  assert.ok(app.nodes.some(n=>typeof n.textContent==='string'&&n.textContent.endsWith('3 aktive Tage · 1 Lauf')));
   assert.ok(!app.contains('Bestätigte Übungsvorgabe: FIT-003: 10 → 12 Sek.'));
   assert.equal(app.contains('Lauftraining'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');
@@ -436,6 +436,21 @@ app.click('Übung geschafft');
 assert.equal(draft().done,1);
 assert.equal(draft().activeMs,3000);
 console.log('Repetition exercise explicit restart passed');
+
+storage.clear();
+app=loadApp({...plan,warmup:0});
+app.click('Training starten');
+app.click('Übung starten');
+app.click('Übung geschafft');
+assert.equal(draft().phase,'rest');
+const oldRest=app.nodes.find(n=>n.textContent==='Pause überspringen');
+oldRest.click();
+assert.equal(draft().phase,'exercise');
+app.click('Übung starten');
+oldRest.click();
+assert.equal(draft().index,1);
+assert.ok(app.contains('Übung läuft'));
+console.log('Stale rest skip cannot restart active exercise');
 
 
 

@@ -1,0 +1,2 @@
+# V2.23.45
+Programmübersichten als native aufklappbare Details mit tatsächlichen Phasen und Startaktion. Flächenbestätigung bleibt im Engine unverändert, entfällt aus Zeitangaben und Vorschau. Legende präzisiert. Sicherheitskurzhinweis bleibt sichtbar. 232 automatisierte Testdateien bestanden, einschließlich statischer neuer Prüfung. Kein Browser- oder iPhone-Test; direkte Startaktion, GPS-Vorbereitung und Rücknavigation praktisch prüfen. Laufabschluss und Liveansicht nicht geändert.

@@ -27,5 +27,12 @@ function adaptive(all,goal,minutes,{readiness='normal',circuits=[],runs=[],daily
  return {program:recommend(all,goal,minutes),reason:'Grundlagenstufe – saubere Technik vor Belastungssteigerung.'};
 }
 function selection(all,goal,minutes,context){const advice=adaptive(all,goal,minutes,context);return {...advice,manual:recommend(all,goal,minutes)};}
-return {duration,matches,goals,recommend,adaptive,selection};})();
+function simple(all,goal,minutes,context={}){
+ const advice=adaptive(all,goal,minutes,context);
+ if(advice.program)return advice;
+ if(!goal||![5,10,15,20].includes(minutes)||context.readiness==='rest'||context.form==='exhausted'||advice.reason.startsWith('Heute Erholung'))return advice;
+ const gentle=adaptive(all,'Beweglichkeit',5,context);
+ return gentle.program?{...gentle,selectedGoal:'Beweglichkeit',reason:'Heute passt eine kurze, lockere Beweglichkeitseinheit besser.'}:advice;
+}
+return {duration,matches,goals,recommend,adaptive,selection,simple};})();
 if(typeof module!=='undefined')module.exports=ProgramFilter;

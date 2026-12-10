@@ -1,0 +1,2 @@
+# V2.23.59 – Technische Endabnahme
+Versions- und Cachekennung aktualisiert; keine Änderung der Trainings-, Speicher- oder Designlogik. 244/244 Testdateien bestanden, 104 JavaScript-Dateien syntaktisch gültig, 120 WebP vollständig dekodiert (1500×1500), 120 MP4 per ffprobe als H.264 erkannt, 357 Cache-Einträge vorhanden. Keine vollständige Videodekodierung, keine fachliche Einzelbildprüfung, keine Browser-/iPhone-Praxisabnahme. Freigabekandidat für Praxistest, nicht endgültig abgenommen.

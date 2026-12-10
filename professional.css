@@ -145,3 +145,129 @@ body.guided-focus #runControls #status,body.guided-focus #runControls #activeGoa
 body.guided-focus #pilotConfirm button{min-height:48px}
 
 #fitnessLibrary .library-goals .library-shortcut{min-height:48px;padding:10px;background:#d4e6f8;color:#174b78}#fitnessLibrary .library-favorite{min-height:44px;background:white;color:#174b78;border:1px solid #174b78}#fitnessLibrary .library-favorite[aria-pressed=true]{background:#d4e6f8}#fitnessLibrary .fitness-list{display:grid}
+
+/* V2.23.41: light navigation, readable setup and consistent selection */
+.player-setup{color-scheme:light}
+.player-setup input,.player-setup select{background:#fff!important;color:#17334d!important;border:1px solid #9aafc1;border-radius:10px;padding:8px 10px;font:inherit}
+.player-setup input::placeholder{color:#526779;opacity:1}
+.player-setup option{background:#fff;color:#17334d}
+#mode-reaction .hero:has(#rx-signal){background:#fff!important;color:#17334d!important;border:1px solid #174b78}
+.hero:has(#rx-signal) :is(h2,b,p,span){color:#17334d!important}
+.hero:has(#rx-signal){background:#fff!important;border:1px solid #174b78!important}
+main .redesign-menu button:not(.run-list-back){background:#fff!important;color:#174b78!important;border:1.5px solid #174b78!important;min-height:48px;padding-block:9px;box-shadow:none!important}
+main .redesign-menu button:not(.run-list-back)::after{color:#174b78!important}
+main .redesign-menu button small{color:inherit!important}
+main .redesign-menu .run-goal-grid button{grid-column:auto;min-height:88px}
+main #extra-times button[aria-pressed=true],main #extra-goals button[aria-pressed=true],.nav button[aria-selected=true]{box-shadow:none!important}
+#adaptive-home .start-choices>button{min-height:56px;border:1.5px solid #174b78!important}
+#adaptive-home .coach-home{background:#fff;color:#17334d;border:1.5px solid #174b78}
+#adaptive-home .coach-home h2,#adaptive-home .coach-home p{color:#17334d}
+#adaptive-home .coach-home .coach-why{border-color:#b6cce0;padding-top:6px;margin:2px 0}
+#adaptive-home .start-choices .coach-home button{background:#174b78!important;color:#fff!important;border:1.5px solid #174b78!important}
+#adaptive-home .start-choices .coach-home .coach-plan-link{background:#fff!important;color:#174b78!important;border:1.5px solid #174b78!important;font-weight:600}
+main .coach-home button:focus-visible{outline-color:#174b78!important}
+.nav button{flex:1 1 0;min-width:0;min-height:54px}
+#extra-goals,#extra-times{gap:6px}
+#extra-goals button,#extra-times button{padding:6px;min-height:44px}
+/* V2.23.42: matching weekday selectors and consistent back controls. */
+.player-setup .setup-days{gap:12px}
+.player-setup .setup-week-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.player-setup .setup-week-row button{min-width:0;padding:4px 0;background:#fff!important;color:#174b78!important;border:1px solid #174b78;border-radius:8px;box-shadow:none!important;font-size:13px}
+.player-setup .setup-week-row button[aria-pressed=true]{background:#174b78!important;color:#fff!important}
+body:not(.fitness-focus):not(.guided-focus) main .redesign-back{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:none!important;background:#fff!important;color:#174b78!important;border:1px solid #174b78!important;min-height:44px}
+/* V2.23.43 compact equal home tiles and neutral inactive days */
+#adaptive-home .home-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:1fr}
+#adaptive-home .start-choices .home-tiles button{background:#fff!important;color:#174b78!important;border:1.5px solid #174b78!important;box-shadow:none!important;min-height:76px;margin:0;padding:9px 8px;text-align:center;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow-wrap:anywhere}
+#adaptive-home .start-choices .home-tiles button::after{display:none}
+#adaptive-home .start-choices .home-tiles small{font-size:12px;margin:0;color:#526779!important}
+#adaptive-home .week-dots .open{background:#e2ebf2;color:#526779}
+#adaptive-home .today-progress{padding:10px 12px}
+#adaptive-home .today-progress p{margin:5px 0 0}
+
+/* Compact extra training */
+#extra-legacy-settings[hidden],#ci-setup [hidden]{display:none!important} #ci-setup>.tile{padding:10px!important;margin:6px 0!important;text-align:left!important} #ci-setup h4{margin:4px 0 8px} #ci-setup>h3{margin:4px 0} #ci-setup #extra-result{margin:8px 0;font-size:14px} #ci-setup #ci-preview{padding-left:24px;margin:6px 0} #ci-setup #ci-preview li{padding:4px 0;font-size:14px} #ci-setup #ci-start{width:100%;background:#174b78!important;color:white!important;min-height:48px} #ci-setup #extra-goals button::before{content:none} #ci-setup #extra-goals button{min-height:44px;padding:5px} #ci-setup #extra-times button{box-shadow:none!important} 
+
+/* V2.23.45: compact program accordion */
+.clean-run-menu .run-program-card{background:white;border:1px solid #174b78;border-radius:12px;padding:10px 12px;margin:6px 0;color:#17334d}
+.clean-run-menu .run-program-card summary{cursor:pointer;min-height:44px;font-weight:650;color:#174b78;overflow-wrap:anywhere}
+.clean-run-menu .run-program-card summary small{display:block;font-weight:400;font-size:.8rem;margin:4px 0}
+.clean-run-menu .run-program-card ol{padding-left:20px;margin:8px 0;font-size:.85rem;line-height:1.45}
+.clean-run-menu .run-program-card li{margin:4px 0}
+.clean-run-menu .run-program-card .run-card-start{width:100%;background:#174b78!important;color:white!important;min-height:48px;box-shadow:none!important}
+.clean-run-menu .run-card-safety{font-size:.78rem;margin:6px 0}
+/* V2.23.46: compact training focus, preserve safety and controls */
+body.fitness-focus #adaptive-home::before{margin-bottom:6px}
+body.fitness-focus #adaptive-home h2{margin:8px 0;font-size:clamp(20px,5vw,26px);line-height:1.2}
+body.fitness-focus #adaptive-home .session-timeline{padding:8px 10px;gap:4px}
+body.fitness-focus #adaptive-home .exercise-target{font-size:clamp(24px,6vw,32px);font-weight:750;color:#174b78;margin:6px 0}
+body.fitness-focus #adaptive-home .exercise-personal-progress{padding:8px;margin:6px 0;background:white;border:1px solid #b6cce0;border-radius:10px}
+body.fitness-focus #adaptive-home .exercise-visual{margin:6px 0;gap:6px}
+body.fitness-focus #adaptive-home .exercise-visual .exercise-animation{max-height:34dvh}
+body.fitness-focus #adaptive-home .movement-guide,body.fitness-focus #adaptive-home .pilot-guide{padding:10px;margin:6px 0}
+body.fitness-focus #adaptive-home .exercise-actions{display:grid;gap:6px;margin:8px 0}
+body.fitness-focus #adaptive-home .exercise-actions button{margin:0;box-shadow:none}
+body.fitness-focus #adaptive-home .finish-summary,body.fitness-focus #adaptive-home .finish-awards{padding:10px;gap:5px}
+body.guided-focus .run-live-phase{padding:10px;margin-bottom:6px}
+body.guided-focus #pilotNext{font-size:14px;line-height:1.35;margin:6px 0;overflow-wrap:anywhere}
+body.guided-focus #runControls button{box-shadow:none;white-space:normal}
+/* Compact diagnostic workflow */
+#mode-diagnostics label{display:block;margin:8px 0;color:#17334d}#mode-diagnostics select,#mode-diagnostics input[type=number]{background:#fff;color:#17334d;border:1px solid #9aafc1;min-height:44px}#mode-diagnostics p{margin:6px 0;line-height:1.4}#mode-diagnostics .diag-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#diag-start,#diag-save{background:#174b78;color:#fff;box-shadow:none}#diag-stop,#diag-pick{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none}#diag-time{font-size:clamp(22px,6vw,36px);color:#174b78}#diag-error{color:#a12727}#mode-diagnostics [hidden]{display:none!important}#diag-result{padding:10px;background:#fff;border-radius:10px}#diag-save{width:100%}
+
+/* Reaktion V2.23.48 */
+#mode-reaction #rx-setup[hidden],#mode-reaction #rx-live[hidden]{display:none!important}
+#mode-reaction #rx-setup{display:grid;gap:8px}#mode-reaction #rx-setup p{margin:0;color:#17334d}#mode-reaction select{background:#fff;color:#174b78;border:1px solid #174b78;min-height:44px}#mode-reaction .rx-safety{display:flex;align-items:center;gap:8px}#rx-safe{width:24px!important;height:24px;flex-shrink:0}#mode-reaction #rx-start,#reaction-test-panel #rm-start{background:#174b78!important;color:#fff!important;min-height:48px;width:100%}#mode-reaction #rx-live{text-align:center;padding:16px;margin:12px 0}#rx-signal{font-size:clamp(28px,8vw,48px);overflow-wrap:anywhere}#rx-time{font-size:36px}#mode-reaction .rx-controls{display:flex;gap:8px}#mode-reaction .rx-controls button{flex:1;min-height:48px;background:#fff;color:#174b78;border:1px solid #174b78}#reaction-test-panel #rm-target{min-height:150px;font-size:30px}#reaction-test-panel #rm-stop,#reaction-test-panel #rm-delete{background:#fff;color:#174b78;border:1px solid #174b78;min-height:44px}#reaction-test-panel p{color:#17334d}
+/* Evaluation 2.23.49 */
+#development .clean-stats>div{border:1px solid #B5C9DB;padding:10px;box-shadow:none;align-content:center;min-height:72px}
+#development .evaluation-radar{max-width:480px;overflow:visible}
+#development .evaluation-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#development .evaluation-values p{margin:0;padding:8px;background:#fff;border:1px solid #D4E6F8;border-radius:8px;font-size:.85rem;overflow-wrap:anywhere}
+#development .milestone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#development .milestone-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;margin:0;box-shadow:none;min-width:0;border:1px solid #B5C9DB!important}
+#development .milestone-tile p{margin:0;font-size:.85rem;overflow-wrap:anywhere}
+#development .milestone-tile.milestone-earned{border:2px solid #174B78!important}
+#development .milestone-tile.milestone-earned>strong{color:#174B78}
+#development .milestone-icon{width:48px;height:48px;flex:none}
+/* V2.23.50: consistent live training surfaces */
+body.fitness-focus #adaptive-home .exercise-visual .exercise-animation{max-height:42dvh;object-fit:contain}
+body.fitness-focus #adaptive-home .training-clock{font-size:clamp(44px,11vw,76px);line-height:1.1;font-variant-numeric:tabular-nums}
+body.fitness-focus #adaptive-home .local-quiet{background:#fff!important;color:#174b78!important;border:1px solid #174b78!important;box-shadow:none!important}
+body.circuit-active #ci-stage{background:#e7f0f6;color:#17334d;box-sizing:border-box}
+body.circuit-active #ci-stage #ci-title,body.circuit-active #ci-stage #ci-name,body.circuit-active #ci-stage #ci-hint,body.circuit-active #ci-stage #ci-next{color:#17334d}
+body.circuit-active #ci-stage .ci-clock{background:#fff;border:1px solid #b5c9db;color:#174b78}
+body.circuit-active #ci-stage .ci-actions button{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none;min-height:48px}
+body.circuit-active #ci-stage #ci-ready,body.circuit-active #ci-stage #ci-hit,body.circuit-active #ci-stage #ci-resume{background:#174b78;color:#fff}
+body.circuit-active #ci-stage button:disabled{opacity:.55}
+body.guided-focus #runControls{gap:8px}
+body.guided-focus #runControls button{min-height:48px;box-shadow:none}
+#ci-completion button{min-height:44px;box-shadow:none}
+/* V2.23.51: profile and library navigation */
+#profile > h2,#training > h2{color:#17334d;overflow-wrap:anywhere}
+#profile > section{background:#fff;color:#17334d;border:1px solid #b5c9db;border-radius:12px;padding:12px;margin:8px 0;min-width:0}
+#profile > section p,#profile > section label,#profile > section small{color:#17334d;overflow-wrap:anywhere}
+#profile > section button{min-height:44px;background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none;white-space:normal}
+#profile > section input:not([type=checkbox]):not([type=range]),#profile > section select{background:#fff;color:#17334d;border:1px solid #9aafc1;max-width:100%;min-height:44px}
+#profile > section input[type=range]{accent-color:#174b78;width:100%}
+#profile > section summary{color:#174b78;min-height:44px;align-content:center}
+#fitnessLibrary .library-goals .library-shortcut{min-height:48px;box-shadow:none}
+#fitnessLibrary .library-detail-back,#fitnessLibrary .library-toolbar button{min-height:44px;background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none}
+#fitnessLibrary .library-detail h3{color:#17334d;overflow-wrap:anywhere}
+#fitnessLibrary .library-detail .exercise-illustration{max-height:55dvh;object-fit:contain}
+#fitnessLibrary .library-detail .library-favorite{box-shadow:none}
+/* V2.23.56: Bibliothek, ruhige Auswahl */
+#fitnessLibrary .library-goals button{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none;text-align:center}
+#fitnessLibrary .library-goals small{color:#526779}
+#fitnessLibrary .fitness-list button{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none;overflow-wrap:anywhere}
+#fitnessLibrary .fitness-list button small{color:#526779}
+#fitnessLibrary .library-favorite{min-height:44px;background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none}
+#fitnessLibrary .library-favorite[aria-pressed=true]{background:#D4E6F8;border-width:2px}
+
+/* V2.23.58: circuit completion and narrow screens */
+main #ci-completion{background:#fff;color:#17334d;border:1px solid #b5c9db;padding:12px;border-radius:12px}
+main #ci-completion>h2,main #ci-completion>p,main #ci-completion .completion-motto{color:#17334d}
+main #ci-completion .summary>div{background:#e7f0f6;color:#17334d;border:1px solid #b5c9db;min-width:0;overflow-wrap:anywhere}
+main #ci-completion button{background:#fff;color:#174b78;border:1px solid #174b78;white-space:normal}
+main #ci-completion #ci-effort-save{background:#174b78;color:#fff}
+main #ci-completion select{background:#fff;color:#17334d;max-width:100%;min-height:44px}
+body.circuit-active #ci-stage .ci-clock{box-sizing:border-box}
+body.circuit-active #ci-stage .ci-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:360px){#development .evaluation-values,#development .milestone-grid{grid-template-columns:1fr}body.circuit-active #ci-stage{padding-inline:10px}}
