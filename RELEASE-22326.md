@@ -1,0 +1,2 @@
+# V2.23.26 Personal Smart Coach
+Startseite erklärt den tatsächlich ausgewählten Tagesplan anhand bestehender Coach-Kontexte, freiwilliger Tagesform und wirksamer Zeit-/Platzanpassungen. Abgeschlossene und unterbrochen beendete Tagespläne sowie nicht verfügbare Pläne werden getrennt behandelt. Keine Änderung der Belastungsalgorithmen oder Datenspeicherung. 213 automatisierte Testdateien bestanden; Smartphone-Darstellung und praktische Bedienung offen. Keine medizinische Erholungsmessung.

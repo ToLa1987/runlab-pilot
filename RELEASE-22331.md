@@ -1,0 +1,2 @@
+# V2.23.31 – Bewegungsdarstellung
+Basis V2.23.30.4. Adaptive Übungen zeigen Animation zuerst, mit Bildumschaltung, Zeitlupe, Vergrößerung und Fehlerfallback. Ausführung und Fehlerhinweise sichtbar; Anatomie bleibt aufklappbar. Pilotanleitung unverändert. 220 Testdateien bestanden. Keine Einzelprüfung der Animationen oder Smartphone-Praxisprüfung; Bibliothek und andere Trainingsansichten unverändert.

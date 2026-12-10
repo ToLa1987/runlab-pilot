@@ -1,0 +1,1 @@
+(function(root){'use strict';function result(samples){if(!Array.isArray(samples)||samples.length!==5||!samples.every(v=>Number.isInteger(v)&&v>=100&&v<=2000))throw Error('Ungültige Messreihe');return [...samples].sort((a,b)=>a-b)[2]}const api={result};if(typeof module!=='undefined')module.exports=api;else root.ReactionMeasure=api})(globalThis);

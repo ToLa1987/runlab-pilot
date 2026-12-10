@@ -1,0 +1,2 @@
+# V2.23.38
+Favoriten in der Übungsdetailansicht, zwei Schnellzugriffe in der Bibliothek. Lokale Favoriten sind in der Datensicherung enthalten; vorhandene lokale Einstellungen haben beim Import Vorrang. Zuletzt trainiert: bis zu acht unterschiedliche bestätigte adaptive Übungen bzw. absolvierte Zirkelstationen, nach Datum sortiert; innerhalb eines Tages keine garantierte Reihenfolge zwischen Trainingsarten. Keine Änderung der Trainingssteuerung. 227 Testdateien bestanden. Smartphone-Praxistest offen.

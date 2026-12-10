@@ -1,0 +1,2 @@
+# V2.23.15
+Optionaler visueller Reaktionstest unter Leistungstests, getrennt vom Bewegungstraining. Fünf gültige Bildschirmreaktionen, Median, zufällige Wartezeit, Fehlstarts und Zeitüberschreitungen wiederholen, Abbruch nach 15 Versuchen oder Hintergrundwechsel. Lokale Messwerte und Backup-Validierung. Bestehende elf manuelle Tests unverändert. Keine Normwerte. Gerätelatenz, echte Touch-Bedienung und visuelle Darstellung noch nicht praktisch geprüft. Auswertung/Radar folgt separat.

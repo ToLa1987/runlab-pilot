@@ -1,0 +1,2 @@
+# V2.23.19 – Designsystem
+CSS-only design update (plus version/cache identifiers). Shared radius, touch size, typography, focus indicators, white run category cards, light blue selected extra-training goals and durations with stronger border, two-column durations on narrow screens. No training logic or data migration. 208 automated test files passed. Design test checks source rules, not computed rendering. Real iPhone visual and accessibility checks remain open. Existing CSS retained to minimize regressions; not a full stylesheet consolidation.

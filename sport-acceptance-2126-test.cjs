@@ -5,10 +5,10 @@ for(let n=0;n<2187;n++){
  for(let i=0;i<7;i++){
  const date='2026-12-'+String(7+i).padStart(2,'0'),base=A.weeklyPlan(date),p=C.adapt(base,date,[],week,A);
  assert(p.seconds+p.warmup+p.cooldown>=900);
- assert.deepEqual(p,C.adapt(base,date,[],null,A));
+ assert.equal(p.context,(week[i]!=='free'||week[(i+6)%7]!=='free'||week[(i+1)%7]==='match')?'footballRecovery':'normal');
  assert.equal(A.readiness(p,'exhausted').ids.length,0);
  const t=A.readiness(p,'tired');assert(t.seconds+t.warmup+t.cooldown>=900);assert(t.ids.every(id=>[4,6].includes(A.rule(id).g)));
  count++;
  }
 }
-console.log(`${count} schedule/day combinations: minimum duration, calendar independence, reduced intensity, readiness`);
+console.log(`${count} schedule/day combinations: minimum duration, calendar-aware recommendations, reduced intensity, readiness`);

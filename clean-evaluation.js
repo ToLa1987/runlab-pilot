@@ -62,5 +62,25 @@ function runningWindow(runs,today,localDay){
  function period(from,to){const rows=arr(runs).filter(r=>Number.isFinite(Date.parse(r.started))&&num(r.seconds)>0&&localDay(r.started)>=from&&localDay(r.started)<=to);return {count:rows.length,meters:rows.reduce((n,r)=>n+num(r.meters),0),minutes:Math.round(rows.reduce((n,r)=>n+num(r.seconds),0)/60),completed:rows.filter(r=>r.guided?.completed===true).length};}
  return {current:period(day(6),today),previous:period(day(13),day(7))};
 }
-const api={summarize,series,geometry,weekly,activeDays,consistency,calendar,focus,runningWindow};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
+// Personal change relative to first comparable measurement, not an ability score.
+function performance(areas,reaction,now=Date.now()){
+ const rows=arr(reaction).filter(r=>r.protocol===1&&Number.isFinite(Date.parse(r.date))&&Date.parse(r.date)<=now&&Array.isArray(r.samples)&&r.samples.length===5&&r.samples.every(v=>Number.isInteger(v)&&v>=100&&v<=2000)&&[...r.samples].sort((a,b)=>a-b)[2]===r.value).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+ const result=areas.map(a=>{const changes=a.tests.map(t=>{const series=arr(t.series).filter(r=>Date.parse(r.date)<=now&&Number.isFinite(Date.parse(r.date))&&Number.isFinite(r.value)&&r.value>=0);return series.length>=2&&series[0].value>0?100*(series.at(-1).value/series[0].value-1):null}).filter(v=>v!==null);return {label:a.label,value:changes.length?changes.reduce((x,y)=>x+y,0)/changes.length:null,count:changes.length,total:a.tests.length}});
+ result.push({label:'Reaktion',value:rows.length>=2?100*(1-rows.at(-1).value/rows[0].value):null,count:rows.length>=2?1:0,total:1});return result;
+}
+function balance(focus){const groups=[['Beine',['Beine','Beine & Rücken']],['Oberkörper',['Oberkörper']],['Rumpf & Rücken',['Rumpf','Rücken']],['Beweglichkeit',['Beweglichkeit','Regeneration']],['Schnelligkeit',['Explosivität','Antritt und Schnelligkeit','Lauftechnik']],['Koordination',['Koordination','Gleichgewicht']],['Prävention',['Prävention']]];return groups.map(([label,keys])=>({label,value:arr(focus).filter(x=>keys.includes(x.label)).reduce((n,x)=>n+num(x.count),0)}));}
+// Calendar month, using local training dates and confirmed exercise histories.
+function monthly(db,runs,fitness,histories,year,month,today,localDay){
+ const prefix=year+'-'+String(month+1).padStart(2,'0')+'-';
+ const valid=d=>typeof d==='string'&&d.startsWith(prefix)&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today&&Number(d.slice(-2))>=1&&Number(d.slice(-2))<=new Date(year,month+1,0).getDate();
+ const days=new Set(),ids=new Set(),weeks=Array.from({length:Math.ceil(new Date(year,month+1,0).getDate()/7)},(_,i)=>({label:(i*7+1)+'–'+Math.min(i*7+7,new Date(year,month+1,0).getDate()),seconds:0}));
+ let fitnessSeconds=0,runSeconds=0,meters=0;
+ function add(day,seconds){days.add(day);weeks[Math.floor((Number(day.slice(-2))-1)/7)].seconds+=num(seconds);}
+ for(const r of arr(db?.sessions))if(r.done>0&&valid(r.date)){add(r.date,r.seconds);fitnessSeconds+=num(r.seconds);for(const a of arr(r.answers))if(a.confirmed===true&&a.feedback==='right'&&/^FIT-\d{3}$/.test(a.id))ids.add(a.id);}
+ for(const r of arr(fitness)){const d=localDay(r.started);if(r.status==='completed'&&num(r.seconds)>0&&valid(d)){add(d,r.seconds);fitnessSeconds+=num(r.seconds);for(const a of arr(r.steps))if(a.skipped!==true&&/^FIT-\d{3}$/.test(a.id)&&(num(a.seconds)>0||num(a.repetitions)>0))ids.add(a.id);}}
+ for(const r of arr(runs)){const d=localDay(r.started);if(num(r.seconds)>0&&valid(d)){add(d,r.seconds);runSeconds+=num(r.seconds);meters+=num(r.meters);}}
+ let improved=0;for(const h of Object.values(histories||{})){const rows=arr(h).filter(a=>Number.isFinite(a.value)&&a.value>0&&typeof a.date==='string'&&a.date<=today).sort((a,b)=>a.date.localeCompare(b.date));const current=rows.filter(a=>valid(a.date));const prior=rows.filter(a=>a.date<prefix+'01');if(current.length&&(prior.length||current.length>1)&&current.at(-1).value>(prior.at(-1)||current[0]).value)improved++;}
+ return {days:days.size,fitnessSeconds,runSeconds,meters,exercises:ids.size,improved,weeks};
+}
+const api={monthly,summarize,series,geometry,weekly,activeDays,consistency,calendar,focus,runningWindow,performance,balance};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
 })(globalThis);

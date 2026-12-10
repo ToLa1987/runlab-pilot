@@ -47,15 +47,25 @@ function latestImprovement(sessions,eligible){
   return latest;
 }
 // Awards are derived from saved records, not extra training targets.
-function awards(today,sessions,schedule){
- const days=[...new Set((Array.isArray(sessions)?sessions:[]).filter(s=>basisComplete(s)&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=today).map(s=>s.date))].sort();
- const week=plannedWeek(today,sessions.filter(Boolean),schedule);
- const fullWeek=week.target>0&&week.due===week.target&&week.done===week.target&&week.days[6].date<=today;
+function awards(today,sessions,schedule,runs=[],fitness=[],catalog=[],localDay=x=>String(x).slice(0,10)){
+ const dateOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+ const rows=x=>Array.isArray(x)?x.filter(r=>r&&typeof r==='object'):[];
+ const saved=rows(sessions).filter(s=>dateOk(s.date));
+ const active=saved.filter(s=>Number.isInteger(s.done)&&s.done>0);
+ const running=rows(runs).filter(r=>Number.isFinite(r.seconds)&&r.seconds>0&&dateOk(localDay(r.started)));
+ const circuits=rows(fitness).filter(r=>r.status==='completed'&&Number.isFinite(r.seconds)&&r.seconds>0&&dateOk(localDay(r.started)));
+ const days=[...new Set([...active.map(s=>s.date),...running.map(r=>localDay(r.started)),...circuits.map(r=>localDay(r.started))])].sort();
+ const groups=new Set(),lookup=new Map(rows(catalog).map(e=>[e[0],e[2]]));
+ for(const s of active)for(const a of rows(s.answers))if(a.confirmed===true&&a.feedback==='right'&&Number.isFinite(a.value)&&a.value>0&&lookup.has(a.id))groups.add(lookup.get(a.id));
+ const improved=rows(catalog).some(e=>{const h=(movement||Adaptive).datedHistory(e[0],active,today);return h.length>1&&h.some(r=>r.date>h[0].date&&r.value>h[0].value)});
  const comeback=days.some((day,i)=>i>0&&Date.parse(day)-Date.parse(days[i-1])>=14*86400000);
  return [
- {id:'start',title:'Kick-off',description:'Erstes vollständiges Tagestraining',earned:days.length>=1},
- {id:'regular',title:'Am Ball',description:'Tagestraining an fünf verschiedenen Tagen',earned:days.length>=5},
- {id:'week',title:'Planwoche',description:'Sieben Tagestrainings in dieser Woche',earned:fullWeek},
+ {id:'start',title:'Kick-off',description:'Erster aktiver Trainingstag',earned:days.length>=1},
+ {id:'regular',title:'Am Ball',description:'Training an fünf verschiedenen Tagen',earned:days.length>=5},
+ {id:'consistent',title:'Drangeblieben',description:'Training an 20 verschiedenen Tagen – ohne Pflichtserie',earned:days.length>=20},
+ {id:'variety',title:'Vielseitig',description:'Bestätigte Übungen aus vier verschiedenen Übungskategorien',earned:groups.size>=4},
+ {id:'both',title:'Abwechslung',description:'Körperfitness und Lauftraining ausprobiert',earned:(active.length>0||circuits.length>0)&&running.length>0},
+ {id:'progress',title:'Weiterentwickelt',description:'Höherer bestätigter Übungswert an einem späteren Tag',earned:improved},
  {id:'return',title:'Comeback',description:'Wiedereinstieg nach mindestens 14 Tagen',earned:comeback}
  ];
 }

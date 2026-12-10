@@ -111,7 +111,8 @@ function weeklyPlan(date,records=[],levels={}){
   return {group:-1,ids,targets,seconds,warmup,cooldown,focus:day.focus,weekday};
 }
 const weekFocus=weekly.map(day=>day.focus);
-function extension(records,date,levels,random=Math.random){
+function extension(records,date,levels,random=Math.random,minutes=6){
+  const budget=[5,10,15].includes(minutes)?minutes*60:360;
   const answers=records.filter(record=>record.date===date).flatMap(record=>record.answers||[])
     .filter(answer=>/^FIT-\d{3}$/.test(answer.id));
   const used=new Set(answers.map(answer=>answer.id));
@@ -121,15 +122,19 @@ function extension(records,date,levels,random=Math.random){
   })).sort((a,b)=>Number(a.loaded)-Number(b.loaded)||a.order-b.order);
   const ids=[];
   let seconds=0;
+  for(let round=0;round<(minutes===6?1:20);round++){
+  const before=ids.length;
   for(const {pool} of grouped){
-    if(ids.length===3)break;
-    const affordable=pool.filter(id=>seconds+estimate(rule(id),value(rule(id),levels))<=360);
+    if(minutes===6&&ids.length===3)break;
+    const affordable=pool.filter(id=>!ids.includes(id)&&seconds+estimate(rule(id),value(rule(id),levels))<=budget);
     if(!affordable.length)continue;
     const id=affordable[Math.floor(random()*affordable.length)];
     ids.push(id);
     seconds+=estimate(rule(id),value(rule(id),levels));
   }
-  return {group:-1,ids,seconds,warmup:0,cooldown:0};
+  if(ids.length===before)break;
+  }
+  return {group:-1,ids,seconds,warmup:0,cooldown:0,requestedMinutes:minutes};
 }
 function shorten(base,minutes){
  if(![5,10].includes(minutes)||!base.ids.length)return base;
@@ -162,10 +167,27 @@ function environment(base,{space=false,quiet=false}={}){
 function readiness(base,form){
  if(!base.ids.length||!['tired','exhausted'].includes(form))return base;
  if(form==='exhausted')return {...base,ids:[],targets:{},seconds:0,warmup:0,cooldown:0,focus:'Erholung',readiness:form};
- if(base.context&&base.context!=='normal')return {...base,readiness:form};
+ if(base.context&&base.context!=='normal'&&base.context!=='footballRecovery')return {...base,readiness:form};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
  return {...base,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',readiness:form};
 }
-return {current,revisedDraft,readiness,environment,shorten,rule,counting,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;
+// Conservative, explicitly paired movement families. No generic category swaps.
+function alternatives(session,id){
+ const pairs={'FIT-001':['FIT-038','FIT-037'],'FIT-038':['FIT-037'],'FIT-012':['FIT-005'],'FIT-058':['FIT-005'],'FIT-052':['FIT-002']};
+ if(!session||session.phase!=='exercise'||session.ids[session.index]!==id||session.timer||session.exchangeStarted===session.index||session.readiness||session.regionalAdjusted||session.context&&session.context!=='normal')return [];
+ const old=rule(id),v=session.targets?.[id];if(!Number.isInteger(v)||v<1||v>old.limit)return [];
+ return (pairs[id]||[]).filter(to=>!session.ids.includes(to)).flatMap(to=>{
+  const r=rule(to),target=Math.min(r.initial,v);if(estimate(r,target)>estimate(old,v))return [];
+  return [{id:to,target}];
+ });
+}
+function confirmedHistory(id,sessions){
+ const r=rule(id);if(!r.eligible||r.fixed||![0,1,2,5].includes(r.g))return [];
+ return (Array.isArray(sessions)?sessions:[]).slice().reverse().flatMap(s=>Array.isArray(s?.answers)?s.answers:[]).filter(a=>a&&a.id===id&&current(id,a)&&a.confirmed===true&&['right','easy'].includes(a.feedback)&&Number.isInteger(a.value)&&a.value>0&&a.value<=r.limit);
+}
+function datedHistory(id,sessions,today=new Date().toLocaleDateString('sv-SE')){
+ return (Array.isArray(sessions)?sessions:[]).slice().reverse().filter(s=>s&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=today&&Number.isFinite(Date.parse(s.date))&&new Date(s.date).toISOString().slice(0,10)===s.date).sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>confirmedHistory(id,[s]).map(a=>({date:s.date,value:a.value})));
+}
+return {datedHistory,alternatives,confirmedHistory,current,revisedDraft,readiness,environment,shorten,rule,counting,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;

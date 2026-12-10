@@ -3,23 +3,16 @@ const $=id=>document.getElementById(id), busy=()=>state!=='idle'||!!window.fitne
 function menu(panel, groups){const root=$(panel), original=[...root.children], landing=document.createElement('div'), back=document.createElement('button');landing.className='redesign-menu';back.textContent='← Übersicht';back.className='redesign-back';root.prepend(landing,back);let active=null;function open(group){if(busy())return;active=group;landing.hidden=!!group;back.hidden=!group;for(const e of original)e.hidden=!group||!group.nodes.includes(e);if(group){for(const e of group.nodes)if(e.tagName==='DETAILS')e.open=true;group.action?.()}window.scrollTo(0,0)}for(const group of groups){const b=document.createElement('button');b.textContent=group.title;b.onclick=()=>open(group);landing.append(b)}back.onclick=()=>open(null);document.querySelector(`[data-tab="${panel}"]`).addEventListener('click',()=>{if(!busy())open(null)});open(null);return open}
 const tr=$('training'), picker=tr.querySelector('.modePicker');const modes=[...picker.querySelectorAll('[data-mode]')];const fitness=$('mode-fitness'), children=[...fitness.children];const library=$('fitnessLibrary');const libraryHelp=FeatureHelp.create('library');library.before(libraryHelp);const libraryNodes=[libraryHelp.previousElementSibling.previousElementSibling,libraryHelp.previousElementSibling,libraryHelp,library];children.push(libraryHelp);$('ci-setup').querySelector('h3').after(FeatureHelp.create('extra'));$('mode-diagnostics').querySelector('h2').after(FeatureHelp.create('tests'));$('mode-reaction').querySelector('h2').after(FeatureHelp.create('reaction'));const runGroup=['Fußball-Lauftraining','pilot'];
 const groups=[runGroup,['Zusatztraining','fitness',[$('circuitSession')],''],['Einzelübungen','fitness',libraryNodes],['Fitnesstests','diagnostics'],['Reaktionstraining','reaction']];
-const landing=document.createElement('div');landing.className='redesign-menu';tr.prepend(landing);const back=document.createElement('button');back.textContent='← Trainingsübersicht';back.className='redesign-back';tr.prepend(back);let selected=null;function show(g){if(busy())return;tr.classList.remove('clean-run-landing','clean-free');const runMenu=tr.querySelector('.clean-run-menu');if(runMenu)runMenu.hidden=true;selected=g;tr.dataset.trainingMode=g?.[1]||'';tr.querySelector('h2').textContent=g===groups[2]?'Übungen':g===groups[1]?'Zusatztraining':g===runGroup?'Lauftraining':'Tests und Training';back.textContent=g===groups[2]?'← Startseite':'← Übungen';landing.hidden=!!g;back.hidden=!g;picker.hidden=true;tr.classList.toggle('redesign-landing',!g);if(g){if(g===groups[2])window.resetFitnessLibrary?.();modes.find(b=>b.dataset.mode===g[1]).click();for(const e of children)e.hidden=g[1]==='fitness'&&!!g[2]&&!g[2].includes(e);if(g[1]==='fitness'&&g[2]?.includes($('circuitSession'))){$('pf-reset').click();$('pf-category').value=g[3]||'';$('pf-category').dispatchEvent(new Event('change')); }}window.scrollTo(0,0)}const extras=document.createElement('details');
-const extrasTitle=document.createElement('summary');
-extrasTitle.textContent='Tests und Reaktion';
-extras.append(extrasTitle);
-for(const [index,g] of groups.entries()){
-  const b=document.createElement('button');
-  b.textContent=g[0];
-  const hint=document.createElement('small');
-  hint.className='menu-hint';
-  hint.textContent=['Antritt, Tempo und Ausdauer','Zusätzliche Fitnessprogramme','Übungen ansehen und lernen','Deine Leistung überprüfen','Schnell auf Signale reagieren'][index];
-  b.append(hint);
-  b.dataset.trainingEntry=g[1];
-  b.onclick=()=>show(g);
-  (index<3?landing:extras).append(b);
-}
-landing.append(extras);
-back.onclick=()=>{if(busy())return;if(selected===groups[2])document.querySelector('[data-tab=home]').click();else show(groups[2]);};document.querySelector('[data-tab="training"]').addEventListener('click',()=>show(groups[2]));window.openLocalRun=()=>show(runGroup);window.openLocalExtra=()=>show(groups[1]);window.openLocalLibrary=()=>show(groups[2]);window.openLocalTrainingOverview=()=>show(null);show(null);
+const landing=document.createElement('div');landing.className='redesign-menu';tr.prepend(landing);const back=document.createElement('button');back.textContent='← Trainingsübersicht';back.className='redesign-back';tr.prepend(back);let selected=null,origin='home';function show(g){if(busy())return;tr.classList.remove('clean-run-landing','clean-free');const runMenu=tr.querySelector('.clean-run-menu');if(runMenu)runMenu.hidden=true;selected=g;tr.dataset.trainingMode=g?.[1]||'';tr.querySelector('h2').textContent=g===groups[2]?'Übungen':g===groups[1]?'Zusatztraining':g===runGroup?'Lauftraining':g===groups[3]?'Leistungstests':'Reaktionstraining';back.textContent=origin==='fitness'?'← Körperfitness':'← Startseite';landing.hidden=!!g;back.hidden=!g;picker.hidden=true;tr.classList.toggle('redesign-landing',!g);if(g){if(g===groups[2])window.resetFitnessLibrary?.();modes.find(b=>b.dataset.mode===g[1]).click();for(const e of children)e.hidden=g[1]==='fitness'&&!!g[2]&&!g[2].includes(e);if(g[1]==='fitness'&&g[2]?.includes($('circuitSession'))){$('pf-reset').click();$('pf-category').value=g[3]||'';$('pf-category').dispatchEvent(new Event('change')); }}window.scrollTo(0,0)}const returnHome=()=>{document.querySelector('[data-tab=home]').click();if(origin==='fitness')window.returnToFitnessMenu?.()};
+back.onclick=()=>{if(!busy())returnHome()};
+document.querySelector('[data-tab="training"]').addEventListener('click',()=>{origin='home';show(groups[2])});
+window.openLocalRun=()=>{origin='home';show(runGroup)};
+window.openLocalExtra=(from='home')=>{origin=from;show(groups[1])};
+window.openLocalLibrary=(from='home')=>{origin=from;show(groups[2])};
+window.openLocalTrainingOverview=()=>{origin='home';show(groups[2])};
+window.openLocalTests=()=>{origin='home';show(groups[3])};
+window.openLocalReaction=(from='home')=>{origin=from;show(groups[4])};
+show(groups[2]);
 for(const e of $('development').children)e.hidden=true;
 const p=$('profile'), name=$('player'), save=$('savePlayer'), goal=$('weekGoal');
 const personal=document.createElement('section');personal.append(p.querySelector('.club-identity'),p.querySelector('label[for="player"]'),name,save);

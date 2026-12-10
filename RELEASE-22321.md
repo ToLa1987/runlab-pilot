@@ -1,0 +1,2 @@
+# V2.23.21 – Einheitliche Trainingsbildschirme
+Gezielte CSS-Ergänzungen für adaptive Einheiten, Zirkel und geführte Laufprogramme: Pause hellblau, Fortsetzen dunkelblau, sekundäre Aktionen weiß, einheitliche Timer und nächste Station, Mindesthöhe 48px. Adaptive Timer erhalten data-action für Pause/Fortsetzen. Doppelte nächste Übung in Erholungspause entfernt. Keine Änderung der Trainingssteuerung, Datenstruktur oder Medien. 210 Testdateien erfolgreich; neuer Test prüft Quellcode, kein visueller Gerätetest. Smartphone-Abnahme offen. Nicht veröffentlicht.

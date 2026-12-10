@@ -1,7 +1,7 @@
 'use strict';
 const FitnessBackup=(()=>{
-const arrays=['runlab-history','athletilab-fitness-history','fitnesslab-diagnostics-v1'];
-const settings=['fitnesslab-football-week','runlab-player','runlab-weekgoal','fitnesslab-daily-settings','fitnesslab-daily-overrides','fitnesslab-development-plan','fitnesslab-goal','fitnesslab-season','fitnesslab-fitness-audio','fitnesslab-pilot-audio','fitnesslab-plan-archive','fitnesslab-coach-mode','fitnesslab-voice-preferences','fitnesslab-day-form'];
+const arrays=['runlab-history','athletilab-fitness-history','fitnesslab-diagnostics-v1','fitnesslab-reaction-measure-v1'];
+const settings=['fitnesslab-favorites-v1','fitnesslab-player-setup-v1','fitnesslab-football-week','runlab-player','runlab-weekgoal','fitnesslab-daily-settings','fitnesslab-daily-overrides','fitnesslab-development-plan','fitnesslab-goal','fitnesslab-season','fitnesslab-fitness-audio','fitnesslab-pilot-audio','fitnesslab-plan-archive','fitnesslab-coach-mode','fitnesslab-voice-preferences','fitnesslab-day-form'];
 const adaptive='fitnesslab-adaptive-v1';
 const circuit='fitnesslab-circuit-draft-v1';
 const keys=[...arrays,...settings,adaptive,circuit];
@@ -65,6 +65,7 @@ if(k===adaptive){x=JSON.parse(s);ok=obj(x)&&obj(x.levels)&&Object.entries(x.leve
 if(k===arrays[0])ok=Array.isArray(x)&&x.every(r=>obj(r)&&validEffort(r)&&date(r.started)&&num(r.meters)&&num(r.seconds)&&Array.isArray(r.points)&&r.points.every(p=>obj(p)&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180)&&(!r.plan||Array.isArray(r.plan)));
 else if(k===arrays[1])ok=Array.isArray(x)&&x.every(r=>obj(r)&&date(r.started)&&/^(FIT|CIR|RX)-\d{3}$/.test(r.id)&&['completed','aborted'].includes(r.status)&&(!r.steps||Array.isArray(r.steps)&&r.steps.every(obj)));
 else if(k===arrays[2])ok=Array.isArray(x)&&x.every(r=>obj(r)&&[1,2].includes(r.protocol)&&r.method==='manual'&&date(r.date)&&['standard','leicht'].includes(r.variant)&&Number.isInteger(r.value)&&r.value>=0&&Object.hasOwn(testLimits,r.id)&&r.value<=testLimits[r.id]);
+else if(k===arrays[3])ok=Array.isArray(x)&&x.every(r=>obj(r)&&date(r.date)&&r.protocol===1&&Array.isArray(r.samples)&&r.samples.length===5&&r.samples.every(v=>Number.isInteger(v)&&v>=100&&v<=2000)&&r.value===[...r.samples].sort((a,b)=>a-b)[2]);
 else if(k==='fitnesslab-football-week'){x=JSON.parse(s);ok=Array.isArray(x)&&x.length===7&&x.every(t=>['free','team','match'].includes(t));}
 else if(k==='fitnesslab-daily-settings')ok=Array.isArray(x)&&x.length===7&&x.every(t=>types.includes(t));
 else if(k==='fitnesslab-daily-overrides'){
@@ -73,6 +74,8 @@ else if(k==='fitnesslab-daily-overrides'){
 }
 else if(k==='fitnesslab-development-plan')ok=x===null||obj(x)&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.start)&&date(x.start);
 else if(k==='fitnesslab-plan-archive')ok=obj(x)&&Object.entries(x).every(([d,r])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&obj(r)&&r.date===d&&types.includes(r.type)&&(r.id===null||/^CIR-\d{3}$/.test(r.id)));
+else if(k==='fitnesslab-favorites-v1'){x=JSON.parse(s);ok=Array.isArray(x)&&x.length<=120&&x.every(fitId)&&new Set(x).size===x.length;}
+else if(k==='fitnesslab-player-setup-v1')ok=s==='1';
 else if(k==='runlab-player')ok=s.length<=200;
 else if(k==='runlab-weekgoal')ok=s===''||num(Number(s))&&Number(s)<=1000;
 else if(k==='fitnesslab-goal')ok=['balanced','legs','core','upper','balance','mobility'].includes(s);

@@ -7,5 +7,5 @@ for(const f of [rows,[...rows].reverse(),[rows[1],rows[2],rows[0]]]){
  assert.equal(C.adapt(A.weeklyPlan(date,[]),date,f,week,A).context,'light');
 }
 assert.notEqual(R.contextualRecommendation([],now,week,rows.slice(0,2),day).id,null);
-for(const [i,v] of [[3,'match'],[3,'team'],[4,'match'],[5,'match'],[2,'match']]){const w=[...week];w[i]=v;assert.deepEqual(R.contextualRecommendation([],now,w,[],day),R.contextualRecommendation([],now,week,[],day));}
+for(const [i,v] of [[3,'match'],[3,'team'],[4,'match'],[5,'match'],[2,'match']]){const w=[...week];w[i]=v;assert.equal(R.contextualRecommendation([],now,w,[],day).id,v==='match'&&(i===3||i===4)?'RL-P008':v==='team'&&i===3?'RL-P004':'RL-P002');}
 console.log('Cross-training load consistency passed');
