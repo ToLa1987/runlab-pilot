@@ -434,3 +434,38 @@ dialog#run-session-feedback::backdrop,dialog#run-finish-card::backdrop{backgroun
 .run-program-shell summary small{display:block;margin-top:4px}
 
 .compact-safety{margin:6px 0;font-size:13px;color:#365875}.compact-safety summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}.compact-safety summary::before{content:"ⓘ";font-size:16px}.compact-safety p{margin:4px 0 8px;line-height:1.45}
+
+/* V2.24.38: text-first home */
+#adaptive-home .coach-home button.coach-start::before,#adaptive-home .coach-home button.coach-run::before{display:none!important;content:none!important}
+#adaptive-home .start-choices .coach-home .coach-primary-actions button{min-height:64px;line-height:1.2}
+#adaptive-home .home-radar{background:white;border:1px solid #d5e0ea;border-radius:14px;padding:12px;min-width:0}
+#adaptive-home .home-radar h3{margin:0 0 4px}
+#adaptive-home .home-radar svg{display:block;width:100%;max-width:340px;height:auto;margin:auto}
+.player-setup{padding:12px;max-height:calc(100dvh - 24px)}
+.player-setup form{gap:6px}
+.player-setup .setup-days{gap:8px}
+.player-setup .setup-actions{position:sticky;bottom:0;background:#fff;padding:6px 0;display:grid;gap:4px;z-index:2}
+.player-setup h2{font-size:22px;line-height:1.15}
+.player-setup h3{font-size:16px}
+.player-setup p{font-size:13px}
+
+/* V2.24.40: text-first running selection */
+.clean-run-menu .run-goal-grid button[data-run-goal]::before,.clean-run-menu .run-free-choice::before{content:none!important;display:none!important}
+.clean-run-menu .run-goal-grid button[data-run-goal]{min-height:56px!important;display:flex;flex-direction:row;justify-content:center;text-align:center;padding:8px!important}
+.clean-run-menu .run-free-choice{min-height:56px!important}
+.run-preview-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;color:#102744}
+.run-preview-heading strong{min-width:0;overflow-wrap:anywhere}
+.run-preview-heading .run-plan-listen{flex:0 0 44px;width:44px;min-height:44px;padding:4px;margin:0}
+.run-program-card ol{padding-inline-start:22px;margin:6px 0;font-size:.9rem}
+.run-program-card li{padding:5px 0;border-bottom:1px solid #e3eaf1}
+.run-muted-warning{font-size:.8rem;color:#526779}
+
+/* Standalone completion surfaces: opaque, scrollable, above navigation. */
+#adaptive-home[data-screen="finish"],#ci-completion:not([hidden]){position:fixed!important;inset:0!important;z-index:2147483000!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;overflow:auto!important;margin:0!important;border-radius:0!important;background:#f4f7fb!important;color:#102744!important;padding: max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))!important;}
+#adaptive-home[data-screen="finish"] button,#ci-completion-close{min-height:48px;width:100%;}
+
+#circuit-session-feedback{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:0;background:#f4f7fb;color:#102744;padding:24px 16px;overflow:auto}#circuit-session-feedback::backdrop{background:#f4f7fb}#circuit-session-feedback button{width:100%;min-height:48px}
+
+#development .hp-eval-main button::after{display:none!important;content:none!important}
+#development .hp-eval-main button strong{overflow-wrap:anywhere;max-width:100%}
+#development .training-calendar button[aria-pressed="true"]{outline:2px solid #1765b5;outline-offset:-2px}

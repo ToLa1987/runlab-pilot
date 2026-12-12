@@ -1,5 +1,1 @@
-const fs=require('fs'),assert=require('assert');
-const ui=fs.readFileSync('clean-run-ui.js','utf8');
-assert(ui.includes('Nur verkehrsfrei starten. Bei Schmerzen, Schwindel oder Erschöpfung nicht starten. Keine Maximalsprints.'));
-assert(ui.includes('wrapper.append(safetyDetails)'));
-console.log('Direct run start safety text present before start');
+const fs=require('fs'),assert=require('assert');const ui=fs.readFileSync('clean-run-ui.js','utf8');assert(ui.includes('Verkehrsfrei laufen. Keine Maximalsprints. Bei Schmerzen, Schwindel oder Erschöpfung nicht starten.'));assert(ui.includes('wrapper.append(warning)'));assert(fs.readFileSync('pilot-ui.js','utf8').includes('Keine Maximalsprints. Bei Schmerzen oder Schwindel stoppen.'));console.log('Compact visible and spoken safety retained');

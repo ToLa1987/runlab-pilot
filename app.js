@@ -62,7 +62,7 @@ function showRunFinish(record){
   }
   if(record.seconds>0)add('p','Regelmäßige, passende Belastung und Erholung unterstützen deine Fitness für den Fußball.');
   if(phaseRows)RunPhaseAnalysis.mountProfile(add('div',''),record);const map=add('div','');map.className='run-finish-map';
-  const done=add('button','Fertig');done.type='button';done.onclick=()=>{card.remove();document.querySelector('[data-tab=home]').click();};card.addEventListener('cancel',e=>e.preventDefault());$('status').after(card);card.showModal();
+  const done=add('button','Zur Startseite');done.type='button';done.onclick=()=>{card.remove();document.querySelector('[data-tab=home]').click();};card.addEventListener('cancel',e=>e.preventDefault());$('status').after(card);card.showModal();
   if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan);else map.textContent='Strecke in den Auswertungen ansehen.';
 }
 $('stop').onclick=()=>saveRun();

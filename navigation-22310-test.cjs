@@ -4,7 +4,7 @@ assert(!nav.includes("extrasTitle.textContent='Tests und Reaktion'"));
 for(const f of ['Extra','Reaction'])assert(home.includes(`window.openLocal${f}?.()`));
 assert(!home.includes("const fitness=btn('Körperfitness'"));
 assert(nav.includes("if(origin==='fitness')window.returnToFitnessMenu?.()"));
-assert(home.indexOf("el('summary','7-Tage-Plan',week)")<home.indexOf("card.append(FeatureHelp.create('daily')"));
+assert(home.indexOf("el('summary','7-Tage-Plan',week)")<home.indexOf("// Training benefits are conveyed"));
 assert(home.includes('oldPreview.replaceWith(preview)'));
 assert(css.includes('button.local-primary:not(:nth-of-type(2))'));
 console.log('Navigation and compact plan source checks passed');

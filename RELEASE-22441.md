@@ -1,0 +1,1 @@
+V2.24.41: explizite Zusammenstellung vor Vorschau und Start; Auswahländerung schließt Vorschau; redundanter Ausdauer-Link entfernt; Kombitraining Titel vereinfacht. 277 bestehende Skripte und ein neuer Strukturtest bestanden. Browser-/iPhone-Test offen. Kombitraining bleibt Auswahl vorhandener Programme.

@@ -13,8 +13,8 @@ function summarize(db,runs,fitness,tests){
 function geometry(points){const p=series(points);const max=Math.max(1,...p.map(x=>x.value));return p.map((x,i)=>({...x,x:24+i*272/Math.max(1,p.length-1),y:126-100*x.value/max}));}
 function weekly(db,runs,fitness,start,today,localDay){
  const inWeek=day=>typeof day==='string'&&day>=start&&day<=today;
- const adaptive=arr(db?.sessions).filter(row=>row.done>0&&row.finishedPlan!==false&&inWeek(row.date));
- const circuits=arr(fitness).filter(row=>row.status==='completed'&&inWeek(localDay(row.started)));
+ const adaptive=arr(db?.sessions).filter(row=>row.done>0&&num(row.seconds)>0&&row.finishedPlan!==false&&inWeek(row.date));
+ const circuits=arr(fitness).filter(row=>row.status==='completed'&&num(row.seconds)>0&&inWeek(localDay(row.started)));
  const running=arr(runs).filter(row=>validRun(row)&&inWeek(localDay(row.started)));
  return {
   fitness:adaptive.length+circuits.length,
@@ -23,7 +23,7 @@ function weekly(db,runs,fitness,start,today,localDay){
  };
 }
 function activeDays(db,runs,fitness,start,today,localDay){
- const days=[...arr(db?.sessions).filter(r=>r.done>0).map(r=>r.date),...arr(runs).filter(validRun).map(r=>localDay(r.started)),...arr(fitness).filter(r=>r.status==='completed').map(r=>localDay(r.started))];
+ const days=[...arr(db?.sessions).filter(r=>r.done>0&&num(r.seconds)>0&&r.finishedPlan!==false).map(r=>r.date),...arr(runs).filter(validRun).map(r=>localDay(r.started)),...arr(fitness).filter(r=>r.status==='completed'&&num(r.seconds)>0).map(r=>localDay(r.started))];
  return new Set(days.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=start&&d<=today)).size;
 }
 function consistency(db,runs,fitness,today,localDay){
@@ -92,7 +92,7 @@ function monthly(db,runs,fitness,histories,year,month,today,localDay){
  const days=new Set(),ids=new Set(),weeks=Array.from({length:Math.ceil(new Date(year,month+1,0).getDate()/7)},(_,i)=>({label:(i*7+1)+'–'+Math.min(i*7+7,new Date(year,month+1,0).getDate()),seconds:0}));
  let fitnessSeconds=0,runSeconds=0,meters=0;
  function add(day,seconds){days.add(day);weeks[Math.floor((Number(day.slice(-2))-1)/7)].seconds+=num(seconds);}
- for(const r of arr(db?.sessions))if(r.done>0&&valid(r.date)){add(r.date,r.seconds);fitnessSeconds+=num(r.seconds);for(const a of arr(r.answers))if(a.confirmed===true&&a.feedback==='right'&&/^FIT-\d{3}$/.test(a.id))ids.add(a.id);}
+ for(const r of arr(db?.sessions))if(r.done>0&&num(r.seconds)>0&&r.finishedPlan!==false&&valid(r.date)){add(r.date,r.seconds);fitnessSeconds+=num(r.seconds);for(const a of arr(r.answers))if(a.confirmed===true&&a.feedback==='right'&&/^FIT-\d{3}$/.test(a.id))ids.add(a.id);}
  for(const r of arr(fitness)){const d=localDay(r.started);if(r.status==='completed'&&num(r.seconds)>0&&valid(d)){add(d,r.seconds);fitnessSeconds+=num(r.seconds);for(const a of arr(r.steps))if(a.skipped!==true&&/^FIT-\d{3}$/.test(a.id)&&(num(a.seconds)>0||num(a.repetitions)>0))ids.add(a.id);}}
  for(const r of arr(runs)){const d=localDay(r.started);if(validRun(r)&&valid(d)){add(d,r.seconds);runSeconds+=num(r.seconds);meters+=num(r.meters);}}
  let improved=0;for(const h of Object.values(histories||{})){const rows=arr(h).filter(a=>Number.isFinite(a.value)&&a.value>0&&typeof a.date==='string'&&a.date<=today).sort((a,b)=>a.date.localeCompare(b.date));const current=rows.filter(a=>valid(a.date));const prior=rows.filter(a=>a.date<prefix+'01');if(current.length&&(prior.length||current.length>1)&&current.at(-1).value>(prior.at(-1)||current[0]).value)improved++;}

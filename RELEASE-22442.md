@@ -1,0 +1,2 @@
+# V2.24.42
+Adaptive Abschlussansicht und Zirkelabschluss als deckende Vollbildflächen; Rückkehr zur Startseite. Laufabschluss beschriftet. Zirkel erhält freiwillige separate Belastungsabfrage bei erfolgreicher Speicherung. Zusatztraining bleibt im Tagesplan erreichbar. Speicherversagen blockiert Verlassen des Zirkelabschlusses. 279 Testskripte ausgeführt; keine visuelle oder iPhone-Prüfung. CSS-Vollbildflächen sind keine nativen modalen Dialoge; Fokus und Navigation im Browser noch prüfen. App-Icon unverändert.

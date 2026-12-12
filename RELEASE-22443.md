@@ -1,0 +1,1 @@
+V2.24.43: direct calendar, optional details, evaluation heading and arrow removed, weekly/monthly active counts aligned for completed positive-duration sessions. Legacy entries without duration remain in history. 280 automated scripts passed; browser/iPhone not tested.

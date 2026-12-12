@@ -1,0 +1,1 @@
+V2.24.39: Tagesplan mit getrennten Phasen und geschätzten Zeitangaben inklusive Wechsel/Pausen; Trainingsoptionen geschlossen, zwei Hilfefelder entfernt. Tatsächliche Wiederholungsziele unverändert. Zeiten sind Schätzungen, keine garantierte 15-Minuten-Dauer. Browser/iPhone-Prüfung offen. Icon unverändert.

@@ -3,5 +3,5 @@ const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8
 const assets=[...sw.split('self.addEventListener')[0].matchAll(/'\.\/([^']*)'/g)].map(m=>m[1]);
 for(const a of assets)assert(fs.existsSync(a||'.'),`Missing cache asset: ${a}`);
 for(const m of html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|png|json))"/g))assert(assets.includes(m[1]),`Uncached resource: ${m[1]}`);
-assert(html.includes('content="2.24.37"'));assert(sw.includes('runlab-v22437-'));
+assert(html.includes('content="2.24.45"'));assert(sw.includes('runlab-v22445-'));
 console.log('Release assets and cache version verified');
