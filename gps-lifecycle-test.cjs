@@ -164,7 +164,7 @@ assert.equal(app.state,'paused');
 app.failOn(null);
 app.el('stop').click();
 assert.equal(app.state,'idle');
-assert.deepEqual(load(historyKey)[0].guided,{id:'RL-P001',completed:true,level:1});
+const {phasePlan,...guidedMeta}=load(historyKey)[0].guided;assert.deepEqual(guidedMeta,{id:'RL-P001',completed:true,level:1});assert.ok(phasePlan.length>0);
 assert.equal(app.writes.filter(key=>key===historyKey).length,1);
 assert.ok(load(reportKey).completed);
 assert.deepEqual(app.events,['clean-run-saved']);

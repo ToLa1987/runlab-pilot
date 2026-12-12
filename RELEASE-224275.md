@@ -1,0 +1,1 @@
+V2.24.27.5: shared speech coordinator for fitness, running, previews and profile. Optional messages are skipped while speech is active; mandatory messages replace active speech. Cancellation resets callbacks. Existing speech preferences and text assets retained. Browser/iOS audio and console validation pending. Existing lifecycle source assertion updated for coordinator routing.

@@ -1,0 +1,1 @@
+V2.24.26 partial: adaptive fitness finish saves first, then optional effort rating, then results. Running feedback and voice introduction unchanged. Added callback test and browser smoke script for console and navigation at three widths. Browser execution blocked by administrator (localhost). Existing zero-exercise history behavior unchanged; review pending. 

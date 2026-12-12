@@ -1,0 +1,2 @@
+# V2.24.19 – Designgrundlagen
+Kompakte gemeinsame Kopfzeile mit Untertitel, Version im Profil, klarere Überschriftenhierarchie, dunkle kontrastreiche Distanzkachel, responsive Profil- und Bibliotheksfelder, Kalendernavigation, Trainingswoche oben, leere Profilüberschrift auf Übersicht ausgeblendet. Keine Änderung der Trainingsberechnung oder gespeicherten Daten. Lokale Wunschschriftdateien und endgültiges Icon noch offen. Visuelle Prüfung im echten Browser und auf iPhone ausstehend.

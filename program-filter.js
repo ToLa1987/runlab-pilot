@@ -2,8 +2,8 @@
 const ProgramFilter=(()=>{
 function duration(p){return p.steps.some(s=>s.reps)?null:p.steps.reduce((n,s)=>n+s.seconds,0)}
 function matches(p,f,levels){const d=duration(p);return (!f.category||p.category===f.category)&&(!f.query||(p.title+' '+p.id+' '+p.category).toLowerCase().includes(f.query.trim().toLowerCase()))&&(!f.time||(f.time==='mixed'?d===null:d!==null&&d<=Number(f.time)*60))&&(!f.level||levels(p).includes(Number(f.level)))}
-const goals={'Ganzkörper':'Ganzkörper','Beine':'Beinkraft','Oberkörper':'Oberkörper','Rumpf':'Stabilität','Beweglichkeit':'Beweglichkeit','Koordination':'Koordination'};
-function toggleGoal(selected,g){if(!Object.hasOwn(goals,g))return selected;if(g==='Ganzkörper')return [g];const next=selected.includes(g)?selected.filter(x=>x!==g):[...selected.filter(x=>x!=='Ganzkörper'),g];return next.length?next:['Ganzkörper'];}
+const goals={'Ganzkörper':'Ganzkörper','Beine':'Beinkraft','Oberkörper':'Oberkörper','Rumpf':'Stabilität','Beweglichkeit':'Beweglichkeit','Koordination':'Koordination','Schnelligkeit':'Explosivität','Prävention':'Prävention'};
+function toggleGoal(selected,g){if(!Object.hasOwn(goals,g))return selected;if(g==='Ganzkörper')return [g];const next=selected.includes(g)?selected.filter(x=>x!==g):[...selected.filter(x=>x!=='Ganzkörper'),g];return next.length>3?selected:next.length?next:['Ganzkörper'];}
 function goalKey(selected){return selected.includes('Ganzkörper')?'Ganzkörper':Object.keys(goals).filter(g=>selected.includes(g)).join(' + ');}
 function recommend(all,goal,minutes){if(![5,10,15,20].includes(minutes))return null;if(goal==='Mix')goal='Beine + Oberkörper + Rumpf';const exact=all.find(p=>p.timedGoal===goal&&p.timedMinutes===minutes);if(exact)return exact;if(!Object.hasOwn(goals,goal))return null;const candidates=all.filter(p=>p.category===goals[goal]&&!p.outdoor&&!p.supervised&&!p.optional&&duration(p)!==null&&duration(p)<=minutes*60);return candidates.sort((a,b)=>duration(b)-duration(a))[0]||null;}
 // Conservative recommendation only; never increase load or alter saved plans.
@@ -28,6 +28,14 @@ function adaptive(all,goal,minutes,{readiness='normal',circuits=[],runs=[],daily
  if(shortEasy){const p=recommend(all,goal,Math.min(minutes,10));return {program:p,reason:p?'Kurzer, locker bewerteter Lauf: höchstens zehn Minuten zusätzlich auf Grundlagenstufe.':'Für diese Kombination sind zehn Minuten nicht ausreichend. Wähle weniger Bereiche.'};}
  const p=recommend(all,goal,minutes);return {program:p,reason:p?'Grundlagenstufe – saubere Technik vor Belastungssteigerung.':'Wähle mehr Zeit oder weniger Trainingsbereiche.'};
 }
+function manual(all,goal,minutes,context={}){
+ const advice=adaptive(all,goal,minutes,context);
+ if(advice.reason.startsWith('Heute Erholung'))return advice;
+ const program=recommend(all,goal,minutes);
+ if(!program||duration(program)!==minutes*60)return {program:null,reason:'Für diese Auswahl ist kein passender Plan verfügbar. Wähle mehr Zeit oder weniger Bereiche.'};
+ const differs=advice.program?.id!==program.id;
+ return {program,reason:differs?advice.reason:'',confirmation:differs};
+}
 function selection(all,goal,minutes,context){const advice=adaptive(all,goal,minutes,context);return {...advice,manual:recommend(all,goal,minutes)};}
 function simple(all,goal,minutes,context={}){
  const advice=adaptive(all,goal,minutes,context);
@@ -37,5 +45,5 @@ function simple(all,goal,minutes,context={}){
  const gentle=adaptive(all,'Beweglichkeit',5,context);
  return gentle.program?{...gentle,selectedGoal:'Beweglichkeit',reason:'Heute passt eine kurze, lockere Beweglichkeitseinheit besser.'}:advice;
 }
-return {duration,matches,goals,toggleGoal,goalKey,recommend,adaptive,selection,simple};})();
+return {duration,matches,goals,toggleGoal,goalKey,recommend,adaptive,selection,simple,manual};})();
 if(typeof module!=='undefined')module.exports=ProgramFilter;

@@ -9,5 +9,5 @@ for(const goal of Object.keys(F.goals)){
  a.equal(get({runs:[run],readiness:'rest'}),null);
  for(const rows of [[{...run,sessionEffort:undefined}],[{...run,seconds:601}],[run,run,run]]){const p=get({runs:rows});a.equal(p?F.duration(p):null,goal==='Beweglichkeit'?300:null);}
 }
-a.equal(Object.keys(F.goals).length,6);a.ok(fs.readFileSync('program-filter-ui.js','utf8').includes('const names=Object.keys(ProgramFilter.goals)'));a.ok(!fs.readFileSync('clean.css','utf8').includes('#extra-goals button:last-child{grid-column:1/-1}'));
+a.equal(Object.keys(F.goals).length,8);a.ok(fs.readFileSync('program-filter-ui.js','utf8').includes('const names=Object.keys(ProgramFilter.goals)'));a.ok(!fs.readFileSync('clean.css','utf8').includes('#extra-goals button:last-child{grid-column:1/-1}'));
 console.log('Extra training duration and effort checks passed');

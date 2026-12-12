@@ -56,7 +56,7 @@ function boot(){
     },
     CircuitSession,restoreCircuit,validateCircuitDraft,FitnessPrograms:[program],
     FitnessLevels:{available:()=>[1,2],build:(p,level)=>({...p,level})},
-    FitnessVoice:{say(){}},fitnessExercises:[],setFitnessImage(){},fitnessWarning(){},
+    FitnessVoice:{say(){},cancel(){}},fitnessExercises:[],setFitnessImage(){},fitnessWarning(){},
     TrainingContext:{clear(){},consume:()=>({source:'EXTRA'})},
     DailyPlan:{key:()=>'2026-12-02'},
     FitnessCompletion:require('./completion.js')

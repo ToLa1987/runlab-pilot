@@ -1,0 +1,1 @@
+V2.24.26.1: personal warmup greeting and safety introduction; zero completed adaptive exercises no longer saved as a session; circuit finish cancels prior speech. Running feedback, program readout and cross-module speech coordination remain open. Browser/device validation pending.

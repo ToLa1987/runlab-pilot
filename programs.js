@@ -140,6 +140,23 @@ for(let mask=1;mask<32;mask++){
   items.push({id:'MIX-'+mask+'-'+min,title:names.join(' + ')+' – '+min+' Minuten',category:'Ganzkörper',timedGoal:names.join(' + '),timedMinutes:min,steps});
  }
 }
+// Additional indoor focus plans, preserving existing program IDs and drafts.
+const extraNames=['Schnelligkeit','Prävention'];
+const extraBases=['CIR-017','CIR-014'];
+const focusNames=[...mixNames,...extraNames];
+function focusBlocks(p){const blocks=[];let b=[];for(const s of p.steps.slice(1,-1)){if(!s.id&&s.name!=='Seitenwechsel'){if(b.length)blocks.push(b);b=[];}else if(s.id&&b.length&&b.filter(x=>x.id).at(-1)?.id!==s.id){blocks.push(b);b=[s];}else b.push(s);}if(b.length)blocks.push(b);return blocks.filter(b=>b.some(s=>s.id));}
+for(let mask=1;mask<128;mask++){
+ const names=focusNames.filter((_,i)=>mask&(1<<i));if(!(mask&96)||names.length>3)continue;
+ for(const min of [5,10,15,20]){
+  const warm=min===5?60:min===20?180:120,cool=min>=15?120:60;let remaining=min*60-warm-cool;
+  const steps=[t('Aufwärmen: locker gehen und mobilisieren',warm)];
+  const pools=names.map(n=>focusBlocks(extraNames.includes(n)?items.find(p=>p.id===extraBases[extraNames.indexOf(n)]):items.find(p=>p.timedGoal===n&&p.timedMinutes===20)));
+  const used=new Set();let covered=0;
+  for(let round=0;round<12;round++){let added=false;for(let k=0;k<pools.length;k++){const rest=names[k]==='Schnelligkeit'?60:40;const b=pools[k].find(b=>!used.has(b[0].id)&&b.reduce((n,s)=>n+s.seconds,0)+rest<=remaining);if(!b)continue;used.add(b[0].id);covered|=1<<k;steps.push(...b.map(s=>({...s})),t('Pause / Positionswechsel',rest));remaining-=b.reduce((n,s)=>n+s.seconds,0)+rest;added=true;}if(!added)break;}
+  if(covered!==(1<<names.length)-1)continue;
+  steps.push(t('Locker bewegen und erholen',cool+remaining));items.push({id:'FOCUS-'+mask+'-'+min,title:names.join(' + ')+' – '+min+' Minuten',category:names.length>1?'Ganzkörper':names[0]==='Schnelligkeit'?'Explosivität':names[0],timedGoal:names.join(' + '),timedMinutes:min,steps});
+ }
+}
 const ids=new Set();for(const p of items){if(ids.has(p.id)||!p.steps.length)throw Error('Programm-ID');ids.add(p.id);for(const s of p.steps){if(!s.name||Boolean(s.seconds)===Boolean(s.reps)||!Number.isInteger(s.seconds||s.reps)||(s.seconds||s.reps)<1||s.id&&!/^FIT-(?:00[1-9]|0[1-9][0-9]|1[01][0-9]|120)$/.test(s.id))throw Error('Station');Object.freeze(s)}Object.freeze(p.steps);Object.freeze(p)}return Object.freeze(items);
 })();
 if(typeof module!=='undefined')module.exports=FitnessPrograms;

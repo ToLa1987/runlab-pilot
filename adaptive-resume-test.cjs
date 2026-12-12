@@ -194,6 +194,9 @@ assert.equal(saved.sessions[0].done, 2);
 assert.equal(saved.sessions[0].finishedPlan, true);
 assert.equal(saved.sessions[0].total, 2);
 assert.equal(saved.sessions[0].answers.length, 2);
+assert.ok(app.contains('Wie anstrengend war dein Training?'));
+app.click('Genau richtig');
+assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
 assert.ok(app.contains('Training geschafft!'));
 assert.ok(app.contains('2 von 2 Übungen · Lokal gespeichert'));
 app.click('Für heute fertig');
@@ -350,6 +353,7 @@ async function verifyImportedBackup(){
   app.click('Übung starten');
   app.advance(8000);
   app.click('Übung geschafft');
+  app.click('Überspringen');
   app.click('Weitere 5 Minuten');
   app.click('Zusatzübungen starten');
   assert.equal(draft().kind,'extension');
@@ -360,6 +364,7 @@ async function verifyImportedBackup(){
   app.click("Zweite Seite starten");
   app.advance(8000);
   app.click("Übung geschafft");
+  app.click('Überspringen');
   assert.ok(app.contains('Hast du noch Lust weiterzutrainieren?'));
   app.click('Weitere 15 Minuten');
   app.click('Zusatzübungen starten');
