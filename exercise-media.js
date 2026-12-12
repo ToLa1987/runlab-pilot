@@ -14,12 +14,12 @@
   for(const button of [toggle,speed]){button.type='button';button.className='exercise-zoom';}
   toggle.textContent='Bewegungsablauf ansehen';speed.textContent='Zeitlupe (0,5×)';
   speed.setAttribute('aria-pressed','false');
-  container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;speed.hidden=true;toggle.disabled=false;
+  container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;speed.disabled=true;toggle.disabled=false;
   let failed=false,showing=false;
   function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
-  function show(animation){showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.hidden=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegungsablauf ansehen';if(animation){const rejected=()=>{if(showing&&!failed){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  function show(animation){showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegungsablauf ansehen';if(animation){const rejected=()=>{if(showing&&!failed){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
   toggle.onclick=()=>show(!showing);
-  speed.onclick=()=>{const slow=video.playbackRate!==0.5;video.playbackRate=slow?0.5:1;speed.textContent=slow?'Normaltempo (1×)':'Zeitlupe (0,5×)';speed.setAttribute('aria-pressed',String(slow));};
+  speed.onclick=()=>{if(!showing||failed)return;const slow=video.playbackRate!==0.5;video.playbackRate=slow?0.5:1;speed.textContent=slow?'Normaltempo (1×)':'Zeitlupe (0,5×)';speed.setAttribute('aria-pressed',String(slow));};
   close.onclick=()=>dialog.close();dialog.addEventListener('close',restore);
   enlarge.onclick=()=>{if(!dialog.showModal||dialog.open)return;dialog.append(video);try{dialog.showModal();}catch(e){restore();}};
   const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{failed=true;video.pause();if(dialog.open)dialog.close();for(const node of [video,enlarge,dialog,toggle,speed])node.remove();img.hidden=false;zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};

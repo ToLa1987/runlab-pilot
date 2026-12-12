@@ -1,0 +1,1 @@
+V2.24.4: CSS vector icons for four home actions; proportional planned phase duration bar; plan details open by default. Existing training logic unchanged. Browser/iPhone visual verification pending. 255 unchanged tests passed; two updated source assertions passed after intentional default change.

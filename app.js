@@ -6,7 +6,7 @@ function gpsReport(){const {accepted,rejected,accuracySum,goodSeconds}=gpsDiagno
 function restoreGpsDiagnosis(d){const keys=['accepted','rejected','accuracySum','goodSeconds'];return d&&keys.every(k=>Number.isFinite(d[k])&&d[k]>=0)&&Number.isInteger(d.accepted)&&Number.isInteger(d.rejected)?{...Object.fromEntries(keys.map(k=>[k,d[k]])),previous:null}:newGpsDiagnosis();}
 
 function gpsLost(){gpsDiagnosis.previous=null;if(last)gaps++;last=null;lastFix=0;acc=null;speed=null;smoothSpeed.samples=[];checkpoint()}
-function begin(){const generation=++gpsGeneration;wakeAttempt=-Infinity;smoothSpeed.samples=[];state='running';since=performance.now();lastFix=0;acc=null;last=null;speed=null;smoothSpeed.samples=[];watch=navigator.geolocation.watchPosition(p=>{if(generation===gpsGeneration)observeGps(p)},e=>{if(generation!==gpsGeneration||state!=='running')return;gpsLost();$('status').textContent='GPS: '+e.message},{enableHighAccuracy:true,maximumAge:0,timeout:15000});keepAwake();checkpoint();render()}function suspend(){try{window.speechSynthesis?.cancel()}catch{}gpsDiagnosis.previous=null;++gpsGeneration;elapsed=duration();state='paused';navigator.geolocation.clearWatch(watch);watch=null;wake?.release().catch(()=>{});wake=null;last=null;speed=null;smoothSpeed.samples=[];$('shield').classList.remove('on');$('status').textContent='Pausiert';checkpoint();render()}function startRun(programId=null){document.getElementById('run-session-feedback')?.remove?.();if(state!=='idle'||window.fitnessBusy?.())return;if(!navigator.geolocation||!isSecureContext){$('status').textContent='GPS benötigt HTTPS oder localhost.';return}if(!readGoal())return;phaseIndex=-1;initAudio();meters=elapsed=gaps=0;gpsDiagnosis=newGpsDiagnosis();points=[];acc=null;guidedProgram=programId;started=new Date().toISOString();begin()}
+function begin(){const generation=++gpsGeneration;wakeAttempt=-Infinity;smoothSpeed.samples=[];state='running';since=performance.now();lastFix=0;acc=null;last=null;speed=null;smoothSpeed.samples=[];watch=navigator.geolocation.watchPosition(p=>{if(generation===gpsGeneration)observeGps(p)},e=>{if(generation!==gpsGeneration||state!=='running')return;gpsLost();$('status').textContent='GPS: '+e.message},{enableHighAccuracy:true,maximumAge:0,timeout:15000});keepAwake();checkpoint();render()}function suspend(){try{window.speechSynthesis?.cancel()}catch{}gpsDiagnosis.previous=null;++gpsGeneration;elapsed=duration();state='paused';navigator.geolocation.clearWatch(watch);watch=null;wake?.release().catch(()=>{});wake=null;last=null;speed=null;smoothSpeed.samples=[];$('shield').classList.remove('on');$('status').textContent='Pausiert';checkpoint();render()}function startRun(programId=null){document.getElementById('run-session-feedback')?.remove?.();document.getElementById('run-finish-card')?.remove?.();if(state!=='idle'||window.fitnessBusy?.())return;if(!navigator.geolocation||!isSecureContext){$('status').textContent='GPS benötigt HTTPS oder localhost.';return}if(!readGoal())return;phaseIndex=-1;initAudio();meters=elapsed=gaps=0;gpsDiagnosis=newGpsDiagnosis();points=[];acc=null;guidedProgram=programId;started=new Date().toISOString();begin()}
 $('start').onclick=()=>startRun();
 $('pause').onclick=()=>{if(state==='running')suspend();else{gaps++;begin()}};function saveRun(guidedRun){
   if(state==='idle')return null;
@@ -31,7 +31,32 @@ $('pause').onclick=()=>{if(state==='running')suspend();else{gaps++;begin()}};fun
   showHistory();
   render();
   if(record.seconds>0&&(!guidedRun||guidedRun.completed===true)){const anchor=$('status');document.getElementById('run-session-feedback')?.remove?.();const host=document.createElement('div');host.id='run-session-feedback';anchor.after(host);SessionFeedback.mount(host,record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true});}
+  try{showRunFinish(record);}catch(e){console.warn('Laufabschluss-Anzeige',e);}
   return record;
+}
+function showRunFinish(record){
+  document.getElementById('run-finish-card')?.remove();
+  const card=document.createElement('section');card.id='run-finish-card';card.className='card';
+  const add=(tag,text,parent=card)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
+  const name=String($('player').value||'').trim().split(/\s+/)[0].slice(0,40);
+  const completed=record.guided?.completed===true;
+  const reached=!record.guided&&record.target>0&&(record.targetType==='time'?record.seconds>=record.target*60:record.targetType==='distance'&&record.meters>=record.target*1000);
+  add('h2',completed||reached?'Trainingsziel erreicht!':'Lauf gespeichert');
+  add('p',record.seconds>0?(name?name+', ':'')+'gut, dass du dir Zeit für Bewegung genommen hast.':'Keine Trainingszeit aufgezeichnet.');
+  const metrics=add('div','');metrics.className='run-finish-metrics';
+  for(const [label,value] of [['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'],['Dauer',fmt(record.seconds)],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–']]){const cell=add('div','',metrics);add('strong',value,cell);add('small',label,cell);}
+  if(record.guided&&!completed)add('p','Programm vorzeitig beendet.');
+  const progress=RunPersonalProgress.summarize(record,history);
+  if(progress){
+    const panel=add('div','');panel.className='run-personal-progress';
+    add('h3','Dein Fortschritt',panel);
+    add('p',progress.week===1?'Dein erster erfasster Lauf dieser Woche.':`Diese Woche: ${progress.week} erfasste Läufe.`,panel);
+    if(progress.comparison){const c=progress.comparison;const km=m=>(m/1000).toFixed(2).replace('.',',');add('p',`${c.minutes} Minuten Grundlagenausdauer: heute ${km(c.currentMeters)} km · zuletzt ${km(c.previousMeters)} km.`,panel);add('small','Tempo, Gelände und Tagesform können variieren. Locker bleiben ist wichtiger als eine Bestzeit.',panel);}
+  }
+  if(record.seconds>0)add('p','Regelmäßige, passende Belastung und Erholung unterstützen deine Fitness für den Fußball.');
+  const map=add('div','');map.className='run-finish-map';
+  $('status').after(card);
+  if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points);else map.textContent='Strecke in den Auswertungen ansehen.';
 }
 $('stop').onclick=()=>saveRun();
 $('lock').onclick=()=>$('shield').classList.add('on');(()=>{const button=$('unlock'),shield=$('shield');let active=null,frame=0,start=0;function reset(){const pointer=active;active=null;cancelAnimationFrame(frame);frame=0;if(typeof pointer==='number'){try{if(button.hasPointerCapture(pointer))button.releasePointerCapture(pointer)}catch{}}button.style.setProperty('--hold-progress','0%')}function closePocket(){reset();shield.classList.remove('on');button.blur?.();$('lock').focus?.({preventScroll:true})}window.closePocket=closePocket;function tick(now){if(active===null||!shield.classList.contains('on')){reset();return}const progress=Math.min(1,(now-start)/3000);button.style.setProperty('--hold-progress',`${progress*100}%`);if(progress>=1){closePocket();return}frame=requestAnimationFrame(tick)}button.addEventListener('pointerdown',e=>{if(active!==null||(e.pointerType==='mouse'&&e.button!==0)||!shield.classList.contains('on'))return;e.preventDefault();active=e.pointerId;start=performance.now();try{button.setPointerCapture(e.pointerId)}catch{}frame=requestAnimationFrame(tick)});for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>{if(e.pointerId===active)reset()});shield.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);button.addEventListener('keydown',e=>{if(![' ','Enter'].includes(e.key))return;e.preventDefault();if(active!==null)return;active='keyboard';start=performance.now();frame=requestAnimationFrame(tick)});button.addEventListener('keyup',e=>{if(active==='keyboard')reset()});button.addEventListener('blur',reset)})();function pauseForBackground(){

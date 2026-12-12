@@ -3,8 +3,8 @@
   "short_name": "Fitness-Lab",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0c1627",
-  "theme_color": "#0c1627",
+  "background_color": "#F4F7FB",
+  "theme_color": "#102744",
   "icons": [
     {
       "src": "icon192.png",

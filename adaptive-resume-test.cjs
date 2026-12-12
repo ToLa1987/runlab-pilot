@@ -77,6 +77,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     Adaptive: { ...require('./adaptive.js'), weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
     Achievements: require('./achievements.js'),
     CleanEvaluation: require('./clean-evaluation.js'),
+    CleanRun: require('./clean-run.js'), PersonalDailyCoach: require('./personal-daily-coach.js'),
     CleanContent: { motivation: () => '', knowledge: () => '' },
     PersonalMotivation: require('./personal-motivation.js'),
     SmartVoice: { create: () => ({ reset() {}, say() {} }), cues: () => [] },
@@ -119,9 +120,9 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
 const draft = () => JSON.parse(storage.get(key)).draft;
 let app = loadApp();
 assert.ok(app.contains('Deine Trainingswoche'));
-assert.equal(app.contains('Lauftraining'),true);
+assert.equal(app.contains('Laufen'),true);
 assert.ok(app.contains('Dein Training heute'));
-app.click('Jetzt trainieren');
+app.click('Körperfitness');
 assert.ok(app.contains('Das steht heute an'));
 assert.ok(app.contains('FIT-001') && app.contains('8 Wdh.'));
 assert.ok(app.contains('FIT-002') && app.contains('8 Wdh.'));
@@ -331,7 +332,7 @@ async function verifyImportedBackup(){
   const startIndex=app.nodes.findIndex(node=>node.tag==='button'&&node.textContent==='Übung starten');
   const imageIndex=app.nodes.findIndex(node=>node.tag==='img');
   const detailsIndex=app.nodes.findIndex(node=>node.tag==='details'&&[...node.descendants()].some(n=>n.textContent==='Kurzer Technikhinweis'));
-  assert(startIndex>=0&&startIndex<imageIndex&&imageIndex<detailsIndex);
+  assert(imageIndex>=0&&imageIndex<startIndex&&startIndex<detailsIndex);
   assert.ok(app.contains('Ausführliche Anleitung'));
   assert.ok([...app.nodes[detailsIndex].descendants()].some(node=>node.textContent==='Kurzer Technikhinweis'));
   assert.ok(!app.nodes[detailsIndex].open);
@@ -377,7 +378,7 @@ async function verifyImportedBackup(){
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
   assert.ok(app.nodes.some(n=>typeof n.textContent==='string'&&n.textContent.endsWith('3 aktive Tage · 1 Lauf')));
   assert.ok(!app.contains('Bestätigte Übungsvorgabe: FIT-003: 10 → 12 Sek.'));
-  assert.equal(app.contains('Lauftraining'),true);
+  assert.equal(app.contains('Laufen'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');
 
   storage.clear();
@@ -399,7 +400,7 @@ verifyImportedBackup().then(()=>{
 // Home hierarchy: direct start, visible scope, secondary actions collapsed.
 storage.clear();
 app=loadApp();
-assert.ok(app.contains('2 Übungen · ohne Lauftraining'));
+assert.ok(app.contains('2 Übungen'));
 assert.ok(app.contains('Training starten'));
 assert.ok(app.contains('Deine Trainingswoche'));
 app.click('Training starten');

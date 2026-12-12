@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const src=fs.readFileSync('adaptive-ui.js','utf8');
-const start=src.indexOf('const target=v+');const end=src.indexOf("const actions=el('div','');",start);
+const start=src.indexOf('const target=v+');const end=src.indexOf("const visual=el('div','');",start);
 const fragment=src.slice(start,end);assert(start>=0&&end>start);
 for(const timed of [true,false])for(const side of [true,false])for(const pilot of [null,{}]){
  const calls=[];const el=(tag,text)=>{const x={tag,text};calls.push(x);return x;};

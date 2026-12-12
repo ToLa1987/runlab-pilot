@@ -69,6 +69,21 @@ function performance(areas,reaction,now=Date.now()){
  result.push({label:'Reaktion',value:rows.length>=2?100*(1-rows.at(-1).value/rows[0].value):null,count:rows.length>=2?1:0,total:1});return result;
 }
 function balance(focus){const groups=[['Beine',['Beine','Beine & Rücken']],['Oberkörper',['Oberkörper']],['Rumpf & Rücken',['Rumpf','Rücken']],['Beweglichkeit',['Beweglichkeit','Regeneration']],['Schnelligkeit',['Explosivität','Antritt und Schnelligkeit','Lauftechnik']],['Koordination',['Koordination','Gleichgewicht']],['Prävention',['Prävention']]];return groups.map(([label,keys])=>({label,value:arr(focus).filter(x=>keys.includes(x.label)).reduce((n,x)=>n+num(x.count),0)}));}
+// Comparable unit: days with recorded activity in each area, not intensity or ability.
+function trainingDays(db,catalog,runs,fitness,today,localDay,windowDays=14){
+ const labels=['Beine','Oberkörper','Rumpf','Beweglichkeit','Ausdauer','Schnelligkeit','Koordination','Prävention'];
+ const days=Array.from({length:8},()=>new Set());
+ const start=new Date(Date.parse(today+'T12:00:00Z')-(windowDays-1)*86400000).toISOString().slice(0,10);
+ const valid=d=>typeof d==='string'&&d>=start&&d<=today;
+ const lookup=new Map(catalog.map(e=>[e[0],e[2]]));
+ const groups=[['Beine','Beine & Rücken'],['Oberkörper'],['Rumpf','Rücken'],['Beweglichkeit','Regeneration'],[],['Explosivität','Antritt und Schnelligkeit'],['Koordination','Gleichgewicht','Lauftechnik'],['Prävention']];
+ const add=(i,d)=>{if(i>=0&&valid(d))days[i].add(d)};
+ for(const r of arr(db?.sessions))if(r.done>0)for(const a of arr(r.answers))if(a.confirmed===true&&a.feedback==='right'&&num(a.value)>0)add(groups.findIndex(g=>g.includes(lookup.get(a.id))),r.date);
+ for(const r of arr(fitness))if(['completed','aborted'].includes(r.status))for(const a of arr(r.steps))if(a.skipped!==true&&(num(a.seconds)>0||num(a.repetitions)>0))add(groups.findIndex(g=>g.includes(lookup.get(a.id))),localDay(r.ended||r.started));
+ const map={1:[4],2:[4],3:[4],4:[4],5:[4],6:[],7:[5],8:[6],9:[4,0,6],10:[4,2],11:[4,6],12:[4,0],13:[5,6],14:[4,0,2,6],15:[3],16:[6],17:[5,6],18:[6]};
+ for(const r of arr(runs)){if(num(r.seconds)<60||!Number.isFinite(Date.parse(r.started)))continue;const d=localDay(r.started);if(r.guided){if(r.guided.completed!==true)continue;const m=/^RL-P(\d{3})$/.exec(r.guided.id);if(m)for(const i of map[Number(m[1])]||[])add(i,d);}else if(r.workout==='free'&&num(r.seconds)>=300&&num(r.meters)>=200)add(4,d);}
+ return labels.map((label,i)=>({label,value:days[i].size}));
+}
 // Calendar month, using local training dates and confirmed exercise histories.
 function monthly(db,runs,fitness,histories,year,month,today,localDay){
  const prefix=year+'-'+String(month+1).padStart(2,'0')+'-';
@@ -82,5 +97,5 @@ function monthly(db,runs,fitness,histories,year,month,today,localDay){
  let improved=0;for(const h of Object.values(histories||{})){const rows=arr(h).filter(a=>Number.isFinite(a.value)&&a.value>0&&typeof a.date==='string'&&a.date<=today).sort((a,b)=>a.date.localeCompare(b.date));const current=rows.filter(a=>valid(a.date));const prior=rows.filter(a=>a.date<prefix+'01');if(current.length&&(prior.length||current.length>1)&&current.at(-1).value>(prior.at(-1)||current[0]).value)improved++;}
  return {days:days.size,fitnessSeconds,runSeconds,meters,exercises:ids.size,improved,weeks};
 }
-const api={monthly,summarize,series,geometry,weekly,activeDays,consistency,calendar,focus,runningWindow,performance,balance};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
+const api={monthly,summarize,series,geometry,weekly,activeDays,consistency,calendar,focus,runningWindow,performance,balance,trainingDays};if(typeof module!=='undefined')module.exports=api;else root.CleanEvaluation=api;
 })(globalThis);

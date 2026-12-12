@@ -7,4 +7,4 @@ assert.equal(ctx.formSummary(plan,day,15),'Heute: Kraft · ca. 15 Min.');
 saved={date:day,form:'tired'};assert.equal(ctx.formSummary(plan,day,15),'Heute: lockere Beweglichkeit');
 saved.form='exhausted';assert.equal(ctx.formSummary(plan,day,15),'Heute: Erholung');
 saved.date='2026-12-02';assert.equal(ctx.formSummary(plan,day,15),'Heute: Kraft · ca. 15 Min.');
-assert(src.includes('Basisprogramm geschafft'));assert(src.includes("coachSummary=el"));console.log('Home summary checks passed');
+assert(src.includes('Tagestraining geschafft'));assert(src.includes("coachSummary=el"));console.log('Home summary checks passed');

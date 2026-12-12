@@ -1,0 +1,2 @@
+# V2.23.65
+Acht Achsen, einheitliche Einheit aktive Tage je Schwerpunkt in den letzten 14 Tagen. Feste Skala 0–14. Abgeschlossene geführte Laufprogramme nach Ziel zugeordnet, keine Intensitätsmessung. Freies Laufen ab 5 Minuten und 200 m als Ausdaueraktivität; kurze Testläufe und unterbrochene geführte Programme ausgeschlossen. Keine Änderung gespeicherter Daten. Redundante Schwerpunktlisten entfernt. Historischer statischer Test an dauerhaft sichtbares Radar angepasst. Smartphone-Abnahme offen.

@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const s=fs.readFileSync('clean-evaluation-ui.js','utf8');
-assert.ok(s.indexOf("el('h3','Diese Woche')")<s.indexOf("['Training',['Monatsauswertung','Trainingskalender'"));
-assert.ok(s.indexOf("['Training',['Monatsauswertung','Trainingskalender'")<s.indexOf('const consistency='));
-assert.ok(s.includes('balancePanel.open=true'));
-assert.ok(s.includes("el('details','',runDetails);el('summary','GPS-Diagnose"));
+assert.ok(s.indexOf("el('h3','Diese Woche')")<s.indexOf("el('h3','Was habe ich trainiert?')"));
+assert.ok(s.indexOf("el('h3','Was habe ich trainiert?')")<s.indexOf("['Mein Fortschritt','Werde ich besser?','trend']"));
+assert.ok(s.includes('radar(panel,CleanEvaluation.trainingDays('));
+assert.ok(s.includes("el('details','',runDetails);el('summary','Technische Details · GPS-Diagnose"));
 assert.ok(s.includes('CleanEvaluation.performance(areas,'));
-assert.ok(s.includes('Keine Messung deiner Fähigkeiten.'));
+assert.ok(s.includes('keine Leistungsmessung.'));

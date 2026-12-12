@@ -271,3 +271,34 @@ main #ci-completion select{background:#fff;color:#17334d;max-width:100%;min-heig
 body.circuit-active #ci-stage .ci-clock{box-sizing:border-box}
 body.circuit-active #ci-stage .ci-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){#development .evaluation-values,#development .milestone-grid{grid-template-columns:1fr}body.circuit-active #ci-stage{padding-inline:10px}}
+
+/* V2.23.60: compact library and non-home brand */
+main:has(> #home[hidden]) > .brand{min-height:0;padding:4px 8px;margin-bottom:4px;gap:8px}main:has(> #home[hidden]) > .brand h1{font-size:16px;margin:0}main:has(> #home[hidden]) > .brand small:not(.app-version){display:none}main:has(> #home[hidden]) > .brand .club-crest{width:30px;height:36px;object-fit:contain}main:has(> #home[hidden]) > .brand .app-version{font-size:10px}#fitnessLibrary .library-goals button.library-shortcut{min-height:44px;padding:8px;font-size:14px}#fitnessLibrary .library-goals button:not(.library-all):not(.library-shortcut){min-height:90px}#fitnessLibrary .library-goals .library-thumb{height:52px}#fitnessLibrary .library-goals button{min-width:0;overflow-wrap:anywhere}#fitnessLibrary input{min-width:0;max-width:100%;box-sizing:border-box}
+
+/* V2.23.61: compact guided exercise and stable media controls */
+#adaptive-home[data-screen=exercise] .exercise-visual{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;min-width:0}
+#adaptive-home[data-screen=exercise] .exercise-visual>button.exercise-zoom{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:.75rem;padding:4px}
+#adaptive-home[data-screen=exercise] .exercise-visual>button:disabled{opacity:.55}
+#adaptive-home[data-screen=exercise] .exercise-target{margin:0;font-size:clamp(20px,5vw,30px)}
+#adaptive-home[data-screen=exercise] .exercise-visual .exercise-animation{max-height:30dvh}
+#adaptive-home[data-screen=exercise] .exercise-visual img{width:min(100%,420px,30dvh)}
+#adaptive-home[data-screen=exercise] .movement-guide{box-sizing:border-box;min-width:0}
+/* V2.23.62 compact category selection */
+#fitnessLibrary .library-category-symbol{display:block;font-size:26px;line-height:1.2;color:#174b78;margin-bottom:4px}#fitnessLibrary .library-goals button:not(.library-all):not(.library-shortcut){min-height:76px}#ci-setup #extra-goals button[aria-pressed=true]::before{content:'✓ ';}#ci-setup #extra-result{line-height:1.35}#ci-setup #ci-start{margin:6px 0}
+/* V2.23.63 compact running goals */
+main .redesign-menu .run-goal-grid button{min-height:64px;padding-block:10px;min-width:0;overflow-wrap:anywhere}
+main .redesign-menu .run-goal-grid button small{font-size:.82rem;line-height:1.25}
+.clean-run-menu .run-program-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+/* V2.23.64 compact tests */
+#mode-diagnostics .diag-actions{display:grid;grid-template-columns:1fr;gap:8px}#mode-diagnostics #diag-start,#mode-diagnostics #diag-stop,#reaction-test-panel button{width:100%;min-height:44px;box-shadow:none}#reaction-test-panel #rm-target{min-height:220px;background:#a63232!important;color:white!important;font-size:clamp(22px,6vw,36px)}#reaction-test-panel #rm-target[data-ready=true]{background:#237342!important}#mode-diagnostics #diag-safety,#mode-diagnostics #diag-limit,#reaction-test-panel #rm-intro{font-size:14px;line-height:1.35;margin:8px 0;color:#17334d}#mode-diagnostics [hidden]{display:none!important}
+
+/* V2.23.67 */
+#profile .profile-personal-summary{white-space:pre-line;line-height:1.65;margin:8px 0;color:#17334d}#profile #player[hidden],#profile label[for=player][hidden],#profile #savePlayer[hidden]{display:none!important}#profile .club-identity{padding:8px;gap:8px}#profile .club-identity img{width:42px;height:50px;object-fit:contain}
+/* V2.23.68: compact personal coach */
+#adaptive-home .personal-coach-advice{font-size:.9rem;line-height:1.35;margin:4px 0;color:#17334d}#adaptive-home .coach-why[hidden]{display:none!important}
+
+/* V2.23.69 compact exercise and navigation */
+body.fitness-focus #adaptive-home[data-screen=exercise] .exercise-visual .exercise-animation{max-height:30dvh}
+#adaptive-home .visible-exercise-cue{margin:4px 0;font-size:.88rem;line-height:1.3;overflow-wrap:anywhere}
+#training.clean-run-landing > .redesign-back{display:none!important}
+#training .run-list-back{min-height:44px;max-width:100%;white-space:normal}
