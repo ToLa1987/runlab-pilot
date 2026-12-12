@@ -4,5 +4,5 @@ assert.ok(s.indexOf("el('h3','Diese Woche')")<s.indexOf("el('h3','Was habe ich t
 assert.ok(s.indexOf("el('h3','Was habe ich trainiert?')")<s.indexOf("['Mein Fortschritt','Werde ich besser?','trend']"));
 assert.ok(s.includes('radar(panel,CleanEvaluation.trainingDays('));
 assert.ok(s.includes("el('details','',runDetails);el('summary','Technische Details · GPS-Diagnose"));
-assert.ok(s.includes('CleanEvaluation.performance(areas,'));
+assert.ok(s.includes('FitnessAthleticProfile.developmentAreas(s.test,variant)')); 
 assert.ok(s.includes('keine Leistungsmessung.'));

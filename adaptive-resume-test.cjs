@@ -87,7 +87,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     fitnessExercises: trainingPlan.ids.map(id => [id, id]),
     crypto: { randomUUID: () => 'test-session' }
   });
-  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'feature-help.js', 'adaptive-ui.js']) {
+  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'feature-help.js', 'challenges.js', 'adaptive-ui.js']) {
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
     if(file==='feature-help.js')ctx.FeatureHelp=ctx.window.FeatureHelp;
   }
@@ -123,6 +123,8 @@ assert.ok(app.contains('Deine Trainingswoche'));
 assert.equal(app.contains('Laufen'),true);
 assert.ok(app.contains('Dein Training heute'));
 app.click('Körperfitness');
+assert.ok(!storage.get(key)||!draft());
+app.click('Training starten');
 assert.ok(app.contains('Das steht heute an'));
 assert.ok(app.contains('FIT-001') && app.contains('8 Wdh.'));
 assert.ok(app.contains('FIT-002') && app.contains('8 Wdh.'));
@@ -146,6 +148,9 @@ app.click('Weiter zur ersten Übung');
 assert.equal(draft().timer, undefined);
 app.click('Übung starten');
 app.click('Übung geschafft');
+assert.equal(draft().phase,'exercise');
+for(let i=0;i<8;i++)app.advance(4000);
+app.click('Übung geschafft');
 app.advance(4500);
 app.event('visibilitychange');
 assert.equal(draft().timer.remainingMs, 25500);
@@ -160,6 +165,9 @@ assert.equal(draft().index, 1);
 assert.equal(draft().timer, undefined);
 
 app.click('Übung starten');
+app.click('Übung geschafft');
+assert.equal(draft().phase,'exercise');
+for(let i=0;i<8;i++)app.advance(4000);
 app.click('Übung geschafft');
 app.advance(1100);
 app.event('pagehide');
@@ -381,7 +389,7 @@ async function verifyImportedBackup(){
   storage.set('runlab-history',JSON.stringify([{started:'2026-11-30T12:00:00Z',seconds:120}]));
   storage.set('athletilab-fitness-history',JSON.stringify([{started:'2026-12-01T12:00:00Z',status:'completed'}]));
   app=loadApp(timedPlan,id=>({...adaptive.rule(id),eligible:true}));
-  assert.ok(app.nodes.some(n=>typeof n.textContent==='string'&&n.textContent.endsWith('3 aktive Tage · 1 Lauf')));
+  assert.ok(app.nodes.some(n=>typeof n.textContent==='string'&&n.textContent.endsWith('2 aktive Tage · 0 Läufe')));
   assert.ok(!app.contains('Bestätigte Übungsvorgabe: FIT-003: 10 → 12 Sek.'));
   assert.equal(app.contains('Laufen'),true);
   console.log('Adaptive UI: compact weekly progress and personal improvement passed');
@@ -437,16 +445,19 @@ app.advance(30000);
 app.click('Übung geschafft');
 assert.equal(draft().done,0);
 app.click('Übung erneut starten');
-app.advance(1000);
+for(let i=0;i<8;i++)app.advance(4000);
 app.click('Übung geschafft');
 assert.equal(draft().done,1);
-assert.equal(draft().activeMs,3000);
+assert.equal(draft().activeMs,34000);
 console.log('Repetition exercise explicit restart passed');
 
 storage.clear();
 app=loadApp({...plan,warmup:0});
 app.click('Training starten');
 app.click('Übung starten');
+app.click('Übung geschafft');
+assert.equal(draft().phase,'exercise');
+for(let i=0;i<8;i++)app.advance(4000);
 app.click('Übung geschafft');
 assert.equal(draft().phase,'rest');
 const oldRest=app.nodes.find(n=>n.textContent==='Pause überspringen');

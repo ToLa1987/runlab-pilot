@@ -9,7 +9,7 @@ const db={sessions:[
 const runs=[{started:'2026-12-01T22:00:00Z',seconds:120},{started:'2026-12-02',seconds:0}];
 const circuits=[{started:'2026-12-02',status:'completed',seconds:180},{started:'2026-12-02',status:'aborted',seconds:600}];
 const day=value=>value.slice(0,10);
-assert.deepEqual(e.weekly(db,runs,circuits,'2026-11-30','2026-12-02',day),{fitness:2,runs:1,minutes:15});
+assert.deepEqual(e.weekly(db,runs,circuits,'2026-11-30','2026-12-02',day),{fitness:2,runs:0,minutes:13});
 assert.deepEqual(e.weekly({},[],[],'2026-11-30','2026-12-02',day),{fitness:0,runs:0,minutes:0});
 assert.equal(e.summarize({sessions:[{date:'2026-12-02',kind:'daily',done:2,total:3}]},[],[],[]).rows[0].kind,'Basisprogramm');
 
