@@ -129,7 +129,7 @@ body.guided-focus #pilotLeft{font-family:"Barlow Condensed",Inter,system-ui,sans
 #profile button:focus-visible,#profile select:focus-visible,#profile input:focus-visible{outline:3px solid #1765b5;outline-offset:2px}
 
 /* V2.23.85: offline-safe typography, no remote font requests */
-body{line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{line-height:1.5}
 main h2,main h3{line-height:1.2;overflow-wrap:break-word}
 main button,main label,main summary{line-height:1.35}
 main input,main select,main textarea{font-size:16px}
