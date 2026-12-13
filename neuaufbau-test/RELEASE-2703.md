@@ -1,0 +1,2 @@
+# V2.07.3 – Auszeichnungen
+Vier aus lokalen vollständigen Tagesprogrammen berechnete Auszeichnungen. Doppelte Tage, Zusatztraining und abgebrochene Programme zählen nicht. Planwoche gilt nur für die aktuelle abgeschlossene Kalenderwoche nach aktuellem Fußballplan, nicht historisch. Comeback ab 14 Tagen Abstand. Keine neuen Speicherfelder. Alte Mengenstatistik bleibt aufklappbar, ohne neue Kilometerziele. Startseite zeigt nur Anzahl erreichter Auszeichnungen, keine Benachrichtigung. 103 automatisierte Testskripte bestanden; kein Gerätetest.

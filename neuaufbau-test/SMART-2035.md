@@ -1,0 +1,1 @@
+V2.02.15: Separate Startfreigabe auch bei Wiederholungsübungen; Bestätigung erst nach Start bzw. Timerablauf. Zweite Seite explizit starten. Sprachstatus bei Pause/Start zurücksetzen. Kein Countdown, keine automatische Wiederholungsmessung. Browser/iPhone-Test und aktive Zeit weiterhin offen.

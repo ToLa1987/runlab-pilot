@@ -1,0 +1,21 @@
+/* Local Edition: mobile-first hierarchy, no external assets. */
+#home > :not(#adaptive-home){display:none!important}
+#adaptive-home{gap:10px!important;min-width:0}
+#adaptive-home h2,#adaptive-home h3,#adaptive-home p{margin:0}
+#adaptive-home button,.redesign-menu button,.redesign-back{width:100%;min-height:54px;border-radius:14px;padding:14px 16px;text-align:left;background:#182b43;color:#f3f7ff;border:1px solid #39536e}
+#adaptive-home .local-primary{background:#80c7ff;color:#0c1627;border-color:#80c7ff;font-weight:750;text-align:center;min-height:62px}
+#adaptive-home[data-screen=home]>h2{font-size:clamp(25px,7vw,34px);margin-top:8px}
+#adaptive-home[data-screen=home]>p{margin-bottom:10px}
+#adaptive-home[data-screen=exercise]>img{background:#fff;border-radius:16px;max-height: min(30vh,250px)!important}
+#adaptive-home progress{width:100%;height:12px;accent-color:#80c7ff}
+#adaptive-home details{margin:0;padding:12px}
+#adaptive-home details p{margin:8px 0}
+#adaptive-home [role=timer]{font-size:clamp(32px,10vw,52px);font-variant-numeric:tabular-nums;color:#80c7ff;text-align:center}
+#adaptive-home [data-feedback=right]{border-color:#80c7ff;background:#234563}
+#adaptive-home [data-feedback=skip],#adaptive-home .local-quiet{background:transparent;color:#b4c9e1;font-weight:400}
+#adaptive-home[data-screen=rest]{text-align:center}
+.redesign-menu{gap:10px}.redesign-menu button{min-height:60px}.redesign-back{width:auto;min-height:44px;font-size:14px}
+#training.redesign-landing>h2{display:none}
+.nav button{min-height:56px}.nav button[aria-selected=true]{box-shadow:inset 0 2px #80c7ff}
+@media(max-width:380px){main{padding-inline:12px}.brand{margin-bottom:16px}#adaptive-home button{padding:12px;min-height:50px}}
+.zoomable-exercise{cursor:zoom-in;object-fit:contain;max-width:100%;height:auto} dialog::backdrop{background:rgba(0,0,0,.8)}

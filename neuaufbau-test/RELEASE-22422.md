@@ -1,0 +1,2 @@
+# V2.24.22
+Free run first, focus categories compact, program details closed by default, start always visible, GPS preview follows visible program cards, safety details remain accessible. Compact running metrics. Four source tests adapted to intended new structure. 253 unchanged tests passed and four adapted tests passed. Browser/device validation pending. Voice preview and safety speech deferred to voice coach package. Detailed phase wording retained to avoid losing instructions.

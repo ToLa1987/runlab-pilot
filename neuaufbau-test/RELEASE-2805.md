@@ -1,0 +1,2 @@
+# V2.08.5 – Belastungsprogression
+Mehrere berücksichtigte Rückmeldungen derselben Übung am selben Tag zählen als eine Belastung. Widersprüche verhindern eine Steigerung; die niedrigere Dosis und höhere Belastungsbewertung gelten. Sieben Wochenpläne auch bei maximalen gespeicherten Werten innerhalb von 900 geschätzten Sekunden. 115 automatisierte Testskripte bestanden. Keine unabhängige sportwissenschaftliche Validierung oder Smartphone-Prüfung.

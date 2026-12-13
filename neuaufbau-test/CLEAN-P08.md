@@ -1,0 +1,2 @@
+# V2.00 Prototyp 08
+Trainingsmenü auf fünf Zugänge reduziert; Reaktionstraining bleibt separat erreichbar. Laufmenü-Verknüpfung angepasst. Übungshistorie in drei Spalten, redundante Pausenangabe entfernt, Abschluss priorisiert freiwilliges Beenden. Alte DOM-Elemente bleiben wegen bestehender Skriptabhängigkeiten erhalten und werden ausgeblendet. Keine Änderung der Speicherschlüssel. Kein Browser-/Smartphone-Test.

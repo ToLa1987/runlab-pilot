@@ -1,0 +1,2 @@
+# V2.23.25 – Technische Vorabnahme
+Basis V2.23.24. Keine neuen Funktionen; Versionsnummer und Service-Worker-Cache aktualisiert. 212/212 automatisierte Testdateien bestanden. 103 JS-Dateien Syntaxprüfung bestanden. 355 statische Cache-Referenzen vorhanden; 120 WebP dekodierbar; 120 MP4 per ffprobe lesbar. Keine vollständige visuelle oder sportfachliche Medienprüfung. Browserprüfung blockiert (ERR_BLOCKED_BY_ADMINISTRATOR). iPhone-Praxistest, GPS im Freien, Pocket-Modus, Audio, Update und Offline im realen Browser bleiben offen. Keine endgültige Veröffentlichungsfreigabe.

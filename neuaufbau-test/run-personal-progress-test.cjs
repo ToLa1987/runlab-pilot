@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),P=require('./run-personal-progress');
+const r={started:'2026-12-10T12:00:00Z',seconds:900,meters:2200,gaps:0,workout:'base',target:15,targetType:'time',gpsDiagnosis:{accepted:200,goodSeconds:800,accuracySum:1000}};
+const old={...r,started:'2026-12-08T12:00:00Z',meters:2100};
+assert.equal(P.summarize(r,[r,old]).week,2);
+assert.equal(P.summarize(r,[old]).comparison.previousMeters,2100);
+for(const change of [{workout:'recovery'},{gaps:1},{gpsDiagnosis:null},{target:10},{guided:{completed:true,id:'RL-P002'}}])assert.equal(P.summarize({...r,...change},[old]).comparison,null);
+assert.equal(P.summarize({...r,seconds:20},[old]),null);
+assert.equal(P.summarize(r,[{...old,started:'2026-12-11T12:00:00Z'}]).comparison,null);
+assert.equal(P.summarize(r,[{...old,gpsDiagnosis:null}]).comparison,null);
+console.log('Personal run progress OK');

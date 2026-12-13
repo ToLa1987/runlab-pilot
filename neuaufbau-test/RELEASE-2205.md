@@ -1,0 +1,2 @@
+# V2.20.5 – erste Gesamtprüfung
+176 vorhandene Tests auf V2.20.4 bestanden. Zusatztraining unterscheidet jetzt fehlende passende Kombination von belastungsbedingter Ablehnung; keine widersprüchliche Empfehlung bei leerer Auswahl. Trainingslogik unverändert. 84 Skriptverweise vorhanden; 120 WebP und 120 MP4 vorhanden. Browsernavigation in Testumgebung durch ERR_BLOCKED_BY_ADMINISTRATOR blockiert; visuelle Prüfung, GPS, Audio, iPhone, sportfachliche Abnahme weiterhin offen. Keine vollständige Freigabe.

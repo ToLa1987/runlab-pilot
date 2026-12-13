@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),R=require('./recovery.js');
+assert.equal(R.assess({}).readiness,'normal');assert.equal(R.assess({sleep:'high'}).readiness,'light');assert.equal(R.assess({fatigue:'high'}).readiness,'rest');assert.equal(R.assess({sleep:'high',match:'high'}).readiness,'rest');assert.equal(R.assess({team:'medium'}).readiness,'light');assert.equal(R.assess({},'rest').readiness,'rest');assert.equal(R.assess({},'light').readiness,'light');assert.equal(R.assess({sleep:'invalid'}).readiness,'normal');console.log('Recovery checks passed');

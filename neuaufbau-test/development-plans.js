@@ -1,0 +1,7 @@
+'use strict';
+const DevelopmentPlans=(()=>{
+const plans=[['foundation','Athletic Foundation',4,[10,11,12]],['stability','Football Stability',4,[12,14,20]],['mobility','Mobility Development',6,[23,22,7]],['legs','Strong Legs',6,[18,20,19]],['core','Core Performance',6,[20,15,21]],['speed','Speed Foundation',6,[13,10,17]],['prevention','Football Prevention',6,[14,12,21]],['athletic','Athletic Development',8,[10,15,13]],['season','Season Performance',12,[14,11,12]],['offseason','Off-Season Development',6,[18,15,19]]].map(([id,title,weeks,focus])=>({id,title,weeks,focus}));
+function civil(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return NaN;const n=Date.parse(s+'T00:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s?n:NaN;}
+function apply(days,selection){const p=plans.find(x=>x.id===selection?.id),start=civil(selection?.start);if(!p||!Number.isFinite(start))return days;let slot=0;return days.map(d=>{const elapsed=(civil(d.date)-start)/86400000;if(!Number.isFinite(elapsed)||elapsed<0||elapsed>=p.weeks*7)return d;const w=Math.floor(elapsed/7);const eligible=d.type==='free'&&!d.adjusted;const index=eligible?slot++:0;const recovery=w%4===3;const id=eligible?(recovery?'CIR-007':'CIR-'+String(p.focus[(index+w)%p.focus.length]).padStart(3,'0')):d.id;return {...d,id,development:p.title,developmentWeek:w+1,developmentWeeks:p.weeks};});}
+return {plans,apply,civil};})();
+if(typeof module!=='undefined')module.exports=DevelopmentPlans;

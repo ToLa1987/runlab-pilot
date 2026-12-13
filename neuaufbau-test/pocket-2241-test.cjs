@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+let on=false,now=0,tick;const events={},nodes={shield:{classList:{contains:()=>on}},pilotStart:{onclick(){}},lock:{onclick(){on=true}},unlockEmergency:{},status:{},pocketWake:{}};
+const c={state:'running',wake:null,Date:{now:()=>now},document:{hidden:false,getElementById:id=>nodes[id],addEventListener:(n,f)=>events[n]=f},window:{closePocket(){on=false},addEventListener:(n,f)=>events[n]=f},MutationObserver:class{observe(){}},setInterval:f=>tick=f,keepAwake(){},suspend(){c.state='paused'}};
+vm.runInNewContext(fs.readFileSync('pocket.js','utf8'),c);nodes.lock.onclick();assert(on);events.pageshow();assert(on);now=4000;tick();assert(!on);assert.equal(c.state,'paused');assert.match(nodes.status.textContent,/Fortsetzen/);c.state='running';nodes.lock.onclick();c.state='idle';events.pageshow();assert(!on);console.log('PASS pocket interruption and foreground guard');

@@ -1,0 +1,279 @@
+.clean-stats,.clean-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clean-stats>div{background:#1b2b45;border-radius:12px;padding:12px;display:grid;gap:4px}.clean-stats strong{font-size:24px;color:#80c7ff}.clean-stats small{font-size:12px}.clean-choices button{background:#2468ae!important;text-align:center!important;min-height:84px!important;font-weight:700}.clean-motto{text-align:center;font-style:italic;padding:10px 0}.brand{margin-bottom:12px!important}#adaptive-home[data-screen=warmup]{text-align:center}#adaptive-home[data-screen=home]>h2{font-size:22px!important}
+.clean-run-menu[hidden]{display:none!important}.clean-run-landing .mode,.clean-run-landing #runControls,.clean-run-landing #modeNotice{display:none!important}.clean-free #workouts,.clean-free #goalSettings,.clean-free #intervalSettings{display:none!important}.clean-run-menu button:first-of-type{background:#2468ae}.clean-run-menu h2{margin:0}
+
+#profile [hidden]{display:none!important}#profile section>button{display:block;width:100%;margin:12px 0}#profile input[type=checkbox]{width:auto;accent-color:#68b9ff;margin-right:8px}#profile section>label{display:block;margin:14px 0}#profile section>p{line-height:1.5}
+
+#home>[hidden],#training>[hidden],#development>[hidden]{display:none!important}.clean-exercise-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.clean-exercise-stats>div{padding:8px;text-align:center}.clean-exercise-stats strong{font-size:21px}.clean-exercise-stats small{font-size:11px}#adaptive-home [data-feedback]{min-height:48px}#adaptive-home [data-feedback=skip]{background:#233750;color:#fff}#adaptive-home[data-screen=exercise]>p:first-child{margin:0;font-size:13px}#adaptive-home[data-screen=exercise]>h2{margin:4px 0} .brand small{font-size:11px}
+
+#shield,#shield *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unlock{touch-action:none;position:relative;min-height:64px;overflow:hidden;border:1px solid #60758d;--hold-progress:0%}#unlock::after{content:'';position:absolute;bottom:0;left:0;height:5px;width:var(--hold-progress);background:#68b9ff;pointer-events:none} .build-version{text-align:center;color:#aabbd2;font-size:12px;margin:18px 0}
+
+.clean-home-record{border-left:3px solid #80c7ff;padding:8px 12px;margin:10px 0;font-weight:600}.clean-choices button{min-height:64px}
+.training-preview{margin:0;padding-left:1.6rem;line-height:1.45}.training-preview li{padding:.5rem .15rem;border-bottom:1px solid rgba(140,170,210,.2)}
+
+#shield:not(.on){display:none!important;pointer-events:none!important} #shield.on{pointer-events:auto} #unlockEmergency{touch-action:manipulation;min-height:48px}
+
+/* Training menus and readings on light surfaces. The intro and pocket lock retain their own colors. */
+:root {
+  color-scheme: light;
+  --ink: #132943;
+  --muted: #435b72;
+  --accent: #185ba4;
+  --surface: #fff;
+  --line: #c3d3e2;
+}
+body { background: #edf4fa; color: var(--ink); }
+main .brand h1, main [role=timer], main .clean-stats strong { color: #174c80; }
+main details, main .card, main .tile, main .clean-stats > div,
+main .summary > div, main .modePicker button, main .fitness-list button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+main details { border-radius: 12px; margin-block: 10px; padding: 10px 12px; }
+main summary { color: #20486e; cursor: pointer; min-height: 28px; font-weight: 650; }
+main input:not([type=checkbox]), main select {
+  color: var(--ink);
+  background: #fff;
+  border-color: #a4bad0;
+}
+main .clean-stats strong, #adaptive-home [role=timer] { color: #174c80; }
+main button { color: #132943; background: #d3e7f8; }
+#adaptive-home button, main .redesign-back, main .redesign-menu button,
+main .fitness-list button {
+  color: #163758;
+  background: #fff;
+  border: 1px solid #aebfd2;
+}
+main .redesign-menu button::after { color: #185ba4; }
+#adaptive-home .local-primary, #adaptive-home [data-feedback=right],
+#adaptive-home .clean-choices button:first-child, main .clean-run-menu button:first-of-type {
+  color: #fff;
+  background: #185ba4 !important;
+  border-color: #185ba4;
+}
+#adaptive-home .clean-choices button { background: #fff !important; color: #163758; }
+#adaptive-home [data-feedback=skip], #adaptive-home .local-quiet { color: #34516e; }
+main .clean-motto, main .build-version { color: var(--muted); }
+main progress { accent-color: #185ba4; }
+main .training-preview li { border-color: #d5e0ea; }
+main :is(button,input,select,summary):focus-visible, .nav button:focus-visible {
+  outline: 3px solid #185ba4;
+  outline-offset: 3px;
+}
+.nav { background: #fff; border-top: 1px solid var(--line); }
+.nav button { color: #34516e; background: transparent; }
+.nav button[aria-selected=true] { color: #174c80; background: #e0efff; }
+body.circuit-active #ci-stage { background: #edf4fa; color: var(--ink); }
+body.circuit-active #ci-stage .ci-clock { background: #d9eaf9; }
+body.circuit-active #ci-title, body.circuit-active #ci-hint { color: #34516e; }
+#shield { color: #f3f7ff; color-scheme: dark; }
+#shield p, #shield small { color: #bdd2e5; }
+
+.today-plan {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  background: #e0efff;
+  border: 1px solid #b6d0e9;
+  border-radius: 16px;
+}
+#adaptive-home .today-plan details { margin: 0; }
+#adaptive-home .today-plan .local-primary { min-height: 52px; }
+.today-progress {
+  display: grid;
+  gap: 5px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+
+#adaptive-home .exercise-cue {
+  color: #20486e;
+  line-height: 1.4;
+}
+#adaptive-home .exercise-target {
+  color: #174c80;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+#adaptive-home .exercise-actions [role=timer] { margin: 4px 0; }
+#adaptive-home .exercise-actions .local-primary { min-height: 52px; }
+#adaptive-home [data-feedback=right][hidden] { display: none; }
+#adaptive-home[data-screen=exercise] img {
+  background: #fff;
+  border-radius: 12px;
+  max-height: min(30vh, 250px) !important;
+}
+
+#adaptive-home[data-screen=warmup] .training-preview { text-align: left; }
+#training .redesign-menu details button { width: 100%; margin-top: 8px; }
+
+#daily-settings { display: grid; gap: 8px; }
+#daily-settings label { display: grid; gap: 4px; }
+
+#adaptive-home .today-meta{font-size:.875rem;color:var(--muted)}
+#adaptive-home .today-complete{font-weight:700;color:#216345}
+#adaptive-home[data-screen=home] details>summary{min-height:44px;align-content:center}
+#adaptive-home .today-plan .local-primary{min-height:60px}
+
+/* V2.03.6.26: primary training image and compact controls */
+#adaptive-home[data-screen=exercise] .exercise-visual{display:grid;justify-items:center;gap:4px;min-width:0}
+#adaptive-home[data-screen=exercise] .exercise-visual img{width:min(100%,420px,46vh);width:min(100%,420px,46dvh);height:auto;aspect-ratio:1;object-fit:contain;max-height:none!important}
+#adaptive-home[data-screen=exercise] .exercise-visual img[hidden]{display:none}
+#adaptive-home[data-screen=exercise] .exercise-visual img[hidden]+button{display:none}
+#adaptive-home[data-screen=exercise] .exercise-zoom{width:auto;min-height:44px;padding:6px 14px;text-align:center;background:transparent}
+#adaptive-home[data-screen=exercise] .exercise-cue{font-size:.95rem;margin:0}
+#adaptive-home[data-screen=exercise] .exercise-actions{display:grid;gap:4px}
+#adaptive-home[data-screen=exercise] .exercise-actions button{text-align:center}
+#adaptive-home[data-screen=exercise] .exercise-visual{margin-block:4px}
+
+/* Shared image controls; legend remains in the illustration. */
+.exercise-illustration[hidden]+.exercise-zoom,#ci-image[hidden]+.exercise-zoom{display:none!important}
+.exercise-zoom{min-height:44px;max-width:420px;margin-inline:auto}
+
+/* V2.04.1 – consistent light controls and sports hierarchy */
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+main h1,main h2,main h3,main [role=timer]{font-family:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:-.025em;font-weight:750}
+main .brand h1{font-size:clamp(23px,5vw,34px);letter-spacing:.025em}
+main .brand>img:first-child{display:none}
+main .brand .club-crest{width:64px;height:76px;object-fit:contain}
+main input:not([type=checkbox]):not([type=radio]),main textarea,main select{background:#fff!important;color:#132943!important;-webkit-text-fill-color:#132943!important;border:1px solid #9db6cc!important;font-size:16px;min-height:48px;color-scheme:light}
+main input::placeholder,main textarea::placeholder{color:#526b82!important;-webkit-text-fill-color:#526b82!important;opacity:1}
+main input:focus,main select:focus,main textarea:focus{background:#fff!important;color:#132943!important}
+#adaptive-home [hidden]{display:none!important}
+.start-choices{display:grid;gap:12px}.start-choices h2{margin:4px 0!important}
+#adaptive-home .start-choices button{min-height:104px;text-align:left;padding:18px;font-size:23px;border-radius:16px;line-height:1.2}
+#adaptive-home .start-choices .area-fitness{background:#174c80;color:white;border-color:#174c80}
+#adaptive-home .start-choices .area-run{background:white;color:#174c80}
+.start-choices small,.clean-run-menu button small{display:block;font-size:14px;font-weight:400;margin-top:8px;color:inherit;line-height:1.4}
+.run-steps{list-style:none;padding:0;display:grid;gap:10px}.run-steps li{background:white;border:1px solid #c3d3e2;border-radius:12px;padding:12px}.run-steps strong{display:block;color:#185ba4;margin-bottom:8px}.run-step{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0}.run-step b{white-space:nowrap;color:#174c80}.run-step span{font-size:14px}
+.history-cards{display:grid;gap:10px;margin-top:12px}.history-cards h3{margin:12px 0 0}.history-cards .history-entry{padding:14px;border-radius:12px}.history-entry p{margin:6px 0}.history-entry small{color:#435b72}
+.clean-run-menu details button{display:block;width:100%;margin-block:8px}.clean-run-menu button small{color:inherit!important}.run-safety summary{font-size:14px}.run-safety p{font-size:14px}.start-choices button:focus-visible{outline-offset:3px}
+/* V2.04.2 – action hierarchy */
+#adaptive-home .start-choices button,main .redesign-menu button,main .redesign-menu button:first-of-type,main #pilotStart{background:#174c80!important;color:#fff!important;border-color:#174c80!important}
+#adaptive-home .start-choices button,main .redesign-menu button{position:relative;text-align:left;padding:14px 42px 14px 16px;min-height:64px}
+#adaptive-home .start-choices button::after,main .redesign-menu button::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:white;font-size:25px}
+main .redesign-menu .run-list-back{background:white!important;color:#174c80!important}.run-list-back::after{display:none}
+#training:has(.clean-run-menu:not([hidden]))>.redesign-back,#training:has(.clean-run-menu:not([hidden]))>h2,#training:has(#mode-pilot:not([hidden]))>h2,#mode-pilot>h2,#mode-pilot label:has(#runProgram){display:none!important}
+#training:has(.clean-run-menu:not([hidden])) #modeNotice{display:none!important}
+#adaptive-home .today-progress progress{width:100%;height:12px}.week-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.week-dots span{display:grid;place-items:center;margin:4px auto;width:28px;height:28px;border-radius:50%;background:#e5edf5;color:#34516e}.week-dots .done{background:#174c80;color:white}.week-dots .current{outline:2px solid #174c80}
+main button:disabled,#adaptive-home button:disabled{background:#dce2e7!important;color:#526477!important;border-color:#c4cdd5!important;opacity:1}main button:disabled::after{color:#526477!important}
+#adaptive-home [data-feedback=skip]{background:#fff!important;color:#174c80!important;border:1px solid #174c80!important}
+.nav:has(button:disabled)::before{content:'Training läuft – zum Wechseln zuerst unterbrechen oder beenden.';display:block;position:absolute;bottom:100%;left:0;right:0;background:#e0efff;color:#174c80;text-align:center;font-size:12px;padding:5px 10px;border-top:1px solid #b6d0e9}
+
+/* Release candidate: prevent long labels and grid content from widening mobile panels. */
+.redesign-menu, .redesign-menu > *, .redesign-menu button, .clean-run-menu small {min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+input:not([type=checkbox]):not([type=radio]),select,textarea {max-width:100%;box-sizing:border-box}
+button:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid #2783c5;outline-offset:2px}
+
+.week-dots .rest{background:#e2eee9;color:#245947}.week-dots .future{opacity:.7}
+
+.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.calendar-nav button{min-width:44px;min-height:44px}.training-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.training-calendar button{min-width:0;padding:4px 0;min-height:44px;background:#edf3f8;color:#174b78;border:1px solid #cbd9e5;border-radius:8px;display:grid;place-content:center;gap:1px}.training-calendar button.calendar-active{background:#174b78;color:white}.training-calendar button small{color:inherit;font-size:10px}.training-calendar button[aria-pressed=true]{outline:2px solid #397eaf;outline-offset:1px}
+
+#development .evaluation-group{margin:18px 0 0}
+#development .evaluation-group h3{margin:0 0 8px}
+#development .evaluation-group .redesign-menu{margin:0;gap:8px}
+#development .evaluation-group button{min-height:48px;width:100%;text-align:left}
+
+/* V2.08.2: mobile layout and consistent action hierarchy. */
+main .redesign-menu button::after{color:#fff}
+main .redesign-menu .run-list-back::after{display:none}
+main .redesign-back,main .redesign-menu .run-list-back{min-height:44px;background:#fff!important;color:#174c80!important;border:1px solid #aebfd2!important}
+main .clean-stats>div,main .summary>div,main .po-grid>div{min-width:0;overflow-wrap:anywhere;background:#fff;color:var(--ink)}
+main .po-grid strong{color:#174c80}
+main .run-step{flex-wrap:wrap;gap:4px 12px}
+main .run-step span{min-width:0;overflow-wrap:anywhere}
+main .calendar-nav{flex-wrap:wrap}
+main .calendar-nav button{flex:none}
+main .training-calendar button{font-variant-numeric:tabular-nums}
+main .redesign-menu button small{color:inherit}
+main .evaluation-group button{min-height:54px}
+main .panel,main .clean-stats,main .po-grid,main .today-plan,main .today-progress{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:360px){
+  main .week-dots span{width:24px;height:24px}
+  main .clean-exercise-stats>div{padding:6px 3px}
+  main .clean-exercise-stats strong{font-size:18px}
+  main .training-calendar{gap:2px}
+  main .training-calendar button small{font-size:9px}
+}
+
+/* V2.11.1: concise training menu descriptions. */
+main .redesign-menu .menu-hint{display:block;font-size:12px;font-weight:400;line-height:1.4;margin-top:4px;color:inherit}
+main #training .redesign-menu details summary{min-height:44px;padding:12px 0;cursor:pointer}
+
+.week-dots .done{background:#27834d;color:white}.week-dots .open{background:#a83e3e;color:white}.week-dots .current{background:#174c80;color:white}
+
+.anatomy-legend{box-sizing:border-box;width:100%;margin:8px 0;padding:10px 12px;border:1px solid #c8d6e5;border-radius:10px;background:#fff;color:#152b45;font-size:16px;line-height:1.5;text-align:left}.anatomy-legend summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600}.anatomy-legend div{display:flex;align-items:center;gap:8px;margin:6px 0;overflow-wrap:anywhere}.anatomy-dot{width:16px;height:16px;flex:0 0 16px;border-radius:4px}.anatomy-red{background:#d52222}.anatomy-orange{background:#e99a00}.anatomy-blue{background:#245bd4}.anatomy-gray{background:#aaa}
+
+/* V2.18.2: visible release and contrast fixes */
+main .brand .app-version{display:block;color:#365875;font-size:12px;margin-top:3px;letter-spacing:0}
+main #ci-completion{color:#fff}main #ci-completion>h2,main #ci-completion>p{color:#fff}main #ci-completion .completion-motto{color:#68b9ff}main #ci-completion .summary>div{color:#142239;background:#fff}
+main .metrics>.tile:first-child,main .metrics>.tile:first-child b,main .metrics>.tile:first-child small{color:#fff!important}
+main .start-choices>button{min-height:112px}main progress{height:12px;accent-color:#174c80}
+#unlock{touch-action:none;-webkit-touch-callout:none;user-select:none}#unlockEmergency{min-height:48px;color:#fff;background:#303030}
+
+/* V2.18.4: concise running and circuit presentation */
+main .run-safety{font-size:13px;line-height:1.45;color:#365875;margin:8px 0}
+main #ci-preview{padding-left:24px;line-height:1.5}main #ci-preview li{padding:5px 0;border-bottom:1px solid #dce5ee}
+main #pilotGPS,main #pilotPace{font-size:14px;margin:4px 0}
+
+#fitnessLibrary .exercise-reading{display:grid;gap:8px;margin-top:16px}#fitnessLibrary .exercise-reading h4{margin:12px 0 0;color:#174b78;font-size:17px}#fitnessLibrary .exercise-reading p{margin:0;line-height:1.55}#fitnessLibrary .exercise-reading ol,#fitnessLibrary .exercise-reading ul{margin:0;padding-left:24px}#fitnessLibrary .exercise-reading li{padding:4px 0;line-height:1.5}#fitnessLibrary .exercise-reading details{margin-top:8px;padding:12px;border:1px solid #cbd9e6;border-radius:10px}#fitnessLibrary .exercise-reading summary{font-weight:700;color:#174b78;cursor:pointer}
+
+/* V2.18.14: consistent mobile controls and readable training screens. */
+main .brand{position:relative;min-width:0;padding-bottom:18px}
+main .brand .app-version{position:absolute;right:0;bottom:0;font-size:12px;color:#365875}
+main button:not([hidden]),main select,main input:not([type=checkbox]):not([type=radio]){min-height:44px}
+main button{border-radius:12px;line-height:1.35;overflow-wrap:anywhere}
+main select,main input:not([type=checkbox]):not([type=radio]){font-size:16px;max-width:100%}
+main summary{min-height:44px;padding-block:10px;line-height:1.4}
+main .redesign-back,#adaptive-home .local-quiet{background:#fff;color:#174c80;border:1px solid #aebfd2}
+main button:disabled{opacity:.55;cursor:not-allowed}
+main .today-progress progress,main #ci-progress{width:100%;height:14px;accent-color:#174c80}
+main .today-progress{font-variant-numeric:tabular-nums}
+main dialog{max-width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid #aebfd2;border-radius:16px;background:#fff;color:#132943;padding:20px}
+main dialog::backdrop{background:rgba(12,22,39,.55)}
+.nav button{min-width:0;min-height:52px;padding:8px 4px;line-height:1.2}
+@media(max-width:380px){main{padding-inline:12px}main .brand h1{font-size:clamp(18px,5.5vw,25px);letter-spacing:1px}main .brand img{max-width:44px;height:auto}main .fitness-list{grid-template-columns:1fr}.nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){main *, .nav *{scroll-behavior:auto!important;transition:none!important}}
+
+/* V2.20.1 – compact pilot UI */
+#adaptive-home .fitness-menu-2201 > button.local-primary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0 0 8px;min-height:54px;padding:10px 12px;line-height:1.3}
+#adaptive-home .fitness-menu-2201 > button.local-primary small{display:block;color:#fff!important;font-size:.82rem;font-weight:400;line-height:1.3;text-align:center}
+main .metrics{gap:8px!important;margin-block:8px}
+main .metrics>.tile{padding:9px 12px!important;min-height:0!important;font-size:.72rem;line-height:1.25;border-radius:12px}
+main .metrics>.tile b{font-size:clamp(23px,6vw,32px)!important;margin-top:3px!important;line-height:1.1}
+main .metrics>.tile:first-child{padding:10px 12px!important}
+main .metrics>.tile:first-child b{font-size:clamp(36px,10vw,48px)!important}
+main .controls{gap:8px;margin-top:8px}
+main .controls button{min-height:44px;padding:8px 12px}
+main .controls #lock{grid-column:1/-1}
+main #warning{font-size:.8rem;margin:6px 0}
+#adaptive-home button[data-action=end]{background:#fff!important;color:#174B78!important;border-color:#174B78!important}
+#adaptive-home button[data-action=pause]{background:#185ba4!important;color:white!important;border-color:#185ba4!important}
+#adaptive-home[data-screen=exercise] .exercise-visual{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#adaptive-home[data-screen=exercise] .exercise-visual>:not(button){grid-column:1/-1}
+#adaptive-home[data-screen=exercise] .exercise-visual>button.exercise-zoom{width:100%;max-width:none;padding:6px;font-size:.82rem;margin:0;min-height:44px;background:#d4e6f4;color:#163758}
+#profile .app-update-panel{margin-block:12px;padding:12px}
+#profile .app-update-panel h3{margin:0 0 6px}
+
+#extra-goals{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}#extra-goals button{min-width:0;min-height:44px;background:#e1effc!important;color:#163858!important;border:2px solid #a9c8e5!important;text-align:left;padding:8px;font-size:14px}#extra-goals button::before{content:'☐ ';}#extra-goals button[aria-pressed=true]{background:#175ca5!important;color:white!important;border-color:#175ca5!important}#extra-goals button[aria-pressed=true]::before{content:'☑ ';}#extra-goals button{grid-column:auto;min-height:48px;text-align:center}
+#extra-time[hidden]{display:none!important}#extra-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}#extra-times button{min-width:0;min-height:44px;padding:5px;font-size:13px;background:#e1effc!important;color:#163858!important;border:1px solid #a9c8e5!important}#extra-times button[aria-pressed=true]{background:#175ca5!important;color:white!important}
+
+.run-knowledge{padding:12px;border:1px solid #6d91b7;border-radius:12px;margin:12px 0}.run-knowledge summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}.run-knowledge strong{display:block;margin-top:10px}.run-knowledge p{margin:4px 0 10px;line-height:1.5}
+
+.feature-help{margin:8px 0;padding:10px 12px;border:1px solid #7899bd;border-radius:10px;background:transparent;color:inherit}.feature-help summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600}.feature-help p{margin:4px 0 8px;line-height:1.5;color:inherit}
+.run-intensity-bar{display:flex;gap:2px;height:18px;margin:12px 0}.run-intensity-bar span{min-width:2px;border-radius:2px;background:var(--run-tone,#64748b)}
+[data-tone=walk]{--run-tone:#64748b}[data-tone=easy]{--run-tone:#24834c}[data-tone=brisk]{--run-tone:#b77912}[data-tone=fast]{--run-tone:#c65c17}[data-tone=technique]{--run-tone:#2163a5}[data-tone=neutral]{--run-tone:#64748b}.run-step[data-tone],#pilotPhase[data-tone]{border-left:5px solid var(--run-tone);padding-left:10px}#pilotNow{font-weight:800;font-size:1.2rem}#pilotNext{font-size:.95rem;line-height:1.45}
+.run-goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.run-goal-grid button{width:100%;text-align:left;min-height:88px;background:#2163a5!important;color:white!important;padding:12px}.run-goal-grid button:last-child{grid-column:1/-1}.run-goal-grid button small{margin-top:5px;font-size:13px}.run-goal-grid button:focus-visible{outline-offset:3px}
+main .redesign-menu .run-goal-grid button{padding:12px 25px 12px 12px}main .redesign-menu .run-goal-grid button::after{right:8px;font-size:19px}
+
+.evaluation-focus{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0}.evaluation-focus progress{grid-column:1/-1;width:100%;height:8px;accent-color:#2163a5}
+.gps-warmup{font-size:.9rem;line-height:1.45;margin:8px 0;color:inherit}.gps-warmup[hidden]{display:none!important}.controls>.gps-warmup{grid-column:1/-1}
+
+/* Pocket mode: OLED black, subdued metrics, readable controls. */
+#shield.on{background:#000;overscroll-behavior:none} #shield.on b,#shield.on p,#shield.on small{color:#aaa} #shield.on button{background:#171717;color:#ddd} #shield.on #unlockEmergency{background:#000;color:#aaa;font-size:14px}
+
+#shield.on{background:#000;color:#aaa} #shield.on b,#shield.on p,#shield.on small{color:#999} #shield.on button{background:#171717;color:#bbb} #shield.on #unlockEmergency{font-size:12px;margin-top:24px;min-height:44px}
+.route-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.route-controls button{min-height:44px;padding:8px 12px}.route-controls+ p{font-size:.85rem}

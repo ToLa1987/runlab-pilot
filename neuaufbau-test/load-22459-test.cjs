@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const S = require('./smart-coach');
+const A = require('./adaptive');
+const R = require('./clean-run');
+const today='2026-12-13', now=Date.parse(today+'T12:00Z'), localDay=value=>new Date(value).toISOString().slice(0,10);
+const circuit={id:'CIR-010',started:today+'T10:00Z',seconds:600,sessionEffort:4};
+const base=A.weeklyPlan(today);
+assert.equal(S.adapt(base,today,[],[],A,[],localDay,[circuit]).context,'extraRecovery');
+assert.equal(S.adapt(base,today,[],[],A,[],localDay,[{...circuit,sessionEffort:2}]).context,'normal');
+assert.equal(R.contextualRecommendation([],now,[],[],localDay,null,[circuit]).id,null);
+assert.equal(S.circuitEffort({rpe:8}),4);
+assert.equal(S.circuitEffort({rpe:8,sessionEffort:2}),2);
+assert.equal(S.circuitEffort({rpe:99,sessionEffort:8}),null);

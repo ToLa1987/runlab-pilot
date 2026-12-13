@@ -1,0 +1,22 @@
+-- Run once in a new Supabase project. No anonymous database access.
+create table public.runlab_members (user_id uuid primary key references auth.users(id) on delete cascade, name text not null, role text not null check(role in ('trainer','player')), active boolean not null default true);
+create table public.runlab_teams (id uuid primary key default gen_random_uuid(), name text not null);
+create table public.runlab_assignments (user_id uuid references public.runlab_members on delete cascade, team_id uuid references public.runlab_teams on delete cascade, primary key(user_id,team_id));
+create table public.runlab_runs (user_id uuid references public.runlab_members on delete cascade, started timestamptz not null, meters double precision not null check(meters between 0 and 100000), seconds double precision not null check(seconds between 0 and 86400), workout text not null check(length(workout)<=40), gaps integer not null check(gaps>=0), primary key(user_id,started));
+create function public.runlab_active() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.runlab_members where user_id=auth.uid() and active) $$;
+create function public.runlab_trainer() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.runlab_members where user_id=auth.uid() and active and role='trainer') $$;
+revoke all on function public.runlab_active(), public.runlab_trainer() from public;
+grant execute on function public.runlab_active(), public.runlab_trainer() to authenticated;
+alter table public.runlab_members enable row level security;
+alter table public.runlab_teams enable row level security;
+alter table public.runlab_assignments enable row level security;
+alter table public.runlab_runs enable row level security;
+create policy member_read on public.runlab_members for select to authenticated using (public.runlab_active() and (user_id=auth.uid() or public.runlab_trainer()));
+create policy assignment_read on public.runlab_assignments for select to authenticated using (public.runlab_active() and (user_id=auth.uid() or public.runlab_trainer()));
+create policy team_read on public.runlab_teams for select to authenticated using (public.runlab_trainer() or (public.runlab_active() and exists(select 1 from public.runlab_assignments a where a.team_id=id and a.user_id=auth.uid())));
+create policy run_read on public.runlab_runs for select to authenticated using (public.runlab_active() and (user_id=auth.uid() or public.runlab_trainer()));
+create policy run_insert on public.runlab_runs for insert to authenticated with check (public.runlab_active() and user_id=auth.uid());
+create policy run_update on public.runlab_runs for update to authenticated using (public.runlab_active() and user_id=auth.uid()) with check (public.runlab_active() and user_id=auth.uid());
+revoke all on public.runlab_members,public.runlab_teams,public.runlab_assignments,public.runlab_runs from anon,authenticated;
+grant select on public.runlab_members,public.runlab_teams,public.runlab_assignments,public.runlab_runs to authenticated;
+grant insert,update on public.runlab_runs to authenticated;

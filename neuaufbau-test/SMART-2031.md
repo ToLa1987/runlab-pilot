@@ -1,0 +1,2 @@
+# V2.02.11
+Adaptive Ganzkörper- und Zusatztrainings: zwei Feedbackbuttons. Intern bleibt right als kompatibler Erfolgscode erhalten. Jede bestätigte steigerungsfähige Übung erhöht die nächste Vorgabe um eine Wiederholung oder zwei Sekunden bis zur vorhandenen Grenze. Feste Übungen unverändert, Überspringen ohne Abwertung. Variantenwechsel nicht automatisch aktiviert. Freie Altprogramme, iPhone-Touch und Praxistest offen. Bestehende Speicherstruktur unverändert.

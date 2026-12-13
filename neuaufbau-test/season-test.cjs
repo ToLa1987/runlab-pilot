@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'), S=require('./season.js'), D=require('./daily.js'), P=require('./programs.js'), R=require('./recommendations.js');
+const days=D.week(new Date(2026,11,1));
+for(const phase of Object.keys(S.phases)){const out=S.apply(days,phase);assert.equal(out.length,7);for(let i=0;i<7;i++){if(days[i].type!=='free'||days[i].adjusted)assert.deepEqual(out[i],days[i]);if(out[i].id)assert.equal(P.find(p=>p.id===out[i].id).steps.reduce((a,b)=>a+(b.seconds||0),0),600);}}
+assert.deepEqual(S.apply(days,'invalid'),days);assert.equal(S.apply(days,'summerbreak')[0].id,null);const active={...days[0],development:'Test'};assert.deepEqual(S.apply([active],'summerbreak'),[active]);const day=S.apply(days,'winterbreak')[0];assert.equal(R.recommend(day,'core','normal',[],Date.now()).id,day.id);console.log('season tests passed');

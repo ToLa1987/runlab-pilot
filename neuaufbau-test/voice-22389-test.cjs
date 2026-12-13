@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict');
+const {createFitnessVoice}=require('./fitness-voice');
+const Smart=require('./smart-voice'), Daily=require('./personal-daily-coach'), Run=require('./running-coach');
+let enabled=true,mode='full',spoken=[],cancel=0;
+const synth={speaking:false,pending:false,getVoices:()=>[],cancel(){cancel++;this.speaking=false;this.pending=false},speak(u){spoken.push(u.text);this.speaking=true}};
+const voice=createFitnessVoice(synth,class{constructor(t){this.text=t}},()=>enabled), coach=Smart.create(voice,()=>mode);
+assert(coach.say('Start','high'));assert(!coach.say('Motivation','normal'));assert(!coach.say('Technik','medium'));assert(coach.say('Wechsel','high'));assert.deepEqual(spoken,['Start','Wechsel']);assert(!coach.say('Wechsel','high'));coach.reset();assert(!synth.speaking);assert(coach.say('Wechsel','high'));coach.reset();mode='compact';assert(!coach.say('Motivation'));assert(coach.say('Technik','medium'));coach.reset();mode='signals';assert(!coach.say('Technik','medium'));assert(coach.say('Start','high'));coach.reset();enabled=false;assert(!coach.say('Start','high'));assert(!synth.speaking);
+const plan={ids:['FIT-001'],focus:'Beweglichkeit'};assert(Daily.message({name:'  Alex Test ',plan}).startsWith('Alex, '));assert(Daily.message({plan}).startsWith('heute'));assert(Daily.message({name:'Alex',plan:{readiness:'exhausted'}}).includes('Erholung'));
+const run=Run.create(0,'RL-P006','Alex');assert.equal(run.cue(150,0,true,false),null);assert.match(run.cue(150,0,true),/^Alex, Heute geht es nicht um Bestzeiten/);assert.equal(run.cue(151,0,true),null);assert.match(run.cue(160,1000,true),/1 Kilometer/);assert.equal(run.cue(161,1000,true),null);assert(!Run.start([], '', 'RL-P006').includes('Hallo'));assert.match(Run.start([], 'Alex Test','RL-P006'),/^Hallo Alex\./);console.log('Voice module interaction: passed');

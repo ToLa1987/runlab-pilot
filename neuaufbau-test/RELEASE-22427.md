@@ -1,0 +1,2 @@
+# V2.24.27 – Laufphasen, erste Ausbaustufe
+GPS-Streckenpunkte erhalten den aktuellen Phasenindex. Geführte Läufe speichern den tatsächlich gewählten Phasenplan. Die Ergebnisansicht zeigt konservativ gefilterte Abschnittsgeschwindigkeiten. Keine Bewertung kurzer Antritte, keine absoluten Leistungsziele. Pausen, Segmentwechsel und ungenaue Punkte werden ausgeschlossen. Streckenpunkte sind bewegungsgefiltert; fehlende Werte sind keine Stillstandsmessung. Farbige Karte, Vergleich und Empfehlungen folgen. 262 Testskripte bestanden; Browser und Außentest offen.

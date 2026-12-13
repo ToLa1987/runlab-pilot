@@ -1,0 +1,2 @@
+# V2.23.14
+Kompakte gemeinsame Vorschau für Lauf- und Kombiprogramme: Dauer, Fußballbezug, reduzierte Legende, Details aufklappbar. Zeitphasen proportional, Distanzprogramme nur Reihenfolge, Flächenprüfung als schmaler Marker. Sicherheit vor Start sichtbar und beim Start gesprochen. Trainingsphasen, GPS und Belastungslogik unverändert. 204 Testdateien bestanden; Smartphone-Darstellung, Sprachhörbarkeit und Rücknavigation aus Programmlisten noch offen.

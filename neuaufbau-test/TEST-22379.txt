@@ -1,0 +1,1 @@
+V2.23.79: 250/250 test scripts passed. Guided running coach contextual tips and optional first name. Device speech not tested.

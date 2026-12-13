@@ -1,0 +1,1 @@
+V2.07.1: Tagestraining mit aufklappbarer Anpassung (Dauer, wenig Platz, leise). Zwei konservative Ersatzregeln, keine Sprünge im bestehenden Wochenplan; keine automatische Verlängerung bei Umgebungswahl. Keine Garantie für beliebig kleine Räume; Ersatzregeln fachlich noch praktisch zu prüfen. Keine Anpassung manueller Programme. 101 automatisierte Skripte ausgeführt.

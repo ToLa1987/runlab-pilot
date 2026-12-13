@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),t=require('./training-context.js');
+t.choose('CIR-001','BASIC','2026-11-30');assert.equal(t.consume('CIR-001','2026-11-30').source,'BASIC');assert.equal(t.consume('CIR-001','2026-11-30').source,'EXTRA');t.choose('CIR-001','COACH');t.clear();assert.equal(t.consume('CIR-001','2026-11-30').source,'EXTRA');const a={'2026-11-29':{date:'2026-11-29',id:'old'}};assert.equal(t.merge([{date:'2026-11-29',id:'new'}],a,'2026-11-30')[0].id,'old');console.log('Training context passed');

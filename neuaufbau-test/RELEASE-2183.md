@@ -1,0 +1,1 @@
+V2.18.3: Körperfitness mit separater Tagestrainingsauswahl; Zusatzfilter eingeklappt, deutsche Stufen, nummerierte Vorschau. Bestehende Programme unverändert. Zeitwahl und automatische Belastungssteuerung noch offen. Kein Geräte-Praxistest. 160 Testskripte bestanden.

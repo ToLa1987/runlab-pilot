@@ -1,0 +1,2 @@
+# V2.23.46 – Trainingsansichten
+Kompaktere Fokusansichten: redundanter Fortschrittsbalken entfernt, Zielwert hervorgehoben, persönliche Werte und Muskellegende aufklappbar, Aufwärmplan standardmäßig geschlossen. Laufphase und Abschlusskarten kompakter. Trainingslogik und Medien unverändert. Start bleibt vor Animation. Tests für geänderte DOM-Struktur angepasst. Keine echte Browser-/iPhone-Prüfung; Zirkel, Taschenmodus, Favoriten und Wiederaufnahme visuell noch offen.

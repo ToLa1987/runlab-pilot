@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'), B=require('./backup.js');
+const key='fitnesslab-diagnostics-v1';
+const store=(data={})=>({getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v,removeItem:k=>delete data[k]});
+const old={id:'push',variant:'standard',date:'2026-12-01T10:00:00Z',protocol:1,method:'manual',value:8};
+const current={...old,protocol:2,value:10};
+const source=store({[key]:JSON.stringify([old,current])});
+const target=store(); const text=B.exportData(source);
+assert.equal(B.restore(target,text),1);
+assert.equal(JSON.parse(target.getItem(key)).length,2);
+assert.equal(B.restore(target,text),0);
+const own=store({[key]:JSON.stringify([{...current,value:11}])});
+B.restore(own,text); const rows=JSON.parse(own.getItem(key));
+assert.equal(rows.length,2);assert.equal(rows.find(r=>r.protocol===2).value,11);
+assert.equal(rows.find(r=>r.protocol===1).value,8);
+console.log('Protocol-aware backup merge passed');

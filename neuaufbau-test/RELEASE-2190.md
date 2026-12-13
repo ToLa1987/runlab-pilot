@@ -1,0 +1,2 @@
+# V2.19.0 – Konsolidierung
+Zirkel-Erholungspausen nutzen nun dieselbe lokale Sprachrotation wie adaptives Training, sofern eine abgeschlossene Übung vorausgeht, die Pause ausreichend lang ist und der volle Sprachmodus aktiv ist. Optionale Ansage unterbricht keine laufende Sprache. Countdown unverändert. 167 vorhandene Testskripte bestanden. HTTP-Browsertest durch Umgebung blockiert; kein iPhone-Test. Keine vollständige fachanatomische Prüfung oder externe Belastungserfassung.

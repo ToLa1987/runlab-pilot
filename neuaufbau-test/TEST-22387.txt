@@ -1,0 +1,1 @@
+V2.23.87: 252/252 Testdateien erfolgreich. Neuer simulierter DOM-Lifecycle-Test für Live-Strecke, Kartenkacheln, Pocket, Pause und Ende. Keine reale Browser-/GPS-Prüfung. Keine funktionalen Änderungen außer Versions-/Cachekennung.

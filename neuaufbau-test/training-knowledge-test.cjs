@@ -1,0 +1,3 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),K=require('./training-knowledge.js');
+const rows=vm.runInNewContext(fs.readFileSync('fitness.js','utf8').split('(()=>')[0]+'\nfitnessExercises');
+assert.equal(rows.length,120);for(const e of rows){const l=K.lesson(e);assert(l,e[0]);assert.deepEqual(l.map(x=>x[0]),['Wissen','Erkennen','Verstehen','Handeln']);assert(l.every(x=>typeof x[1]==='string'&&x[1].length>0));assert.equal(l[3][1],e[5]);}assert.equal(K.lesson(null),null);assert.equal(K.lesson(['x','x','unknown']),null);console.log('Knowledge coverage: 120 exercises');

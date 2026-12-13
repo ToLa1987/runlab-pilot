@@ -1,0 +1,606 @@
+{
+  "images": [
+    "FIT-001",
+    "FIT-002",
+    "FIT-003",
+    "FIT-004",
+    "FIT-005",
+    "FIT-006",
+    "FIT-007",
+    "FIT-008",
+    "FIT-009",
+    "FIT-010",
+    "FIT-011",
+    "FIT-012",
+    "FIT-013",
+    "FIT-014",
+    "FIT-015",
+    "FIT-016",
+    "FIT-017",
+    "FIT-018",
+    "FIT-019",
+    "FIT-020",
+    "FIT-021",
+    "FIT-022",
+    "FIT-023",
+    "FIT-024",
+    "FIT-025",
+    "FIT-026",
+    "FIT-027",
+    "FIT-028",
+    "FIT-029",
+    "FIT-030",
+    "FIT-031",
+    "FIT-032",
+    "FIT-033",
+    "FIT-034",
+    "FIT-035",
+    "FIT-036",
+    "FIT-037",
+    "FIT-038",
+    "FIT-039",
+    "FIT-040",
+    "FIT-041",
+    "FIT-042",
+    "FIT-043",
+    "FIT-044",
+    "FIT-045",
+    "FIT-046",
+    "FIT-047",
+    "FIT-048",
+    "FIT-049",
+    "FIT-050",
+    "FIT-051",
+    "FIT-052",
+    "FIT-053",
+    "FIT-054",
+    "FIT-055",
+    "FIT-056",
+    "FIT-057",
+    "FIT-058",
+    "FIT-059",
+    "FIT-060",
+    "FIT-061",
+    "FIT-062",
+    "FIT-063",
+    "FIT-064",
+    "FIT-065",
+    "FIT-066",
+    "FIT-067",
+    "FIT-068",
+    "FIT-069",
+    "FIT-070",
+    "FIT-071",
+    "FIT-072",
+    "FIT-073",
+    "FIT-074",
+    "FIT-075",
+    "FIT-076",
+    "FIT-077",
+    "FIT-078",
+    "FIT-079",
+    "FIT-080",
+    "FIT-081",
+    "FIT-082",
+    "FIT-083",
+    "FIT-084",
+    "FIT-085",
+    "FIT-086",
+    "FIT-087",
+    "FIT-088",
+    "FIT-089",
+    "FIT-090",
+    "FIT-091",
+    "FIT-092",
+    "FIT-093",
+    "FIT-094",
+    "FIT-095",
+    "FIT-096",
+    "FIT-097",
+    "FIT-098",
+    "FIT-099",
+    "FIT-100",
+    "FIT-101",
+    "FIT-102",
+    "FIT-103",
+    "FIT-104",
+    "FIT-105",
+    "FIT-106",
+    "FIT-107",
+    "FIT-108",
+    "FIT-109",
+    "FIT-110",
+    "FIT-111",
+    "FIT-112",
+    "FIT-113",
+    "FIT-114",
+    "FIT-115",
+    "FIT-116",
+    "FIT-117",
+    "FIT-118",
+    "FIT-119",
+    "FIT-120"
+  ],
+  "animations": [
+    {
+      "id": "FIT-001",
+      "path": "fitness/animations/FIT-001.mp4"
+    },
+    {
+      "id": "FIT-002",
+      "path": "fitness/animations/FIT-002.mp4"
+    },
+    {
+      "id": "FIT-003",
+      "path": "fitness/animations/FIT-003.mp4"
+    },
+    {
+      "id": "FIT-004",
+      "path": "fitness/animations/FIT-004.mp4"
+    },
+    {
+      "id": "FIT-005",
+      "path": "fitness/animations/FIT-005.mp4"
+    },
+    {
+      "id": "FIT-006",
+      "path": "fitness/animations/FIT-006.mp4"
+    },
+    {
+      "id": "FIT-007",
+      "path": "fitness/animations/FIT-007.mp4"
+    },
+    {
+      "id": "FIT-008",
+      "path": "fitness/animations/FIT-008.mp4"
+    },
+    {
+      "id": "FIT-009",
+      "path": "fitness/animations/FIT-009.mp4"
+    },
+    {
+      "id": "FIT-010",
+      "path": "fitness/animations/FIT-010.mp4"
+    },
+    {
+      "id": "FIT-011",
+      "path": "fitness/animations/FIT-011.mp4"
+    },
+    {
+      "id": "FIT-012",
+      "path": "fitness/animations/FIT-012.mp4"
+    },
+    {
+      "id": "FIT-013",
+      "path": "fitness/animations/FIT-013.mp4"
+    },
+    {
+      "id": "FIT-014",
+      "path": "fitness/animations/FIT-014.mp4"
+    },
+    {
+      "id": "FIT-015",
+      "path": "fitness/animations/FIT-015.mp4"
+    },
+    {
+      "id": "FIT-016",
+      "path": "fitness/animations/FIT-016.mp4"
+    },
+    {
+      "id": "FIT-017",
+      "path": "fitness/animations/FIT-017.mp4"
+    },
+    {
+      "id": "FIT-018",
+      "path": "fitness/animations/FIT-018.mp4"
+    },
+    {
+      "id": "FIT-019",
+      "path": "fitness/animations/FIT-019.mp4"
+    },
+    {
+      "id": "FIT-020",
+      "path": "fitness/animations/FIT-020.mp4"
+    },
+    {
+      "id": "FIT-021",
+      "path": "fitness/animations/FIT-021.mp4"
+    },
+    {
+      "id": "FIT-022",
+      "path": "fitness/animations/FIT-022.mp4"
+    },
+    {
+      "id": "FIT-023",
+      "path": "fitness/animations/FIT-023.mp4"
+    },
+    {
+      "id": "FIT-024",
+      "path": "fitness/animations/FIT-024.mp4"
+    },
+    {
+      "id": "FIT-025",
+      "path": "fitness/animations/FIT-025.mp4"
+    },
+    {
+      "id": "FIT-026",
+      "path": "fitness/animations/FIT-026.mp4"
+    },
+    {
+      "id": "FIT-027",
+      "path": "fitness/animations/FIT-027.mp4"
+    },
+    {
+      "id": "FIT-028",
+      "path": "fitness/animations/FIT-028.mp4"
+    },
+    {
+      "id": "FIT-029",
+      "path": "fitness/animations/FIT-029.mp4"
+    },
+    {
+      "id": "FIT-030",
+      "path": "fitness/animations/FIT-030.mp4"
+    },
+    {
+      "id": "FIT-031",
+      "path": "fitness/animations/FIT-031.mp4"
+    },
+    {
+      "id": "FIT-032",
+      "path": "fitness/animations/FIT-032.mp4"
+    },
+    {
+      "id": "FIT-033",
+      "path": "fitness/animations/FIT-033.mp4"
+    },
+    {
+      "id": "FIT-034",
+      "path": "fitness/animations/FIT-034.mp4"
+    },
+    {
+      "id": "FIT-035",
+      "path": "fitness/animations/FIT-035.mp4"
+    },
+    {
+      "id": "FIT-036",
+      "path": "fitness/animations/FIT-036.mp4"
+    },
+    {
+      "id": "FIT-037",
+      "path": "fitness/animations/FIT-037.mp4"
+    },
+    {
+      "id": "FIT-038",
+      "path": "fitness/animations/FIT-038.mp4"
+    },
+    {
+      "id": "FIT-039",
+      "path": "fitness/animations/FIT-039.mp4"
+    },
+    {
+      "id": "FIT-040",
+      "path": "fitness/animations/FIT-040.mp4"
+    },
+    {
+      "id": "FIT-041",
+      "path": "fitness/animations/FIT-041.mp4"
+    },
+    {
+      "id": "FIT-042",
+      "path": "fitness/animations/FIT-042.mp4"
+    },
+    {
+      "id": "FIT-043",
+      "path": "fitness/animations/FIT-043.mp4"
+    },
+    {
+      "id": "FIT-044",
+      "path": "fitness/animations/FIT-044.mp4"
+    },
+    {
+      "id": "FIT-045",
+      "path": "fitness/animations/FIT-045.mp4"
+    },
+    {
+      "id": "FIT-046",
+      "path": "fitness/animations/FIT-046.mp4"
+    },
+    {
+      "id": "FIT-047",
+      "path": "fitness/animations/FIT-047.mp4"
+    },
+    {
+      "id": "FIT-048",
+      "path": "fitness/animations/FIT-048.mp4"
+    },
+    {
+      "id": "FIT-049",
+      "path": "fitness/animations/FIT-049.mp4"
+    },
+    {
+      "id": "FIT-050",
+      "path": "fitness/animations/FIT-050.mp4"
+    },
+    {
+      "id": "FIT-051",
+      "path": "fitness/animations/FIT-051.mp4"
+    },
+    {
+      "id": "FIT-052",
+      "path": "fitness/animations/FIT-052.mp4"
+    },
+    {
+      "id": "FIT-053",
+      "path": "fitness/animations/FIT-053.mp4"
+    },
+    {
+      "id": "FIT-054",
+      "path": "fitness/animations/FIT-054.mp4"
+    },
+    {
+      "id": "FIT-055",
+      "path": "fitness/animations/FIT-055.mp4"
+    },
+    {
+      "id": "FIT-056",
+      "path": "fitness/animations/FIT-056.mp4"
+    },
+    {
+      "id": "FIT-057",
+      "path": "fitness/animations/FIT-057.mp4"
+    },
+    {
+      "id": "FIT-058",
+      "path": "fitness/animations/FIT-058.mp4"
+    },
+    {
+      "id": "FIT-059",
+      "path": "fitness/animations/FIT-059.mp4"
+    },
+    {
+      "id": "FIT-060",
+      "path": "fitness/animations/FIT-060.mp4"
+    },
+    {
+      "id": "FIT-061",
+      "path": "fitness/animations/FIT-061.mp4"
+    },
+    {
+      "id": "FIT-062",
+      "path": "fitness/animations/FIT-062.mp4"
+    },
+    {
+      "id": "FIT-063",
+      "path": "fitness/animations/FIT-063.mp4"
+    },
+    {
+      "id": "FIT-064",
+      "path": "fitness/animations/FIT-064.mp4"
+    },
+    {
+      "id": "FIT-065",
+      "path": "fitness/animations/FIT-065.mp4"
+    },
+    {
+      "id": "FIT-066",
+      "path": "fitness/animations/FIT-066.mp4"
+    },
+    {
+      "id": "FIT-067",
+      "path": "fitness/animations/FIT-067.mp4"
+    },
+    {
+      "id": "FIT-068",
+      "path": "fitness/animations/FIT-068.mp4"
+    },
+    {
+      "id": "FIT-069",
+      "path": "fitness/animations/FIT-069.mp4"
+    },
+    {
+      "id": "FIT-070",
+      "path": "fitness/animations/FIT-070.mp4"
+    },
+    {
+      "id": "FIT-071",
+      "path": "fitness/animations/FIT-071.mp4"
+    },
+    {
+      "id": "FIT-072",
+      "path": "fitness/animations/FIT-072.mp4"
+    },
+    {
+      "id": "FIT-073",
+      "path": "fitness/animations/FIT-073.mp4"
+    },
+    {
+      "id": "FIT-074",
+      "path": "fitness/animations/FIT-074.mp4"
+    },
+    {
+      "id": "FIT-075",
+      "path": "fitness/animations/FIT-075.mp4"
+    },
+    {
+      "id": "FIT-076",
+      "path": "fitness/animations/FIT-076.mp4"
+    },
+    {
+      "id": "FIT-077",
+      "path": "fitness/animations/FIT-077.mp4"
+    },
+    {
+      "id": "FIT-078",
+      "path": "fitness/animations/FIT-078.mp4"
+    },
+    {
+      "id": "FIT-079",
+      "path": "fitness/animations/FIT-079.mp4"
+    },
+    {
+      "id": "FIT-080",
+      "path": "fitness/animations/FIT-080.mp4"
+    },
+    {
+      "id": "FIT-081",
+      "path": "fitness/animations/FIT-081.mp4"
+    },
+    {
+      "id": "FIT-082",
+      "path": "fitness/animations/FIT-082.mp4"
+    },
+    {
+      "id": "FIT-083",
+      "path": "fitness/animations/FIT-083.mp4"
+    },
+    {
+      "id": "FIT-084",
+      "path": "fitness/animations/FIT-084.mp4"
+    },
+    {
+      "id": "FIT-085",
+      "path": "fitness/animations/FIT-085.mp4"
+    },
+    {
+      "id": "FIT-086",
+      "path": "fitness/animations/FIT-086.mp4"
+    },
+    {
+      "id": "FIT-087",
+      "path": "fitness/animations/FIT-087.mp4"
+    },
+    {
+      "id": "FIT-088",
+      "path": "fitness/animations/FIT-088.mp4"
+    },
+    {
+      "id": "FIT-089",
+      "path": "fitness/animations/FIT-089.mp4"
+    },
+    {
+      "id": "FIT-090",
+      "path": "fitness/animations/FIT-090.mp4"
+    },
+    {
+      "id": "FIT-091",
+      "path": "fitness/animations/FIT-091.mp4"
+    },
+    {
+      "id": "FIT-092",
+      "path": "fitness/animations/FIT-092.mp4"
+    },
+    {
+      "id": "FIT-093",
+      "path": "fitness/animations/FIT-093.mp4"
+    },
+    {
+      "id": "FIT-094",
+      "path": "fitness/animations/FIT-094.mp4"
+    },
+    {
+      "id": "FIT-095",
+      "path": "fitness/animations/FIT-095.mp4"
+    },
+    {
+      "id": "FIT-096",
+      "path": "fitness/animations/FIT-096.mp4"
+    },
+    {
+      "id": "FIT-097",
+      "path": "fitness/animations/FIT-097.mp4"
+    },
+    {
+      "id": "FIT-098",
+      "path": "fitness/animations/FIT-098.mp4"
+    },
+    {
+      "id": "FIT-099",
+      "path": "fitness/animations/FIT-099.mp4"
+    },
+    {
+      "id": "FIT-100",
+      "path": "fitness/animations/FIT-100.mp4"
+    },
+    {
+      "id": "FIT-101",
+      "path": "fitness/animations/FIT-101.mp4"
+    },
+    {
+      "id": "FIT-102",
+      "path": "fitness/animations/FIT-102.mp4"
+    },
+    {
+      "id": "FIT-103",
+      "path": "fitness/animations/FIT-103.mp4"
+    },
+    {
+      "id": "FIT-104",
+      "path": "fitness/animations/FIT-104.mp4"
+    },
+    {
+      "id": "FIT-105",
+      "path": "fitness/animations/FIT-105.mp4"
+    },
+    {
+      "id": "FIT-106",
+      "path": "fitness/animations/FIT-106.mp4"
+    },
+    {
+      "id": "FIT-107",
+      "path": "fitness/animations/FIT-107.mp4"
+    },
+    {
+      "id": "FIT-108",
+      "path": "fitness/animations/FIT-108.mp4"
+    },
+    {
+      "id": "FIT-109",
+      "path": "fitness/animations/FIT-109.mp4"
+    },
+    {
+      "id": "FIT-110",
+      "path": "fitness/animations/FIT-110.mp4"
+    },
+    {
+      "id": "FIT-111",
+      "path": "fitness/animations/FIT-111.mp4"
+    },
+    {
+      "id": "FIT-112",
+      "path": "fitness/animations/FIT-112.mp4"
+    },
+    {
+      "id": "FIT-113",
+      "path": "fitness/animations/FIT-113.mp4"
+    },
+    {
+      "id": "FIT-114",
+      "path": "fitness/animations/FIT-114.mp4"
+    },
+    {
+      "id": "FIT-115",
+      "path": "fitness/animations/FIT-115.mp4"
+    },
+    {
+      "id": "FIT-116",
+      "path": "fitness/animations/FIT-116.mp4"
+    },
+    {
+      "id": "FIT-117",
+      "path": "fitness/animations/FIT-117.mp4"
+    },
+    {
+      "id": "FIT-118",
+      "path": "fitness/animations/FIT-118.mp4"
+    },
+    {
+      "id": "FIT-119",
+      "path": "fitness/animations/FIT-119.mp4"
+    },
+    {
+      "id": "FIT-120",
+      "path": "fitness/animations/FIT-120.mp4"
+    }
+  ]
+}

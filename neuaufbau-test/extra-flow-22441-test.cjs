@@ -1,0 +1,2 @@
+const a=require('node:assert/strict'),s=require('fs').readFileSync('program-filter-ui.js','utf8');
+a.ok(s.includes('preview.after(start)'));a.ok(s.includes('preview.hidden=!p||!prepared'));a.ok(s.includes('start.hidden=!p||!prepared'));a.ok(s.includes('prepared=true;update()'));a.ok(s.includes('prepared=false;update()'));a.ok(!s.includes('Ausdauer · Laufprogramme'));a.ok(s.includes('a.confirmation&&!window.confirm'));console.log('Extra flow structure passed');

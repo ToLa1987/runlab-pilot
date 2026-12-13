@@ -1,0 +1,1 @@
+120 Bewegungsbeschreibungen gegenüber V2.23.5 geändert. 30 neue Änderungen gegenüber Zwischenstand 090. Alle übrigen Katalogfelder unverändert. Node Syntaxprüfung bestanden. Visueller Abgleich und App-Funktionstests offen.

@@ -1,0 +1,1 @@
+Manual focus selection: maximum three, Mix exclusive, exact duration or no plan. Existing automatic recommendations preserved. Explicit confirmation for differing advice; rest/exhaustion/hard recent load remains blocked. Endurance links to running, not mixed indoor plans. 126 additional deterministic indoor plans. Browser and device testing pending.

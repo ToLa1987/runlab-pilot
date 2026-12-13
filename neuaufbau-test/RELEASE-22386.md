@@ -1,0 +1,2 @@
+# V2.23.86 – Technische Gesamtprüfung
+251 vorhandene Testdateien erfolgreich ausgeführt; 107 JavaScript-Dateien im Hauptordner mit node --check geprüft. Pocket-Strecke bei inaktiver Ansicht zurückgesetzt und bei Pause weiterhin sichtbar. Versionsnummer und Service-Worker-Cache aktualisiert. Keine neuen Funktionen. Browser-/iPhone-Interaktion, GPS im Feld, Audio und Original-Webfonts bleiben offen. Kein Lasttest.

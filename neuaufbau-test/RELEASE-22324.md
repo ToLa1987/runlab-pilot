@@ -1,0 +1,2 @@
+# V2.23.24 – Bedienwege
+Entfernt das redundante Körperfitness-Untermenü. Tagesplan und Zusatztraining bleiben direkt auf Start erreichbar, Reaktionstraining erhält einen direkten Zugang. Einzelübungen bleiben über Übungen erreichbar. Rückkehr vom Tagesplan direkt zur Startseite. Bestehende Laufprogramm-Navigation und Trainingslogik unverändert. Zwei historische Quellstrukturtests an die neue Navigation angepasst. 212 Testdateien erfolgreich; Smartphone-Praxistest offen.

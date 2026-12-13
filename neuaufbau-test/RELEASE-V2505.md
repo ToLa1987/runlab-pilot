@@ -1,0 +1,2 @@
+# V2.05.5 – Trainingsfeedback
+Ausgang: V2.05.4. Freiwillige fünfstufige subjektive Belastungsangabe nach vollständig absolviertem adaptivem Körpertraining und gespeichertem Lauf (geführte Läufe nur bei abgeschlossenem Ablauf). Speicherung im jeweiligen bestehenden Datensatz als sessionEffort (1–5); keine Änderung der Progressionsregeln. Freie GPS-Läufe besitzen keinen separaten Zielabschlussstatus. Anzeige in der neuen Auswertung. Ältere Datensätze bleiben gültig. Ältere Zirkel- und Reaktionsmodule sind nicht auf die neue Oberfläche umgestellt. iPhone-Praxistest offen.

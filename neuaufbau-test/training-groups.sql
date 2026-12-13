@@ -1,0 +1,12 @@
+begin;
+create table public.runlab_training_groups(id uuid primary key default gen_random_uuid(),name text not null unique check(char_length(trim(name)) between 1 and 80));
+create table public.runlab_group_members(group_id uuid references public.runlab_training_groups on delete cascade,user_id uuid references public.runlab_members on delete cascade,primary key(group_id,user_id));
+alter table public.runlab_training_groups enable row level security;
+alter table public.runlab_group_members enable row level security;
+revoke all on public.runlab_training_groups,public.runlab_group_members from anon,authenticated;
+grant select,insert,delete on public.runlab_training_groups,public.runlab_group_members to authenticated;
+create policy groups_trainer on public.runlab_training_groups for all to authenticated using(public.runlab_trainer()) with check(public.runlab_trainer());
+create policy group_members_read on public.runlab_group_members for select to authenticated using(public.runlab_trainer());
+create policy group_members_insert on public.runlab_group_members for insert to authenticated with check(public.runlab_trainer() and exists(select 1 from public.runlab_members m where m.user_id=runlab_group_members.user_id and m.active and m.role='player'));
+create policy group_members_delete on public.runlab_group_members for delete to authenticated using(public.runlab_trainer());
+commit;

@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),D=require('./diagnostics.js'),P=require('./athletic-profile.js');
+const a=D.record('push',5,'standard','2026-01-01'),b=D.record('push',8,'standard','2026-01-15');
+const rows=[a,b,b,D.record('push',12,'leicht','2026-01-16'),D.record('push',15,'standard','2027-01-01'),{...a,value:99},{...a,protocol:1}];
+const before=JSON.stringify(rows), now=Date.parse('2026-01-20');let p=P.individual(rows,now);assert.equal(p[0].current,8);assert.equal(p[0].baseline,5);assert.equal(p[0].measurements,2);assert.equal(p[0].change,3);assert.equal(p[0].status,'tracked');assert.equal(p[1].status,'unmeasured');assert.equal(P.individual([a],now)[0].status,'baseline');assert.equal(P.individual(rows,Date.parse('2026-03-01'))[0].status,'stale');assert.equal(JSON.stringify(rows),before);console.log('Individual profile checks passed');

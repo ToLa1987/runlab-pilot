@@ -1,0 +1,1 @@
+V2.18.4: kompakter Sicherheitshinweis vor Laufstart, bestehende Sprachansage ergänzt, geführter Programmname, verständliche Bildschirmmeldungen, GPS-Text, Stationsliste. 160 Node-Testskripte bestanden. Kein iPhone-Test. Zusatztraining-Dauerauswahl, Dialoge und vollständige Designprüfung offen.

@@ -1,0 +1,2 @@
+# V2.06.4 – Langfristige Trainingsentwicklung
+Bei explizitem Belastungsfeedback 1–3 benötigt das reguläre Wochenprogramm zwei bestätigte Ausführungen an unterschiedlichen Tagen mit gleicher Dosis, bevor es um eine Wiederholung bzw. zwei Sekunden steigert. Ohne Feedback bleibt die bisherige Regel bestehen. Hohe Belastung, Wiedereinstieg nach 14/28 Tagen und feste Obergrenzen bleiben erhalten. Keine Änderung der Speicherformate. Zusatzprogramme bleiben unverändert. 96 Testskripte bestanden; iPhone-Praxistest und fachliche Freigabe offen.

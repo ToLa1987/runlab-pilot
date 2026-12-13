@@ -1,0 +1,2 @@
+# V2.18.1 – Animationsintegration
+40 MP4 aus V03 und Serie 04, FIT-001–040; bisheriger FIT-015 Pilot ersetzt. 278 JSON-Abspielphasen und WebP-Dateien geprüft; alle 40 MP4 vollständig dekodiert. 120 statische Karten bytegleich. 160/160 Node-Testskripte bestanden. Offline-Cache 18.857.176 Bytes. Keine Änderung der Trainingslogik. Visuelle Prüfung der Bewegungen beruht auf den mitgelieferten Produktionsberichten; unabhängige Sichtprüfung und iPhone-Test offen. Integration als Beta auf Nutzerwunsch, keine endgültige sportfachliche Freigabe.

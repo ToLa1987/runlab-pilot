@@ -1,0 +1,2 @@
+# V2.21.2 – Trainingsauswahl
+Gruppenempfehlung berücksichtigt 28 Tage Laufhistorie, abgeschlossene Einheiten, letzte Belastungsbewertung und bestehende kontextuelle Erholungsempfehlung. Bei Gleichstand bestehende Empfehlung, dann Gruppenreihenfolge. Keine neuen Eingaben; alle Programme bleiben manuell auswählbar. Keine Änderung der Progressionslogik oder GPS-Funktion. Vereinstraining unbekannt; Hinweis sichtbar. Keine medizinische Freigabe. 179 automatisierte Tests bestanden. Smartphone-Praxistest und Handbuchaktualisierung offen.

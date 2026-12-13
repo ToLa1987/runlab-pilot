@@ -1,0 +1,2 @@
+# V2.23.47 – Fitnesstests
+Kompakte Testansicht, Ergebnis erst nach Ende, unmittelbare Ganzzahl- und Bereichsprüfung, optionale gesprochene Zeitmarken bei Wiederholungstests. Bestehende 11 Testdefinitionen und Speicherformat unverändert. Zeitmarken sind keine Bewegungsmessung; können bei beschäftigter Sprachsynthese ausfallen. Kein Kameraeinsatz. Vergleichbarkeit bei geändertem Bewegungstempo eingeschränkt. Keine Browser-/iPhone-Abnahme; neue Tests prüfen Modell und statische Verdrahtung.

@@ -1,0 +1,251 @@
+academy-test.cjs: OK
+Academy reference-only checks passed
+
+achievements-test.cjs: OK
+Achievement checks passed
+
+adaptive-progress-test.cjs: OK
+adaptive progress tests passed
+
+adaptive-redesign-test.cjs: OK
+120 rules and 28 daily plans passed
+
+adaptive-resume-test.cjs: OK
+Adaptive UI: phased timer persistence across reloads passed
+Adaptive UI: timed sides, reload, completion and skip passed
+Adaptive UI: download and restore of a paused second side passed
+Adaptive UI: free exercise and daily extension passed
+Adaptive UI: compact weekly progress and personal improvement passed
+Adaptive UI: fixed weekly plan remains available regardless of calendar settings
+Home hierarchy checks passed
+Stale confirmation cannot advance repeated exercise
+
+alpha-test.cjs: OK
+Alpha static integration checks passed
+
+athletic-profile-test.cjs: OK
+Athletic profile checks passed
+
+backup-test.cjs: OK
+Backup checks passed
+Draft roundtrip, validation, merge and exact rollback passed
+Circuit backup: active roundtrip, conflict, completed record and invalid time passed
+Voice preferences backup roundtrip and validation passed
+
+blank-images-test.cjs: OK
+
+central-plans-test.cjs: OK
+
+circuit-lifecycle-test.cjs: OK
+Circuit UI: timed and repetition reload, failed save and restart retry passed
+
+circuit-test.cjs: OK
+Circuit OK
+
+clean-content-test.cjs: OK
+Content: OK
+
+clean-plan-test.cjs: OK
+28 mixed sessions passed
+Daily extension: variable, complementary and without repeats
+Weekly context: team, before match, match and recovery stay low load
+Fixed week: stable exercise order, 7 distinct days and confirmation-based progression
+2026-12-07 estimated seconds 872 900
+2026-12-08 estimated seconds 900 900
+2026-12-09 estimated seconds 822 822
+2026-12-10 estimated seconds 885 900
+2026-12-11 estimated seconds 900 910
+2026-12-12 estimated seconds 848 864
+2026-12-13 estimated seconds 846 846
+
+clean-run-progression-test.cjs: OK
+20 progression assertions passed
+
+clean-run-test.cjs: OK
+Clean run: 12 assertions passed
+
+coach-report-test.cjs: OK
+Coach report checks passed
+
+completion-test.cjs: OK
+Completion checks passed
+
+continuous-progression-test.cjs: OK
+120 progression rules and simplified controls passed
+
+daily-test.cjs: OK
+Daily OK
+Rotation OK
+
+dashboard-test.cjs: OK
+Dashboard tests passed
+
+development-plans-test.cjs: OK
+Development plans OK
+
+diagnostics-extension-test.cjs: OK
+
+diagnostics-test.cjs: OK
+Diagnostics model passed
+
+evaluation-chart-test.cjs: OK
+Evaluation chart checks passed
+
+exercise-coaching-test.cjs: OK
+120 coaching profiles validated
+
+exercise-library-test.cjs: OK
+120 library entries verified
+
+exercise-load-test.cjs: OK
+Exercise load tags passed
+
+exercises-test.cjs: OK
+120 exercise records validated
+
+fitness-voice-test.cjs: OK
+fitness voice OK
+
+football-agility-test.cjs: OK
+Agility safety and timing checks passed
+
+football-running-test.cjs: OK
+Football running checks passed
+
+gps-lifecycle-test.cjs: OK
+GPS UI: immediate checkpoint, paused reload, monotonic timing and guided save retry passed
+GPS UI: guided progress survives a reload while paused
+Guided restart: distance, confirmation and substitute phase passed
+
+guided-timer-test.cjs: OK
+Guided timer: passed
+
+history-test.cjs: OK
+history OK
+
+image-assets-test.cjs: OK
+Image assets verified
+
+image-display-test.cjs: OK
+Image fallback verified
+
+image-drafts-test.cjs: OK
+Image paths and offline cache verified
+
+integrity-test.cjs: OK
+Offline asset integrity and 120 image slots OK
+
+intelligent-tests-test.cjs: OK
+Intelligent tests passed
+
+levels-test.cjs: OK
+Levels OK 179
+
+local-navigation-test.cjs: OK
+Local navigation and dormant cloud modules OK
+
+offline-test.cjs: OK
+Offline worker mock checks passed
+
+persistence-checkpoint-test.cjs: OK
+Checkpoint and retry static checks passed
+
+personal-motivation-test.cjs: OK
+Personal motivation checks passed
+
+pilot-gps-test.cjs: OK
+GPS tests OK
+
+pilot-report-test.cjs: OK
+Report OK
+
+pilot-test.cjs: OK
+Pilot engine tests passed
+
+pilot-voice-test.cjs: OK
+Voice logic tests passed
+
+privacy-test.cjs: OK
+Cloud request privacy checks OK
+
+profile-overview-test.cjs: OK
+Profile overview passed
+
+profile-settings-test.cjs: OK
+Profile settings tests passed
+
+program-filter-test.cjs: OK
+Program filters passed
+
+program-tasks-test.cjs: OK
+program tasks OK
+
+programs-test.cjs: OK
+Programs OK
+
+progress-overview-test.cjs: OK
+Progress overview passed
+
+provisional-images-test.cjs: OK
+
+rc-test.cjs: OK
+Release candidate cache and diagnostic backup boundaries OK
+
+reaction-test.cjs: OK
+Reaction tests passed
+
+recommendations-test.cjs: OK
+Recommendations passed
+
+recovery-test.cjs: OK
+Recovery checks passed
+
+release-test.cjs: OK
+Release references, manifest icons and empty distribution cloud configuration OK
+
+run-programs-test.cjs: OK
+Run programs OK
+
+running-coach-test.cjs: OK
+Running coach OK
+
+season-test.cjs: OK
+season tests passed
+
+shared-image-view-test.cjs: OK
+Shared image state simulation and control wiring checks passed
+
+smart-voice-test.cjs: OK
+Smart voice OK
+
+stability-2036-test.cjs: OK
+Timer simulation and source guards OK
+
+trainer-adaptive-test.cjs: OK
+Trainer tests OK
+
+training-context-test.cjs: OK
+Training context passed
+
+training-groups-test.cjs: OK
+
+training-knowledge-test.cjs: OK
+Knowledge coverage: 120 exercises
+
+training-quality-test.cjs: OK
+120 exercise records, 85 fitness programs with variants, 15 runs and base-plan paths checked
+
+training-screen-test.cjs: OK
+Training screen structure checks passed
+
+unified-flow-test.cjs: OK
+Unified flow OK
+
+usability-test.cjs: OK
+Usability static checks passed
+
+variant-progression-test.cjs: OK
+Variant promotion and 56 plans passed
+
+voice-preferences-test.cjs: OK
+Voice preferences OK

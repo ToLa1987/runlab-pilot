@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),D=require('./diagnostics.js');
+const now=Date.parse('2026-11-30');const a=D.record('push',8,'standard','2026-10-01'),b=D.record('push',10,'standard','2026-10-30'),c=D.record('push',15,'leicht','2026-11-29');assert.deepEqual(D.summary([a,b,c],'push','standard'),{count:2,first:8,last:10,best:10});assert.equal(D.recommend([],now).id,'push');assert.equal(D.recommend([a,b],now).id,'squat');assert.equal(D.recommend([D.record('push',8,'standard','2026-11-29')],now),null);console.log('Intelligent tests passed');

@@ -1,0 +1,2 @@
+# V2.23.49 – Auswertung
+Sieben bestehende Meilensteine als zweispaltiges Raster mit individuellen SVG-Symbolen und explizitem Status; Anzahl erreichter Auszeichnungen. Kennzahlen kompakter, Radar-Schrift 14 statt 11 SVG-Einheiten, Werte als Raster. Keine Änderung der Berechnungen, Testprotokolle oder Speicherdaten. Monatsauswertung, Kalender und Historie nutzen vorhandene Logik; keine separate Überarbeitung ihrer Bedienung. 236 Testdateien bestanden; neuer Test statisch. Browser-/iPhone-Sichtprüfung offen.

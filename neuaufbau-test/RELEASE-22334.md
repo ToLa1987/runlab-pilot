@@ -1,0 +1,2 @@
+# V2.23.34 – Professioneller Trainingsabschluss
+Basis V2.23.33. Adaptive Abschlussansicht mit aktiver Zeit, absolvierten Übungen, Fußballbezug und neu erreichten Auszeichnungen (Vorher/Nachher mit identischen Regeln wie Auswertung). Bestwerte als bestätigte Trainingswerte bezeichnet. Speicherung, Feedback und Verlängerung unverändert. 223 automatisierte Testdateien bestanden; neuer Test prüft Quellcodeverdrahtung. Keine Smartphone-Renderprüfung. Andere Trainingsmodi unverändert. Version und Cache aktualisiert.

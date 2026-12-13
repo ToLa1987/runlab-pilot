@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),A=require('./adaptive.js'),C=require('./smart-coach.js');
+const d='2026-12-01',base=A.weeklyPlan(d),day=x=>x.slice(0,10);
+const answers=['FIT-002','FIT-007','FIT-009'].map(id=>({id,value:8,confirmed:true,feedback:'right'}));
+const r={date:'2026-11-30',done:3,kind:'extension',answers};
+const plan=(records=[],runs=[],circuits=[])=>C.adapt(base,d,records,null,A,runs,day,circuits);
+assert.equal(plan().regionalAdjusted,undefined);
+const p=plan([r]);assert(p.regionalAdjusted);assert(p.reason.includes('Beine'));assert(p.ids.every(id=>A.rule(id).g!==1));assert(p.seconds<=base.seconds);assert.equal(new Set(p.ids).size,p.ids.length);
+assert(!plan([{...r,date:'2026-11-28'}]).regionalAdjusted);
+assert(!plan([{...r,date:'2026-12-02'}]).regionalAdjusted);
+assert(!plan([{...r,answers:answers.map(a=>({...a,feedback:'skip'}))}]).regionalAdjusted);
+assert(plan([],[{started:d,seconds:900}]).regionalAdjusted);
+assert(plan([],[],[{started:d,seconds:180,steps:answers.map(a=>({id:a.id,repetitions:8}))}]).regionalAdjusted);
+assert.equal(plan([{...r,sessionEffort:5}]).context,'extraRecovery');
+assert.equal(A.readiness(p,'exhausted').ids.length,0);
+console.log('Regional load tests passed');

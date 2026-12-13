@@ -1,0 +1,2 @@
+# V2.14.5 – Langzeitbetrieb
+Motivation: latest date via reduction, active days counted once. Evaluation: longest run via reduction instead of spread into Math.max. Avoids argument limits for large arrays. Synthetic stress test with 150000 fitness sessions and 150000 runs separately. No storage format changes, no history deletion. Browser quota, actual rendering and iPhone performance not tested. No measured speedup claimed.

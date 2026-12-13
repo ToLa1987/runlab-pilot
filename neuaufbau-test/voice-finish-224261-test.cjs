@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('adaptive-ui.js','utf8');const start=src.indexOf('function finish()'),end=src.indexOf('const gains=',start);const code=src.slice(start,end)+'}';
+for(const ok of [true,false]){let saved=0,stopped=0;const original={done:0};const ctx={session:original,root:{dataset:{},replaceChildren(){}},stopTimer(){stopped++},save(){saved++;return ok},db:{sessions:[]},el(){},btn(){return {}},show(){}};vm.createContext(ctx);vm.runInContext(code+';finish()',ctx);assert.equal(saved,1);assert.equal(stopped,1);assert.equal(ctx.db.sessions.length,0);assert.equal(ctx.session,ok?null:original)}
+assert.match(src,/PersonalDailyCoach.greeting[\s\S]*?wir starten mit dem Aufwärmen/);assert.match(fs.readFileSync('circuit-ui.js','utf8'),/function finish\(status[^]*?FitnessVoice.cancel\(\)/);

@@ -1,0 +1,3 @@
+V2.23.88
+253 test files executed; failures: 0
+New VM test: save failure, retry, GPS points, duplicate stop, partial guided run. No production logic changes except version/cache. Browser and device tests pending.

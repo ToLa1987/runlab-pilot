@@ -1,0 +1,2 @@
+# V2.23.30.3 – Trainingsverlängerung
+Automatische freiwillige Verlängerungsfrage nach abgeschlossenem Tagestraining und weiteren abgeschlossenen Verlängerungen. Bestehende Auswahl ergänzender Übungen ohne Wiederholung am selben Tag, bis zu sechs Minuten pro Block. Keine pauschale Sperre wegen Fußballterminen. Bei Müdigkeit, hoher Belastung oder eingeschränkter Umgebung bleibt die automatische Verlängerung konservativ. Keine neue Auswahl 5/10/15 Minuten; keine Änderung der Trainingsprogramme. Wiederholte Verlängerung im UI-Test geprüft. Kein Smartphone-Test.

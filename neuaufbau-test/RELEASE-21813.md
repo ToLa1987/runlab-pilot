@@ -1,0 +1,2 @@
+# V2.18.13 – Sprachcoach
+600 unterschiedliche Ansagetexte aus fünf vorhandenen übungsbezogenen Perspektiven (Nutzen, Spielsituation, Technik, Muskeln, Ausführung). Lokale Rotation pro Übung in adaptiven Erholungspausen, Fortschaltung nur bei angenommener Sprachausgabe. Kurze Pausen und kompakter Modus bleiben frei von Zusatzansagen. Lange Texte warten auf längere Pausen. Keine neue individuelle Redaktion aller 600 Texte; keine akustische Geräteprüfung. Zirkel-Sprachcoach unverändert. 

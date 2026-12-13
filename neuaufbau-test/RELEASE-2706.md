@@ -1,0 +1,2 @@
+# V2.07.6 – Entwicklungsphasen
+Vier Kalenderwochen ab erster abgeschlossener Basiseinheit; Neustart nach mindestens 28 Tagen ohne abgeschlossene Basiseinheit. Wochen 1–3 behalten die vorhandene feedbackbasierte Progression; Woche 4 empfiehlt lockere Mobilität. Spieltag, Mannschaftstraining und bestehende Belastungsregeln haben Vorrang. Kein neues Menü; kompakter Phasenhinweis. Phase wird aus lokaler Historie berechnet, nicht separat gespeichert. Keine Änderung der freien Laufprogramme. Praxisprüfung und sportwissenschaftliche Validierung offen.

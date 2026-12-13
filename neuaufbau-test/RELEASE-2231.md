@@ -1,0 +1,1 @@
+V2.23.1: Pointer-Capture beim Entsperren explizit freigeben, gemeinsamer Notausgang, Wake-Lock-Retry korrigiert. Updates in eigenem Profilmenü. 192 automatisierte Testdateien bestanden. iPhone-Reproduktion und Abnahme offen; Ursache der gemeldeten Blockierung nicht abschließend bestätigt.

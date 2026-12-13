@@ -1,0 +1,2 @@
+# V2.23.67
+Persönliche Daten: gemeinsame Bearbeitung von Name und Fußballwoche; alte Namensfelder verborgen, Speicherformat unverändert. Übersicht aktualisiert beim Speichern und Profilaufruf. Originalwappen proportional auf dunkelblauem Icon mit heller Kontur und Pulslinie, 192/512 PNG. 248 bestehende Testdateien bestanden; kein Browser-/iPhone-Test. Bereits installierte Icons können vom Betriebssystem zwischengespeichert werden.

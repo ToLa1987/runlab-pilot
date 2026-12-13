@@ -1,0 +1,2 @@
+V2.24.31 – Laufbildschirme
+Freier Lauf: Vorbereitung ohne Live-Metriken, Start explizit, aktive Metriken nach Start. Belastungsabfrage und Ergebnis als separate native modale Dialoge mit undurchsichtigem Hintergrund; Fertig führt zur Startseite. Geführte Programme behalten ihre Vorschau und erhalten einen expliziten Ablaufhinweis. Bestehende GPS- und Speicherlogik unverändert. Browser/iPhone-Test ausstehend; keine tatsächliche visuelle Freigabe. Sicherheitsinformationen bleiben bis zur gesonderten Sprachcoach-Überarbeitung erhalten. Icon unverändert.

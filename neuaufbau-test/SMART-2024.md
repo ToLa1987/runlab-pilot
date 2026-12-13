@@ -1,0 +1,1 @@
+V2.02.4 Entwicklungsstand: 120 neue anatomische Kurztexte, vorhandene Ausführung, Nutzen und Technik übernommen. Einführung rotiert anhand bestätigter früherer Ausführungen. Noch keine drei neuen Techniktipps pro Übung; keine externe fachliche Prüfung. Timerstart kann Ansagen unterbrechen. iPhone-Test offen. Lokale Daten unverändert.

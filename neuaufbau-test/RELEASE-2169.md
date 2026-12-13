@@ -1,0 +1,2 @@
+# V2.16.9 – FIT-058
+Ausgangsbasis V2.16.8. Nur FIT-058.webp ersetzt; 119 weitere WebP byteidentisch. PNG-Master aus V03: Änderungen ausschließlich im Rechteck x=35..964, y=270..1433; außerhalb pixelidentisch. 1500x1500, WebP quality 90 method 6. Drei Posen; freier Fuß höher als für kurze Entlastung nötig, Becken sichtbar angehoben. FIT-095 und FIT-098 auf Nutzerentscheidung unverändert; vollständige Bewegungsphasen später in Animation. 157/157 Testskripte bestanden. Kein physischer Smartphone-Test, keine Veröffentlichung. 

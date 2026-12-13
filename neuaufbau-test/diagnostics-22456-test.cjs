@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const D = require('./diagnostics');
+const record = (id,value,date,variant='standard',protocol=2) => D.record(id,value,variant,date,protocol);
+const now = Date.parse('2026-12-13');
+const old = record('plank',30,'2026-11-15');
+assert.equal(D.progression([],now).kind,'baseline');
+assert.equal(D.progression([old],now).kind,'repeat');
+assert.equal(D.progression([old],now).test.id,'plank');
+assert.equal(D.progression([old],now).previous,30);
+assert.equal(D.progression([old,record('squat',10,'2026-12-07')],now),null);
+assert.equal(D.progression([old,record('squat',10,'2026-12-06')],now).kind,'repeat');
+assert.equal(D.progression([old,record('plank',30,'2026-12-15')],now).test.id,'plank');
+assert.equal(D.progression([record('plank',30,'2026-12-11','leicht'),old],now).test.id,'plank');
+assert.equal(D.progression([record('plank',30,'2026-12-11','standard',1),old],now).test.id,'plank');

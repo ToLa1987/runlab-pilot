@@ -1,0 +1,1 @@
+Guided running: personal start and saved-run summary, optional coaching every 150 seconds and kilometer updates with current GPS readiness. Optional cues avoid pending speech and near phase changes. Free running, reliable records, real device tests and expanded content remain open. GPS distance is estimated, not certified.

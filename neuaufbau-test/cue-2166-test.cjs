@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const c=require('./exercise-coaching.js');const e=['FIT-026','','','','','Kleine Reichweite'];assert.equal(c.technique(e,1),'Tippe mit dem freien Fuß nach vorne und zur Seite.');assert.match(c.technique(e,2),/Standknie/);console.log('FIT-026 rotating cue corrected');

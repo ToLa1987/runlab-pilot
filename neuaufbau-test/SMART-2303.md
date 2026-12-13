@@ -1,0 +1,2 @@
+# V2.03.3
+Persönlicher Hinweis auf zuletzt bestätigte Leistung und heutige Vorgabe im adaptiven Training. Meilensteinansage bei 1, 5, 10, 25, 50, 100 gespeicherten Einheiten mit mindestens einer bestätigten Übung. Keine Ansage bei Speicherfehler. Keine Änderung der Speicherstruktur. Sprachhinweise im normalen Modus; reale Wiedergabe und iPhone nicht getestet. Keine neuen Illustrationen oder Änderungen an Laufprogrammen.

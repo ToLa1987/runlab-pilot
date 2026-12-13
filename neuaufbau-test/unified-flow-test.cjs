@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),{CircuitSession}=require('./circuit.js'),completion=require('./completion.js');
+const c=new CircuitSession([{name:'Warmup',seconds:1},{id:'FIT-001',name:'Pushup',reps:5},{id:'FIT-002',name:'Squat',reps:1}]);assert.equal(c.skip(),false);c.start();c.tick(1);assert.equal(c.skip(),true);assert.equal(c.results[1].skipped,true);c.start();c.hit(0);assert.equal(c.phase,'done');assert.equal(completion.summary({steps:c.results,status:'completed',seconds:1},3).exercises,1);assert.equal(c.skip(),false);console.log('Unified flow OK');

@@ -1,0 +1,2 @@
+# V2.17.0 – Konsolidierung
+Basis V2.16.9. Alle 120 App-WebP byteidentisch mit FINAL V04. FIT-095 und FIT-098 enthalten Landung bzw. Rückkehr zur Mitte im Ausführungstext. Nur Versionskennung, Cachekennung und zugehörige Test-Erwartungen geändert. 157/157 Testskripte erneut bestanden (TEST-2170.txt). Keine Änderung der Trainingslogik oder Bilder. Smartphone, hörbare Sprachausgabe, Zirkel-Legende und sportfachliche Validierung bleiben offen. Keine Veröffentlichung.

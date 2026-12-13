@@ -1,0 +1,2 @@
+# V2.23.51 – Navigation und Profil
+Profilüberschrift bleibt sichtbar und zeigt den gewählten Bereich. Trainingsüberschrift wird gezielt adressiert. Stimme und Sprechtempo standardmäßig eingeklappt. Profilfelder und Buttons kontrastreich; Bibliotheksdetail und Favoriten-Rückkehr mit Fokus auf Rückbutton bei entferntem Favoriten. Keine Änderung der Speicherlogik. 238 Testdateien bestanden; neue Prüfungen statisch. Browser/iPhone, vollständige Rücknavigation und Offline/Import/Update-Praxistests offen.

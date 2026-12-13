@@ -1,0 +1,10 @@
+const A=require('./adaptive'),assert=require('node:assert/strict');
+const d='2026-12-07',p=A.weeklyPlan(d),id=p.ids.find(id=>!A.rule(id).fixed),v=p.targets[id],step=A.rule(id).timed?2:1;
+const row=(date,effort,value=v)=>({kind:'daily',date,sessionEffort:effort,answers:[{id,value,confirmed:true,feedback:'right'}]});
+const a=row(d,3),b=row('2026-12-14',2);
+assert.equal(A.weeklyPlan('2026-12-14',[a]).targets[id],v);
+assert.equal(A.weeklyPlan('2026-12-21',[a,b]).targets[id],v+step);
+assert.equal(A.weeklyPlan('2026-12-21',[a,row('2026-12-14',5)]).targets[id],v);
+assert.equal(A.weeklyPlan('2026-12-21',[a,row('2026-12-14',2,v+step)]).targets[id],v+step);
+assert.equal(A.weeklyPlan('2027-01-11',[a,b]).targets[id],A.rule(id).initial);
+console.log('Long-term dose progression checks passed');

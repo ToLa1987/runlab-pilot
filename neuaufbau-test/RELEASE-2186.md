@@ -1,0 +1,1 @@
+V2.18.6: Optionaler Fußballbezug in Erholungspausen ab 25 Sekunden, nur voller Sprachcoach, keine Ansage bei Wiederaufnahme, vorhandene Sprachprioritäten. Keine Änderung der Übungsbeschreibungen oder Trainingsdauer. iPhone und tatsächliche Sprachausgabe nicht getestet. 161 automatisierte Skripte bestanden.

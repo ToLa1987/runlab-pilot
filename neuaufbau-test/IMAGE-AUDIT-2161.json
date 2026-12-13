@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "FIT-001",
+    "path": "Einzelbilder/FIT-001.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 686134,
+    "sha256": "7e91d44bb1ea68b43914e9ee1c0a6a3d036ae5acf2d38a2b4dc26586d9a8d87c"
+  },
+  {
+    "id": "FIT-002",
+    "path": "Einzelbilder/FIT-002.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 491235,
+    "sha256": "25f2ad6bcb4a7a9eafbb43c426fb2bc6118f1f01a3f19b0425943cb379114038"
+  },
+  {
+    "id": "FIT-003",
+    "path": "Einzelbilder/FIT-003.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 414019,
+    "sha256": "03132b8e3e5dac7ca4aab3cf1043374fe18c582b16b14ec6207edebc03610dcc"
+  },
+  {
+    "id": "FIT-004",
+    "path": "Einzelbilder/FIT-004.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 710612,
+    "sha256": "80bee59f5ebceff8b6466bfc89e8da7b0b16b861103c8033e3d8550ab97fa2c8"
+  },
+  {
+    "id": "FIT-005",
+    "path": "Einzelbilder/FIT-005.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 534095,
+    "sha256": "475a6f8788a070d0afdbdc13ca23aa5c833c3763a4252772b9813399bc5e7c41"
+  },
+  {
+    "id": "FIT-006",
+    "path": "Einzelbilder/FIT-006.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 554642,
+    "sha256": "936cbd23419c21465f2bb39e2743e0a12674237592d6006b15907097c1fb5c52"
+  },
+  {
+    "id": "FIT-007",
+    "path": "Einzelbilder/FIT-007.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 415637,
+    "sha256": "99e319a2190b5a59115fcb9a06b3159726373160363a506862bc0b8871a8e814"
+  },
+  {
+    "id": "FIT-008",
+    "path": "Einzelbilder/FIT-008.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 329559,
+    "sha256": "e5ae19fbd7c7acdb7a0f441926058383ff94383f02bb72b48d6e5980bbe04cab"
+  },
+  {
+    "id": "FIT-009",
+    "path": "Einzelbilder/FIT-009.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 485104,
+    "sha256": "41ee50cedfdb0805292f8f1c70f7adc68e78e7c64467092662b1b4bf8e5e83b0"
+  },
+  {
+    "id": "FIT-010",
+    "path": "Einzelbilder/FIT-010.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 461527,
+    "sha256": "e75c5fc5fc5cf781e7e0a5249e3e5dc3912f779ba03e6fc1701572c3f9599967"
+  },
+  {
+    "id": "FIT-011",
+    "path": "Einzelbilder/FIT-011.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 873876,
+    "sha256": "1b9db1a5f61b7b5c45fd341ab9175b13d9e7fc94c4af295f1752fc58bb871bfa"
+  },
+  {
+    "id": "FIT-012",
+    "path": "Einzelbilder/FIT-012.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1036754,
+    "sha256": "6716e622b1e5bc2c084f949a0346f888a69bcc84871e5436f4acdf195b19f19c"
+  },
+  {
+    "id": "FIT-013",
+    "path": "Einzelbilder/FIT-013.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 622755,
+    "sha256": "d63366ed46a8a1932d8ac9018801b9cbeace787b0bbe3f5776d4cabea5cabc67"
+  },
+  {
+    "id": "FIT-014",
+    "path": "Einzelbilder/FIT-014.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 710428,
+    "sha256": "0fd76c2d32b3e8ed1032b60dd25c1038c89e6aa26cf0fc7c25b0e8d8f0c8717e"
+  },
+  {
+    "id": "FIT-015",
+    "path": "Einzelbilder/FIT-015.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 601074,
+    "sha256": "2752cf4ece741f97c9cf52405a4eaeabab61576b24cf5c44e3b782624df5d0fc"
+  },
+  {
+    "id": "FIT-016",
+    "path": "Einzelbilder/FIT-016.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 680432,
+    "sha256": "722239266e45ddbc8d2169059c7cb89401f92ecc79db5635b895b4ccad21a57e"
+  },
+  {
+    "id": "FIT-017",
+    "path": "Einzelbilder/FIT-017.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 692610,
+    "sha256": "ec7134906582d9f6ab113428eb730a29770292cf75db88df72ff8dc7f63a9d0f"
+  },
+  {
+    "id": "FIT-018",
+    "path": "Einzelbilder/FIT-018.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 856403,
+    "sha256": "2711d9fa1c619e2e159910c73105dc82874447311b308392c701a0634b0a1482"
+  },
+  {
+    "id": "FIT-019",
+    "path": "Einzelbilder/FIT-019.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 854807,
+    "sha256": "66ae9c759987e37cd3be8f9c5f364eccf2d893d198c46f537ba9c7c9c290a7b8"
+  },
+  {
+    "id": "FIT-020",
+    "path": "Einzelbilder/FIT-020.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 683277,
+    "sha256": "811d0034f841109dc4af8850a3d1016dbc6adcb875735533dbae3f0ff2e3ad2d"
+  },
+  {
+    "id": "FIT-021",
+    "path": "Einzelbilder/FIT-021.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 632696,
+    "sha256": "76aa9339ea07d183b7daf01fd44af6489206a0c0c17f08b7ec2bf61cfe9c7d8e"
+  },
+  {
+    "id": "FIT-022",
+    "path": "Einzelbilder/FIT-022.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 664811,
+    "sha256": "70b4776d32406ad2ffd0a46bd9e0a621eed9f1e31f4160a4a877c4f81c34bdfd"
+  },
+  {
+    "id": "FIT-023",
+    "path": "Einzelbilder/FIT-023.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 827727,
+    "sha256": "d9e64cd72dad1e2f013022888a9087ce4484b2b3331cd23c3432a081c601baf2"
+  },
+  {
+    "id": "FIT-024",
+    "path": "Einzelbilder/FIT-024.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 607895,
+    "sha256": "75ef05497458a59ae8f59811829ab4078a65e675aca5d51ea7bb029d93c45411"
+  },
+  {
+    "id": "FIT-025",
+    "path": "Einzelbilder/FIT-025.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 595539,
+    "sha256": "12f5cd75e71ed45ddcfe47931424b741d78ab8556be4a5a2597bcdcf333f9e83"
+  },
+  {
+    "id": "FIT-026",
+    "path": "Einzelbilder/FIT-026.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 673361,
+    "sha256": "ecdba0cd3e5857b1234fa51af3a360460c14aaddec053e94c5b900512e1284db"
+  },
+  {
+    "id": "FIT-027",
+    "path": "Einzelbilder/FIT-027.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 753989,
+    "sha256": "f87fece694e353eaa10c37af7197aba4f3fd14ff8f07c3c037c8dbc1fd5f3018"
+  },
+  {
+    "id": "FIT-028",
+    "path": "Einzelbilder/FIT-028.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 717313,
+    "sha256": "d2343c003adb47c0e95736fe3f1c72560b48a502257ca7a5327ddc52b5dcdf68"
+  },
+  {
+    "id": "FIT-029",
+    "path": "Einzelbilder/FIT-029.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 894707,
+    "sha256": "002fa87dffee77e1456057b13ad9e5982bdd1f4178a1abd10114c395e2e6a993"
+  },
+  {
+    "id": "FIT-030",
+    "path": "Einzelbilder/FIT-030.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 758187,
+    "sha256": "c2a24d41d568b08aec4588c68773b6c40144cad4a8f13fdb9a56b285a2ca278d"
+  },
+  {
+    "id": "FIT-031",
+    "path": "Einzelbilder/FIT-031.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 566720,
+    "sha256": "bce629b9f54f2b12976b6efcd4c9050e60398c6dddfceae3f561cc5a3a0b5a09"
+  },
+  {
+    "id": "FIT-032",
+    "path": "Einzelbilder/FIT-032.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 680773,
+    "sha256": "0621c33123eb1157e647400ae14ceafc589ad726605f1306d3e10b9e997fbe07"
+  },
+  {
+    "id": "FIT-033",
+    "path": "Einzelbilder/FIT-033.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 520833,
+    "sha256": "3001892294d2e4bffd90177772f3cda7a0d794f7c88d7703d0b3d29a561edad3"
+  },
+  {
+    "id": "FIT-034",
+    "path": "Einzelbilder/FIT-034.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 590840,
+    "sha256": "949cb4ad502e0a2b6a91057298bd7283e60731b36f4a612fbd750f0594a89a1f"
+  },
+  {
+    "id": "FIT-035",
+    "path": "Einzelbilder/FIT-035.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 631958,
+    "sha256": "fcb3d3dc4f47f0010623ef90cc7712fb7b88d4991086eab22e462853f097c929"
+  },
+  {
+    "id": "FIT-036",
+    "path": "Einzelbilder/FIT-036.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 657438,
+    "sha256": "5ec8afd8dbd7970e768018878f12934306b90362930f1fc91f0292d030cef57a"
+  },
+  {
+    "id": "FIT-037",
+    "path": "Einzelbilder/FIT-037.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 565969,
+    "sha256": "e7f2e40b87fb53dc15feff7be28d2ef5fa24810b2b137d36c2bc2925061aa159"
+  },
+  {
+    "id": "FIT-038",
+    "path": "Einzelbilder/FIT-038.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 692986,
+    "sha256": "6cf8a6e51061db84ee17339d237866164a44d7b401a3270256ab9cf47f87fe72"
+  },
+  {
+    "id": "FIT-039",
+    "path": "Einzelbilder/FIT-039.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 766929,
+    "sha256": "08396f6cab43d36e0d66a652e37aa61ef8e10709b15166e30fddef3cdb93ce83"
+  },
+  {
+    "id": "FIT-040",
+    "path": "Einzelbilder/FIT-040.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 599231,
+    "sha256": "7d1e59671a81b437afc91018a34016c184b7469ab9b2a6767cdd58c30ae561a7"
+  },
+  {
+    "id": "FIT-041",
+    "path": "Einzelbilder/FIT-041.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 938930,
+    "sha256": "e14afd43e909703a426e26fd94cf3bc870e848c4e23f2ff2df4e83fa3a9d8d15"
+  },
+  {
+    "id": "FIT-042",
+    "path": "Einzelbilder/FIT-042.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1001770,
+    "sha256": "ad680f9b71e330d670e7295b8ccf8a11991011300ace61fa250d479b75dca51a"
+  },
+  {
+    "id": "FIT-043",
+    "path": "Einzelbilder/FIT-043.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1018181,
+    "sha256": "a1b8e9f054093e5ee97dac5276819570f7d9e73773d70e44ddb4410346efbde9"
+  },
+  {
+    "id": "FIT-044",
+    "path": "Einzelbilder/FIT-044.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 640875,
+    "sha256": "81d3d7ac40b044825fe082967c00393dacda74fb32aebb257f289f3f58d8cef4"
+  },
+  {
+    "id": "FIT-045",
+    "path": "Einzelbilder/FIT-045.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1047634,
+    "sha256": "60125a08611082356d9a29d2c6f2451432ee72e598b32419dcb23854df98034e"
+  },
+  {
+    "id": "FIT-046",
+    "path": "Einzelbilder/FIT-046.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1008584,
+    "sha256": "b7ce0d38e36d25683f32e0248f80e8e49b3f8a81825e6a6b527584e6fd9acf6c"
+  },
+  {
+    "id": "FIT-047",
+    "path": "Einzelbilder/FIT-047.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1090021,
+    "sha256": "566f15ba645ebea349e02fcf615cea92f124a10d49a86ef49f341ee4911944eb"
+  },
+  {
+    "id": "FIT-048",
+    "path": "Einzelbilder/FIT-048.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 818169,
+    "sha256": "1230a4af4fd2b4a43dc27ef04238c38792ec290e6326255db425b4e28e9f85c9"
+  },
+  {
+    "id": "FIT-049",
+    "path": "Einzelbilder/FIT-049.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1043713,
+    "sha256": "8879727277019bc1b07106beb98ac61a1d00abbd7fb6b75a492bd7ea3e8bdb50"
+  },
+  {
+    "id": "FIT-050",
+    "path": "Einzelbilder/FIT-050.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 913851,
+    "sha256": "04d75d556c20cf85c9288e9db749b36e6a13e051af00ba872636b94096451141"
+  },
+  {
+    "id": "FIT-051",
+    "path": "Einzelbilder/FIT-051.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 711482,
+    "sha256": "150be67bc7b1d72665771b9c76907184053d53e54cbfb151c65ccbc4aa5af4d0"
+  },
+  {
+    "id": "FIT-052",
+    "path": "Einzelbilder/FIT-052.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 979452,
+    "sha256": "f1ad6c1b2a11093f6100f1e02c2470198692dfeb8472a7199cb5b7437ac82c34"
+  },
+  {
+    "id": "FIT-053",
+    "path": "Einzelbilder/FIT-053.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 916738,
+    "sha256": "a17a8b051d2be05343da55675383c8ff6f4e61e44612f6e10730914bc167cb67"
+  },
+  {
+    "id": "FIT-054",
+    "path": "Einzelbilder/FIT-054.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 801128,
+    "sha256": "5f5e3388add13a038d74a0f2ac39d127128aff83e6ed1980415fdce1220f891b"
+  },
+  {
+    "id": "FIT-055",
+    "path": "Einzelbilder/FIT-055.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 832207,
+    "sha256": "3427b4bb6fa0268c0a311bd0c8bd7fdc65996dd57501b2c4ad812b22dc68aae8"
+  },
+  {
+    "id": "FIT-056",
+    "path": "Einzelbilder/FIT-056.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1178104,
+    "sha256": "604f3082beae2fd6df0f532c1551ef4917be47d3be0de7c1b0fcd4b4fe80cdba"
+  },
+  {
+    "id": "FIT-057",
+    "path": "Einzelbilder/FIT-057.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 852139,
+    "sha256": "140583a110593c7be71d2959d024e6d784f88eeed02784a845e7eb3320f73b10"
+  },
+  {
+    "id": "FIT-058",
+    "path": "Einzelbilder/FIT-058.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 847832,
+    "sha256": "7fe09f9bd3de12a5f4ea8a53f7bdf99367180699a19e8feea5a0d6e2b5c1f604"
+  },
+  {
+    "id": "FIT-059",
+    "path": "Einzelbilder/FIT-059.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 580004,
+    "sha256": "ca6076e30cc0836cb57a98f8f4aaf587c77e475abd50bec71151fb830a299f9e"
+  },
+  {
+    "id": "FIT-060",
+    "path": "Einzelbilder/FIT-060.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1049170,
+    "sha256": "0c7c179a0ddc29346447f96b424892dab01892fb43b6351e7337b8dbdef5512e"
+  },
+  {
+    "id": "FIT-061",
+    "path": "Einzelbilder/FIT-061.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 977901,
+    "sha256": "192840dcee770f5043d0781a30dd7095ae07ed87aa5214adfd7540eaf5e47896"
+  },
+  {
+    "id": "FIT-062",
+    "path": "Einzelbilder/FIT-062.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1034004,
+    "sha256": "3a2db8c6fe5e278337df940dea67a2c7889504f925cd4e3b87a4191c3fdcf886"
+  },
+  {
+    "id": "FIT-063",
+    "path": "Einzelbilder/FIT-063.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 892263,
+    "sha256": "b2d1d9d1988f1b0d213d2a18bd57a1a3f5fccfb9d4e2dd73c8aa9759fc9ec7cb"
+  },
+  {
+    "id": "FIT-064",
+    "path": "Einzelbilder/FIT-064.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 958917,
+    "sha256": "71841a9e5ff59ab6fe6c77db0ac3f641b7bdccbcd382b37177e5afc85bf1ab19"
+  },
+  {
+    "id": "FIT-065",
+    "path": "Einzelbilder/FIT-065.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 918722,
+    "sha256": "a9b9e820be456635b0a0ca3089d09ea75cd3ba62811467eb2cdea0f8b23d9a15"
+  },
+  {
+    "id": "FIT-066",
+    "path": "Einzelbilder/FIT-066.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 909074,
+    "sha256": "c4f625e193f652d487246cd41ac40365921e72b27a44d94d73c91a67429ead94"
+  },
+  {
+    "id": "FIT-067",
+    "path": "Einzelbilder/FIT-067.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 752309,
+    "sha256": "5cb07664b53179ba36fe102da962a57913f754a988712367efb1d7e284e2e5ef"
+  },
+  {
+    "id": "FIT-068",
+    "path": "Einzelbilder/FIT-068.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 700084,
+    "sha256": "80fb01c26040b2670604b323efd888c5d8804e29d72d998e737fab61642bccde"
+  },
+  {
+    "id": "FIT-069",
+    "path": "Einzelbilder/FIT-069.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 789774,
+    "sha256": "27a325dbc86b66affe781481f413de79b73d6bfe0e32b4a973a6152191c37df7"
+  },
+  {
+    "id": "FIT-070",
+    "path": "Einzelbilder/FIT-070.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 637772,
+    "sha256": "2c99998eb3969f883f4b5fec2372132b154652f4cc7ba7286037be412d6223ae"
+  },
+  {
+    "id": "FIT-071",
+    "path": "Einzelbilder/FIT-071.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 930261,
+    "sha256": "e344283aa85dcb4046b40a5d08b520110d6effac0a146e1911465d0d67fe3a22"
+  },
+  {
+    "id": "FIT-072",
+    "path": "Einzelbilder/FIT-072.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 799377,
+    "sha256": "79c83a968ff4e85b94716b12b898e1308b018b511621afe8744ac78c20b5a33e"
+  },
+  {
+    "id": "FIT-073",
+    "path": "Einzelbilder/FIT-073.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 633488,
+    "sha256": "81b9c16be52e927ac1fb5bfe925fff5bb63b75ff0c468b8a32b9209142bb3489"
+  },
+  {
+    "id": "FIT-074",
+    "path": "Einzelbilder/FIT-074.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 750965,
+    "sha256": "9eaa45f6ab60d72f806b43553cd49f3f3149f8473094420749cd3625e206add9"
+  },
+  {
+    "id": "FIT-075",
+    "path": "Einzelbilder/FIT-075.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 895136,
+    "sha256": "dca2758dcbd927d86aede78a65323c397afee57a4216286d9b610d6e2b7cb16d"
+  },
+  {
+    "id": "FIT-076",
+    "path": "Einzelbilder/FIT-076.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 812831,
+    "sha256": "5c9f4960bff8b120b1836d5c79fb6dc9aa14bb8f503f742ca45155e25209dce4"
+  },
+  {
+    "id": "FIT-077",
+    "path": "Einzelbilder/FIT-077.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 970686,
+    "sha256": "324aece1f33bc35cc7c473fd4650b4fa5d4fea2956e9b98321e3ea832533e7f1"
+  },
+  {
+    "id": "FIT-078",
+    "path": "Einzelbilder/FIT-078.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 935612,
+    "sha256": "0cd759219b69ce41f853f9987ff92f80148475b86fd2d4361c7feafa3389d59e"
+  },
+  {
+    "id": "FIT-079",
+    "path": "Einzelbilder/FIT-079.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1119836,
+    "sha256": "a3906bfef4ef9ca02e24ea25a36cec4e855ab79e37132c625088d5a12d5000c0"
+  },
+  {
+    "id": "FIT-080",
+    "path": "Einzelbilder/FIT-080.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1052167,
+    "sha256": "c0e3c4de084814f12f240ebd2f21f708b6f06ab277d380efe72aaa5d28595296"
+  },
+  {
+    "id": "FIT-081",
+    "path": "Einzelbilder/FIT-081.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 904724,
+    "sha256": "22004076a71a384ce8bcefc09dcc9c276180bfe232c4d05b82adefdb23432f4b"
+  },
+  {
+    "id": "FIT-082",
+    "path": "Einzelbilder/FIT-082.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 855832,
+    "sha256": "8be965830bfe7b5563e106ddb645e2fb39eded47b1b38ab3f65c52e265e56846"
+  },
+  {
+    "id": "FIT-083",
+    "path": "Einzelbilder/FIT-083.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1091237,
+    "sha256": "916d0e881f49246d4ab53c6824aff81ed026edd3b1f3a4316dee883269c6daf9"
+  },
+  {
+    "id": "FIT-084",
+    "path": "Einzelbilder/FIT-084.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 929222,
+    "sha256": "c7a7f74f01391e3d54d777c279ac9053cd2b59539ceee3d9936580d518c55e6b"
+  },
+  {
+    "id": "FIT-085",
+    "path": "Einzelbilder/FIT-085.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 913981,
+    "sha256": "cf73789f7d756fd65f6e7f63e8cd7e1b772615e766c0197fb4ad0fd586707321"
+  },
+  {
+    "id": "FIT-086",
+    "path": "Einzelbilder/FIT-086.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1018760,
+    "sha256": "699f8fd197ccf76364d920eaa44470c16487b8e9aa25e3d4d32e24380ca53730"
+  },
+  {
+    "id": "FIT-087",
+    "path": "Einzelbilder/FIT-087.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 902323,
+    "sha256": "45487ef093c795ead8318f75a9fb4959080ad4904aece7e8657eb6f7957db6a4"
+  },
+  {
+    "id": "FIT-088",
+    "path": "Einzelbilder/FIT-088.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 895071,
+    "sha256": "509d2beba98c5414758d449789311c6d9e4efc2b7b78b55bd2b44b70dd762885"
+  },
+  {
+    "id": "FIT-089",
+    "path": "Einzelbilder/FIT-089.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 919625,
+    "sha256": "af8253598ea5433f8b0a6f2368f956cc25c0ae549d4da13576f96b59a80f87e8"
+  },
+  {
+    "id": "FIT-090",
+    "path": "Einzelbilder/FIT-090.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 545390,
+    "sha256": "1f37c9c2dda42b21c576e827798120b0fc0c0db01e6edec7d1a7e4fbc86be66f"
+  },
+  {
+    "id": "FIT-091",
+    "path": "Einzelbilder/FIT-091.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 696914,
+    "sha256": "48fb0823281f36582b61e6058562f51b55a17f6373ff93b32d2aa83afb9d0c82"
+  },
+  {
+    "id": "FIT-092",
+    "path": "Einzelbilder/FIT-092.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 546902,
+    "sha256": "c7ffc6aaa7b2cbf8d8818a5312147c047f69e990bb30ee014f6f100e3ebb914b"
+  },
+  {
+    "id": "FIT-093",
+    "path": "Einzelbilder/FIT-093.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 711164,
+    "sha256": "510610c03f3caffa32f5d98be95cbb35201c37d162c139283b96a585e34a2edd"
+  },
+  {
+    "id": "FIT-094",
+    "path": "Einzelbilder/FIT-094.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 718338,
+    "sha256": "41e44d77cd6ea00918de8804abfea1238a9eebe89e1c7e6e362fc9fefff1dd31"
+  },
+  {
+    "id": "FIT-095",
+    "path": "Einzelbilder/FIT-095.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 783367,
+    "sha256": "f6e77a85ccb2e113962f187b37c73795d34721b2fbece7d6d5351c801dfad6d7"
+  },
+  {
+    "id": "FIT-096",
+    "path": "Einzelbilder/FIT-096.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 802607,
+    "sha256": "2c51357ad93eacb820c38256de8d439d81b89948de2959a56155b390252382ec"
+  },
+  {
+    "id": "FIT-097",
+    "path": "Einzelbilder/FIT-097.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 943976,
+    "sha256": "a45d9e9ae0c13e344208e88f6f953eae70fc438baeb95ec844aabee9237fb052"
+  },
+  {
+    "id": "FIT-098",
+    "path": "Einzelbilder/FIT-098.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 833502,
+    "sha256": "178067dd5ca2ebdf266c75b0d92e9c639927e01b0f71a3f83ac4cbc71deee156"
+  },
+  {
+    "id": "FIT-099",
+    "path": "Einzelbilder/FIT-099.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 661891,
+    "sha256": "19c60769e470961a883b6a29552a67c74bdbeef4265c57eb7bea5d6c56e4638c"
+  },
+  {
+    "id": "FIT-100",
+    "path": "Einzelbilder/FIT-100.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 710298,
+    "sha256": "c1e43e1d28d9bec554056dcddf0a001e79fd4278d993bc671494ac11c104d73c"
+  },
+  {
+    "id": "FIT-101",
+    "path": "Einzelbilder/FIT-101.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 620310,
+    "sha256": "b2fd6c5f1cc852f35eb63a3446de2ee6fa58e1635546e9a40e09cc0327a40076"
+  },
+  {
+    "id": "FIT-102",
+    "path": "Einzelbilder/FIT-102.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 778001,
+    "sha256": "a3f97548ef257301df85f0b8e54463921c601448d2ba290b179c51db0b6f288a"
+  },
+  {
+    "id": "FIT-103",
+    "path": "Einzelbilder/FIT-103.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 657605,
+    "sha256": "cc22fce4e959a5fd6885f0f85a6855ddd805ddc5be7bf8a34aef54c7867bf778"
+  },
+  {
+    "id": "FIT-104",
+    "path": "Einzelbilder/FIT-104.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 499555,
+    "sha256": "3783ba798584a6ebcdc391540ed15ce9cbc5207bce643a2ac8394000f1b6579c"
+  },
+  {
+    "id": "FIT-105",
+    "path": "Einzelbilder/FIT-105.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 920952,
+    "sha256": "e66c361f996d6b9bc05f4a0bd48df4df3c50f4854ff8e0347a19fb4b1cd83e52"
+  },
+  {
+    "id": "FIT-106",
+    "path": "Einzelbilder/FIT-106.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 753981,
+    "sha256": "071bc0f2fe8e9b3eaafe3caab0563fc8e2c9ab3185586f49d301316d114addb1"
+  },
+  {
+    "id": "FIT-107",
+    "path": "Einzelbilder/FIT-107.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 793115,
+    "sha256": "5658ce43394e063779cb3b3218a35d9f512cdd6617bd718d504f05c38c566295"
+  },
+  {
+    "id": "FIT-108",
+    "path": "Einzelbilder/FIT-108.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 813052,
+    "sha256": "49fc141d5bde59f6fc1b3667b4f041c31a196c8e6595f226f00c2e13bbe1b09d"
+  },
+  {
+    "id": "FIT-109",
+    "path": "Einzelbilder/FIT-109.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 567220,
+    "sha256": "58e26231971ac8f0b68bafbe2e8bc11fc6f9e815837d830bf9c8da9dedd5b3ea"
+  },
+  {
+    "id": "FIT-110",
+    "path": "Einzelbilder/FIT-110.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 451203,
+    "sha256": "510b5b62f7a8ba11b677f5023ea3ea079f50b03e951800b6e48629ddbfcda839"
+  },
+  {
+    "id": "FIT-111",
+    "path": "Einzelbilder/FIT-111.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 570235,
+    "sha256": "c21040770b1885526e955a51e1d2b77d2fabaa9e87730809b3bf5609af85e7ee"
+  },
+  {
+    "id": "FIT-112",
+    "path": "Einzelbilder/FIT-112.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 558715,
+    "sha256": "f2d756da96b590644d4b5a9eea933e303d71c566dc7e6bb62c664efd26c1fdb0"
+  },
+  {
+    "id": "FIT-113",
+    "path": "Einzelbilder/FIT-113.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 424938,
+    "sha256": "0b03cab3117592d58bbec3e0153368783575ebb2ea9e180852c8c01d12830cfa"
+  },
+  {
+    "id": "FIT-114",
+    "path": "Einzelbilder/FIT-114.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 443865,
+    "sha256": "55a4f764f8f08a1ce38c39235e24c24f5afaf2a310e895e10fba06f5f985802b"
+  },
+  {
+    "id": "FIT-115",
+    "path": "Einzelbilder/FIT-115.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 560265,
+    "sha256": "9306318405e5136ec06fb53b0043348bd0df3fa6f165c0eddf0e0fe64e18fbf4"
+  },
+  {
+    "id": "FIT-116",
+    "path": "Einzelbilder/FIT-116.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 688421,
+    "sha256": "df29e751ff04282cf7de0a22f5b995c4d2e215ac7458e38cb786a9cfaa55f976"
+  },
+  {
+    "id": "FIT-117",
+    "path": "Einzelbilder/FIT-117.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 567623,
+    "sha256": "57f582a3532a1d7a39b1c2d3db91681674f64a22fefe29aabef9a119450e208c"
+  },
+  {
+    "id": "FIT-118",
+    "path": "Einzelbilder/FIT-118.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 698852,
+    "sha256": "f9a0c99c4b8f1a9bfa54b2b520c6901702532ad3c44fcf921c2f59b527dd21e3"
+  },
+  {
+    "id": "FIT-119",
+    "path": "Einzelbilder/FIT-119.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 772995,
+    "sha256": "df61d62ddae520d70cd47ddb61a84872f3ec2404699fa32639e96eb62ea2e24c"
+  },
+  {
+    "id": "FIT-120",
+    "path": "Einzelbilder/FIT-120.png",
+    "width": 1500,
+    "height": 1500,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 524055,
+    "sha256": "3d2691d4f28a51da51454a2cfa876a399c24f6b3672684248cbf40cf88d77952"
+  }
+]

@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),A=require('./adaptive');
+const p=A.weeklyPlan('2026-12-08');assert(p.ids.includes('FIT-114'));assert(!p.ids.includes('FIT-118'));assert.equal(p.targets['FIT-114'],20);assert(A.rule('FIT-114').timed);assert.equal(p.ids.length,9);assert.equal(p.seconds+p.warmup+p.cooldown,900);assert(A.weeklyPlan('2026-12-10').ids.includes('FIT-118'));assert(A.weeklyPlan('2026-12-12').ids.includes('FIT-118'));console.log('Foot arch activation replaces Tuesday shake-out; other recovery slots retained');

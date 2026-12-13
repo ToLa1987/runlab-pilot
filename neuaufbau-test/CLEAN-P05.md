@@ -1,0 +1,2 @@
+# Prototyp 05
+Laufmenü mit Empfehlung, freiem GPS-Lauf, Dauerlauf, Intervall und Antritt sowie Zugang zu bestehenden Programmen. Empfehlung konservativ: nach einem erfassten Lauf in den letzten 48 Stunden lockere Erholung, sonst Dauerlauf. Keine individuelle Leistungsprogression oder neue Sprachimpulse im Laufmodul implementiert. Bestehende GPS-/Sprachführung und lokale Speicherung bleiben. Browser-/Gerätetest offen; Bildschirm muss aktiv bleiben. 

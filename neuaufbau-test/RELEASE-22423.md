@@ -1,0 +1,1 @@
+V2.24.23: eight library sections, seven local exercise covers, endurance links to running. Mix label retains existing program identifiers. Adapted recommendation explicitly labeled; conservative load rules retained. Library navigation and responsive toolbar adjusted. Own-training additional focus programs and radar harmonization still pending. Browser and iPhone checks pending.

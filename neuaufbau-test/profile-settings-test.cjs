@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const {readAudioPreference}=require('./profile-settings.js');for(const [v,expected] of [[null,true],['off',false],['on',true]])assert.equal(readAudioPreference({getItem:()=>v},'x'),expected);assert.equal(readAudioPreference({getItem(){throw Error()}},'x'),true);console.log('Profile settings tests passed');

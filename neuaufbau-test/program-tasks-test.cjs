@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),{eligible}=require('./program-tasks.js');const t={program:'CIR-001',start_day:'2026-11-30',end_day:'2026-11-30'},r={id:'CIR-001',status:'completed',started:'2026-11-30T10:00:00Z',seconds:300};assert(eligible(r,t));assert(!eligible({...r,status:'aborted'},t));assert(!eligible({...r,started:'2026-11-29T10:00:00Z'},t));assert(!eligible({...r,seconds:-1},t));console.log('program tasks OK');
+assert(!eligible({...r,level:2},t));assert(eligible({...r,level:2},{...t,level:2}));assert(!eligible(r,{...t,level:3}));

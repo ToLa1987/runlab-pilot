@@ -1,0 +1,2 @@
+# V2.24.26.2
+Laufprogramm-Vorlesen über vorhandene Browser-Sprachausgabe, mit Stopp und Abbruch beim Start. Laufabschluss: freiwillige Belastungsbewertung vor Ergebnis, Speicherung vorher, Überspringen möglich. Geführte abgebrochene Läufe behalten bisherigen Abschluss. Keine neue zentrale Sprachkoordination; Browser-/iPhone-Abnahme offen. 260 Tests im ersten Durchlauf bestanden, Cache-Versionsassertion aktualisiert und erneut bestanden. Lauf-Speicher-Lifecycle-Test prüft verzögerte Ergebnisanzeige.

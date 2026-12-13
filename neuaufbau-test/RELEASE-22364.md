@@ -1,0 +1,2 @@
+# V2.23.64
+Fitnesstest: kompakte Auswahl, Varianten unter Optionen, automatische akustische Zeithilfe, Sicherheitsdialog statt Checkbox, Sprachansage. Reaktionstest: kürzere Einführung, größere Signalfelder, Ergebnisdetails, ausgeblendete Startoptionen während Messung. Messprotokolle unverändert. 247 bestehende Testdateien bestanden. Kein neuer dynamischer UI-Test, keine Smartphone-Abnahme. Sprachansage kann in laufenden Test hineinreichen. Sicherheitsdialog bleibt bewusst erhalten.

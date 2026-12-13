@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),A=require('./adaptive.js'),C=require('./smart-coach.js');
+const date='2026-12-03',base=A.weeklyPlan(date,[]);
+const r=(date,sessionEffort)=>({kind:'daily',date,sessionEffort,done:3,total:3,finishedPlan:true});
+const plan=(records,schedule=null)=>C.adapt(base,date,records,schedule,A);
+assert.equal(plan([r('2026-12-02',4)]).context,'dailyRecovery');
+assert.equal(plan([r(date,5)]).context,'dailyRecovery');
+assert.equal(plan([r('2026-12-02',3)]).context,'normal');
+assert.equal(plan([r('2026-12-01',5)]).context,'normal');
+const rows=[r('2026-12-01',5),r('2026-12-01',2),r('2026-11-30',4)];
+assert.equal(plan(rows).context,'light');assert.equal(plan(rows.reverse()).context,'light');
+assert.equal(plan([r(date,5)],['free','free','free','match','free','free','free']).context,'dailyRecovery');
+const light=plan([r(date,5)]);assert.equal(light.focus,"Lockere Mobilität");assert(light.seconds+light.warmup+light.cooldown>=900);
+console.log('Daily load recovery checks passed');

@@ -1,0 +1,1 @@
+Sechs Hauptbereiche, elf bestehende Unterkategorien, globale Suche und Gesamtliste bleiben. 203 Testdateien bestanden. Keine visuelle Smartphone-Prüfung. Verletzungsvorbeugung unter Beine, Regeneration unter Beweglichkeit.

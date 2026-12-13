@@ -1,0 +1,2 @@
+# V2.03.2
+240 zusätzliche redaktionelle Technikhinweise (2 je FIT-ID), zusätzlich zum bestehenden Grundhinweis. Auswahl anhand bisheriger bestätigter Ausführungen modulo 3; im adaptiven Ganzkörper- und Zusatztraining sichtbar und für Startansage bzw. zeitgesteuerte Hinweise genutzt. Grundhinweis bleibt sichtbar. Keine unabhängige sportfachliche Prüfung, kein Browser-/iPhone-Test, keine neuen Bilder. Freie Altprogramme unverändert. 68 automatisierte Testskripte bestanden.

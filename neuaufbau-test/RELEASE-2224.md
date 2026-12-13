@@ -1,0 +1,2 @@
+# V2.22.4
+GPS-Vorprüfung in sichtbaren Laufansichten, getrennt von Trainingsaufzeichnung. Drei aktuelle Messungen <=20 m über mindestens zwei Sekunden, letzte höchstens fünf Sekunden alt. Start bleibt möglich. Vorprüfung endet bei Start, Verlassen der Ansicht oder Hintergrund. Genauigkeitsklassen sind technische Annahmen, keine gemessene Fehlergarantie. Reale Geräteprüfung und Energieverbrauch offen. 186 automatisierte Testdateien bestanden; neuer Test prüft Qualitätsfunktion, nicht Browser-Lebenszyklus.

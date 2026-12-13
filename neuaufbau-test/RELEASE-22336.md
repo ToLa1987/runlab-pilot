@@ -1,0 +1,2 @@
+# V2.23.36 – Situativer Sprachcoach
+Adaptive Erholungspausen: Bei zu schwerer Vorgabe wird Bewegungsqualität bevorzugt, bei neuem bestätigtem Höchstwert Motivation. Sonst bisherige Rotation. Keine unmittelbare Wiederholung, bestehendes Zeitbudget und Sprachmodus bleiben erhalten. Alle 600 Texte unverändert. Zirkel und Laufcoach unverändert. 225 automatisierte Testdateien bestanden. Smartphone-Hörtest offen; tatsächliche Sprechdauer hängt von Stimme und Tempo ab.

@@ -1,0 +1,2 @@
+# V2.03.1
+Automatic promotion in adaptive daily and extra planning: wall push-up → knee push-up → push-up; squat → paused squat. Two successful confirmations at current ceiling required. New variant uses its own stored level or initial target. Existing history is not changed. Other families remain disabled pending technical/sport review. Legacy free programs unchanged. Browser and iPhone tests outstanding.

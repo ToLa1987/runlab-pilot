@@ -1,0 +1,2 @@
+# V2.23.54
+Geführtes Körpertraining: Pausenüberspringen gegen veraltete Klicks abgesichert, Beenden aus unterbrochenem Training mit Bestätigung, Zeitlabel einschließlich Pausen präzisiert. Simulierter Regressionstest ergänzt; 240 Testdateien bestanden. Keine Änderung der Belastungsvorgaben oder Datenformate. Keine visuelle Browser-/iPhone-Abnahme; Zirkel, Lauftraining und Bibliothek nicht separat in dieser Version überarbeitet.

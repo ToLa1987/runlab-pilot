@@ -1,0 +1,1 @@
+V2.23.66: Drei Wochenkennzahlen, Radar vor vier Menüpunkten. Leistungsentwicklung bündelt Standardtests, getrennte leichtere Testwerte, Übungsentwicklung und Bestleistungen. Laufdetails separat; Monats- und Gesamtstatistik in Historie. Meilensteinseite nicht mehr im Menü, Logik unverändert. Drei statische Tests angepasst. Keine Browser-/Geräteprüfung.

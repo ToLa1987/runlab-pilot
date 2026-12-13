@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('app.js','utf8');const ctx={state:'running',last:null,lastFix:0,acc:null,speed:null,meters:0,gaps:0,points:[],Date:{now:()=>20000},$:()=>({}),duration:()=>1000,render(){}};vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('function distance('),src.indexOf('let wakePending')),ctx);
+const fix=(t,lat=48,accuracy=4,speed=2)=>ctx.fix({timestamp:t,coords:{latitude:lat,longitude:9,accuracy,speed}});
+fix(15000);assert.equal(ctx.points.length,1);fix(14000,48.0001);assert.equal(ctx.points.length,1);fix(21000);assert.equal(ctx.points.length,1);fix(16000,48.00004,4,-1);assert(ctx.meters>4);assert(ctx.speed>0);fix(17000,48.00004,0);assert.equal(ctx.last,null);assert.equal(ctx.gaps,1);const m=ctx.meters;fix(18000,48.001);assert.equal(ctx.meters,m);fix(19000,91);assert.equal(ctx.last,null);console.log('GPS filter OK');

@@ -1,0 +1,2 @@
+# V2.02.12
+Trainingsvorschau für Ganzkörper- und Zusatztraining, expliziter Start, feste Vorschau-Zielwerte, geschätzte Dauer, Rückkehr ohne neuen Entwurf. Start verweigert bei fehlgeschlagener Speicherung. Phase wird gespeichert; Aufwärmen wird bei Wiederaufnahme neu gestartet, Pausen werden übersprungen, Übung/Abwärmen starten neu. Aktive Zeit weiterhin nicht exakt; iPhone-Touchproblem offen. Keine Browser-Praxistests.
