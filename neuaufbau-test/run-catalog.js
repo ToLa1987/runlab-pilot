@@ -435,7 +435,7 @@ const RunCatalog = {
     ]
   },
   "RL-P009": {
-    "name": "Football Athletic Run 25",
+    "name": "Laufen, Beinkraft und Balance · 25 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",
@@ -520,7 +520,7 @@ const RunCatalog = {
     ]
   },
   "RL-P010": {
-    "name": "Running & Core 25",
+    "name": "Laufen und Rumpf kräftigen · 25 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",
@@ -605,7 +605,7 @@ const RunCatalog = {
     ]
   },
   "RL-P011": {
-    "name": "Running & Coordination 20",
+    "name": "Laufen und Koordination · 20 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",
@@ -660,7 +660,7 @@ const RunCatalog = {
     ]
   },
   "RL-P012": {
-    "name": "Running & Strength 30",
+    "name": "Laufen und Beine kräftigen · 30 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",
@@ -745,7 +745,7 @@ const RunCatalog = {
     ]
   },
   "RL-P013": {
-    "name": "Antritt & Fußarbeit 20",
+    "name": "Antritt und schnelle Füße · 20 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",
@@ -844,7 +844,7 @@ const RunCatalog = {
     ]
   },
   "RL-P014": {
-    "name": "Complete Football Fitness 30",
+    "name": "Laufen, Kraft und Koordination · 30 Min.",
     "phases": [
       {
         "name": "Zunächst locker gehen, dann langsam einlaufen",

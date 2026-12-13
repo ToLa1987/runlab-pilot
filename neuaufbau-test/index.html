@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,summary:
 .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
 .timeline{list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-block:12px;border-bottom:1px solid var(--line)}.timeline li:first-child{padding-top:0}.timeline li:last-child{padding-bottom:0;border-bottom:0}.timeline small{color:var(--muted);grid-column:1/-1}
 video,.movement{display:block;width:100%;aspect-ratio:1.45;background:var(--pale);object-fit:contain;border-radius:15px}.timer{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:8px}.timer strong{font-size:2rem;font-variant-numeric:tabular-nums}.timer span{font-weight:750}progress{width:100%;height:8px;display:block;margin:12px 0 19px;accent-color:var(--blue)}.hint{margin-top:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
-.result{text-align:center;background:#f0f6fb;border:1px solid var(--line);border-radius:20px;padding:25px 16px 16px}.result h1{font-size:1.7rem}.mark{width:60px;height:66px;margin:0 auto 13px;display:grid;place-items:center} .check{font-size:1.75rem;color:var(--blue)}
+.result{text-align:center;background:#f0f6fb;border:1px solid var(--line);border-radius:20px;padding:25px 16px 16px}.result h1{font-size:1.7rem}
  .celebration{
   position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse at center,#214b77,#102741 72%);
@@ -72,9 +72,26 @@ nav button[aria-pressed="true"] .sound-waves{display:none}
 .celebration{z-index:10}
 .run-distance{text-align:center}.run-distance strong{display:block;font-size:2.55rem;font-variant-numeric:tabular-nums}.run-distance small,.run-distance p{color:var(--muted)}.run-distance p{margin-top:8px}.route{width:min(100%,280px);background:white;border-radius:12px}
 input[type=range]{width:100%;margin:12px 0;accent-color:var(--blue)}.mix-choice{display:flex;align-items:center;gap:8px;min-height:44px}.radar{margin-block:12px}.radar svg{width:min(100%,210px);display:block;margin:auto}.radar-list{list-style:none;padding:0;margin:0}.radar-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.radar-list button{width:auto}.route-controls{display:flex;gap:4px;flex-wrap:wrap}.route-controls button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy)}
+
+.opening[hidden]{display:none}.opening{position:fixed;inset:0;z-index:20;width:100%;border:0;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--navy);color:white;text-align:center;padding:24px}.opening img{width:72px}.opening strong{font-size:clamp(2rem,10vw,3rem);font-style:italic;letter-spacing:.07em}.opening span{font-weight:850;font-size:clamp(1.05rem,5vw,1.65rem);line-height:1.55}.opening small{margin-top:16px;color:#c6e4ff}
+.phase-card summary{display:grid;grid-template-columns:1fr auto;gap:4px 10px}.phase-card summary::before{display:none}.phase-card summary strong::before{content:'＋ ';color:var(--blue)}.phase-card[open] summary strong::before{content:'− '}.phase-card summary small{grid-column:1/-1;color:var(--muted);font-weight:400}.phase-card ol{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.muscle-card{padding:0 12px;margin-top:8px}.muscle-card img{width:100%;border-radius:12px}
+.run-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.run-metrics>div{border:1px solid var(--line);background:#fff;text-align:center;border-radius:12px;padding:8px 3px}.run-metrics strong,.run-metrics small{display:block}.run-metrics strong{font-size:clamp(1rem,5vw,1.4rem);font-variant-numeric:tabular-nums}.run-metrics small{color:var(--muted)}
+#pocket{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;background:#080e18;color:#b9c9dc;padding:24px;text-align:center}#pocket[open]{display:grid;align-content:center;justify-items:center;gap:14px}#pocket p{color:#b9c9dc}#pocket strong{font-size:2.8rem}#pocket button{touch-action:none;width:min(100%,320px);border:1px solid #53677d;background:#18283b;border-radius:12px;padding:10px;color:#d4e4f4}#pocket button:active{background:#36536e}
+.result{padding:0 0 15px;overflow:hidden;background:white}.result-hero{background:var(--navy);color:white;padding:21px 14px 19px}.result-hero img{height:42px;width:auto}.result-hero h1{margin:4px 0 14px;color:#fff}.result .result-type,.result-hero .metric span{color:#c6e4ff}.result-type{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.result-values{display:flex;justify-content:center;gap:9px;padding:12px 12px 0}.result-values .metric{flex:1;background:var(--pale);border-radius:12px;padding:9px 4px}.result .stack{margin:12px 12px 0}.result .result-status{margin:12px 12px 0;font-size:.86rem}.result details{margin-inline:12px;text-align:left}.result .hint{margin-inline:12px}
+.radar-list button{background:#e2effd;color:#135bb8;font-weight:800;border-color:#acc8e6}.mix-choice{background:#f2f7fc;padding:8px 10px;border-radius:10px;margin-bottom:5px}.mix-choice input{width:20px;height:20px;accent-color:var(--blue)}#mix-duration{display:block}fieldset{border:0;padding:0;margin-top:14px}legend{font-weight:750;margin-bottom:6px}
 </style>
+<button type="button" class="opening" id="opening" data-action="dismiss-opening" aria-label="Startanimation überspringen" hidden>
+  <img src="tvk-wappen.png" alt="TV Kemnat"><strong>FITNESS-LAB</strong>
+  <span>TRAIN SMART.<br>TRAIN CONSISTENTLY.<br>PLAY BETTER.</span><small>Tippen zum Überspringen</small>
+</button>
+<dialog id="pocket" aria-label="Taschenmodus">
+  <p>Taschenmodus</p><strong id="pocket-distance"></strong><p id="pocket-time"></p>
+  <button type="button" id="pocket-hold">Zum Entsperren gedrückt halten</button>
+  <button type="button" data-action="pocket-close" class="quiet">Direkt entsperren</button>
+</dialog>
 <div class="shell">
-<header><div><button data-action="home" aria-label="Fitness-Lab, Startseite">FITNESS-LAB</button><small>Neuaufbau 06</small></div><img src="tvk-wappen.png" alt="TV Kemnat"></header>
+<header><div><button data-action="home" aria-label="Fitness-Lab, Startseite">FITNESS-LAB</button><small>Neuaufbau 07</small></div><img src="tvk-wappen.png" alt="TV Kemnat"></header>
 <main id="screen" tabindex="-1"></main>
 <nav aria-label="Hauptnavigation">
   <button data-action="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg>Start</button>
@@ -121,10 +138,10 @@ const comboPlan = [
   runPhase('Locker auslaufen',120)
 ];
 function planPreview(plan) {
-  const timeline=`<ol class="timeline">${plan.map(phase=>
+  const timeline=`<ol class="timeline">${plan.filter(phase=>!phase.confirm).map(phase=>
     `<li><strong>${phase.name}</strong><span>${phase.confirm?'Bestätigen':phase.meters?phase.meters+' m':fmt(phase.seconds)}</span></li>`).join('')}</ol>`;
-  return plan.length>6
-    ? `<details class="panel"><summary>Trainingsablauf · ${plan.length} Abschnitte</summary>${timeline}</details>`
+  return plan.filter(phase=>!phase.confirm).length>6
+    ? `<details class="panel"><summary>Trainingsablauf · ${plan.filter(phase=>!phase.confirm).length} Abschnitte</summary>${timeline}</details>`
     : `<div class="panel">${timeline}</div>`;
 }
 function currentPhase() {
@@ -237,21 +254,23 @@ function home() {
 
 function preview() {
   return `${back()}<p class="eyebrow">Körperfitness · 15 Minuten</p><h1>Stabil im Zweikampf</h1>
-    <div class="stack"><div class="panel"><ol class="timeline" aria-label="Trainingsablauf">
-    ${phases.map(phase => `<li><strong>${phase.name}</strong><span>${phase.end - phase.start} Min.</span><small>${phase.description}</small></li>`).join('')}
-    </ol></div>${button('Training starten','start')}${button('Einzelübungen','moves','quiet')}</div>`;
+    <div class="stack" aria-label="Trainingsablauf">
+    ${phases.map(phase => `<details class="panel phase-card"><summary><strong>${phase.name}</strong><span>${phase.end - phase.start} Min.</span><small>${phase.description}</small></summary>
+      <ol class="timeline">${schedule.slice(phase.start,phase.end).map(key=>`<li><strong>${moves[key][0]}</strong><span>40 Sek.</span><small>20 Sek. Wechselzeit</small></li>`).join('')}</ol></details>`).join('')}
+    ${button('Training starten','start')}</div>`;
+
 }
 
 function movement(key) {
   const [name,hint] = moves[key] || [exercises.find(item=>item.id===key).name,exercises.find(item=>item.id===key).cue];
-  return `<video muted playsinline loop autoplay aria-label="Bewegungsdemo: ${name}" poster="${media[key].image}" src="${media[key].video}"></video><p class="hint">${hint}</p>`;
+  return `<video muted playsinline loop autoplay aria-label="Bewegungsdemo: ${name}" poster="${media[key].image}" src="${media[key].video}"></video><p class="hint">${hint}</p><details class="panel muscle-card"><summary>Übungsbild und Muskeln</summary><img src="${media[key].image}" alt="Übungskarte mit Muskelmarkierungen: ${name}" loading="lazy"></details>`;
 }
 
 function active() {
   const {kind, step, key, goal, paused} = session;
   const phase = phases.find(item => step >= item.start && step < item.end);
   const current=currentPhase();
-  const title = current?.name || (kind === 'run' ? goal : (moves[key]?.[0] || exercises.find(item=>item.id===key).name));
+  const title = (current?.confirm?'Technikblock':current?.name) || (kind === 'run' ? goal : (moves[key]?.[0] || exercises.find(item=>item.id===key).name));
   const liveMedia = current ? (current.key ? movement(current.key) : current.rest ? '<p>Mach dich für den nächsten Abschnitt bereit.</p>' : '') : kind==='run' ? '' : movement(key);
   const showGps = !!session.track && isRunningPhase(current);
   const confirmation = current?.confirm === true;
@@ -259,13 +278,16 @@ function active() {
     ${kind === 'training' && !current ? `<progress value="${step}" max="15" aria-label="Abgeschlossene Übungsabschnitte"></progress>` : ''}
     ${current ? `<progress value="${session.programIndex}" max="${session.program.length}" aria-label="Abgeschlossene Phasen"></progress>` : ''}
     ${liveMedia}
-    ${showGps ? '<div class="panel run-distance"><strong id="run-distance"></strong><small>Distanz</small><p id="gps-status" role="status"></p></div>' : ''}
-    ${current ? `<p class="hint">Abschnitt ${session.programIndex+1} von ${session.program.length}${session.program[session.programIndex+1] ? ' · Danach: '+session.program[session.programIndex+1].name : ''}</p>` : ''}
+    ${showGps ? `<div class="panel run-distance"><strong id="run-distance"></strong><small>Distanz</small><p id="gps-status" role="status"></p></div>
+      <div class="run-metrics"><div><strong id="run-time"></strong><small>Laufzeit</small></div><div><strong id="run-speed"></strong><small>km/h</small></div><div><strong id="run-pace"></strong><small>Ø Min./km</small></div></div>
+      <details class="panel" id="live-map-details"><summary>Strecke ansehen</summary><div id="live-map"></div></details>` : ''}
+    ${current ? `<p class="hint">Abschnitt ${session.programIndex+1} von ${session.program.length}${session.program[session.programIndex+1] ? ' · Danach: '+(session.program[session.programIndex+1].confirm?'Technikblock':session.program[session.programIndex+1].name) : ''}</p>` : ''}
     <div class="timer"><span id="timer-label"></span><strong id="timer"></strong></div>
     <div class="stack">
-      <div class="row">${confirmation ? button('Fläche geprüft','confirm-area') + button('Locker weiter','skip-area','secondary') : button(paused ? 'Fortsetzen' : 'Pausieren','pause','secondary') + button(kind === 'training' && !current && step < 14 ? 'Nächster Abschnitt' : 'Abschließen','next')}</div>
+      <div class="row">${confirmation ? button('Fläche frei · starten','confirm-area') + button('Locker weiter','skip-area','secondary') : button(paused ? 'Fortsetzen' : 'Pausieren','pause','secondary') + button(kind === 'training' && !current && step < 14 ? 'Nächster Abschnitt' : 'Abschließen','next')}</div>
       ${kind === 'training' && !current ? '<details><summary>Prototyp testen</summary><p class="small">Öffnet ein Beispielergebnis für die ganze Einheit.</p>' + button('Abschluss ansehen','sample','quiet') + '</details>' : ''}
-      ${button('Abbrechen','cancel','quiet')}
+      ${showGps ? button('Taschenmodus','pocket-open','secondary') : ''}
+      ${button('Abbrechen','cancel','secondary')}
     </div>`;
 }
 
@@ -276,16 +298,21 @@ function summary() {
   const isRun = kind === 'run';
   const unit = kind === 'exercise';
   const headline = result.programComplete===false ? 'Einheit vorzeitig beendet' : isRun ? 'Gut gelaufen!' : unit ? 'Übung geschafft!' : 'Stark trainiert!';
-  return `<section class="result"><div class="result-brand">FITNESS-LAB</div><div class="mark"><span class="check" aria-hidden="true">✓</span></div>
-    <h1>${headline}</h1><p>${sample ? 'Beispielergebnis' : saved ? 'Ergebnis gespeichert.' : 'Das Ergebnis konnte nicht gespeichert werden.'}</p>
-    <div class="metrics">
-      <div class="metric major"><strong>${isRun ? formatKm(result.meters) : fmt(duration)}</strong><span>${isRun ? 'Distanz' : 'Dauer'}</span></div>
-      ${isRun ? `<div class="row"><div class="metric"><strong>${fmt(duration)}</strong><span>Dauer</span></div><div class="metric"><strong>${pace}</strong><span>Ø Min./km</span></div></div>` :
-        unit ? '' : kind==='combo' ? `<div class="metric"><strong>${formatKm(result.meters)}</strong><span>Laufdistanz</span></div>` : `<div class="metric"><strong>${count} von ${result.total??15}</strong><span>Abgeschlossene Übungsabschnitte</span></div>`}
-    </div><div class="stack">${button(unit ? 'Zu den Einzelübungen' : 'Zur Startseite',unit ? 'group' : 'home')}
-    ${!sample&&!saved ? button('Erneut speichern','retry','secondary') : ''}
-    ${kind === 'training' ? button('Weitertrainieren','moves','secondary') : ''}</div>
-    ${route ? routePanel(route) : (isRun||kind==='combo') && !result.meters ? '<p class="hint">Keine GPS-Strecke aufgezeichnet.</p>' : ''}</section>`;
+  const mainValue=isRun?formatKm(result.meters):fmt(duration);
+  const primaryLabel=isRun?'Distanz':'Trainingszeit';
+  const secondary = isRun ? [[fmt(duration),'Dauer'],[pace,'Ø Min./km']] :
+    kind==='combo' ? [[formatKm(result.meters),'Laufdistanz'],[fmt(result.runningSeconds),'Laufzeit']] :
+    unit ? [] : [[`${count} / ${result.total??15}`,'Abschnitte geschafft']];
+  return `<section class="result"><div class="result-hero">
+    <img src="tvk-wappen.png" alt=""><p class="result-type">${historyTitle(result)}</p><h1>${headline}</h1>
+    <div class="metric major"><strong>${mainValue}</strong><span>${primaryLabel}</span></div></div>
+    ${secondary.length?`<div class="result-values">${secondary.map(([value,label])=>`<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}</div>`:''}
+    <p class="result-status">${sample?'Beispielergebnis':saved?'Ergebnis gespeichert':'Ergebnis konnte nicht gespeichert werden'}</p>
+    <div class="stack">${!sample&&!saved ? button('Erneut speichern','retry') : ''}
+    ${button(unit ? 'Zu den Einzelübungen' : 'Zur Startseite',unit ? 'group' : 'home',!sample&&!saved?'secondary':'primary')}
+    ${kind==='training'?button('Weitertrainieren','moves','secondary'):''}</div>
+    ${route?routePanel(route):(isRun||kind==='combo')&&!result.meters?'<p class="hint">Keine GPS-Strecke aufgezeichnet.</p>':''}</section>`;
+
 }
 
 const historyLabels={run:'Laufen',combo:'Kombitraining',training:'Körperfitness',exercise:'Einzelübung',reaction:'Reaktionstraining',circuit:'Zirkeltraining'};
@@ -360,7 +387,7 @@ const views = {
   combo: () => `${back()}<h1>Kombitraining</h1><div class="stack">${tile('Laufen und Stabilität','10 Minuten','comboPreview')}${RunGroups[6].ids.map(id=>tile(RunCatalog[id].name,'Ablauf ansehen','program-'+id)).join('')}</div>`,
   comboPreview: () => `${back('combo')}<p class="eyebrow">Kombitraining · 10 Minuten</p><h1>Laufen und Stabilität</h1>${planPreview(comboPlan)}<div class="stack">${button('Kombitraining starten','start-combo')}</div>`,
   profile: () => `${back()}<h1>Profil</h1><div class="stack">
-    <section class="panel"><h2>App-Version</h2><p>Neuaufbau 06</p><p id="update-status" class="hint" role="status"></p><div class="stack">${button('Nach Updates suchen','update','secondary')}</div></section>
+    <section class="panel"><h2>App-Version</h2><p>Neuaufbau 07</p><p id="update-status" class="hint" role="status"></p><div class="stack">${button('Nach Updates suchen','update','secondary')}</div></section>
     <section class="panel"><h2>Datensicherung</h2><div class="stack">${button('Sicherung herunterladen','export','secondary')}${button('Sicherung importieren','import','secondary')}</div><p id="export-status" role="status"></p></section>
     </div>`,
   cancel: () => `<h1>Einheit abbrechen?</h1><p>Der aktuelle Durchlauf wird verworfen.</p><div class="stack">${button('Einheit fortsetzen','resume')}${button('Abbrechen bestätigen','discard','secondary')}</div>`
@@ -441,6 +468,7 @@ function saveResult() {
 
 function finish(sample = false, programComplete) {
   const {kind,total,completed,track}=session;
+  closePocket();
   if(track)stopGps();
   if(kind==='exercise'&&total>=1){const group=exerciseGroup(session.key);if(group)session.groups[group]=1;}
   result={kind,duration:sample?900:Math.floor(total),count:sample?15:completed,
@@ -498,13 +526,13 @@ function advanceProgram() {
   if(session.programIndex+1===session.program.length)return finish(false,true);
   session.programIndex++;
   const phase=currentPhase();
-  if(isRunningPhase(before)&&!isRunningPhase(phase))stopGps();
+  if(isRunningPhase(before)&&!isRunningPhase(phase)){closePocket();stopGps();}
   session.elapsed=0;
   session.distanceAtPhaseStart=session.track?.meters??0;
   session.last=performance.now();
   render('active');
   if(session.track&&!isRunningPhase(before)&&isRunningPhase(phase))startGps();
-  speak(phase.name+'.');
+  speak(phase.confirm?'Für den Technikblock kurz anhalten.':phase.name+'.');
 }
 
 function updateTimer() {
@@ -513,7 +541,25 @@ function updateTimer() {
   const phase=currentPhase();
   const remaining = phase?.seconds ? Math.ceil(phase.seconds-elapsed) : kind === 'training' ? Math.ceil((elapsed < 40 ? 40 : 60) - elapsed) : Math.floor(elapsed);
   if(session.track&&isRunningPhase(phase)){
-    document.querySelector('#run-distance').textContent=formatKm(session.track.meters);
+    const {track,runningTime}=session;
+    const distance=formatKm(track.meters);
+    document.querySelector('#run-distance').textContent=distance;
+    document.querySelector('#run-time').textContent=fmt(Math.floor(runningTime));
+    document.querySelector('#run-speed').textContent=!paused&&Number.isFinite(track.speed)&&Date.now()-track.received<=5000
+      ? (track.speed*3.6).toLocaleString('de-DE',{maximumFractionDigits:1}) : '–';
+    document.querySelector('#run-pace').textContent=track.meters>=50&&runningTime>0
+      ? fmt(Math.round(runningTime/(track.meters/1000))) : '–';
+    const map=document.querySelector('#live-map');
+    const details=document.querySelector('#live-map-details');
+    if(details?.open&&map.dataset.points!==String(track.points.length)){
+      map.dataset.points=String(track.points.length);
+      map.innerHTML=RunTracker.route(track.points)||'<p>Die Strecke erscheint nach den ersten GPS-Punkten.</p>';
+    }
+    const pocket=document.querySelector('#pocket');
+    if(pocket?.open){
+      document.querySelector('#pocket-distance').textContent=distance;
+      document.querySelector('#pocket-time').textContent=fmt(Math.floor(runningTime));
+    }
     const status=document.querySelector('#gps-status');
     const text=paused?'GPS pausiert':session.track.status;
     if(status.textContent!==text) status.textContent=text;
@@ -528,7 +574,7 @@ function togglePause() {
   session.paused = !session.paused;
   session.last = performance.now();
   const control = document.querySelector('[data-action="pause"]');
-  control.textContent = session.paused ? 'Fortsetzen' : 'Pausieren';
+  if(control)control.textContent = session.paused ? 'Fortsetzen' : 'Pausieren';
   if(session.track&&isRunningPhase(currentPhase())){if(session.paused)stopGps();else startGps();}
   const video = screen.querySelector('video');
   if (session.paused) video?.pause();
@@ -615,10 +661,56 @@ document.addEventListener('input',event=>{
     if(control.checked)mixSelection.add(group);else mixSelection.delete(group);
   }
 });
+const pocket=document.querySelector('#pocket');
+const holdControl=document.querySelector('#pocket-hold');
+let pendingHold;
+let pocketLock;
+let pocketGeneration=0;
+function resetHold() {
+  clearTimeout(pendingHold);
+  pendingHold=undefined;
+}
+function closePocket() {
+  pocketGeneration++;
+  resetHold();
+  if(pocket?.open)pocket.close();
+  if(pocketLock){pocketLock.release().catch(()=>{});pocketLock=null;}
+}
+async function openPocket() {
+  if(!session?.track||!isRunningPhase(currentPhase())||!pocket||pocket.open)return;
+  pocket.showModal();
+  updateTimer();
+  const generation=++pocketGeneration;
+  try {
+    const lock=await navigator.wakeLock?.request('screen');
+    if(!lock)return;
+    if(generation!==pocketGeneration||!pocket.open){await lock.release();return;}
+    pocketLock=lock;
+  }catch{}
+}
+holdControl?.addEventListener('pointerdown',event=>{
+  if(!pocket.open||pendingHold!==undefined||!event.isPrimary)return;
+  holdControl.setPointerCapture?.(event.pointerId);
+  pendingHold=setTimeout(closePocket,1800);
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])holdControl?.addEventListener(event,resetHold);
+pocket?.addEventListener('cancel',event=>{event.preventDefault();closePocket();});
+const opening=document.querySelector('#opening');
+function dismissOpening(){if(opening)opening.hidden=true;}
+try{
+  if(opening&&!sessionStorage.getItem('fitness-lab-opening')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    sessionStorage.setItem('fitness-lab-opening','1');
+    opening.hidden=false;
+    setTimeout(dismissOpening,2600);
+  }
+}catch{}
 document.addEventListener('click', event => {
   const control = event.target.closest('button[data-action]');
   const action = control?.dataset.action;
   if (!action || page === 'celebration' || applyingUpdate) return;
+  if(action==='dismiss-opening')return dismissOpening();
+  if(action==='pocket-open')return openPocket();
+  if(action==='pocket-close')return closePocket();
   if(action==='road-map'){
     const entry=page==='result'?result:viewedEntry;
     const host=control.closest('.route-preview');
@@ -720,9 +812,9 @@ document.addEventListener('click', event => {
   if (Object.hasOwn(views,action)) render(action);
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden&&page==='active'&&session?.track&&!session.paused)togglePause();
+  if(document.hidden){closePocket();if(page==='active'&&session?.track&&!session.paused)togglePause();}
 });
-window.addEventListener('pagehide',stopGps);
+window.addEventListener('pagehide',()=>{closePocket();stopGps();});
 setInterval(() => {
   if (page !== 'active' || session.paused) return;
   tick();

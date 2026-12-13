@@ -1,9 +1,9 @@
-Fitness-Lab · Neuaufbau 06
+Fitness-Lab · Neuaufbau 07
 
-ZIP vollständig entpacken und den gesamten Inhalt unter der bestehenden separaten HTTPS-Testadresse bereitstellen. Unter Profil steht „Neuaufbau 06“. Die veröffentlichte Haupt-App bleibt separat.
+ZIP vollständig entpacken und den gesamten Inhalt unter der separaten HTTPS-Testadresse bereitstellen. Unter Profil steht „Neuaufbau 07“. Die veröffentlichte Haupt-App bleibt separat.
 
-Freier Lauf steht oben. Geführte Laufziele und Kombitraining enthalten alle 18 Programme der bisherigen App. Nach einem gespeicherten Lauf kann die Strecke geöffnet und optional eine Straßenkarte geladen werden.
+Körperfitness: Aufwärmen, Hauptteil und Abschluss lassen sich in der Vorschau einzeln öffnen. Die eingeblendeten Zeiten entsprechen dem Timer. Beim Trainieren stehen Videos oben. Das Übungsbild mit Muskelmarkierungen lässt sich darunter öffnen.
 
-Unter Übungen → Übungen mixen lassen sich mehrere Bereiche und 5 bis 25 Minuten auswählen. Die Trainingsspinne unter Fortschritt zeigt bestätigte Übungsabschnitte pro Bereich in den letzten vier Wochen. Über Trainieren öffnet sich ein entsprechend vorausgewählter Mix.
+Laufen: Laufzeit, Geschwindigkeit, Durchschnittstempo, Distanz und aufklappbare Live-Streckenskizze. Taschenmodus nur bei sichtbarer App und nach Möglichkeit mit aktiv gehaltenem Bildschirm. Der Bildschirm kann per Gedrückthalten oder direkt entsperrt werden. Wenn iOS die Seite in den Hintergrund versetzt, pausiert GPS weiterhin.
 
-Funktionsabgleich_V2.24.70.md nennt die übernommenen, teilweise übernommenen und noch fehlenden Bereiche. Die iPhone-Prüfung steht aus.
+Die Straßenkarte mit Hintergrund bleibt im Ergebnis verfügbar. Die Kartenansicht lädt externe Kartenkacheln erst nach ausdrücklichem Antippen. Funktionsabgleich_V2.24.70.md dokumentiert offene Funktionen. Das echte GPS-Verhalten, Wake Lock und Layout wurden noch nicht am iPhone geprüft.

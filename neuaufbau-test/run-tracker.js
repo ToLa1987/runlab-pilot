@@ -9,12 +9,13 @@ const RunTracker = (() => {
   }
 
   function create() {
-    return {meters:0, points:[], last:null, received:0, segment:0, status:'GPS wird gesucht …'};
+    return {meters:0, points:[], last:null, received:0, speed:null, segment:0, status:'GPS wird gesucht …'};
   }
 
   function interrupt(track) {
     if (track.last) track.segment++;
     track.last = null;
+    track.speed = null;
   }
 
   function observe(track, fix, now = Date.now()) {
@@ -30,12 +31,14 @@ const RunTracker = (() => {
     }
     const point = {lat,lon,time,accuracy};
     track.status='GPS aktiv';
+    const reported=fix.coords.speed;
+    track.speed=Number.isFinite(reported)&&reported>=0&&reported<=12?reported:null;
     if (track.last) {
       const elapsed = (time-track.last.time)/1000;
       const meters = distance(track.last,point);
       if (elapsed>15) interrupt(track);
       else if (meters/elapsed>12 || meters<Math.max(3,Math.max(accuracy,track.last.accuracy)*.45)) return;
-      else track.meters+=meters;
+      else {track.meters+=meters;track.speed??=meters/elapsed;}
     }
     track.last=point;
     track.points.push({lat,lon,segment:track.segment});

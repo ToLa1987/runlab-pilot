@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'fitness-lab-neuaufbau:' + scope.href + ':';
-const cacheName = cachePrefix + '06';
+const cacheName = cachePrefix + '07';
 const shell = ['index.html','exercises.js','run-tracker.js','route-map.js','run-catalog.js','history-import.js',
   'manifest.webmanifest','tvk-wappen.png','icon-180.png','icon-192.png','icon-512.png'];
 
