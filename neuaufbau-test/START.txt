@@ -1,0 +1,9 @@
+Fitness-Lab · Neuaufbau 05
+
+ZIP vollständig entpacken und den gesamten Inhalt unter einer separaten HTTPS-Testadresse bereitstellen. Auf dem iPhone die Testadresse in Safari öffnen und zum Home-Bildschirm hinzufügen. Der Kurzname ist „Fitness-Lab Test“. Die bestehende Fitness-Lab-App bleibt separat.
+
+Unter Profil steht die Version. „Nach Updates suchen“ aktiviert eine bereitstehende Version auf der Testseite. Die Oberfläche kann nach dem ersten erfolgreichen Laden offline geöffnet werden. Für Übungsmedien ist eine Verbindung erforderlich.
+
+Unter Profil → Datensicherung können Ergebnisse als JSON heruntergeladen und erneut importiert werden. Der Import akzeptiert auch Sicherungen der bisherigen Fitness-Lab-App. Die Datei kann GPS-Strecken enthalten. Sie bleibt auf dem Gerät, sofern sie nicht selbst weitergegeben wird.
+
+Automatisiert geprüft: Sicherungsexport und -import, Erkennen bereits vorhandener Ergebnisse, Cache-Grenzen und Update-Aktivierung. Die Installation, GPS-Aufzeichnung und Verarbeitung einer echten Datensicherung am iPhone stehen zur Praxisprüfung aus.

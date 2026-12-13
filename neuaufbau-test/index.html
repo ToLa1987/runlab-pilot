@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102741">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Fitness-Lab · Prototyp</title>
+<style>
+:root{color-scheme:light;--navy:#102741;--blue:#135bb8;--muted:#4b6176;--line:#d7e3ed;--pale:#eaf4fd}
+*{box-sizing:border-box}body{margin:0;background:#e7eef5;color:var(--navy);font:16px/1.45 system-ui,sans-serif}
+.shell{max-width:520px;min-height:100dvh;margin:auto;background:#f6f9fc;padding:0 20px 24px}
+header{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+header button{background:none;color:var(--navy);border:0;padding:0;display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;letter-spacing:.07em}
+header img{width:26px;height:32px;object-fit:contain}header small{color:var(--muted);font-size:.77rem}
+main{padding-top:25px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,8vw,2.65rem);letter-spacing:-.055em;line-height:1.04;margin-bottom:12px}h2{font-size:1.12rem}p{color:var(--muted)}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,summary:focus-visible{outline:3px solid #1464cb;outline-offset:3px}
+.stack{display:grid;gap:12px;margin:20px 0}.tile{text-align:left;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--navy);background:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%}.tile strong{font-size:1.22rem}.tile small{color:var(--muted)}.tile b{grid-column:2;grid-row:1/3;font-size:1.45rem;font-weight:500}.tile.feature{background:var(--navy);color:#fff;border-color:var(--navy);min-height:115px}.feature small{color:#c6e4ff}
+.primary,.secondary,.quiet{width:100%;padding:12px 16px;border-radius:12px;font-weight:750}.primary{background:var(--blue);color:white;border:1px solid transparent}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.quiet,.back{background:none;border:0;color:var(--blue);font-weight:700}.back{padding:0 12px 0 0;margin-top:-12px;margin-bottom:10px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
+.timeline{list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding-block:12px;border-bottom:1px solid var(--line)}.timeline li:first-child{padding-top:0}.timeline li:last-child{padding-bottom:0;border-bottom:0}.timeline small{color:var(--muted);grid-column:1/-1}
+video,.movement{display:block;width:100%;aspect-ratio:1.45;background:var(--pale);object-fit:contain;border-radius:15px}.timer{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:8px}.timer strong{font-size:2rem;font-variant-numeric:tabular-nums}.timer span{font-weight:750}progress{width:100%;height:8px;display:block;margin:12px 0 19px;accent-color:var(--blue)}.hint{margin-top:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.result{text-align:center;background:#f0f6fb;border:1px solid var(--line);border-radius:20px;padding:25px 16px 16px}.result h1{font-size:1.7rem}.mark{width:60px;height:66px;margin:0 auto 13px;display:grid;place-items:center} .check{font-size:1.75rem;color:var(--blue)}
+ .celebration{
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at center,#214b77,#102741 72%);
+  --crest-duration:900ms;
+}
+.celebration img{
+  width:clamp(84px,24vmin,136px);height:auto;
+  animation:crest-flight var(--crest-duration) linear both;
+}
+.celebration::after{
+  content:'';position:absolute;inset:50% auto auto 50%;width:9px;aspect-ratio:1;
+  border-radius:50%;background:#fff;box-shadow:0 0 16px #b2deff;
+  animation:crest-point var(--crest-duration) ease-out both;
+}
+@keyframes crest-flight{
+  0%{transform:translate(-45px,76px) scale(.12) rotate(-17deg);opacity:0}
+  18%{transform:translate(-15px,28px) scale(.55) rotate(-6deg);opacity:1}
+  42%{transform:scale(1.9);opacity:1}
+  62%{transform:scale(4.2);opacity:1}
+  78%{transform:scale(8);opacity:.28;filter:blur(4px)}
+  86%,100%{transform:scale(11);opacity:0;filter:blur(10px)}
+}
+@keyframes crest-point{
+  0%,72%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  84%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(.12);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.celebration img,.celebration::after{animation:none}}
+.metrics{display:grid;gap:12px;border-top:1px solid var(--line);margin:18px 0;padding-top:16px}.metric strong{display:block;font-size:1.2rem}.metric.major strong{font-size:2.55rem;letter-spacing:-.06em}.metric span{color:var(--muted);font-size:.9rem}.result .stack{margin-bottom:0}.small{font-size:.86rem}summary{cursor:pointer;color:var(--blue);min-height:44px;display:flex;align-items:center;font-weight:650}summary::before{content:'＋';margin-right:8px}details[open] summary::before{content:'−'}.history{list-style:none;padding:0;margin:12px 0}.history li{padding:12px 0;border-bottom:1px solid var(--line)}.history small{display:block;color:var(--muted)}
+
+.shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+header{height:auto;min-height:75px;margin-top:12px;padding:8px 14px;border:0;border-radius:16px;background:var(--navy);color:white}
+header button{color:white;min-height:0;font-size:1.28rem}
+header small{color:#d7e9f9}
+header img{width:53px;height:60px;background:none;border:0}
+.week{margin:0 0 24px;padding:12px 14px}
+.week h2{font-size:.98rem}
+.week ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;padding:0;margin:8px 0 0;text-align:center;gap:4px}
+.week li span,.week li b{display:block;font-size:.75rem}
+.week li b{width:23px;margin:3px auto 0;border-radius:50%;background:var(--pale)}
+.week li[aria-current] b{background:var(--navy);color:white}
+.tile small:empty{display:none}
+nav{position:fixed;inset:auto 0 0;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#fff;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2}
+nav button{display:grid;place-items:center;gap:3px;border:0;border-radius:10px;background:#fff;color:var(--muted);font-size:.7rem;font-weight:650;padding:5px 1px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current],nav button[aria-pressed="true"]{background:var(--pale);color:var(--blue)}
+nav button[aria-pressed="true"] .sound-waves{display:none}
+.result-brand{background:var(--navy);color:white;text-align:left;border-radius:10px;padding:12px;margin:0 0 18px;font-weight:900;font-style:italic;letter-spacing:.045em}
+.celebration{z-index:10}
+.run-distance{text-align:center}.run-distance strong{display:block;font-size:2.55rem;font-variant-numeric:tabular-nums}.run-distance small,.run-distance p{color:var(--muted)}.run-distance p{margin-top:8px}.route{width:min(100%,280px);background:white;border-radius:12px}
+</style>
+<div class="shell">
+<header><div><button data-action="home" aria-label="Fitness-Lab, Startseite">FITNESS-LAB</button><small>Neuaufbau 05</small></div><img src="tvk-wappen.png" alt="TV Kemnat"></header>
+<main id="screen" tabindex="-1"></main>
+<nav aria-label="Hauptnavigation">
+  <button data-action="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg>Start</button>
+  <button data-action="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3m12 0h3m-11 0h4M6 6h4v12H6zm8 0h4v12h-4z"/></svg>Übungen</button>
+  <button data-action="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 15l5-5 4 3 6-7m-5 0h5v5"/></svg>Fortschritt</button>
+  <button data-action="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1z"/></svg>Profil</button>
+  <button id="mute" data-action="mute" aria-label="Sprachcoach stummschalten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 8q5 4 0 8"/></svg>Ton</button>
+</nav>
+</div>
+<script src="exercises.js"></script>
+<script src="run-tracker.js"></script>
+<script src="history-import.js"></script>
+<script>
+const crest = 'tvk-wappen.png';
+const moveAliases = {ankle:'FIT-017',hip:'FIT-015',squat:'FIT-002',bridge:'FIT-005',bird:'FIT-004',stretch:'FIT-016',calf:'FIT-020'};
+const media = Object.fromEntries(exercises.map(({id})=>[id,{image:`fitness/${id}.webp`,video:`fitness/animations/${id}.mp4`}]));
+for(const [key,id] of Object.entries(moveAliases)) media[key]=media[id];
+const phases = [
+  {name:'Aufwärmen', description:'Sprunggelenke und Hüfte mobilisieren', start:0, end:3},
+  {name:'Hauptteil', description:'Beine und Rumpf kräftigen', start:3, end:12},
+  {name:'Abschluss', description:'Hüfte und Waden lockern', start:12, end:15}
+];
+const moves = {
+  ankle:['Sprunggelenkmobilisation','Führe das Knie langsam nach vorn. Lass die Ferse am Boden.'],
+  hip:['90/90-Hüftrotation','Führe beide Knie langsam zur anderen Seite.'],
+  squat:['Kniebeugen','Schiebe die Hüfte nach hinten. Halte die Fersen am Boden.'],
+  bridge:['Beckenheben','Drücke die Füße in den Boden und hebe das Becken.'],
+  bird:['Bird Dog','Strecke einen Arm und das gegenüberliegende Bein. Halte das Becken ruhig.'],
+  stretch:['Hüftbeugerdehnung','Schiebe das Becken sanft nach vorn.'],
+  calf:['Wadendehnung','Lass die hintere Ferse am Boden.']
+};
+const schedule = ['ankle','hip','ankle', ...Array(3).fill(['squat','bridge','bird']).flat(), 'stretch','calf','stretch'];
+const runGoals = ['Ausdauer','Schnelligkeit','Freier Lauf'];
+const runPhase = (name,seconds) => ({name,seconds});
+const runPlans = {
+  Ausdauer:[runPhase('Locker einlaufen',180),runPhase('Gleichmäßig laufen',540),runPhase('Locker auslaufen',180)],
+  Schnelligkeit:[runPhase('Locker einlaufen',300),
+    ...Array.from({length:4},()=>[runPhase('Kontrolliert beschleunigen',15),runPhase('Locker gehen oder traben',60)]).flat(),
+    runPhase('Locker auslaufen',120)]
+};
+const comboPlan = [
+  runPhase('Locker einlaufen',180),
+  {name:'Beckenheben',seconds:60,key:'bridge'},
+  {name:'Übergang',seconds:30,rest:true},
+  {name:'Bird Dog',seconds:60,key:'bird'},
+  {name:'Übergang',seconds:30,rest:true},
+  {name:'Kniebeugen',seconds:60,key:'squat'},
+  {name:'Übergang zum Laufen',seconds:60,rest:true},
+  runPhase('Locker auslaufen',120)
+];
+function planPreview(plan) {
+  return `<div class="panel"><ol class="timeline">${plan.map(phase=>
+    `<li><strong>${phase.name}</strong><span>${fmt(phase.seconds)}</span></li>`).join('')}</ol></div>`;
+}
+function currentPhase() {
+  return session?.program?.[session.programIndex];
+}
+function isRunningPhase(phase) {
+  return !phase || (!phase.key&&!phase.rest);
+}
+const screen = document.querySelector('#screen');
+const storageKey = 'fitness-lab-neuaufbau-01-history';
+const muteKey = 'fitness-lab-neuaufbau-01-muted';
+const groupNames = [...new Set(exercises.map(item=>item.group))];
+const muteButton = document.querySelector('#mute');
+let selectedGroup = '';
+let selectedExercise = '';
+let runGoal = '';
+let muted = false;
+try { muted = localStorage.getItem(muteKey)==='1'; } catch {}
+function updateMute() {
+  muteButton.setAttribute('aria-pressed',String(muted));
+  muteButton.setAttribute('aria-label',muted?'Sprachcoach einschalten':'Sprachcoach stummschalten');
+}
+function speak(text) {
+  if (muted || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  window.speechSynthesis.cancel();
+  const cue=new SpeechSynthesisUtterance(text);
+  cue.lang='de-DE';
+  window.speechSynthesis.speak(cue);
+}
+let page = 'home';
+let session = null;
+let result = null;
+let history = [];
+let historyReadable = true;
+try {
+  const stored=JSON.parse(localStorage.getItem(storageKey)||'[]');
+  if(Array.isArray(stored)&&stored.every(entry=>entry&&Number.isFinite(entry.date)))history=stored;
+  else historyReadable=false;
+} catch { historyReadable=false; }
+let viewedEntry=null;
+const fmt = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,'0')}`;
+const button = (label, action, style = 'primary') => `<button class="${style}" data-action="${action}">${label}</button>`;
+const back = (action = 'home') => button('‹ Zurück', action, 'back');
+const tile = (title, description, action, featured = false) => `<button class="tile ${featured ? 'feature' : ''}" data-action="${action}"><strong>${title}</strong><small>${description}</small><b aria-hidden="true">→</b></button>`;
+
+function week() {
+  const today=new Date();
+  const monday=new Date(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7));
+  const active=new Set(history.map(item=>new Date(item.date).toDateString()));
+  const days=['Mo','Di','Mi','Do','Fr','Sa','So'].map((day,index)=>{
+    const date=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+index);
+    const finished=active.has(date.toDateString());
+    const current=today.toDateString()===date.toDateString();
+    return `<li ${current?'aria-current="date"':''}><span>${day}</span><b aria-label="${finished?'Trainiert':'Keine Einheit'}">${finished?'✓':'·'}</b></li>`;
+  }).join('');
+  return `<section class="week panel"><h2>Deine Trainingswoche</h2><ol>${days}</ol></section>`;
+}
+function home() {
+  return `${week()}<h1>Was trainierst du heute?</h1><div class="stack">
+    ${tile('Körperfitness','15 Minuten für Kraft und Beweglichkeit','preview',true)}
+    ${tile('Laufen','Ausdauer, Schnelligkeit oder freier Lauf','runs')}
+    ${tile('Kombitraining','Laufen und Körperfitness','combo')}
+  </div>`;
+}
+
+function preview() {
+  return `${back()}<p class="eyebrow">Körperfitness · 15 Minuten</p><h1>Stabil im Zweikampf</h1>
+    <div class="stack"><div class="panel"><ol class="timeline" aria-label="Trainingsablauf">
+    ${phases.map(phase => `<li><strong>${phase.name}</strong><span>${phase.end - phase.start} Min.</span><small>${phase.description}</small></li>`).join('')}
+    </ol></div>${button('Training starten','start')}${button('Einzelübungen','moves','quiet')}</div>`;
+}
+
+function movement(key) {
+  const [name,hint] = moves[key] || [exercises.find(item=>item.id===key).name,exercises.find(item=>item.id===key).cue];
+  return `<video muted playsinline loop autoplay aria-label="Bewegungsdemo: ${name}" poster="${media[key].image}" src="${media[key].video}"></video><p class="hint">${hint}</p>`;
+}
+
+function active() {
+  const {kind, step, key, goal, paused} = session;
+  const phase = phases.find(item => step >= item.start && step < item.end);
+  const current=currentPhase();
+  const title = current?.name || (kind === 'run' ? goal : (moves[key]?.[0] || exercises.find(item=>item.id===key).name));
+  const liveMedia = current ? (current.key ? movement(current.key) : current.rest ? '<p>Mach dich für den nächsten Abschnitt bereit.</p>' : '') : kind==='run' ? '' : movement(key);
+  const showGps = !!session.track && isRunningPhase(current);
+  return `<p class="eyebrow">${kind === 'training' ? phase.name + ' · ' + (step + 1) + ' von 15' : kind === 'run' ? 'Laufen' : kind==='combo' ? 'Kombitraining' : 'Einzelübung'}</p><h1>${title}</h1>
+    ${kind === 'training' ? `<progress value="${step}" max="15" aria-label="Abgeschlossene Übungsabschnitte"></progress>` : ''}
+    ${current ? `<progress value="${session.programIndex}" max="${session.program.length}" aria-label="Abgeschlossene Phasen"></progress>` : ''}
+    ${liveMedia}
+    ${showGps ? '<div class="panel run-distance"><strong id="run-distance"></strong><small>Distanz</small><p id="gps-status" role="status"></p></div>' : ''}
+    ${current ? `<p class="hint">Abschnitt ${session.programIndex+1} von ${session.program.length}${session.program[session.programIndex+1] ? ' · Danach: '+session.program[session.programIndex+1].name : ''}</p>` : ''}
+    <div class="timer"><span id="timer-label"></span><strong id="timer"></strong></div>
+    <div class="stack">
+      <div class="row">${button(paused ? 'Fortsetzen' : 'Pausieren','pause','secondary')}${button(kind === 'training' && step < 14 ? 'Nächster Abschnitt' : 'Abschließen','next')}</div>
+      ${kind === 'training' ? '<details><summary>Prototyp testen</summary><p class="small">Öffnet ein Beispielergebnis für die ganze Einheit.</p>' + button('Abschluss ansehen','sample','quiet') + '</details>' : ''}
+      ${button('Abbrechen','cancel','quiet')}
+    </div>`;
+}
+
+function summary() {
+  const {kind, duration, count, saved, sample} = result;
+  const pace = result.meters >= 50 && result.runningSeconds>0 ? fmt(Math.round(result.runningSeconds/(result.meters/1000))) : '–';
+  const route = RunTracker.route(result.points);
+  const isRun = kind === 'run';
+  const unit = kind === 'exercise';
+  const headline = result.programComplete===false ? 'Einheit vorzeitig beendet' : isRun ? 'Gut gelaufen!' : unit ? 'Übung geschafft!' : 'Stark trainiert!';
+  return `<section class="result"><div class="result-brand">FITNESS-LAB</div><div class="mark"><span class="check" aria-hidden="true">✓</span></div>
+    <h1>${headline}</h1><p>${sample ? 'Beispielergebnis' : saved ? 'Ergebnis gespeichert.' : 'Das Ergebnis konnte nicht gespeichert werden.'}</p>
+    <div class="metrics">
+      <div class="metric major"><strong>${isRun ? formatKm(result.meters) : fmt(duration)}</strong><span>${isRun ? 'Distanz' : 'Dauer'}</span></div>
+      ${isRun ? `<div class="row"><div class="metric"><strong>${fmt(duration)}</strong><span>Dauer</span></div><div class="metric"><strong>${pace}</strong><span>Ø Min./km</span></div></div>` :
+        unit ? '' : kind==='combo' ? `<div class="metric"><strong>${formatKm(result.meters)}</strong><span>Laufdistanz</span></div>` : `<div class="metric"><strong>${count} von 15</strong><span>Abgeschlossene Übungsabschnitte</span></div>`}
+    </div><div class="stack">${button(unit ? 'Zu den Einzelübungen' : 'Zur Startseite',unit ? 'group' : 'home')}
+    ${!sample&&!saved ? button('Erneut speichern','retry','secondary') : ''}
+    ${kind === 'training' ? button('Weitertrainieren','moves','secondary') : ''}</div>
+    ${route ? `<details><summary>Strecke ansehen</summary>${route}</details>` : (isRun||kind==='combo') && !result.meters ? '<p class="hint">Keine GPS-Strecke aufgezeichnet.</p>' : ''}</section>`;
+}
+
+const historyLabels={run:'Laufen',combo:'Kombitraining',training:'Körperfitness',exercise:'Einzelübung',reaction:'Reaktionstraining',circuit:'Zirkeltraining'};
+function historyTitle(entry) {
+  return historyLabels[entry.kind] || 'Training';
+}
+function historyDuration(entry) {
+  return Number.isFinite(entry.duration) ? fmt(entry.duration) : '–';
+}
+function progressView() {
+  return `${back()}<h1>Mein Fortschritt</h1>
+    ${history.length ? `<ul class="history">${history.map((entry,index) => `<li>${tile(historyTitle(entry),historyDuration(entry)+(entry.kind==='run'?' · '+formatKm(entry.meters):'')+' · '+new Date(entry.date).toLocaleDateString('de-DE'),'entry-'+index)}</li>`).join('')}</ul>` : '<div class="stack"><p>Hier erscheint dein erstes Ergebnis nach dem Abschluss.</p></div>'}
+    ${button('Bisherige Ergebnisse übernehmen','import','secondary')}`;
+}
+function historyDetail() {
+  const entry=viewedEntry;
+  const route=RunTracker.route(entry.points);
+  const pace=entry.meters>=50&&entry.runningSeconds>0?fmt(Math.round(entry.runningSeconds/(entry.meters/1000))):'–';
+  return `${back('history')}<h1>${historyTitle(entry)}</h1><p>${new Date(entry.date).toLocaleDateString('de-DE')}</p>
+    <div class="stack"><section class="panel"><div class="metric major"><strong>${entry.kind==='run'?formatKm(entry.meters):historyDuration(entry)}</strong>
+    <span>${entry.kind==='run'?'Distanz':'Dauer'}</span></div>
+    ${entry.kind==='run'?`<p>${historyDuration(entry)} · ${pace==='–'?'Kein Durchschnittstempo':pace+' Min./km'}</p>`:Number.isFinite(entry.count)?`<p>${entry.count} von ${entry.total??15} Übungen abgeschlossen</p>`:''}
+    ${entry.programComplete===false?'<p>Vorzeitig beendet</p>':''}</section>${route?`<details><summary>Strecke ansehen</summary>${route}</details>`:''}</div>`;
+}
+function importView() {
+  return `${back('history')}<h1>Ergebnisse übernehmen</h1><div class="panel">
+    <p>Wähle eine Fitness-Lab-Datensicherung im JSON-Format.</p>
+    <label class="stack">Datensicherung<input id="import-file" type="file" accept=".json,application/json"></label>
+    ${button('Ergebnisse importieren','import-confirm')}<p class="hint" id="import-status" role="status"></p></div>`;
+}
+let importing=false;
+async function importHistory(control) {
+  if(importing)return;
+  const status=document.querySelector('#import-status');
+  const file=document.querySelector('#import-file')?.files?.[0];
+  if(!file){status.textContent='Wähle zuerst eine JSON-Datensicherung.';return;}
+  if(file.size>HistoryImport.maxBytes){status.textContent='Die Sicherung ist größer als 10 MB.';return;}
+  if(!historyReadable){status.textContent='Der vorhandene Verlauf konnte nicht gelesen werden.';return;}
+  importing=true;
+  control.disabled=true;
+  try {
+    const incoming=HistoryImport.parse(await file.text());
+    if(page!=='import'||!status.isConnected)return;
+    const merged=HistoryImport.merge(history,incoming);
+    if(merged.added){
+      try { localStorage.setItem(storageKey,JSON.stringify(merged.history)); }
+      catch { throw Error('Speichern fehlgeschlagen. Die bisherigen Ergebnisse bleiben erhalten.'); }
+      history=merged.history;
+    }
+    status.textContent=merged.added
+      ? (merged.added===1?'1 Ergebnis übernommen.':merged.added+' Ergebnisse übernommen.')
+      : incoming.length?'Alle Ergebnisse aus dieser Datei sind bereits vorhanden.':'In der Datei sind keine Trainings oder Läufe enthalten.';
+  } catch(error) {
+    status.textContent=error.message;
+  } finally {
+    importing=false;
+    control.disabled=false;
+  }
+}
+
+const views = {
+  home, preview, active, result:summary, history:progressView, entry:historyDetail, import:importView,
+  celebration: () => `<div class="celebration" role="status" aria-label="Ergebnis wird angezeigt"><img src="${crest}" alt=""></div>`,
+  moves: () => `${back()}<h1>Übungen</h1><div class="stack">${groupNames.map((name,index)=>tile(name,exercises.filter(item=>item.group===name).length+' Übungen','group-'+index)).join('')}</div>`,
+  group: () => `${back('moves')}<h1>${selectedGroup}</h1><div class="stack">${exercises.filter(item=>item.group===selectedGroup).map(item=>tile(item.name,'','move-'+item.id)).join('')}</div>`,
+  exercisePreview: () => `${back('group')}<p class="eyebrow">Einzelübung</p><h1>${exercises.find(item=>item.id===selectedExercise).name}</h1>${movement(selectedExercise)}<div class="stack">${button('Übung starten','start-move')}</div>`,
+  runs: () => `${back()}<h1>Laufen</h1><div class="stack">${runGoals.map((goal,index)=>tile(goal,['Gleichmäßig laufen','Kurze schnelle Abschnitte','Strecke frei wählen'][index],'run-'+index)).join('')}</div>`,
+  runPreview: () => `${back('runs')}<p class="eyebrow">Laufen</p><h1>${runGoal}</h1>${runPlans[runGoal] ? planPreview(runPlans[runGoal]) : '<div class="panel"><p>Laufe in deinem eigenen Tempo.</p></div>'}<div class="stack">${button('Lauf starten','start-run')}</div>`,
+  combo: () => `${back()}<h1>Kombitraining</h1><div class="stack">${tile('Laufen und Stabilität','10 Minuten','comboPreview')}</div>`,
+  comboPreview: () => `${back('combo')}<p class="eyebrow">Kombitraining · 10 Minuten</p><h1>Laufen und Stabilität</h1>${planPreview(comboPlan)}<div class="stack">${button('Kombitraining starten','start-combo')}</div>`,
+  profile: () => `${back()}<h1>Profil</h1><div class="stack">
+    <section class="panel"><h2>App-Version</h2><p>Neuaufbau 05</p><p id="update-status" class="hint" role="status"></p><div class="stack">${button('Nach Updates suchen','update','secondary')}</div></section>
+    <section class="panel"><h2>Datensicherung</h2><div class="stack">${button('Sicherung herunterladen','export','secondary')}${button('Sicherung importieren','import','secondary')}</div><p id="export-status" role="status"></p></section>
+    </div>`,
+  cancel: () => `<h1>Einheit abbrechen?</h1><p>Der aktuelle Durchlauf wird verworfen.</p><div class="stack">${button('Einheit fortsetzen','resume')}${button('Abbrechen bestätigen','discard','secondary')}</div>`
+};
+
+function render(nextPage, focus = true) {
+  page = nextPage;
+  screen.innerHTML = views[page]();
+  for(const control of document.querySelectorAll('nav button[data-action]:not(#mute)')) {
+    const area = ({group:'moves',exercisePreview:'moves'})[page] || page;
+    if(control.dataset.action===area)control.setAttribute('aria-current','page');else control.removeAttribute('aria-current');
+  }
+  updateTimer();
+  if (focus) {
+    window.scrollTo(0, 0);
+    screen.focus({preventScroll:true});
+  }
+}
+
+const formatKm = meters => (meters/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' km';
+let watch = null;
+let gpsGeneration = 0;
+function stopGps() {
+  gpsGeneration++;
+  if(watch!==null) navigator.geolocation.clearWatch(watch);
+  watch=null;
+  if(session?.track) RunTracker.interrupt(session.track);
+}
+function startGps() {
+  const track=session.track;
+  if(!navigator.geolocation || !window.isSecureContext) {
+    track.status='GPS benötigt HTTPS und Standortzugriff.';
+    return updateTimer();
+  }
+  track.status='GPS wird gesucht …';
+  const generation=++gpsGeneration;
+  try {
+    watch=navigator.geolocation.watchPosition(fix=>{
+      if(generation!==gpsGeneration)return;
+      RunTracker.observe(track,fix);
+      updateTimer();
+    },error=>{
+      if(generation!==gpsGeneration)return;
+      RunTracker.interrupt(track);
+      track.status=error.code===1?'Standortzugriff fehlt':'GPS-Signal fehlt';
+      updateTimer();
+    },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  } catch {
+    track.status='GPS ist derzeit nicht verfügbar.';
+  }
+  updateTimer();
+}
+function start(kind, key, goal, program=null) {
+  session = {kind,key,goal,step:0,completed:0,total:0,elapsed:0,paused:false,last:performance.now()};
+  session.program=program;
+  session.programIndex=0;
+  session.runningTime=0;
+  if(kind==='run'||kind==='combo') session.track=RunTracker.create();
+  render('active');
+  if(session.track&&isRunningPhase(currentPhase()))startGps();
+  if(program)speak(currentPhase().name+'.');
+  if(key)speak((moves[key]?.[0]||exercises.find(item=>item.id===key).name)+'.');
+}
+
+function saveResult() {
+  if(result.sample||result.saved||!historyReadable)return;
+  const entry={...result,saved:true};
+  const nextHistory=[entry,...history];
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(nextHistory));
+    history=nextHistory;
+    result=entry;
+  } catch {}
+}
+
+function finish(sample = false, programComplete) {
+  const {kind,total,completed,track}=session;
+  if(track)stopGps();
+  result={kind,duration:sample?900:Math.floor(total),count:sample?15:completed,
+    sample,date:Date.now(),id:window.crypto?.randomUUID?.(),saved:false,programComplete:programComplete??(session.program ? false : undefined)};
+  if(track)Object.assign(result,{meters:track.meters,points:track.points,runningSeconds:Math.floor(session.runningTime)});
+  saveResult();
+  session = null;
+  if (kind === 'exercise' || result.programComplete===false || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return render('result');
+  }
+  render('celebration');
+  const emblem = screen.querySelector('.celebration img');
+  const showResult = () => {
+    if (page === 'celebration' && emblem.isConnected) render('result');
+  };
+  emblem.addEventListener('animationend', showResult, {once:true});
+  // Keep the result reachable even if the browser suppresses the CSS animation.
+  setTimeout(showResult, 980);
+}
+
+function tick() {
+  if (page !== 'active' || !session || session.paused) return;
+  const now = performance.now();
+  const seconds = (now - session.last) / 1000;
+  const phase=currentPhase();
+  const delta=phase ? Math.min(seconds,Math.max(0,phase.seconds-session.elapsed)) : seconds;
+  session.last = now;
+  session.elapsed += delta;
+  session.total += delta;
+  if(session.track&&isRunningPhase(phase))session.runningTime+=delta;
+}
+
+function advance() {
+  if (session.kind !== 'training') return finish();
+  if (session.elapsed >= 40) session.completed += 1;
+  if (session.step === 14) return finish();
+  session.step += 1;
+  session.key = schedule[session.step];
+  session.elapsed = 0;
+  session.last = performance.now();
+  render('active');
+}
+
+function advanceProgram() {
+  const before=currentPhase();
+  if(session.programIndex+1===session.program.length)return finish(false,true);
+  session.programIndex++;
+  const phase=currentPhase();
+  if(isRunningPhase(before)&&!isRunningPhase(phase))stopGps();
+  session.elapsed=0;
+  session.last=performance.now();
+  render('active');
+  if(!isRunningPhase(before)&&isRunningPhase(phase))startGps();
+  speak(phase.name+'.');
+}
+
+function updateTimer() {
+  if (page !== 'active') return;
+  const {kind,elapsed,paused} = session;
+  const phase=currentPhase();
+  const remaining = phase ? Math.ceil(phase.seconds-elapsed) : kind === 'training' ? Math.ceil((elapsed < 40 ? 40 : 60) - elapsed) : Math.floor(elapsed);
+  if(session.track&&isRunningPhase(phase)){
+    document.querySelector('#run-distance').textContent=formatKm(session.track.meters);
+    const status=document.querySelector('#gps-status');
+    const text=paused?'GPS pausiert':session.track.status;
+    if(status.textContent!==text) status.textContent=text;
+  }
+  document.querySelector('#timer').textContent = fmt(Math.max(0,remaining));
+  document.querySelector('#timer-label').textContent = paused ? 'Pausiert' : kind === 'training' ? (elapsed < 40 ? 'Übungszeit' : 'Pause') : phase ? 'Restzeit' : 'Vergangene Zeit';
+}
+
+function togglePause() {
+  tick();
+  session.paused = !session.paused;
+  session.last = performance.now();
+  const control = document.querySelector('[data-action="pause"]');
+  control.textContent = session.paused ? 'Fortsetzen' : 'Pausieren';
+  if(session.track&&isRunningPhase(currentPhase())){if(session.paused)stopGps();else startGps();}
+  const video = screen.querySelector('video');
+  if (session.paused) video?.pause();
+  else video?.play().catch(() => {});
+  updateTimer();
+}
+
+let registrationPromise;
+function registerApp() {
+  if(!window.isSecureContext||location.protocol==='file:'||!navigator.serviceWorker)return null;
+  registrationPromise??=navigator.serviceWorker.register('./sw.js');
+  return registrationPromise;
+}
+let applyingUpdate=false;
+async function checkUpdate() {
+  const status=document.querySelector('#update-status');
+  const registration=registerApp();
+  if(!registration){status.textContent='Updates sind auf einer HTTPS-Testseite verfügbar.';return;}
+  if(session||applyingUpdate)return;
+  status.textContent='Suche nach Updates …';
+  try {
+    const worker=await registration;
+    await worker.update();
+    if(!status.isConnected)return;
+    const installer=worker.installing;
+    if(installer){
+      status.textContent='Update wird geladen …';
+      await new Promise(resolve=>{
+        const complete=()=>{
+          if(['installed','activated','redundant'].includes(installer.state)){
+            clearTimeout(timeout);
+            installer.removeEventListener('statechange',complete);
+            resolve();
+          }
+        };
+        const timeout=setTimeout(()=>{
+          installer.removeEventListener('statechange',complete);
+          resolve();
+        },15000);
+        installer.addEventListener('statechange',complete);
+        complete();
+      });
+    }
+    if(!status.isConnected||session)return;
+    if(worker.waiting&&navigator.serviceWorker.controller){
+      applyingUpdate=true;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+      status.textContent='Update wird angewendet …';
+      worker.waiting.postMessage('activate-fitness-lab-update');
+    }else{
+      status.textContent=worker.installing?'Update wird noch geladen.':'Die App ist auf dem aktuellen Stand.';
+    }
+  } catch {
+    status.textContent='Die Update-Suche ist fehlgeschlagen.';
+  }
+}
+function exportHistory() {
+  const status=document.querySelector('#export-status');
+  if(!historyReadable){status.textContent='Der Verlauf konnte nicht gelesen werden.';return;}
+  try {
+    const blob=new Blob([HistoryImport.exportText(history)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='Fitness-Lab_Neuaufbau_Datensicherung.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status.textContent='Datensicherung erstellt.';
+  } catch(error) {
+    status.textContent=error.message;
+  }
+}
+registerApp()?.catch(()=>{});
+document.addEventListener('click', event => {
+  const control = event.target.closest('button[data-action]');
+  const action = control?.dataset.action;
+  if (!action || page === 'celebration' || applyingUpdate) return;
+  if(action==='update')return checkUpdate();
+  if(action==='export')return exportHistory();
+  if (action === 'mute') {
+    muted=!muted;
+    try{localStorage.setItem(muteKey,muted?'1':'0')}catch{}
+    if(muted)window.speechSynthesis?.cancel();
+    return updateMute();
+  }
+  if(session && ['moves','history','profile'].includes(action))return;
+  if (action === 'home' && session) {
+    tick();
+    if(session.track)stopGps();
+    return render('cancel');
+  }
+  if(action==='import-confirm')return importHistory(control);
+  if(action.startsWith('entry-')){
+    viewedEntry=history[Number(action.slice(6))];
+    if(viewedEntry)return render('entry');
+  }
+  if (action === 'start') return start('training', schedule[0]);
+  if (action.startsWith('group-')) {
+    selectedGroup=groupNames[Number(action.slice(6))];
+    return render('group');
+  }
+  if (action.startsWith('move-')) {
+    selectedExercise=action.slice(5);
+    return render('exercisePreview');
+  }
+  if (action==='start-move')return start('exercise',selectedExercise);
+  if (action.startsWith('run-')) {
+    runGoal=runGoals[Number(action.slice(4))];
+    return render('runPreview');
+  }
+  if (action==='start-run')return start('run',null,runGoal,runPlans[runGoal]);
+  if (action==='start-combo')return start('combo',null,'Laufen und Stabilität',comboPlan);
+  if (action === 'pause') return togglePause();
+  if (action === 'cancel') {
+    tick();
+    if(session.track)stopGps();
+    return render('cancel');
+  }
+  if (action === 'resume') {
+    session.last = performance.now();
+    render('active');
+    if(session.track&&!session.paused&&isRunningPhase(currentPhase()))startGps();
+    return;
+  }
+  if (action === 'discard') {
+    const target = {training:'preview',exercise:'exercisePreview',run:'runPreview',combo:'comboPreview'}[session.kind];
+    session = null;
+    return render(target);
+  }
+  if(action==='retry'){saveResult();return render('result');}
+  if (action === 'sample') return finish(true);
+  if (action === 'next') {
+    tick();
+    return advance();
+  }
+  if (Object.hasOwn(views,action)) render(action);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&page==='active'&&session?.track&&!session.paused)togglePause();
+});
+window.addEventListener('pagehide',stopGps);
+setInterval(() => {
+  if (page !== 'active' || session.paused) return;
+  tick();
+  const phase=currentPhase();
+  if(phase&&session.elapsed>=phase.seconds)advanceProgram();
+  else if (session.kind === 'training' && session.elapsed >= 60) advance();
+  else updateTimer();
+},200);
+updateMute();
+render('home',false);
+</script>
+</html>
