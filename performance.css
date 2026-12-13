@@ -541,3 +541,60 @@ dialog#run-session-feedback::backdrop,dialog#run-finish-card::backdrop{backgroun
 #run-finish-card .daily-result-option summary{display:flex;align-items:center;min-height:44px;cursor:pointer}
 #run-finish-card .daily-result-option summary::before{content:'＋';margin-right:8px}
 #run-finish-card .daily-result-option[open] summary::before{content:'−'}
+
+/* Gemeinsame Gestaltung für Start, Training und Navigation. */
+html.fitness-redesign{background:#e8eff7;color-scheme:light}
+.fitness-redesign body{background:#e8eff7;color:#102741}
+.fitness-redesign main{max-width:560px;min-height:100dvh;background:#f6f9fc;padding-inline:clamp(14px,4vw,24px)}
+.fitness-redesign main>.brand,.fitness-redesign main:has(> #home[hidden])>.brand{
+  display:grid;grid-template-columns:minmax(0,1fr) 44px auto;align-items:center;
+  gap:8px;min-height:72px;margin:0 0 22px;padding:8px 10px 8px 14px;
+  border-radius:17px;background:#102741;color:white;text-align:left;
+}
+.fitness-redesign main>.brand h1,.fitness-redesign main:has(> #home[hidden])>.brand h1{
+  color:#fff;font-size:clamp(19px,6vw,32px);line-height:1;letter-spacing:.045em;font-style:italic;
+}
+.fitness-redesign main>.brand .app-version{
+  display:block!important;position:static;color:#d0e4f6;margin:4px 0 0;font-size:11px;
+}
+.fitness-redesign main>.brand .club-crest,.fitness-redesign main:has(> #home[hidden])>.brand .club-crest{
+  width:clamp(44px,13vw,60px);height:clamp(50px,15vw,65px);max-width:none;margin:0;
+  object-fit:contain;background:#fff;border-radius:11px;padding:4px;
+}
+.fitness-redesign #global-mute{background:transparent!important;justify-self:center}
+.fitness-redesign #global-mute:focus-visible,.fitness-redesign .nav button:focus-visible{outline:2px solid #68b9ff;outline-offset:1px}
+.fitness-redesign #adaptive-home .coach-home{padding:0;background:transparent;border:0;box-shadow:none}
+.fitness-redesign #adaptive-home .coach-home h2{
+  color:#102741;font:800 clamp(30px,8vw,42px)/1.04 system-ui,sans-serif!important;
+  letter-spacing:-.05em;margin:0 0 8px;
+}
+.fitness-redesign #adaptive-home .coach-home>p{margin:0 0 14px;color:#4b6176}
+.fitness-redesign #adaptive-home .coach-home .coach-primary-actions{grid-template-columns:minmax(0,1fr);gap:10px}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run){
+  display:grid!important;grid-template-columns:42px minmax(0,1fr) 22px;align-items:center;min-height:76px;
+  gap:10px;text-align:left;border-radius:16px;padding:12px 14px;margin:0;
+  font-size:clamp(18px,5vw,22px);box-shadow:none;
+}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-start{
+  background:#102741!important;border:1px solid #102741!important;color:white!important;
+}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-run{
+  background:#fff!important;border:1px solid #c9d9e8!important;color:#102741!important;
+}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::before{
+  content:""!important;display:block!important;mask:var(--home-icon) center/30px no-repeat!important;
+  -webkit-mask:var(--home-icon) center/30px no-repeat!important;
+  width:42px;height:42px;margin:0;background:currentColor!important;
+}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::after{
+  content:"→"!important;display:block!important;text-align:right;font-size:23px;font-weight:600;
+}
+.fitness-redesign #adaptive-home .today-plan{padding:16px;border-radius:18px}
+.fitness-redesign #adaptive-home .today-plan h2{font-size:clamp(25px,7vw,34px);letter-spacing:-.04em}
+.fitness-redesign #adaptive-home .today-progress{margin-top:8px;border-radius:16px;background:#fff}
+.fitness-redesign .nav{gap:4px;background:#fff;border-top:1px solid #d7e3ed}
+.fitness-redesign .nav button{border-radius:12px;color:#4b6176;min-width:0}
+.fitness-redesign .nav button svg{width:24px;height:24px}
+.fitness-redesign .nav button[aria-selected=true]{background:#e2effc;color:#135bb8;font-weight:800}
+.fitness-redesign .coach-start{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3m12%200h3M8%205a2%202%200%200%200-2%202v10a2%202%200%200%200%204%200V7a2%202%200%200%200-2-2Zm8%200a2%202%200%200%200-2%202v10a2%202%200%200%200%204%200V7a2%202%200%200%200-2-2Zm-6%207h4%22%2F%3E%3C%2Fsvg%3E")}
+.fitness-redesign .coach-run{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%205a2%202%200%201%200%204%200%202%202%200%200%200-4%200ZM3%2012h5l3-4%203%202%202%204h4m-9-6-2%206%204%203-2%204m-2-7-3%205H3%22%2F%3E%3C%2Fsvg%3E")}
