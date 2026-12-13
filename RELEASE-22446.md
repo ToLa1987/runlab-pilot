@@ -1,0 +1,2 @@
+# V2.24.46 – Laufabschluss
+Abschlussdialoge direkt unter document.body statt in der ausblendbaren Laufansicht. Abschluss der freiwilligen Rückmeldung nur einmal; Fehler in Statistik, Laufprofil und Kartenanzeige isoliert. Startnavigation nach Schließen des Dialogs wieder freigegeben. Tests für DOM-Host und wiederholten Abschluss angepasst. iPhone-Praxistest ausstehend; Kombitraining und weitere geplante Pakete nicht umgesetzt.

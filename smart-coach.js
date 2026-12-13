@@ -21,6 +21,11 @@ function regionalLoad(date,records=[],runs=[],circuits=[],localDay=x=>String(x).
  for(const r of runs){if(r&&Number.isFinite(r.seconds)&&r.seconds>=900&&recent(localDay(r.started)))counts.legs+=3;}
  return counts;
 }
+function circuitEffort(record){
+ const effort=record?.sessionEffort;
+ if(Number.isInteger(effort)&&effort>=1&&effort<=5)return effort;
+ return Number.isFinite(record?.rpe)&&record.rpe>=8&&record.rpe<=10?4:null;
+}
 function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String(x).slice(0,10),circuits=[]){
  const prior=records.filter(r=>r.kind==='daily'&&r.finishedPlan===true&&r.done===r.total&&r.total>0&&r.date<date&&Date.parse(date)-Date.parse(r.date)<=7*86400000&&Number.isInteger(r.sessionEffort)&&r.sessionEffort>=1&&r.sessionEffort<=5).sort((a,b)=>b.date.localeCompare(a.date));
  const byDay=new Map();
@@ -33,12 +38,12 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const extraLoad=records.some(r=>r&&r.kind!=='daily'&&r.done>0&&recent(r.date)&&hard(r))||runs.some(r=>r&&Number.isFinite(Date.parse(r.started))&&r.seconds>0&&recent(localDay(r.started))&&hard(r));
  const development=phase(date,records);
  const age=d=>(Date.parse(date)-Date.parse(d))/86400000;
- const entries=[...records.filter(r=>r?.done>0).map(r=>({date:r.date,seconds:r.seconds,effort:r.sessionEffort})),...runs.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:r.sessionEffort})),...circuits.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:r.rpe>=8?4:3}))].filter(r=>age(r.date)>=0&&age(r.date)<28);
+ const entries=[...records.filter(r=>r?.done>0).map(r=>({date:r.date,seconds:r.seconds,effort:r.sessionEffort})),...runs.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:r.sessionEffort})),...circuits.filter(r=>r?.seconds>0).map(r=>({date:localDay(r.started),seconds:r.seconds,effort:circuitEffort(r)}))].filter(r=>age(r.date)>=0&&age(r.date)<28);
  const load=n=>entries.filter(r=>age(r.date)<n).reduce((sum,r)=>sum+Math.min(180,Math.max(0,Number(r.seconds)||0)/60)*(r.effort>=4?1.5:1),0);
  const activeDays=new Set(entries.filter(r=>age(r.date)>0).map(r=>r.date)).size;
  const accumulated=load(2)>=60||load(7)>=180;
  const todayIntenseRun=runs.some(r=>r?.seconds>0&&localDay(r.started)===date&&['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018'].includes(r.guided?.id));
- const hardCircuit=circuits.some(r=>r?.seconds>0&&recent(localDay(r.ended||r.started))&&r.rpe>=8);
+ const hardCircuit=circuits.some(r=>r?.seconds>0&&recent(localDay(r.ended||r.started))&&circuitEffort(r)>=4);
  const i=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
  const valid=Array.isArray(schedule)&&schedule.length===7&&schedule.every(v=>['free','team','match'].includes(v));
  const football=valid?(schedule[i]==='match'?'Heute ist dein regulärer Spieltag.':schedule[(i+1)%7]==='match'?'Morgen ist dein regulärer Spieltag.':schedule[(i+6)%7]==='match'?'Gestern war dein regulärer Spieltag.':schedule[i]==='team'?'Heute steht regulär Vereinstraining an.':schedule[(i+6)%7]==='team'?'Gestern stand regulär Vereinstraining an.':''):'';
@@ -84,5 +89,5 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
  return {...base,development,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',context,reason:reasons[context],...(context==='footballRecovery'?{footballAdjusted:true}:{})};
 }
-return {adapt,phase,regionalLoad};})();
+return {adapt,phase,regionalLoad,circuitEffort};})();
 if(typeof module!=='undefined')module.exports=SmartCoach2;

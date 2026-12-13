@@ -8,8 +8,14 @@ const PersonalDailyCoach=(()=>{
  const prefix=legs>=3?'An '+legs+' der letzten fünf Tage hast du Beine trainiert. ':'';
  if(completed)return hello+'dein Tagestraining ist beendet. '+(run.id&&run.id!=='RL-P006'&&endurance===0?'Wenn du gut erholt bist, kannst du auch ein Lauftraining wählen.':'Jetzt zählt auch Erholung.');
  const focus=String(plan.focus||'Körperfitness').slice(0,80);
- return hello+prefix+'heute steht '+focus+' an. '+(run.id&&run.id!=='RL-P006'&&endurance===0?'Alternativ kannst du bei guter Erholung laufen.':'Wähle passend zu deiner Tagesform.');
+ const requirement=plan.profileAdjusted?'Eine Übung hat heute eine leichtere Vorgabe. ':'';
+ return hello+prefix+'heute steht '+focus+' an. '+requirement+(run.id&&run.id!=='RL-P006'&&endurance===0?'Alternativ kannst du bei guter Erholung laufen.':'Wähle passend zu deiner Tagesform.');
  }
- return {greeting,message};
+ function exerciseBrief({name,target,mode,instruction='',comparison=''}) {
+   const opening=name+'. '+target+'.';
+   if(mode==='signals')return opening;
+   return [opening,instruction,comparison].filter(Boolean).join(' ');
+ }
+ return {greeting,message,exerciseBrief};
 })();
 if(typeof module!=='undefined')module.exports=PersonalDailyCoach;

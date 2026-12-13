@@ -40,4 +40,16 @@ function validateCircuitDraft(stored,programs,levels){
       ||(stored.status==='completed')!==(session.phase==='done')))return null;
   return session;
 }
-if(typeof module!=='undefined')module.exports={CircuitPlan,CircuitSession,restoreCircuit,validateCircuitDraft};
+// A left/right pair has different station names and remains two distinct stations.
+function circuitSetNumbers(plan){
+  const key=step=>JSON.stringify([step.id,step.name,step.seconds,step.reps]);
+  const totals=new Map(), seen=new Map();
+  for(const step of plan)if(step.id)totals.set(key(step),(totals.get(key(step))||0)+1);
+  return plan.map(step=>{
+    if(!step.id||totals.get(key(step))<2)return null;
+    const id=key(step), number=(seen.get(id)||0)+1;
+    seen.set(id,number);
+    return {number,total:totals.get(id)};
+  });
+}
+if(typeof module!=='undefined')module.exports={CircuitPlan,CircuitSession,restoreCircuit,validateCircuitDraft,circuitSetNumbers};

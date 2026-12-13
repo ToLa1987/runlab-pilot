@@ -4,7 +4,8 @@ const arrays=['runlab-history','athletilab-fitness-history','fitnesslab-diagnost
 const settings=['fitnesslab-favorites-v1','fitnesslab-player-setup-v1','fitnesslab-football-week','runlab-player','runlab-weekgoal','fitnesslab-daily-settings','fitnesslab-daily-overrides','fitnesslab-development-plan','fitnesslab-goal','fitnesslab-season','fitnesslab-fitness-audio','fitnesslab-pilot-audio','fitnesslab-plan-archive','fitnesslab-coach-mode','fitnesslab-voice-preferences','fitnesslab-day-form'];
 const adaptive='fitnesslab-adaptive-v1';
 const circuit='fitnesslab-circuit-draft-v1';
-const keys=[...arrays,...settings,adaptive,circuit];
+const runDraft='runlab-draft', lastRunReport='runlab-pilot-last', challenges='fitnesslab-challenges-unlocked';
+const keys=[...arrays,...settings,adaptive,circuit,runDraft,lastRunReport,challenges];
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x), date=x=>typeof x==='string'&&Number.isFinite(Date.parse(x)), num=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 const testLimits={push:15,squat:15,plank:30,'side-l':20,'side-r':20,'balance-l':30,'balance-r':30,'heel-l':12,'heel-r':12,cross:20,bridge:30};
 const types=['free','team','pre','match','recovery','rest'];
@@ -46,7 +47,17 @@ function validateDraft(d){
     ...(movementRevision===1?{movementRevision}:{}),
     answers:answers.map(({id,value,feedback,confirmed,movementRevision})=>({id,value,feedback,confirmed,...(movementRevision===1?{movementRevision}:{})})),
     phase,targets,warmup,cooldown,restSeconds,kind:['daily','extension','single'].includes(kind)?kind:undefined,group:Number.isInteger(group)?group:-1,
-    timer:timer&&{phase:timer.phase,index:timer.index,side:timer.side,remainingMs:timer.remainingMs}};
+    timer:timer&&{phase:timer.phase,index:timer.index,side:timer.side,remainingMs:timer.remainingMs},
+    ...(whole(d.exchangeStarted,d.ids.length-1)?{exchangeStarted:d.exchangeStarted}:{}),
+    ...(typeof d.focus==='string'&&d.focus.length<=120?{focus:d.focus}:{}),
+    ...(within(d.seconds,3600)?{seconds:d.seconds}:{}),
+    ...(['normal','footballRecovery','dailyRecovery','extraRecovery','light','cycleRecovery'].includes(d.context)?{context:d.context}:{}),
+    ...(['tired','exhausted'].includes(d.readiness)?{readiness:d.readiness}:{}),
+    ...([5,10,15].includes(d.requestedMinutes)?{requestedMinutes:d.requestedMinutes}:{}),
+    ...(obj(d.environment)&&typeof d.environment.space==='boolean'&&typeof d.environment.quiet==='boolean'
+      ?{environment:{space:d.environment.space,quiet:d.environment.quiet}}:{}),
+    ...(d.regionalAdjusted===true?{regionalAdjusted:true}:{}),
+    ...(d.profileAdjusted===true?{profileAdjusted:true}:{})};
 }
 
 function validate(k,s){if(typeof s!=='string')throw Error('Ungültiger Datentyp: '+k);let x;
@@ -82,19 +93,44 @@ else if(k==='fitnesslab-goal')ok=['balanced','legs','core','upper','balance','mo
 else if(k==='fitnesslab-season')ok=['auto','summerprep','first','winterbreak','winterprep','second','summerbreak'].includes(s);
 else if(k==='fitnesslab-coach-mode')ok=['full','compact','signals'].includes(s);
 else if(k==='fitnesslab-day-form'){x=JSON.parse(s);const plan=typeof module!=='undefined'?require('./daily.js'):DailyPlan;ok=obj(x)&&plan.validDate(x.date)&&['fit','tired','exhausted'].includes(x.form);}
+else if(k===challenges)ok=/^\d+$/.test(s)&&Number.isSafeInteger(Number(s));
+else if(k===runDraft){
+ x=JSON.parse(s);
+ ok=obj(x)&&date(x.started)&&num(x.meters)&&num(x.elapsed)&&whole(x.gaps,Number.MAX_SAFE_INTEGER)
+   &&Array.isArray(x.points)&&x.points.every(p=>obj(p)&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)
+     &&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180)&&(!x.plan||Array.isArray(x.plan));
+}
+else if(k===lastRunReport){
+ x=JSON.parse(s);
+ ok=obj(x)&&x.version===1&&date(x.date)&&typeof x.id==='string'&&num(x.seconds)&&num(x.meters)
+   &&typeof x.completed==='boolean'&&Array.isArray(x.segments)&&x.segments.every(obj);
+}
 else if(k==='fitnesslab-voice-preferences'){x=JSON.parse(s);ok=obj(x)&&typeof x.uri==='string'&&x.uri.length<=1000&&within(x.rate,1.2)&&x.rate>=.8&&within(x.pitch,1.2)&&x.pitch>=.8;}
 else if(k.endsWith('-audio'))ok=['on','off'].includes(s);
 if(!ok)throw Error('Ungültige Daten: '+k);return s;}
+function appendMeasurement(storage,key,record){
+ if(key!==arrays[2]&&key!==arrays[3])throw Error('Unbekannter Messbereich');
+ validate(key,JSON.stringify([record]));
+ const rows=JSON.parse(storage.getItem(key)??'[]');
+ if(!Array.isArray(rows))throw Error('Bestehende Messwerte konnten nicht gelesen werden');
+ const next=[...rows,record];
+ storage.setItem(key,JSON.stringify(next));
+ return next;
+}
 function read(storage){const data={};for(const k of keys){const v=storage.getItem(k);if(v!==null)data[k]=validate(k,v);}return data;}
 function exportData(storage){const text=JSON.stringify({format:'Fitness-Lab',version:1,created:new Date().toISOString(),data:read(storage)});if(new TextEncoder().encode(text).length>10000000)throw Error('Sicherung überschreitet 10 MB und kann nicht importiert werden. Bitte vorhandene Sicherungen behalten.');return text;}
 function parse(text){if(typeof text!=='string'||text.length>10000000)throw Error('Datei zu groß');const b=JSON.parse(text);if(!obj(b)||b.format!=='Fitness-Lab'||b.version!==1||!date(b.created)||!obj(b.data))throw Error('Unbekanntes Sicherungsformat');for(const [k,v] of Object.entries(b.data)){if(!keys.includes(k))throw Error('Nicht erlaubter Schlüssel');validate(k,v);}return b;}
 function identity(k,r){return k===arrays[0]?String(Date.parse(r.started)):k===arrays[1]?r.id+'|'+Date.parse(r.started):[r.id,r.variant,r.protocol,Date.parse(r.date)].join('|');}
-function prepare(storage,b){const current=read(storage),next={...current};for(const [k,v] of Object.entries(b.data)){if(k===adaptive){const a=JSON.parse(validate(k,v)),c=JSON.parse(current[k]||'{"levels":{},"sessions":[]}');const map=new Map();for(const r of [...a.sessions,...c.sessions])map.set(r.id||JSON.stringify(r),r);const merged={levels:{...a.levels,...c.levels},sessions:[...map.values()].sort((a,b)=>b.date.localeCompare(a.date))};for(const [id,level] of Object.entries(a.levels))if(level.movementRevision===1&&c.levels[id]?.movementRevision!==1)merged.levels[id]=level;const draft=[c.draft,a.draft].find(d=>d&&!map.has(d.id));if(draft)merged.draft=draft;next[k]=JSON.stringify(merged);}else if(arrays.includes(k)){const map=new Map();for(const r of [...JSON.parse(v),...JSON.parse(current[k]||'[]')])map.set(identity(k,r),r);next[k]=JSON.stringify([...map.values()].sort((a,b)=>Date.parse(b.started||b.date)-Date.parse(a.started||a.date)));}else if(k==='fitnesslab-plan-archive')next[k]=JSON.stringify({...JSON.parse(v),...JSON.parse(current[k]||'{}')});else if(current[k]===undefined)next[k]=v;}if(current[circuit]===undefined&&b.data[circuit]!==undefined){
+function prepare(storage,b){const current=read(storage),next={...current};for(const [k,v] of Object.entries(b.data)){if(k===adaptive){const a=JSON.parse(validate(k,v)),c=JSON.parse(current[k]||'{"levels":{},"sessions":[]}');const map=new Map();for(const r of [...a.sessions,...c.sessions])map.set(r.id||JSON.stringify(r),r);const merged={levels:{...a.levels,...c.levels},sessions:[...map.values()].sort((a,b)=>b.date.localeCompare(a.date))};for(const [id,level] of Object.entries(a.levels))if(level.movementRevision===1&&c.levels[id]?.movementRevision!==1)merged.levels[id]=level;const draft=[c.draft,a.draft].find(d=>d&&!map.has(d.id));if(draft)merged.draft=draft;next[k]=JSON.stringify(merged);}else if(arrays.includes(k)){const map=new Map();for(const r of [...JSON.parse(v),...JSON.parse(current[k]||'[]')])map.set(identity(k,r),r);next[k]=JSON.stringify([...map.values()].sort((a,b)=>Date.parse(b.started||b.date)-Date.parse(a.started||a.date)));}else if(k==='fitnesslab-plan-archive')next[k]=JSON.stringify({...JSON.parse(v),...JSON.parse(current[k]||'{}')});else if(k===challenges)next[k]=String(Math.max(Number(current[k]??0),Number(v)));else if(current[k]===undefined)next[k]=v;}if(current[circuit]===undefined&&b.data[circuit]!==undefined){
   const draft=JSON.parse(next[circuit]);
   const records=JSON.parse(next[arrays[1]]||'[]');
   if(records.some(record=>record.id===draft.id&&Date.parse(record.started)===Date.parse(draft.started))){
     delete next[circuit];
   }
+}
+if(current[runDraft]===undefined&&next[runDraft]!==undefined){
+ const draft=JSON.parse(next[runDraft]);
+ if(JSON.parse(next[arrays[0]]||'[]').some(record=>Date.parse(record.started)===Date.parse(draft.started)))delete next[runDraft];
 }
 return next;}
 function restore(storage,text){const b=parse(text),next=prepare(storage,b),old=read(storage),raw=new Map(Object.keys(next).map(k=>[k,storage.getItem(k)])),changed=[];try{for(const [k,v] of Object.entries(next)){if(v===old[k])continue;storage.setItem(k,v);changed.push(k);}}catch(e){let failed=false;for(const k of changed.reverse())try{if(raw.get(k)===null)storage.removeItem(k);else storage.setItem(k,raw.get(k));}catch{failed=true;}throw Error(failed?'Speicherfehler; Rücknahme unvollständig. Sicherung behalten.':'Speicherfehler; Änderungen zurückgenommen.');}return changed.length;}
@@ -109,5 +145,5 @@ function removeEntry(storage,key,record){
  storage.setItem(key,validate(key,JSON.stringify(data)));
 }
 function preview(text){const b=parse(text);return {created:b.created,entries:arrays.reduce((n,k)=>n+JSON.parse(b.data[k]||'[]').length,0)+JSON.parse(b.data[adaptive]||'{"sessions":[]}').sessions.length};}
-return {exportData,parse,prepare,restore,arrays,removeEntry,preview};})();
+return {exportData,parse,prepare,restore,arrays,removeEntry,preview,appendMeasurement};})();
 if(typeof module!=='undefined')module.exports=FitnessBackup;

@@ -1,0 +1,1 @@
+V2.24.49: remove 100-entry truncation in circuit and reaction history; preserve storage keys. Global speech coordinator mute persisted locally; header toggle. Existing 280 scripts passed, additional targeted mute/structure test passed. No device test, storage quota stress test or recovery of previously truncated records. Combined result UI still pending.

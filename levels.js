@@ -7,5 +7,23 @@ const technique={
 'CIR-013':['FIT-027','FIT-028'],'CIR-026':['FIT-097','FIT-028'],'CIR-033':['FIT-088','FIT-101'],'CIR-040':['FIT-098','FIT-099'],'CIR-074':['FIT-028','FIT-097'],'CIR-075':['FIT-098','FIT-099'],
 'CIR-012':['FIT-026'],'CIR-042':['FIT-116'],'CIR-053':['FIT-041'],'CIR-076':['FIT-026'],'CIR-077':['FIT-030','FIT-116'],'CIR-025':['FIT-009'],'CIR-063':['FIT-040'],'CIR-035':['FIT-102'],'CIR-072':['FIT-102'],'CIR-073':['FIT-027']};
 function build(p,level=1){if(![1,2,3].includes(level))throw Error('Level');if(level!==1&&!allowed[p.id]&&!technique[p.id])throw Error('Nicht freigegeben');const steps=p.steps.map(s=>({...s}));if(level>1&&technique[p.id]){for(const s of steps){if(technique[p.id].includes(s.id)&&s.seconds)s.name+=level===2?" – langsam und gleichmäßig, bei Bedarf pausieren":" – langsam, nach jeder vollständigen Bewegung kurz stabilisieren; bei Bedarf pausieren";}}else if(level>1){let extra=0;for(const s of steps){if(allowed[p.id].includes(s.id)&&s.seconds){const add=(level-1)*5;s.seconds+=add;extra+=add}}const last=steps.at(-1);if(last.id||last.seconds-extra<60)throw Error('Erholung');last.seconds-=extra;}return {...p,level,steps};}
-return {build,available:p=>allowed[p.id]||technique[p.id]?[1,2,3]:[1]};})();
+function available(p){return allowed[p.id]||technique[p.id]?[1,2,3]:[1];}
+function recommended(p,history,now=Date.now()){
+  const entries=(Array.isArray(history)?history:[]).filter(record=>{
+    if(record?.id!==p.id||typeof record.started!=='string')return false;
+    const time=Date.parse(record.ended||record.started);
+    return Number.isFinite(time)&&time<=now&&now-time<28*86400000;
+  }).sort((a,b)=>Date.parse(b.ended||b.started)-Date.parse(a.ended||a.started));
+  const latest=entries[0];
+  const level=latest?.level;
+  if(level===1||!available(p).includes(level))return 1;
+  const completed=record=>record.status==='completed'&&record.level===level&&
+    ![4,5].includes(record.sessionEffort)&&!(record.sessionEffort==null&&record.rpe>=8)&&
+    Array.isArray(record.steps)&&record.steps.some(step=>step?.id)&&
+    record.steps.every(step=>step&&!step.skipped);
+  if(!completed(latest))return 1;
+  const otherDay=entries.find(record=>record.started.slice(0,10)!==latest.started.slice(0,10));
+  return otherDay&&completed(otherDay)?level:1;
+}
+return {build,available,recommended};})();
 if(typeof module!=='undefined')module.exports=FitnessLevels;

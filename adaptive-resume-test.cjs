@@ -74,7 +74,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       constructor(...args) { super(...(args.length?args:['2026-12-02T12:00:00Z'])); }
     },
     DailyPlan: { ...require('./daily.js'), key: date => date.toISOString().slice(0,10) },
-    Adaptive: { ...require('./adaptive.js'), weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
+    Adaptive: { ...require('./adaptive.js'), select: p => p, weeklyPlan: () => ({...trainingPlan,focus:'Testschwerpunkt',weekday:2}), weekFocus:require('./adaptive.js').weekFocus, extension: () => ({...trainingPlan,ids:[trainingPlan.ids[0]],warmup:0,cooldown:0}), rule, value: () => 8, next: () => ({}) },
     Achievements: require('./achievements.js'),
     CleanEvaluation: require('./clean-evaluation.js'),
     CleanRun: require('./clean-run.js'), PersonalDailyCoach: require('./personal-daily-coach.js'),
@@ -206,7 +206,7 @@ assert.ok(app.contains('Wie anstrengend war dein Training?'));
 app.click('Genau richtig');
 assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
 assert.ok(app.contains('Training geschafft!'));
-assert.ok(app.contains('2 von 2 Übungen · Lokal gespeichert'));
+assert.ok(app.nodes.some(node=>/^Gespeichert · .* · 2 von 2 Übungen$/.test(node.textContent)));
 app.click('Zur Startseite');
 app = loadApp();
 assert.equal(JSON.parse(storage.get(key)).sessions.length, 1);
@@ -415,9 +415,15 @@ verifyImportedBackup().then(()=>{
 // Home hierarchy: direct start, visible scope, secondary actions collapsed.
 storage.clear();
 app=loadApp();
-assert.ok(app.contains('2 Übungen'));
+assert.ok(app.contains('Trainingsablauf ansehen'));
+assert.ok(app.nodes.some(n=>n.className==='plan-visual'));
+const preview=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.textContent==='Trainingsablauf ansehen'));
+assert.equal(preview.open,false);
 assert.ok(app.contains('Training starten'));
 assert.ok(app.contains('Deine Trainingswoche'));
+assert.equal(app.nodes.find(n=>n.className==='today-plan').hidden,true);
+app.click('Körperfitness');
+assert.equal(app.nodes.find(n=>n.className==='today-plan').hidden,false);
 app.click('Training starten');
 app=loadApp();
 assert.ok(app.contains('Training fortsetzen'));

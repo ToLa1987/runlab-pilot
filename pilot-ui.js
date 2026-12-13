@@ -48,7 +48,6 @@ el('stop').onclick=()=>{
   try{
     localStorage.setItem('runlab-pilot-last',JSON.stringify(PilotReport.build(engine,record.seconds,record.meters)));
   }catch{reportSaved=false}
-  if(reportSaved)showReport();
   active=false;
   guidedProgram=null;
   needsAreaConfirmation=false;
@@ -58,6 +57,7 @@ el('stop').onclick=()=>{
   el('pilotVoiceTest').disabled=false;
   engine=null;
   el('pilotConfirm').hidden=true;
+  if(reportSaved){try{showReport()}catch(e){console.warn('Laufprotokoll-Anzeige',e)}}
   window.dispatchEvent(new Event('clean-run-saved'));
   say(RunningCoach.finish(record));
   el('pilotPhase').textContent=(completed?'Ablauf abgeschlossen':'Training beendet')

@@ -59,26 +59,24 @@ function weeklyPlan(date,records=[],levels={}){
   const weekday=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
   const day=weekly[weekday];
   const ids=day.exercises.map(idOf);
-  const latest={};
   const history={};
+  const selected=new Set(ids);
   for(const record of records){
     if(record.kind!=='daily'||typeof record.date!=='string'||record.date>date||!/^\d{4}-\d{2}-\d{2}$/.test(record.date)||!Number.isFinite(Date.parse(record.date+'T12:00:00Z')))continue;
     for(const answer of record.answers||[]){
       if(!current(answer.id,answer))continue;
       const confirmed=answer.confirmed===true&&['easy','right'].includes(answer.feedback);
       const heavySession=Number.isInteger(record.sessionEffort)&&record.sessionEffort>=4&&record.sessionEffort<=5;
-      if((confirmed||answer.feedback==='hard')&&ids.includes(answer.id)&&
+      if((confirmed||answer.feedback==='hard')&&selected.has(answer.id)&&
         Number.isFinite(answer.value)&&answer.value>0){
         const entry={date:record.date,confirmed:confirmed&&!heavySession,value:answer.value,effort:record.sessionEffort};
-        const entries=history[answer.id]??=[];
-        const same=entries.findIndex(a=>a.date===entry.date);
-        if(same<0)entries.push(entry);
-        else {
-          // Repeated sessions on one day are one exposure; conflicting feedback cannot grant progression.
-          const old=entries[same];
-          entries[same]={date:entry.date,confirmed:old.confirmed&&entry.confirmed&&old.value===entry.value,value:Math.min(old.value,entry.value),effort:Math.max(old.effort||0,entry.effort||0)||undefined};
-        }
-        latest[answer.id]=entries.reduce((a,b)=>a.date>b.date?a:b);
+        const entries=history[answer.id]??=new Map();
+        const old=entries.get(entry.date);
+        // Repeated sessions on one day count once; conflicting feedback cannot grant progression.
+        entries.set(entry.date,old?{
+          date:entry.date,confirmed:old.confirmed&&entry.confirmed&&old.value===entry.value,
+          value:Math.min(old.value,entry.value),effort:Math.max(old.effort||0,entry.effort||0)||undefined
+        }:entry);
       }
     }
   }
@@ -86,12 +84,15 @@ function weeklyPlan(date,records=[],levels={}){
     const exercise=rule(id);
     if(exercise.fixed)return [id,exercise.initial];
     const limit=Math.min(exercise.limit,exercise.initial+(exercise.timed?8:3));
-    const previous=latest[id];
+    let previous,earlier;
+    for(const entry of history[id]?.values()??[]){
+      if(!previous||entry.date>previous.date){earlier=previous;previous=entry;}
+      else if(!earlier||entry.date>earlier.date)earlier=entry;
+    }
     let target=value(exercise,levels);
     if(previous){
       const gap=(Date.parse(date+'T12:00:00Z')-Date.parse(previous.date+'T12:00:00Z'))/86400000;
       const step=exercise.timed?2:1;
-      const earlier=history[id].filter(a=>a.date<previous.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
       target=previous.value;
       if(gap>=28)target=Math.min(target,exercise.initial);
       else if(gap>=14)target=Math.min(target,Math.max(exercise.initial,target-step));
@@ -173,6 +174,25 @@ function readiness(base,form){
  const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
  return {...base,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',readiness:form};
 }
+// The same selected plan drives the preview and the session snapshot.
+function select(base,{form='fit',minutes=15,space=false,quiet=false}={}){
+ const plan=environment(shorten(readiness(base,form),minutes),{space,quiet});
+ if(minutes!==15||!plan.ids.length||plan.environmentUnavailable)return plan;
+ const cooldownFloor=75;
+ const budget=900-plan.warmup-cooldownFloor;
+ const ids=[], targets={};
+ let seconds=0;
+ for(const id of plan.ids){
+   const cost=estimate(rule(id),plan.targets[id]);
+   if(seconds+cost>budget)continue;
+   ids.push(id);
+   targets[id]=plan.targets[id];
+   seconds+=cost;
+ }
+ const cooldown=900-plan.warmup-seconds;
+ if(ids.length===plan.ids.length&&seconds===plan.seconds&&cooldown===plan.cooldown)return plan;
+ return {...plan,ids,targets,seconds,cooldown};
+}
 // Conservative, explicitly paired movement families. No generic category swaps.
 function alternatives(session,id){
  const pairs={'FIT-001':['FIT-038','FIT-037'],'FIT-038':['FIT-037'],'FIT-012':['FIT-005'],'FIT-058':['FIT-005'],'FIT-052':['FIT-002']};
@@ -190,4 +210,4 @@ function confirmedHistory(id,sessions){
 function datedHistory(id,sessions,today=new Date().toLocaleDateString('sv-SE')){
  return (Array.isArray(sessions)?sessions:[]).slice().reverse().filter(s=>s&&typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date<=today&&Number.isFinite(Date.parse(s.date))&&new Date(s.date).toISOString().slice(0,10)===s.date).sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>confirmedHistory(id,[s]).map(a=>({date:s.date,value:a.value})));
 }
-return {datedHistory,alternatives,confirmedHistory,current,revisedDraft,readiness,environment,shorten,rule,counting,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;
+return {select,datedHistory,alternatives,confirmedHistory,current,revisedDraft,readiness,environment,shorten,rule,counting,next,plan,weeklyPlan,weekFocus,extension,value,estimate,variant,promoted};})();if(typeof module!=='undefined')module.exports=Adaptive;

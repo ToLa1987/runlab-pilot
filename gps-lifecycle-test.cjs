@@ -55,6 +55,7 @@ function boot(){
   const panels = ['home','training'].map(el);
   const modes=['fitness','pilot','free'].map(mode=>{const b=el('pick-'+mode);b.dataset.mode=mode;return b;});
   const document = {
+    body: new Element("body"),
     hidden: false,
     getElementById: el,
     createElement: tag => new Element(tag),

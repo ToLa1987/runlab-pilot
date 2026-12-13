@@ -38,16 +38,17 @@ function contextualRecommendation(runs,now=Date.now(),schedule=[],fitness=[],loc
  const moderateDays=new Set();
  for(const r of Array.isArray(fitness)?fitness:[])if(r?.done>0&&recent(r.date)&&r.sessionEffort===3)moderateDays.add(r.date);
  for(const r of Array.isArray(runs)?runs:[])if(r?.seconds>0&&Date.parse(r.started)<=now&&recent(localDay(r.started))&&r.sessionEffort===3)moderateDays.add(localDay(r.started));
+ const coach=typeof SmartCoach2!=='undefined'?SmartCoach2:typeof module!=='undefined'?require('./smart-coach'):null;
+ const recentCircuits=(Array.isArray(circuits)?circuits:[]).filter(r=>r?.seconds>0&&Date.parse(r.ended||r.started)<=now&&recent(localDay(r.ended||r.started)));
+ if(recentCircuits.some(r=>coach?.circuitEffort(r)>=4))return {id:null,reason:'Kürzlich schweres Zusatztraining: heute Erholung bevorzugen.'};
+ for(const r of recentCircuits)if(coach?.circuitEffort(r)===3)moderateDays.add(localDay(r.ended||r.started));
  if(moderateDays.size>=2)return {id:null,reason:'Heute und gestern bereits trainiert: zusätzliche Laufeinheit nur bei guter Erholung wählen.'};
  const todayFitness=(Array.isArray(fitness)?fitness:[]).filter(r=>r?.date===date&&r.done>0);
- const recentCircuits=(Array.isArray(circuits)?circuits:[]).filter(r=>r?.seconds>0&&Date.parse(r.ended||r.started)<=now&&recent(localDay(r.ended||r.started)));
- if(recentCircuits.some(r=>r.rpe>=8))return {id:null,reason:'Kürzlich schweres Zusatztraining: heute Erholung bevorzugen.'};
  const legIds=new Set([2,5,7,9,12,14,51,52,53,54,55,56,57,58,45,46,47,48,49,50,91,92,93,94,95,96,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,119]);
  const leg=id=>typeof id==='string'&&/^FIT-\d{3}$/.test(id)&&legIds.has(Number(id.slice(-3)));
  if(todayFitness.some(r=>(r.answers||[]).some(a=>a.feedback!=='skip'&&leg(a.id)))||recentCircuits.some(r=>localDay(r.ended||r.started)===date&&(r.steps||[]).some(a=>!a.skipped&&leg(a.id))))return {id:'RL-P006',reason:'Heute bereits Beine oder Schnelligkeit trainiert: lockere Erholung bevorzugen.'};
  if(valid&&(schedule[i]==='match'||schedule[(i+1)%7]==='match'))return {id:'RL-P008',reason:'Spiel heute oder morgen: kurze kontrollierte Lauftechnik als Option. Du kannst dein Programm selbst wählen.'};
  if(valid&&schedule[i]==='team')return {id:'RL-P004',reason:'Heute ist Vereinstraining geplant. Kontrollierte Tempowechsel sind bei guter Erholung möglich; berücksichtige deine Gesamtbelastung.'};
- const coach=typeof SmartCoach2!=='undefined'?SmartCoach2:typeof module!=='undefined'?require('./smart-coach'):null;
  return {...recommend(runs,now),reason:'Empfehlung anhand deiner bisherigen Laufeinheiten.'};
 }
 function groupRecommendation(ids,runs,context,now=Date.now()){

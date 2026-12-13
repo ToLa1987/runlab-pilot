@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),C=require('./challenges');for(const [n,l] of [[0,0],[5,1],[10,2],[15,3],[19,3],[20,4],[29,4],[30,5],[100,12],[1000,102]]){a.equal(C.available(n),l);a.ok(C.threshold(l+1)>n);if(l)a.ok(C.threshold(l)<=n)}a.equal(C.unlocked(0,102),102);a.equal(C.unlocked(20,3),4);console.log('Continuous milestones passed');

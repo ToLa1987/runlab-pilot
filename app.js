@@ -28,13 +28,13 @@ $('pause').onclick=()=>{if(state==='running')suspend();else{gaps++;begin()}};fun
   state='idle';
   try{localStorage.removeItem('runlab-draft')}catch{}
   $('status').textContent='Lauf gespeichert';
-  showHistory();
-  render();
+  try{showHistory();}catch(e){console.warn("Laufhistorie",e)}
+  try{render();}catch(e){console.warn("Laufansicht",e)}
   const reveal=()=>{try{showRunFinish(record);}catch(e){console.warn('Laufabschluss-Anzeige',e);}};
   if(record.seconds>0&&(!guidedRun||guidedRun.completed===true)){
-    const anchor=$('status');document.getElementById('run-session-feedback')?.remove?.();const host=document.createElement('dialog');host.id='run-session-feedback';anchor.after(host);host.addEventListener?.('cancel',e=>e.preventDefault());host.showModal?.();
-    const complete=()=>{host.remove?.();reveal();};
-    SessionFeedback.mount(host,record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true},complete);
+    document.getElementById('run-session-feedback')?.remove?.();const host=document.createElement('dialog');host.id='run-session-feedback';document.body.append(host);host.addEventListener?.('cancel',e=>e.preventDefault());host.showModal?.();
+    let finished=false;const complete=()=>{if(finished)return;finished=true;host.close?.();host.remove?.();reveal();};
+    try{SessionFeedback.mount(host,record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true},complete);}catch(e){console.warn('Belastungsabfrage',e);complete();return record;}
     const skip=document.createElement('button');skip.type='button';skip.textContent='Überspringen';skip.onclick=complete;host.append?.(skip);
   }else reveal();
   return record;
@@ -46,24 +46,13 @@ function showRunFinish(record){
   const name=String($('player').value||'').trim().split(/\s+/)[0].slice(0,40);
   const completed=record.guided?.completed===true;
   const reached=!record.guided&&record.target>0&&(record.targetType==='time'?record.seconds>=record.target*60:record.targetType==='distance'&&record.meters>=record.target*1000);
-  add('h2',completed||reached?'Trainingsziel erreicht!':'Lauf gespeichert');
-  add('p',record.seconds>0?(name?name+', ':'')+'gut, dass du dir Zeit für Bewegung genommen hast.':'Keine Trainingszeit aufgezeichnet.');
+  add('h2',record.guided&&!completed?'Lauf vorzeitig beendet':completed||reached?'Trainingsziel erreicht!':record.seconds>0?'Gut gelaufen'+(name?', '+name:'')+'!':'Lauf beendet');
+  add('p',record.seconds>0?'Dein Lauf ist gespeichert.':'Keine Trainingszeit aufgezeichnet.');
   const metrics=add('div','');metrics.className='run-finish-metrics';
   for(const [label,value] of [['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'],['Dauer',fmt(record.seconds)],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–']]){const cell=add('div','',metrics);add('strong',value,cell);add('small',label,cell);}
-  if(record.guided&&!completed)add('p','Programm vorzeitig beendet.');
-  const phaseRows=typeof RunPhaseAnalysis!=='undefined'?RunPhaseAnalysis.summarize(record):null;
-  if(phaseRows){const detail=add('details','');add('summary','Deine Laufphasen',detail);for(const r of phaseRows){if(!['easy','brisk','walk','fast'].includes(r.tone))continue;const label={easy:'Locker',brisk:'Zügig',walk:'Erholung',fast:'Antritt'}[r.tone];add('p',`${r.index+1}. ${label}: ${r.kmh===null?'Keine verlässliche Tempobewertung':r.kmh.toFixed(1).replace('.',',')+' km/h'}`,detail);}add('small','Nur ausreichend genaue GPS-Abschnitte; kurze Antritte werden nicht bewertet.',detail);}
-  const progress=RunPersonalProgress.summarize(record,history);
-  if(progress){
-    const panel=add('div','');panel.className='run-personal-progress';
-    add('h3','Dein Fortschritt',panel);
-    add('p',progress.week===1?'Dein erster erfasster Lauf dieser Woche.':`Diese Woche: ${progress.week} erfasste Läufe.`,panel);
-    if(progress.comparison){const c=progress.comparison;const km=m=>(m/1000).toFixed(2).replace('.',',');add('p',`${c.minutes} Minuten Grundlagenausdauer: heute ${km(c.currentMeters)} km · zuletzt ${km(c.previousMeters)} km.`,panel);add('small','Tempo, Gelände und Tagesform können variieren. Locker bleiben ist wichtiger als eine Bestzeit.',panel);}
-  }
-  if(record.seconds>0)add('p','Regelmäßige, passende Belastung und Erholung unterstützen deine Fitness für den Fußball.');
-  if(phaseRows)RunPhaseAnalysis.mountProfile(add('div',''),record);const map=add('div','');map.className='run-finish-map';
-  const done=add('button','Zur Startseite');done.type='button';done.onclick=()=>{card.remove();document.querySelector('[data-tab=home]').click();};card.addEventListener('cancel',e=>e.preventDefault());$('status').after(card);card.showModal();
-  if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan);else map.textContent='Strecke in den Auswertungen ansehen.';
+  const map=add('div','');map.className='run-finish-map';
+  const done=add('button','Zur Startseite');done.type='button';done.onclick=()=>{card.close?.();card.remove();const home=document.querySelector('[data-tab=home]');if(home)home.disabled=false;home?.click();};card.addEventListener('cancel',e=>e.preventDefault());document.body.append(card);card.showModal();
+  try{if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan);else map.textContent='Strecke in den Auswertungen ansehen.';}catch(e){map.textContent='Strecke derzeit nicht verfügbar.';}
 }
 $('stop').onclick=()=>saveRun();
 $('lock').onclick=()=>$('shield').classList.add('on');(()=>{const button=$('unlock'),shield=$('shield');let active=null,frame=0,start=0;function reset(){const pointer=active;active=null;cancelAnimationFrame(frame);frame=0;if(typeof pointer==='number'){try{if(button.hasPointerCapture(pointer))button.releasePointerCapture(pointer)}catch{}}button.style.setProperty('--hold-progress','0%')}function closePocket(){reset();shield.classList.remove('on');button.blur?.();$('lock').focus?.({preventScroll:true})}window.closePocket=closePocket;function tick(now){if(active===null||!shield.classList.contains('on')){reset();return}const progress=Math.min(1,(now-start)/3000);button.style.setProperty('--hold-progress',`${progress*100}%`);if(progress>=1){closePocket();return}frame=requestAnimationFrame(tick)}button.addEventListener('pointerdown',e=>{if(active!==null||(e.pointerType==='mouse'&&e.button!==0)||!shield.classList.contains('on'))return;e.preventDefault();active=e.pointerId;start=performance.now();try{button.setPointerCapture(e.pointerId)}catch{}frame=requestAnimationFrame(tick)});for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>{if(e.pointerId===active)reset()});shield.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);button.addEventListener('keydown',e=>{if(![' ','Enter'].includes(e.key))return;e.preventDefault();if(active!==null)return;active='keyboard';start=performance.now();frame=requestAnimationFrame(tick)});button.addEventListener('keyup',e=>{if(active==='keyboard')reset()});button.addEventListener('blur',reset)})();function pauseForBackground(){

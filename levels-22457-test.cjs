@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const L = require('./levels');
+const p = require('./programs').find(p => p.id==='CIR-010');
+const now = Date.parse('2026-12-13');
+const record = (started, level=2) => ({id:p.id,started,level,status:'completed',steps:[{id:'FIT-002'}]});
+const a=record('2026-12-10'),b=record('2026-12-11');
+assert.equal(L.recommended(p,[a,b],now),2);
+assert.equal(L.recommended(p,[a,{...a,started:'2026-12-10T12:00Z'}],now),1);
+assert.equal(L.recommended(p,[a,{...b,status:'aborted'}],now),1);
+assert.equal(L.recommended(p,[a,{...b,steps:[{id:'FIT-002',skipped:true}]}],now),1);
+assert.equal(L.recommended(p,[a,record('2026-12-14')],now),1);
+assert.equal(L.recommended(p,[a,record('2026-10-10')],now),1);
+assert.equal(L.recommended(p,[a,b,record('2026-12-12',3)],now),1);
