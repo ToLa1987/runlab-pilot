@@ -11,6 +11,7 @@ const plan = {
 
 function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
   let now = 0;
+  let reducedMotion = true;
   let nextInterval = 0;
   const intervals = new Map();
   const events = {};
@@ -26,7 +27,9 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     replaceChildren() { this.children = []; }
     click() { if (!this.disabled) this.onclick?.(); }
     setAttribute(name, value) { this[name] = value; }
-    addEventListener() {}
+    addEventListener(name, callback) { this[name] = callback; }
+    focus() {}
+    get isConnected() { return [...elements.home.descendants()].includes(this); }
     querySelector(selector) {
       if(selector===".exercise-alternatives")return [...this.descendants()].find(child=>child.className==="exercise-alternatives");
       assert.equal(selector, "button:disabled");
@@ -64,7 +67,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     confirm: () => true,
     location: { reload() { reloaded = true; } },
     Event: class Event {},
-    window: { dispatchEvent() {}, addEventListener(name, callback) { events[name] = callback; } },
+    window: { matchMedia: () => ({ matches: reducedMotion }), dispatchEvent() {}, addEventListener(name, callback) { events[name] = callback; } },
     performance: { now: () => now },
     setInterval(callback) { intervals.set(++nextInterval, callback); return nextInterval; },
     clearInterval(id) { intervals.delete(id); },
@@ -98,6 +101,12 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       assert.ok(button, label);
       button.click();
     },
+    enableAnimation() { reducedMotion = false; },
+    finishAnimation() {
+      const emblem = [...root.descendants()].find(node => node.animationend);
+      assert.ok(emblem);
+      emblem.animationend();
+    },
     advance(ms) { now += ms; for (const tick of [...intervals.values()]) tick(); },
     event(name, hidden = true) {
       if (name === 'visibilitychange') document.hidden = hidden;
@@ -121,7 +130,7 @@ const draft = () => JSON.parse(storage.get(key)).draft;
 let app = loadApp();
 assert.ok(app.contains('Deine Trainingswoche'));
 assert.equal(app.contains('Laufen'),true);
-assert.ok(app.contains('Dein Training heute'));
+assert.ok(app.contains('Was trainierst du heute?'));
 app.click('Körperfitness');
 assert.ok(!storage.get(key)||!draft());
 app.click('Training starten');
@@ -194,6 +203,7 @@ failWrites = true;
 app.click('Training abschließen');
 assert.equal(JSON.parse(storage.get(key)).sessions.length, 0);
 failWrites = false;
+app.enableAnimation();
 app.click('Erneut speichern');
 const saved = JSON.parse(storage.get(key));
 assert.equal(saved.draft, null);
@@ -202,11 +212,16 @@ assert.equal(saved.sessions[0].done, 2);
 assert.equal(saved.sessions[0].finishedPlan, true);
 assert.equal(saved.sessions[0].total, 2);
 assert.equal(saved.sessions[0].answers.length, 2);
+assert.ok(!app.contains('Training geschafft!'));
+app.finishAnimation();
+assert.ok(app.contains('Training geschafft!'));
+assert.ok(app.contains('Ergebnis gespeichert.'));
 assert.ok(app.contains('Wie anstrengend war dein Training?'));
 app.click('Genau richtig');
 assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
 assert.ok(app.contains('Training geschafft!'));
-assert.ok(app.nodes.some(node=>/^Gespeichert · .* · 2 von 2 Übungen$/.test(node.textContent)));
+assert.ok(app.contains('2 von 2'));
+assert.ok(app.contains('Aktive Trainingszeit'));
 app.click('Zur Startseite');
 app = loadApp();
 assert.equal(JSON.parse(storage.get(key)).sessions.length, 1);
@@ -361,8 +376,7 @@ async function verifyImportedBackup(){
   app.click('Übung starten');
   app.advance(8000);
   app.click('Übung geschafft');
-  app.click('Überspringen');
-app.click('Zur Startseite');
+  app.click('Zur Startseite');
   app.click('Weitere 5 Minuten');
   app.click('Zusatzübungen starten');
   assert.equal(draft().kind,'extension');
@@ -373,8 +387,7 @@ app.click('Zur Startseite');
   app.click("Zweite Seite starten");
   app.advance(8000);
   app.click("Übung geschafft");
-  app.click('Überspringen');
-app.click('Zur Startseite');
+  app.click('Zur Startseite');
   assert.ok(app.contains('Hast du noch Lust weiterzutrainieren?'));
   app.click('Weitere 15 Minuten');
   app.click('Zusatzübungen starten');
@@ -416,7 +429,7 @@ verifyImportedBackup().then(()=>{
 storage.clear();
 app=loadApp();
 assert.ok(app.contains('Trainingsablauf ansehen'));
-assert.ok(app.nodes.some(n=>n.className==='plan-visual'));
+assert.ok(app.nodes.some(n=>n.className==='plan-visual daily-timeline'));
 const preview=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.textContent==='Trainingsablauf ansehen'));
 assert.equal(preview.open,false);
 assert.ok(app.contains('Training starten'));
