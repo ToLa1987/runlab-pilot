@@ -25,6 +25,7 @@ const HistoryImport = (() => {
         for(const key of ['count','total','meters','runningSeconds'])if(number(entry[key]))record[key]=entry[key];
         if(typeof entry.programComplete==='boolean')record.programComplete=entry.programComplete;
         if(entry.points)record.points=entry.points.map(cleanPoint);
+        if(object(entry.groups)) record.groups=Object.fromEntries(Object.entries(entry.groups).filter(([key,value])=>['Oberkörper','Beine','Rumpf','Gleichgewicht','Beweglichkeit','Koordination'].includes(key)&&number(value)));
         if(typeof entry.importId==='string'&&entry.importId.length<=1000)record.importId=entry.importId;
         if(typeof entry.id==='string'&&entry.id.length<=100)record.id=entry.id;
         return record;

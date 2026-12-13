@@ -71,9 +71,10 @@ nav button[aria-pressed="true"] .sound-waves{display:none}
 .result-brand{background:var(--navy);color:white;text-align:left;border-radius:10px;padding:12px;margin:0 0 18px;font-weight:900;font-style:italic;letter-spacing:.045em}
 .celebration{z-index:10}
 .run-distance{text-align:center}.run-distance strong{display:block;font-size:2.55rem;font-variant-numeric:tabular-nums}.run-distance small,.run-distance p{color:var(--muted)}.run-distance p{margin-top:8px}.route{width:min(100%,280px);background:white;border-radius:12px}
+input[type=range]{width:100%;margin:12px 0;accent-color:var(--blue)}.mix-choice{display:flex;align-items:center;gap:8px;min-height:44px}.radar{margin-block:12px}.radar svg{width:min(100%,210px);display:block;margin:auto}.radar-list{list-style:none;padding:0;margin:0}.radar-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.radar-list button{width:auto}.route-controls{display:flex;gap:4px;flex-wrap:wrap}.route-controls button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy)}
 </style>
 <div class="shell">
-<header><div><button data-action="home" aria-label="Fitness-Lab, Startseite">FITNESS-LAB</button><small>Neuaufbau 05</small></div><img src="tvk-wappen.png" alt="TV Kemnat"></header>
+<header><div><button data-action="home" aria-label="Fitness-Lab, Startseite">FITNESS-LAB</button><small>Neuaufbau 06</small></div><img src="tvk-wappen.png" alt="TV Kemnat"></header>
 <main id="screen" tabindex="-1"></main>
 <nav aria-label="Hauptnavigation">
   <button data-action="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg>Start</button>
@@ -85,6 +86,8 @@ nav button[aria-pressed="true"] .sound-waves{display:none}
 </div>
 <script src="exercises.js"></script>
 <script src="run-tracker.js"></script>
+<script src="route-map.js"></script>
+<script src="run-catalog.js"></script>
 <script src="history-import.js"></script>
 <script>
 const crest = 'tvk-wappen.png';
@@ -106,14 +109,7 @@ const moves = {
   calf:['Wadendehnung','Lass die hintere Ferse am Boden.']
 };
 const schedule = ['ankle','hip','ankle', ...Array(3).fill(['squat','bridge','bird']).flat(), 'stretch','calf','stretch'];
-const runGoals = ['Ausdauer','Schnelligkeit','Freier Lauf'];
 const runPhase = (name,seconds) => ({name,seconds});
-const runPlans = {
-  Ausdauer:[runPhase('Locker einlaufen',180),runPhase('Gleichmäßig laufen',540),runPhase('Locker auslaufen',180)],
-  Schnelligkeit:[runPhase('Locker einlaufen',300),
-    ...Array.from({length:4},()=>[runPhase('Kontrolliert beschleunigen',15),runPhase('Locker gehen oder traben',60)]).flat(),
-    runPhase('Locker auslaufen',120)]
-};
 const comboPlan = [
   runPhase('Locker einlaufen',180),
   {name:'Beckenheben',seconds:60,key:'bridge'},
@@ -125,23 +121,71 @@ const comboPlan = [
   runPhase('Locker auslaufen',120)
 ];
 function planPreview(plan) {
-  return `<div class="panel"><ol class="timeline">${plan.map(phase=>
-    `<li><strong>${phase.name}</strong><span>${fmt(phase.seconds)}</span></li>`).join('')}</ol></div>`;
+  const timeline=`<ol class="timeline">${plan.map(phase=>
+    `<li><strong>${phase.name}</strong><span>${phase.confirm?'Bestätigen':phase.meters?phase.meters+' m':fmt(phase.seconds)}</span></li>`).join('')}</ol>`;
+  return plan.length>6
+    ? `<details class="panel"><summary>Trainingsablauf · ${plan.length} Abschnitte</summary>${timeline}</details>`
+    : `<div class="panel">${timeline}</div>`;
 }
 function currentPhase() {
   return session?.program?.[session.programIndex];
 }
 function isRunningPhase(phase) {
-  return !phase || (!phase.key&&!phase.rest);
+  return !phase || (!phase.key&&!phase.rest&&!phase.confirm&&!phase.area);
 }
 const screen = document.querySelector('#screen');
 const storageKey = 'fitness-lab-neuaufbau-01-history';
 const muteKey = 'fitness-lab-neuaufbau-01-muted';
 const groupNames = [...new Set(exercises.map(item=>item.group))];
+const mixGroups=['Oberkörper','Beine','Rumpf','Gleichgewicht','Beweglichkeit','Koordination'];
+let mixSelection=new Set(mixGroups);
+let mixMinutes=15;
+function mixPlan() {
+  const pools=[...mixSelection].map(group=>exercises.filter(item=>item.group===group));
+  if(!pools.length)return [];
+  const plan=[{name:'Aufwärmen',seconds:60,key:'ankle',preparation:true}];
+  for(let index=0;index<mixMinutes-2;index++){
+    const pool=pools[index%pools.length];
+    const exercise=pool[Math.floor(index/pools.length)%pool.length];
+    plan.push({name:exercise.name,seconds:40,key:exercise.id},{name:'Übergang',seconds:20,rest:true});
+  }
+  plan.push({name:'Lockerer Abschluss',seconds:60,key:'stretch',preparation:true});
+  return plan;
+}
+function mixView() {
+  return `${back('moves')}<h1>Übungen mixen</h1><div class="panel">
+    <label for="mix-duration">Trainingsdauer <strong id="mix-time">${mixMinutes} Min.</strong></label>
+    <input id="mix-duration" type="range" min="5" max="25" value="${mixMinutes}">
+    <fieldset><legend>Trainingsbereiche</legend>${mixGroups.map((group,index)=>
+      `<label class="mix-choice"><input type="checkbox" data-mix-index="${index}" ${mixSelection.has(group)?'checked':''}> ${group}</label>`).join('')}</fieldset>
+    </div><div class="stack">${button('Vorschau ansehen','mix-preview')}</div><p id="mix-status" role="status"></p>`;
+}
+function exerciseGroup(key) {
+  return exercises.find(item=>item.id===(moveAliases[key]||key))?.group;
+}
+function radar() {
+  const totals=mixGroups.map(group=>history.filter(entry=>Date.now()-entry.date<=28*86400000&&entry.date<=Date.now())
+    .reduce((sum,entry)=>sum+(entry.groups?.[group]||0),0));
+  const maximum=Math.max(1,...totals);
+  const point=(index,value)=>{
+    const angle=Math.PI*2*index/mixGroups.length-Math.PI/2;
+    return (100+68*value*Math.cos(angle)).toFixed(1)+','+(100+68*value*Math.sin(angle)).toFixed(1);
+  };
+  return `<section class="panel radar"><h2>Trainingsspinne</h2><p>Bestätigte Übungsabschnitte der letzten 28 Tage.</p>
+    <svg viewBox="0 0 200 200" role="img" aria-label="Trainingshäufigkeit je Bereich">
+    ${[.25,.5,.75,1].map(level=>`<polygon points="${mixGroups.map((_,i)=>point(i,level)).join(' ')}" fill="none" stroke="#c6d9eb"/>`).join('')}
+    ${mixGroups.map((_,i)=>`<polyline points="100,100 ${point(i,1)}" stroke="#c6d9eb"/>`).join('')}
+    <polygon points="${totals.map((value,i)=>point(i,value/maximum)).join(' ')}" fill="#135bb84d" stroke="#135bb8" stroke-width="2"/></svg>
+    <ul class="radar-list">${mixGroups.map((group,i)=>`<li><span>${group} · ${totals[i]}</span>${button('Trainieren','focus-'+i,'secondary')}</li>`).join('')}</ul></section>`;
+}
+function routePanel(route) {
+  return `<details class="route-preview"><summary>Strecke ansehen</summary><div data-route-sketch>${route}</div>${button('Straßenkarte öffnen','road-map','secondary')}</details>`;
+}
 const muteButton = document.querySelector('#mute');
 let selectedGroup = '';
 let selectedExercise = '';
-let runGoal = '';
+let selectedProgram = null;
+let selectedRunGroup = 0;
 let muted = false;
 try { muted = localStorage.getItem(muteKey)==='1'; } catch {}
 function updateMute() {
@@ -210,16 +254,17 @@ function active() {
   const title = current?.name || (kind === 'run' ? goal : (moves[key]?.[0] || exercises.find(item=>item.id===key).name));
   const liveMedia = current ? (current.key ? movement(current.key) : current.rest ? '<p>Mach dich für den nächsten Abschnitt bereit.</p>' : '') : kind==='run' ? '' : movement(key);
   const showGps = !!session.track && isRunningPhase(current);
-  return `<p class="eyebrow">${kind === 'training' ? phase.name + ' · ' + (step + 1) + ' von 15' : kind === 'run' ? 'Laufen' : kind==='combo' ? 'Kombitraining' : 'Einzelübung'}</p><h1>${title}</h1>
-    ${kind === 'training' ? `<progress value="${step}" max="15" aria-label="Abgeschlossene Übungsabschnitte"></progress>` : ''}
+  const confirmation = current?.confirm === true;
+  return `<p class="eyebrow">${kind === 'training' && !current ? phase.name + ' · ' + (step + 1) + ' von 15' : kind === 'run' ? 'Laufen' : kind==='combo' ? 'Kombitraining' : 'Einzelübung'}</p><h1>${title}</h1>
+    ${kind === 'training' && !current ? `<progress value="${step}" max="15" aria-label="Abgeschlossene Übungsabschnitte"></progress>` : ''}
     ${current ? `<progress value="${session.programIndex}" max="${session.program.length}" aria-label="Abgeschlossene Phasen"></progress>` : ''}
     ${liveMedia}
     ${showGps ? '<div class="panel run-distance"><strong id="run-distance"></strong><small>Distanz</small><p id="gps-status" role="status"></p></div>' : ''}
     ${current ? `<p class="hint">Abschnitt ${session.programIndex+1} von ${session.program.length}${session.program[session.programIndex+1] ? ' · Danach: '+session.program[session.programIndex+1].name : ''}</p>` : ''}
     <div class="timer"><span id="timer-label"></span><strong id="timer"></strong></div>
     <div class="stack">
-      <div class="row">${button(paused ? 'Fortsetzen' : 'Pausieren','pause','secondary')}${button(kind === 'training' && step < 14 ? 'Nächster Abschnitt' : 'Abschließen','next')}</div>
-      ${kind === 'training' ? '<details><summary>Prototyp testen</summary><p class="small">Öffnet ein Beispielergebnis für die ganze Einheit.</p>' + button('Abschluss ansehen','sample','quiet') + '</details>' : ''}
+      <div class="row">${confirmation ? button('Fläche geprüft','confirm-area') + button('Locker weiter','skip-area','secondary') : button(paused ? 'Fortsetzen' : 'Pausieren','pause','secondary') + button(kind === 'training' && !current && step < 14 ? 'Nächster Abschnitt' : 'Abschließen','next')}</div>
+      ${kind === 'training' && !current ? '<details><summary>Prototyp testen</summary><p class="small">Öffnet ein Beispielergebnis für die ganze Einheit.</p>' + button('Abschluss ansehen','sample','quiet') + '</details>' : ''}
       ${button('Abbrechen','cancel','quiet')}
     </div>`;
 }
@@ -236,11 +281,11 @@ function summary() {
     <div class="metrics">
       <div class="metric major"><strong>${isRun ? formatKm(result.meters) : fmt(duration)}</strong><span>${isRun ? 'Distanz' : 'Dauer'}</span></div>
       ${isRun ? `<div class="row"><div class="metric"><strong>${fmt(duration)}</strong><span>Dauer</span></div><div class="metric"><strong>${pace}</strong><span>Ø Min./km</span></div></div>` :
-        unit ? '' : kind==='combo' ? `<div class="metric"><strong>${formatKm(result.meters)}</strong><span>Laufdistanz</span></div>` : `<div class="metric"><strong>${count} von 15</strong><span>Abgeschlossene Übungsabschnitte</span></div>`}
+        unit ? '' : kind==='combo' ? `<div class="metric"><strong>${formatKm(result.meters)}</strong><span>Laufdistanz</span></div>` : `<div class="metric"><strong>${count} von ${result.total??15}</strong><span>Abgeschlossene Übungsabschnitte</span></div>`}
     </div><div class="stack">${button(unit ? 'Zu den Einzelübungen' : 'Zur Startseite',unit ? 'group' : 'home')}
     ${!sample&&!saved ? button('Erneut speichern','retry','secondary') : ''}
     ${kind === 'training' ? button('Weitertrainieren','moves','secondary') : ''}</div>
-    ${route ? `<details><summary>Strecke ansehen</summary>${route}</details>` : (isRun||kind==='combo') && !result.meters ? '<p class="hint">Keine GPS-Strecke aufgezeichnet.</p>' : ''}</section>`;
+    ${route ? routePanel(route) : (isRun||kind==='combo') && !result.meters ? '<p class="hint">Keine GPS-Strecke aufgezeichnet.</p>' : ''}</section>`;
 }
 
 const historyLabels={run:'Laufen',combo:'Kombitraining',training:'Körperfitness',exercise:'Einzelübung',reaction:'Reaktionstraining',circuit:'Zirkeltraining'};
@@ -251,7 +296,7 @@ function historyDuration(entry) {
   return Number.isFinite(entry.duration) ? fmt(entry.duration) : '–';
 }
 function progressView() {
-  return `${back()}<h1>Mein Fortschritt</h1>
+  return `${back()}<h1>Mein Fortschritt</h1>${radar()}
     ${history.length ? `<ul class="history">${history.map((entry,index) => `<li>${tile(historyTitle(entry),historyDuration(entry)+(entry.kind==='run'?' · '+formatKm(entry.meters):'')+' · '+new Date(entry.date).toLocaleDateString('de-DE'),'entry-'+index)}</li>`).join('')}</ul>` : '<div class="stack"><p>Hier erscheint dein erstes Ergebnis nach dem Abschluss.</p></div>'}
     ${button('Bisherige Ergebnisse übernehmen','import','secondary')}`;
 }
@@ -263,7 +308,7 @@ function historyDetail() {
     <div class="stack"><section class="panel"><div class="metric major"><strong>${entry.kind==='run'?formatKm(entry.meters):historyDuration(entry)}</strong>
     <span>${entry.kind==='run'?'Distanz':'Dauer'}</span></div>
     ${entry.kind==='run'?`<p>${historyDuration(entry)} · ${pace==='–'?'Kein Durchschnittstempo':pace+' Min./km'}</p>`:Number.isFinite(entry.count)?`<p>${entry.count} von ${entry.total??15} Übungen abgeschlossen</p>`:''}
-    ${entry.programComplete===false?'<p>Vorzeitig beendet</p>':''}</section>${route?`<details><summary>Strecke ansehen</summary>${route}</details>`:''}</div>`;
+    ${entry.programComplete===false?'<p>Vorzeitig beendet</p>':''}</section>${route?routePanel(route):''}</div>`;
 }
 function importView() {
   return `${back('history')}<h1>Ergebnisse übernehmen</h1><div class="panel">
@@ -304,15 +349,18 @@ async function importHistory(control) {
 const views = {
   home, preview, active, result:summary, history:progressView, entry:historyDetail, import:importView,
   celebration: () => `<div class="celebration" role="status" aria-label="Ergebnis wird angezeigt"><img src="${crest}" alt=""></div>`,
-  moves: () => `${back()}<h1>Übungen</h1><div class="stack">${groupNames.map((name,index)=>tile(name,exercises.filter(item=>item.group===name).length+' Übungen','group-'+index)).join('')}</div>`,
+  mix: mixView,
+  mixPreview: () => `${back('mix')}<p class="eyebrow">Körperfitness · ${mixMinutes} Min.</p><h1>Dein Übungsmix</h1>${planPreview(mixPlan())}<div class="stack">${button('Training starten','start-mix')}</div>`,
+  moves: () => `${back()}<h1>Übungen</h1><div class="stack">${tile('Übungen mixen','Dauer und Bereiche auswählen','mix',true)}${groupNames.map((name,index)=>tile(name,exercises.filter(item=>item.group===name).length+' Übungen','group-'+index)).join('')}</div>`,
   group: () => `${back('moves')}<h1>${selectedGroup}</h1><div class="stack">${exercises.filter(item=>item.group===selectedGroup).map(item=>tile(item.name,'','move-'+item.id)).join('')}</div>`,
   exercisePreview: () => `${back('group')}<p class="eyebrow">Einzelübung</p><h1>${exercises.find(item=>item.id===selectedExercise).name}</h1>${movement(selectedExercise)}<div class="stack">${button('Übung starten','start-move')}</div>`,
-  runs: () => `${back()}<h1>Laufen</h1><div class="stack">${runGoals.map((goal,index)=>tile(goal,['Gleichmäßig laufen','Kurze schnelle Abschnitte','Strecke frei wählen'][index],'run-'+index)).join('')}</div>`,
-  runPreview: () => `${back('runs')}<p class="eyebrow">Laufen</p><h1>${runGoal}</h1>${runPlans[runGoal] ? planPreview(runPlans[runGoal]) : '<div class="panel"><p>Laufe in deinem eigenen Tempo.</p></div>'}<div class="stack">${button('Lauf starten','start-run')}</div>`,
-  combo: () => `${back()}<h1>Kombitraining</h1><div class="stack">${tile('Laufen und Stabilität','10 Minuten','comboPreview')}</div>`,
+  runs: () => `${back()}<h1>Laufen</h1><div class="stack">${tile('Freier Lauf','Strecke und Zeit aufzeichnen','run-free',true)}</div><h2>Geführte Laufprogramme</h2><div class="stack">${RunGroups.slice(0,-1).map((group,index)=>tile(group.name,group.ids.length+(group.ids.length===1?' Programm':' Programme'),'run-group-'+index)).join('')}</div>`,
+  runPrograms: () => `${back('runs')}<h1>${RunGroups[selectedRunGroup].name}</h1><div class="stack">${RunGroups[selectedRunGroup].ids.map(id=>tile(RunCatalog[id].name,'Ablauf ansehen','program-'+id)).join('')}</div>`,
+  runPreview: () => `${back(selectedProgram ? selectedRunGroup===6?'combo':'runPrograms' : 'runs')}<p class="eyebrow">${selectedProgram&&selectedRunGroup===6?'Kombitraining':'Laufen'}</p><h1>${selectedProgram?.name||'Freier Lauf'}</h1>${selectedProgram ? planPreview(selectedProgram.phases) : '<div class="panel"><p>Laufe in deinem eigenen Tempo.</p></div>'}<div class="stack">${button(selectedProgram&&selectedRunGroup===6?'Kombitraining starten':'Lauf starten','start-run')}</div>`,
+  combo: () => `${back()}<h1>Kombitraining</h1><div class="stack">${tile('Laufen und Stabilität','10 Minuten','comboPreview')}${RunGroups[6].ids.map(id=>tile(RunCatalog[id].name,'Ablauf ansehen','program-'+id)).join('')}</div>`,
   comboPreview: () => `${back('combo')}<p class="eyebrow">Kombitraining · 10 Minuten</p><h1>Laufen und Stabilität</h1>${planPreview(comboPlan)}<div class="stack">${button('Kombitraining starten','start-combo')}</div>`,
   profile: () => `${back()}<h1>Profil</h1><div class="stack">
-    <section class="panel"><h2>App-Version</h2><p>Neuaufbau 05</p><p id="update-status" class="hint" role="status"></p><div class="stack">${button('Nach Updates suchen','update','secondary')}</div></section>
+    <section class="panel"><h2>App-Version</h2><p>Neuaufbau 06</p><p id="update-status" class="hint" role="status"></p><div class="stack">${button('Nach Updates suchen','update','secondary')}</div></section>
     <section class="panel"><h2>Datensicherung</h2><div class="stack">${button('Sicherung herunterladen','export','secondary')}${button('Sicherung importieren','import','secondary')}</div><p id="export-status" role="status"></p></section>
     </div>`,
   cancel: () => `<h1>Einheit abbrechen?</h1><p>Der aktuelle Durchlauf wird verworfen.</p><div class="stack">${button('Einheit fortsetzen','resume')}${button('Abbrechen bestätigen','discard','secondary')}</div>`
@@ -343,6 +391,7 @@ function stopGps() {
 }
 function startGps() {
   const track=session.track;
+  if(!track)return;
   if(!navigator.geolocation || !window.isSecureContext) {
     track.status='GPS benötigt HTTPS und Standortzugriff.';
     return updateTimer();
@@ -367,7 +416,9 @@ function startGps() {
 }
 function start(kind, key, goal, program=null) {
   session = {kind,key,goal,step:0,completed:0,total:0,elapsed:0,paused:false,last:performance.now()};
-  session.program=program;
+  session.program=program ? program.slice() : null;
+  session.groups={};
+  session.distanceAtPhaseStart=0;
   session.programIndex=0;
   session.runningTime=0;
   if(kind==='run'||kind==='combo') session.track=RunTracker.create();
@@ -391,8 +442,9 @@ function saveResult() {
 function finish(sample = false, programComplete) {
   const {kind,total,completed,track}=session;
   if(track)stopGps();
+  if(kind==='exercise'&&total>=1){const group=exerciseGroup(session.key);if(group)session.groups[group]=1;}
   result={kind,duration:sample?900:Math.floor(total),count:sample?15:completed,
-    sample,date:Date.now(),id:window.crypto?.randomUUID?.(),saved:false,programComplete:programComplete??(session.program ? false : undefined)};
+    sample,total:session.program&&kind==='training'?session.program.filter(phase=>phase.key&&!phase.preparation).length:kind==='training'?15:undefined,groups:session.groups,date:Date.now(),id:window.crypto?.randomUUID?.(),saved:false,programComplete:programComplete??(session.program ? false : undefined)};
   if(track)Object.assign(result,{meters:track.meters,points:track.points,runningSeconds:Math.floor(session.runningTime)});
   saveResult();
   session = null;
@@ -414,7 +466,7 @@ function tick() {
   const now = performance.now();
   const seconds = (now - session.last) / 1000;
   const phase=currentPhase();
-  const delta=phase ? Math.min(seconds,Math.max(0,phase.seconds-session.elapsed)) : seconds;
+  const delta=phase?.confirm ? 0 : phase?.seconds ? Math.min(seconds,Math.max(0,phase.seconds-session.elapsed)) : seconds;
   session.last = now;
   session.elapsed += delta;
   session.total += delta;
@@ -422,8 +474,12 @@ function tick() {
 }
 
 function advance() {
-  if (session.kind !== 'training') return finish();
-  if (session.elapsed >= 40) session.completed += 1;
+  if (session.kind !== 'training' || session.program) return finish();
+  if (session.elapsed >= 40){
+    session.completed++;
+    const group=exerciseGroup(session.key);
+    if(group)session.groups[group]=(session.groups[group]||0)+1;
+  }
   if (session.step === 14) return finish();
   session.step += 1;
   session.key = schedule[session.step];
@@ -434,14 +490,20 @@ function advance() {
 
 function advanceProgram() {
   const before=currentPhase();
+  if(before.key&&!before.preparation){
+    const group=exerciseGroup(before.key);
+    if(group)session.groups[group]=(session.groups[group]||0)+1;
+    if(session.kind==='training')session.completed++;
+  }
   if(session.programIndex+1===session.program.length)return finish(false,true);
   session.programIndex++;
   const phase=currentPhase();
   if(isRunningPhase(before)&&!isRunningPhase(phase))stopGps();
   session.elapsed=0;
+  session.distanceAtPhaseStart=session.track?.meters??0;
   session.last=performance.now();
   render('active');
-  if(!isRunningPhase(before)&&isRunningPhase(phase))startGps();
+  if(session.track&&!isRunningPhase(before)&&isRunningPhase(phase))startGps();
   speak(phase.name+'.');
 }
 
@@ -449,15 +511,16 @@ function updateTimer() {
   if (page !== 'active') return;
   const {kind,elapsed,paused} = session;
   const phase=currentPhase();
-  const remaining = phase ? Math.ceil(phase.seconds-elapsed) : kind === 'training' ? Math.ceil((elapsed < 40 ? 40 : 60) - elapsed) : Math.floor(elapsed);
+  const remaining = phase?.seconds ? Math.ceil(phase.seconds-elapsed) : kind === 'training' ? Math.ceil((elapsed < 40 ? 40 : 60) - elapsed) : Math.floor(elapsed);
   if(session.track&&isRunningPhase(phase)){
     document.querySelector('#run-distance').textContent=formatKm(session.track.meters);
     const status=document.querySelector('#gps-status');
     const text=paused?'GPS pausiert':session.track.status;
     if(status.textContent!==text) status.textContent=text;
   }
-  document.querySelector('#timer').textContent = fmt(Math.max(0,remaining));
-  document.querySelector('#timer-label').textContent = paused ? 'Pausiert' : kind === 'training' ? (elapsed < 40 ? 'Übungszeit' : 'Pause') : phase ? 'Restzeit' : 'Vergangene Zeit';
+  const metersLeft=phase?.meters ? Math.max(0,Math.ceil(phase.meters-(session.track.meters-session.distanceAtPhaseStart))) : null;
+  document.querySelector('#timer').textContent = phase?.confirm?'–':metersLeft===null?fmt(Math.max(0,remaining)):metersLeft+' m';
+  document.querySelector('#timer-label').textContent = paused ? 'Pausiert' : phase?.confirm ? 'Fläche prüfen' : metersLeft!==null ? 'Noch zu laufen' : kind === 'training' ? (elapsed < 40 ? 'Übungszeit' : 'Pause') : phase ? 'Restzeit' : 'Vergangene Zeit';
 }
 
 function togglePause() {
@@ -541,10 +604,41 @@ function exportHistory() {
   }
 }
 registerApp()?.catch(()=>{});
+document.addEventListener('input',event=>{
+  if(page!=='mix')return;
+  const control=event.target;
+  if(control.id==='mix-duration'){
+    mixMinutes=Number(control.value);
+    document.querySelector('#mix-time').textContent=mixMinutes+' Min.';
+  }else if(control.dataset.mixIndex!==undefined){
+    const group=mixGroups[Number(control.dataset.mixIndex)];
+    if(control.checked)mixSelection.add(group);else mixSelection.delete(group);
+  }
+});
 document.addEventListener('click', event => {
   const control = event.target.closest('button[data-action]');
   const action = control?.dataset.action;
   if (!action || page === 'celebration' || applyingUpdate) return;
+  if(action==='road-map'){
+    const entry=page==='result'?result:viewedEntry;
+    const host=control.closest('.route-preview');
+    if(!entry?.points||!host)return;
+    host.querySelector('[data-route-sketch]')?.remove();
+    control.remove();
+    const map=document.createElement('div');
+    host.append(map);
+    RouteMap.mount(map,entry.points);
+    return;
+  }
+  if(action.startsWith('focus-')){
+    mixSelection=new Set([mixGroups[Number(action.slice(6))]]);
+    return render('mix');
+  }
+  if(action==='mix-preview'){
+    if(!mixSelection.size){document.querySelector('#mix-status').textContent='Wähle mindestens einen Bereich.';return;}
+    return render('mixPreview');
+  }
+  if(action==='start-mix')return start('training',null,'Dein Übungsmix',mixPlan());
   if(action==='update')return checkUpdate();
   if(action==='export')return exportHistory();
   if (action === 'mute') {
@@ -574,12 +668,32 @@ document.addEventListener('click', event => {
     return render('exercisePreview');
   }
   if (action==='start-move')return start('exercise',selectedExercise);
-  if (action.startsWith('run-')) {
-    runGoal=runGoals[Number(action.slice(4))];
+  if(action==='run-free'){
+    selectedProgram=null;
     return render('runPreview');
   }
-  if (action==='start-run')return start('run',null,runGoal,runPlans[runGoal]);
-  if (action==='start-combo')return start('combo',null,'Laufen und Stabilität',comboPlan);
+  if(action.startsWith('run-group-')){
+    selectedRunGroup=Number(action.slice(10));
+    return render('runPrograms');
+  }
+  if(action.startsWith('program-')){
+    const id=action.slice(8);
+    selectedProgram=RunCatalog[id];
+    selectedRunGroup=RunGroups.findIndex(group=>group.ids.includes(id));
+    return render('runPreview');
+  }
+  if(action==='start-run')return start(selectedProgram&&selectedRunGroup===6?'combo':'run',null,selectedProgram?.name||'Freier Lauf',selectedProgram?.phases);
+  if((action==='confirm-area'||action==='skip-area')&&currentPhase()?.confirm){
+    if(action==='skip-area'){
+      const index=session.programIndex+1;
+      let end=index, seconds=0;
+      while(session.program[end]?.area){seconds+=session.program[end].seconds;end++;}
+      if(seconds)session.program.splice(index,end-index,{name:'Locker vorwärts gehen oder traben',seconds});
+    }
+    session.paused=false;
+    return advanceProgram();
+  }
+  if (action==='start-combo'){selectedProgram=null;return start('combo',null,'Laufen und Stabilität',comboPlan);}
   if (action === 'pause') return togglePause();
   if (action === 'cancel') {
     tick();
@@ -593,7 +707,7 @@ document.addEventListener('click', event => {
     return;
   }
   if (action === 'discard') {
-    const target = {training:'preview',exercise:'exercisePreview',run:'runPreview',combo:'comboPreview'}[session.kind];
+    const target = {training:session.program?'mixPreview':'preview',exercise:'exercisePreview',run:'runPreview',combo:selectedProgram?'runPreview':'comboPreview'}[session.kind];
     session = null;
     return render(target);
   }
@@ -613,8 +727,8 @@ setInterval(() => {
   if (page !== 'active' || session.paused) return;
   tick();
   const phase=currentPhase();
-  if(phase&&session.elapsed>=phase.seconds)advanceProgram();
-  else if (session.kind === 'training' && session.elapsed >= 60) advance();
+  if((phase?.seconds&&session.elapsed>=phase.seconds)||(phase?.meters&&session.track.meters-session.distanceAtPhaseStart>=phase.meters))advanceProgram();
+  else if (session.kind === 'training' && !session.program && session.elapsed >= 60) advance();
   else updateTimer();
 },200);
 updateMute();
