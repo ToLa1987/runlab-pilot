@@ -53,8 +53,6 @@ function showRunFinish(record){
   for(const [label,text] of [['Dauer',fmt(record.seconds)],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–']]){
     const cell=add('div','',metrics);add('strong',text,cell);add('small',label,cell);
   }
-  const done=add('button','Zur Startseite');done.type='button';
-  done.onclick=()=>{card.close?.();card.remove();const home=document.querySelector('[data-tab=home]');if(home)home.disabled=false;home?.click();};
   if(record.points?.length>1){
     const details=add('section','');details.className='daily-result-option run-result-route';
     add('h3','Deine Strecke',details);
@@ -63,11 +61,31 @@ function showRunFinish(record){
     catch{map.textContent='Strecke derzeit nicht verfügbar.';}
 
   }
-  if(record.seconds>0&&(!record.guided||completed)&&typeof SessionFeedback!=='undefined'){
-    const feedback=add('details','');feedback.className='daily-result-option';
-    add('summary','Belastung angeben',feedback);
-    SessionFeedback.mount(feedback,record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true;});
-  }
+  const goHome=()=>{
+    card.close?.();
+    card.remove();
+    const home=document.querySelector('[data-tab=home]');
+    if(home)home.disabled=false;
+    home?.click();
+  };
+  const done=add('button','Zur Startseite');done.type='button';
+  done.onclick=()=>{
+    if(record.seconds<=0||(record.guided&&!completed)||typeof SessionFeedback==='undefined'){
+      goHome();
+      return;
+    }
+    card.replaceChildren();
+    const feedback=SessionFeedback.mount(card,record,()=>{
+      localStorage.setItem('runlab-history',JSON.stringify(history));
+      return true;
+    },goHome);
+    const question=feedback.querySelector('h3');
+    question.tabIndex=-1;
+    const skip=add('button','Überspringen');skip.type='button';
+    skip.onclick=goHome;
+    card.scrollTop=0;
+    question.focus();
+  };
   card.addEventListener('cancel',e=>e.preventDefault());
   document.body.append(card);card.showModal();
   if(record.seconds<=0||(record.guided&&!completed)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){

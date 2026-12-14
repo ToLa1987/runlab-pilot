@@ -358,7 +358,7 @@ async function verifyImportedBackup(){
   const startIndex=app.nodes.findIndex(node=>node.tag==='button'&&node.textContent==='Übung starten');
   const imageIndex=app.nodes.findIndex(node=>node.tag==='img');
   const detailsIndex=app.nodes.findIndex(node=>node.tag==='details'&&[...node.descendants()].some(n=>n.textContent==='Kurzer Technikhinweis'));
-  assert(imageIndex>=0&&imageIndex<startIndex&&startIndex<detailsIndex);
+  assert(startIndex>=0&&startIndex<imageIndex&&imageIndex<detailsIndex);
   assert.ok(app.contains('Ausführliche Anleitung'));
   assert.ok([...app.nodes[detailsIndex].descendants()].some(node=>node.textContent==='Kurzer Technikhinweis'));
   assert.ok(!app.nodes[detailsIndex].open);
@@ -428,10 +428,12 @@ verifyImportedBackup().then(()=>{
 // Home hierarchy: direct start, visible scope, secondary actions collapsed.
 storage.clear();
 app=loadApp();
-assert.ok(app.contains('Trainingsablauf ansehen'));
 assert.ok(app.nodes.some(n=>n.className==='plan-visual daily-timeline'));
-const preview=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.textContent==='Trainingsablauf ansehen'));
-assert.equal(preview.open,false);
+for(const label of ['Aufwärmen','Hauptteil','Abschluss']){
+  const preview=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.tag==='summary'&&c.children.some(item=>item.textContent===label)));
+  assert.ok(preview,label);
+  assert.notEqual(preview.open,true,label);
+}
 assert.ok(app.contains('Training starten'));
 assert.ok(app.contains('Deine Trainingswoche'));
 assert.equal(app.nodes.find(n=>n.className==='today-plan').hidden,true);

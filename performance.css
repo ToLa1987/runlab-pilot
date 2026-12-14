@@ -380,10 +380,12 @@ body.fitness-focus #adaptive-home[data-screen=exercise] .exercise-actions{gap:6p
 #profile .redesign-back{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px}
 
 /* V2.24.31: preparation, active run and modal completion */
-#training.clean-free:not(.run-in-progress) #runControls .metrics,#training.clean-free:not(.run-in-progress) #runControls #phaseBox,#training.clean-free:not(.run-in-progress) #runControls .controls button:not(#start),#training.clean-free:not(.run-in-progress) .normal-live-route{display:none!important}
+#training.clean-free:not(.run-in-progress) #runControls .metrics,#training.clean-free:not(.run-in-progress) #runControls #phaseBox,#training.clean-free:not(.run-in-progress) .normal-live-route{display:none!important}
 #training.clean-free.run-in-progress #start,body.guided-focus #training.run-in-progress #start{display:none!important}
 #training.clean-free:not(.run-in-progress) #activeGoal{font-size:24px;font-weight:700;color:#102744}
-#training.clean-free:not(.run-in-progress) #runControls .controls{display:block}
+#training.clean-free:not(.run-in-progress) #runControls .controls{display:grid}
+#training.clean-free:not(.run-in-progress) #runControls .controls #start{grid-column:1/-1}
+#training.clean-free:not(.run-in-progress) #runControls .controls button:disabled{background:#edf5fc;color:#52677d;opacity:1}
 #training.clean-free:not(.run-in-progress) #start{width:100%;background:#1765b5;color:white}
 dialog#run-session-feedback,dialog#run-finish-card{position:fixed;inset:0;margin:auto;width:min(100%,520px);max-width:100%;height:100%;max-height:100%;box-sizing:border-box;overflow:auto;background:#f4f7fb;color:#102744;border:0;border-radius:0;padding:24px 16px max(24px,env(safe-area-inset-bottom));z-index:10000}
 dialog#run-session-feedback:not([open]),dialog#run-finish-card:not([open]){display:none!important}
@@ -626,13 +628,23 @@ html.fitness-redesign{background:#e8eff7;color-scheme:light}
 .mix-settings legend{font-weight:750;margin-bottom:6px}
 .mix-settings fieldset label{min-height:42px;background:#eff5fc;border-radius:8px;padding:6px 8px}
 .mix-settings input[type=checkbox]{width:18px;height:18px;accent-color:#135bb8}
-#adaptive-home .daily-timeline details{padding:0 8px;background:#fff;border:1px solid #d7e3ed;margin-bottom:5px}
-#adaptive-home .daily-timeline details summary{min-height:44px}
-#adaptive-home .daily-result,#run-finish-card .daily-result{background:#102741;color:white;text-align:center;border-radius:18px;padding:20px 14px}
-#adaptive-home .daily-result h2,#run-finish-card .daily-result h2{color:#fff;font-size:clamp(1.35rem,6vw,1.9rem)}
-#adaptive-home .daily-result p,#run-finish-card .daily-result p,#adaptive-home .daily-result-metrics span,#run-finish-card .run-result-values small{color:#c6e4ff}
-#adaptive-home[data-screen="finish"] .daily-result-metrics strong,#run-finish-card .run-result-values strong{color:white}
-#adaptive-home[data-screen="finish"] .daily-result-metrics,#run-finish-card .run-result-values{border-color:#496178}
+#adaptive-home .daily-timeline details{padding:0 12px;background:#edf5fc;border:1px solid #c8ddef;margin-bottom:6px}
+#adaptive-home .daily-timeline details summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 0;border:0}
+#adaptive-home .daily-timeline details summary::after{content:'+';color:#155da4;font-size:1.15rem}
+#adaptive-home .daily-timeline details[open] summary::after{content:'−'}
+#adaptive-home .daily-timeline details summary small{margin-left:auto;color:#385c7c;font-variant-numeric:tabular-nums}
+#adaptive-home .daily-timeline details .training-preview{margin:0;padding:0 0 8px}
+#adaptive-home[data-screen=exercise] .exercise-technique{padding:12px;border:1px solid #c8ddef;border-radius:12px;background:#edf5fc}
+#adaptive-home .daily-result,#run-finish-card .daily-result{
+  background:#fff;color:#102741;text-align:center;border:1px solid #d7e3ed;border-radius:18px;padding:24px 16px;
+}
+#adaptive-home .daily-result h2,#run-finish-card .daily-result h2{color:#102741;font-size:clamp(1.45rem,6vw,2rem)}
+#adaptive-home .daily-result p,#run-finish-card .daily-result p,#adaptive-home .daily-result-metrics span,#run-finish-card .run-result-values small{color:#4b6176}
+#adaptive-home[data-screen="finish"] .daily-result-metrics strong,#run-finish-card .run-result-values strong{color:#155da4}
+#adaptive-home[data-screen="finish"] .daily-result-metrics,#run-finish-card .run-result-values{border-color:#d7e3ed}
+#adaptive-home[data-screen="finish"] .daily-result-metrics{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:16px}
+#adaptive-home .daily-result-metrics div>*{display:block}
+#adaptive-home .daily-result-metrics strong,#run-finish-card .run-result-values strong{font-variant-numeric:tabular-nums}
 .result-crest{display:block;width:auto;height:44px;margin:0 auto 10px}
 #run-finish-card .run-result-values .daily-result-time{font-size:clamp(2rem,10vw,3rem)}
 #run-finish-card .run-result-route{padding:10px 0}
