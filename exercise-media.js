@@ -18,6 +18,18 @@
   let failed=false,showing=false;
   function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
   function show(animation){showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegungsablauf ansehen';if(animation){const rejected=()=>{if(showing&&!failed){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  let gesture;
+  container.addEventListener('touchstart',event=>{
+    if(event.target!==video&&event.target!==img)return;
+    const finger=event.changedTouches[0];gesture=[finger.clientX,finger.clientY];
+  },{passive:true});
+  container.addEventListener('touchend',event=>{
+    if(!gesture||failed)return;
+    const finger=event.changedTouches[0], dx=finger.clientX-gesture[0], dy=finger.clientY-gesture[1];
+    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(dx>0);
+    gesture=null;
+  },{passive:true});
+  container.addEventListener('touchcancel',()=>{gesture=null;});
   toggle.onclick=()=>show(!showing);
   speed.onclick=()=>{if(!showing||failed)return;const slow=video.playbackRate!==0.5;video.playbackRate=slow?0.5:1;speed.textContent=slow?'Normaltempo (1×)':'Zeitlupe (0,5×)';speed.setAttribute('aria-pressed',String(slow));};
   close.onclick=()=>dialog.close();dialog.addEventListener('close',restore);
