@@ -27,8 +27,11 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     replaceChildren() { this.children = []; }
     click() { if (!this.disabled) this.onclick?.(); }
     setAttribute(name, value) { this[name] = value; }
-    addEventListener(name, callback) { this[name] = callback; }
+    addEventListener(name, callback) { this[name==='close'?'closeListener':name] = callback; }
     focus() {}
+    showModal() { this.open = true; }
+    close() { this.open = false; this.closeListener?.(); }
+    remove() { for (const node of elements.home.descendants()) node.children = node.children.filter(child => child !== this); }
     get isConnected() { return [...elements.home.descendants()].includes(this); }
     querySelector(selector) {
       if(selector===".exercise-alternatives")return [...this.descendants()].find(child=>child.className==="exercise-alternatives");
@@ -334,7 +337,7 @@ app.click('Übung starten');
 app.advance(8000);
 app.click('Zweite Seite starten');
 app.advance(3250);
-app.click('Training unterbrechen');
+app.click('Später fortsetzen');
 assert.ok(app.contains('Unterbrochenes Training'));
 app.click('Datensicherung herunterladen');
 const backup = app.download;
@@ -491,6 +494,36 @@ oldRest.click();
 assert.equal(draft().index,1);
 assert.ok(app.contains('Übung läuft'));
 console.log('Stale rest skip cannot restart active exercise');
+
+storage.clear();
+app=loadApp({...plan,warmup:0});
+app.click('Training starten');
+app.click('Übung starten');
+app.advance(4000);
+assert.ok(app.contains('1 / 8 Wiederholungen'));
+app.click('Pause');
+app.advance(20000);
+assert.ok(app.contains('1 / 8 Wiederholungen'));
+app.click('Fortsetzen');
+for(let i=0;i<7;i++)app.advance(4000);
+app.click('Übung geschafft');
+assert.equal(draft().done,1);
+assert.equal(draft().activeMs,32000);
+console.log('Manual pause and resume preserve repetitions and active time');
+
+storage.clear();
+app=loadApp();
+app.click('Körperfitness');
+const dailyCard=app.nodes.find(n=>n.className==='today-plan');
+app.click('FIT-001',dailyCard);
+assert.ok(app.nodes.some(n=>n.tag==='dialog'&&n.open));
+app.click('Zurück zum Trainingsplan');
+assert.equal(app.nodes.some(n=>n.tag==='dialog'),false);
+assert.equal(dailyCard.hidden,false);
+app.click('Training starten',dailyCard);
+assert.equal(draft().phase,'warmup');
+console.log('Plan preview returns to the same plan and preserves its Start action');
+
 
 
 

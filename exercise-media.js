@@ -12,12 +12,12 @@
   const close=doc.createElement('button');close.type='button';close.textContent='Schließen';dialog.append(close);container.append(video,enlarge,dialog);
   const toggle=doc.createElement('button'),speed=doc.createElement('button');
   for(const button of [toggle,speed]){button.type='button';button.className='exercise-zoom';}
-  toggle.textContent='Bewegungsablauf ansehen';speed.textContent='Zeitlupe (0,5×)';
+  toggle.textContent='Bewegung ansehen';speed.textContent='Zeitlupe (0,5×)';
   speed.setAttribute('aria-pressed','false');
   container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;speed.disabled=true;toggle.disabled=false;
-  let failed=false,showing=false;
+  let failed=false,showing=false,introTimer;
   function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
-  function show(animation){showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegungsablauf ansehen';if(animation){const rejected=()=>{if(showing&&!failed){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  function show(animation){clearTimeout(introTimer);showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegung ansehen';if(animation){const rejected=()=>{if(showing&&!failed){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
   let gesture;
   container.addEventListener('touchstart',event=>{
     if(event.target!==video&&event.target!==img)return;
@@ -34,11 +34,15 @@
   speed.onclick=()=>{if(!showing||failed)return;const slow=video.playbackRate!==0.5;video.playbackRate=slow?0.5:1;speed.textContent=slow?'Normaltempo (1×)':'Zeitlupe (0,5×)';speed.setAttribute('aria-pressed',String(slow));};
   close.onclick=()=>dialog.close();dialog.addEventListener('close',restore);
   enlarge.onclick=()=>{if(!dialog.showModal||dialog.open)return;dialog.append(video);try{dialog.showModal();}catch(e){restore();}};
-  const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{failed=true;video.pause();if(dialog.open)dialog.close();for(const node of [video,enlarge,dialog,toggle,speed])node.remove();img.hidden=false;zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
+  const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{clearTimeout(introTimer);failed=true;video.pause();if(dialog.open)dialog.close();for(const node of [video,enlarge,dialog,toggle,speed])node.remove();img.hidden=false;zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
   video.addEventListener('error',fallback,{once:true});video.addEventListener('loadeddata',()=>{toggle.disabled=false;},{once:true});
   // Stop detached videos and release their decoder/network resources.
-  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
-  video.src=path;if(animationFirst){video.preload="metadata";show(true);}return true;
+  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
+  video.src=path;if(animationFirst===true){video.preload="metadata";show(true);}
+  else if(Number.isFinite(animationFirst)&&animationFirst>0){
+    img.classList.add('exercise-intro-image');
+    introTimer=setTimeout(()=>{if(container.isConnected&&!failed)show(true);},animationFirst);
+  }return true;
  }
  const api={get,valid,mount};root.ExerciseMedia=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

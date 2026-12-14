@@ -100,3 +100,9 @@ assert.equal(B.restore(voiceTarget,B.exportData(store(voiceData))),0);
 assert.throws(()=>B.exportData(store({[modeKey]:'invalid'})));
 assert.throws(()=>B.exportData(store({[voiceKey]:JSON.stringify({uri:'',rate:9,pitch:1})})));
 console.log('Voice preferences backup roundtrip and validation passed');
+
+const plannedSource=saveTo({plannedDays:{'2026-12-02':true}});
+const plannedTarget=saveTo({plannedDays:{'2026-12-03':true}});
+assert.equal(B.restore(plannedTarget,B.exportData(plannedSource)),1);
+assert.deepEqual(readAdaptive(plannedTarget).plannedDays,{'2026-12-02':true,'2026-12-03':true});
+assert.throws(()=>B.exportData(saveTo({plannedDays:{'2026-12-03':false}})),/Ungültige gespeicherte Trainingstage/);
