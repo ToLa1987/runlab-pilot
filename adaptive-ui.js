@@ -267,7 +267,7 @@ function appendTimeline(plan,parent){
     sections[kind]=section;
     const item=el('summary','',section);item.className='phase-label phase-'+kind;
     el('span',label,item);
-    el('small',formatTrainingClock(Math.round(seconds)),item);
+    el('small',(seconds%60?'ca. ':'')+Math.max(1,Math.round(seconds/60))+' Min.',item);
     if(kind==='work'){
       appendExerciseList(plan,section);
     }else{

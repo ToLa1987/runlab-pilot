@@ -1,4 +1,4 @@
-(()=>{const root=document.getElementById('development');const panel=document.createElement('div');root.prepend(panel);panel.className='compact-evaluation';let page='';let section='';let failed=false;function read(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{failed=true;return d}}function el(tag,t,p=panel){const e=document.createElement(tag);e.textContent=t;p.append(e);return e}function btn(t,fn){const b=el('button',t);b.className='redesign-back';b.style.width='100%';b.onclick=fn;return b}function name(id){return fitnessExercises.find(e=>e[0]===id)?.[1]||id}function unit(id){const r=Adaptive.rule(id);return (r.timed?' Sek.':' Wdh.')+(r.side?' je Seite':'')}function chart(points,label,parent=panel){const p=CleanEvaluation.geometry(points);if(!p.length){el('p','Noch keine Daten.',parent);return}const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 150');svg.setAttribute('class','plot');svg.setAttribute('role','img');svg.setAttribute('aria-label',label);parent.append(svg);function shape(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e}shape('line',{x1:24,y1:126,x2:296,y2:126,stroke:'#526782'});shape('polyline',{points:p.map(a=>a.x+','+a.y).join(' '),fill:'none',stroke:'#185ba4','stroke-width':3});for(const a of p)shape('circle',{cx:a.x,cy:a.y,r:4,fill:'#185ba4'});el('small',label+' · '+p[0].value+' → '+p.at(-1).value+' · '+p.length+' Messpunkte',parent);}
+(()=>{const root=document.getElementById('development');const panel=document.createElement('div');root.prepend(panel);panel.className='compact-evaluation';let page='';let section='';let failed=false;function read(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch{failed=true;return d}}function el(tag,t,p=panel){const e=document.createElement(tag);e.textContent=t;p.append(e);return e}function btn(t,fn){const b=el('button',t);b.className='redesign-back';b.style.width='100%';b.onclick=fn;return b}function name(id){return fitnessExercises.find(e=>e[0]===id)?.[1]||id}function unit(id){const r=Adaptive.rule(id);return (r.timed?' Sek.':' Wdh.')+(r.side?' je Seite':'')}function chart(points,label,parent=panel){const p=CleanEvaluation.geometry(points);const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 150');svg.setAttribute('class','plot');svg.setAttribute('role','img');svg.setAttribute('aria-label',label);parent.append(svg);function shape(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e}for(const y of [26,59,93,126])shape('line',{x1:24,y1:y,x2:296,y2:y,stroke:'#d5e0e7'});if(p.length>1)shape('polyline',{points:p.map(a=>a.x+','+a.y).join(' '),fill:'none',stroke:'#355973','stroke-width':3});for(const a of p)shape('circle',{cx:a.x,cy:a.y,r:4,fill:'#355973'});if(!p.length){el('p','Noch keine Testwerte.',parent);return}el('small',label+' · '+p[0].value+' → '+p.at(-1).value+' · '+p.length+' Messpunkte',parent);}
 function stats(parent,values){
   const grid=el('div','',parent);
   grid.className='clean-stats';
@@ -54,10 +54,14 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
   const focus=el('details','');
   el('summary','Gezielt trainieren',focus);
   const links=el('div','',focus);links.className='library-actions';
-  ['Oberkörper','Beine','Rumpf','Koordination','Mobilität','Stabilität','Regeneration'].forEach((label,index)=>{
-    const button=el('button',label+' trainieren',links);
-    button.onclick=()=>window.openFitnessMix?.(index);
-  });
+  for(const [label,index,runGoal] of [['Beine',1],['Oberkörper',0],['Rumpf',2],['Beweglichkeit',4],['Ausdauer',null,2],['Schnelligkeit',null,7],['Koordination',3],['Prävention',5]]){
+    const button=el('button',label,links);
+    button.onclick=()=>{
+      if(!runGoal){window.openFitnessMix?.(index);return;}
+      document.querySelector('[data-tab="training"]').click();
+      window.openLocalRun?.(runGoal);
+    };
+  }
 
   const menu=el('div','');menu.className='redesign-menu hp-eval-main';for(const [t,hint,icon] of [['Mein Fortschritt','Werde ich besser?','trend'],['Mein Training','Was habe ich gemacht?','calendar']]){const b=el('button','',menu);b.type='button';b.setAttribute('data-eval-icon',icon);el('strong',t,b);el('small',hint,b);b.onclick=()=>{page=t==='Mein Fortschritt'?'Leistungsentwicklung':'Trainingskalender';section='';draw();root.scrollIntoView?.({block:'start'})}}
  }else if(page==='Lauftraining'){const today=DailyPlan.key(new Date());const localDay=value=>Number.isFinite(Date.parse(value))?DailyPlan.key(new Date(value)):null;
@@ -101,8 +105,22 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
  const running=el('section','');el('h3','Laufen',running);
  if(s.run.length){stats(running,[[(s.longest/1000).toFixed(2),'Längster Lauf (km)']]);const latest=[...s.run].sort((a,b)=>Date.parse(b.started)-Date.parse(a.started))[0];el('p','Letzter Lauf: '+(latest.meters/1000).toFixed(2)+' km',running);const link=el('button','Laufstrecken ansehen',running);link.onclick=()=>{section='Leistungsentwicklung';page='Lauftraining';draw();root.scrollIntoView?.({block:'start'})};}else el('p','Noch kein abgeschlossener Lauf.',running);
  el('h3','Meine Testergebnisse');let count=0;
+ const comparisons=FitnessAthleticProfile.developmentAreas(s.test,'standard').flatMap(area=>area.tests);
+ const testChoice=el('select','');testChoice.setAttribute('aria-label','Leistungstest für den Verlauf');
+ for(const test of comparisons){const option=el('option',test.name,testChoice);option.value=test.id;}
+ const testPlot=el('div','');
+ const drawTest=()=>{
+   testPlot.replaceChildren();
+   const test=comparisons.find(item=>item.id===testChoice.value);
+   chart(test.series,test.name+' · '+test.unit,testPlot);
+   if(test.last===null)el('small','Dein erster Test liefert den Startwert.',testPlot);
+   else if(test.change===null)el('small','Ein zweiter vergleichbarer Test zeigt die Veränderung.',testPlot);
+   else el('strong',(test.change>0?'+':'')+test.change+' '+test.unit+' seit dem ersten Test',testPlot);
+ };
+ testChoice.value=(comparisons.find(test=>test.last!==null)||comparisons[0]).id;
+ testChoice.onchange=drawTest;drawTest();
  for(const variant of ['standard','leicht'])for(const area of FitnessAthleticProfile.developmentAreas(s.test,variant))for(const t of area.tests){if(t.last===null)continue;count++;const tile=el('div','');tile.className='card';el('strong',t.name+(variant==='leicht'?' (leicht)':''),tile);el('p',t.last+' '+t.unit+(t.change===null?' · Erster Testwert':' · Veränderung seit dem ersten Test: '+(t.change>0?'+':'')+t.change+' '+t.unit),tile);if(t.last===t.max)el('small','Höchstwert dieses Tests erreicht. Deine maximale Leistung wurde nicht gemessen.',tile);}
- if(!count)el('p','Noch keine Testergebnisse.');
+ if(!count){const start=el('button','Leistungstest auswählen');start.onclick=()=>{document.querySelector('[data-tab="training"]').click();window.openLocalTests?.('progress');};}
  const measured=ids.filter(eligible);if(measured.length){const detail=el('details','');el('summary','Übungsentwicklung',detail);const pick=el('select','',detail);pick.setAttribute('aria-label','Übung auswählen');for(const id of measured){const o=el('option',name(id),pick);o.value=id;}const plot=el('div','',detail);const show=()=>{plot.replaceChildren();chart(s.exercises[pick.value],name(pick.value)+unit(pick.value),plot);};pick.onchange=show;show();el('small','Von dir bestätigt, nicht unabhängig gemessen.',detail);}else el('small','Noch keine bestätigten Trainingswerte.');
  }else if(page==='Meilensteine'){const awards=Achievements.awards(DailyPlan.key(new Date()),db.sessions,null,runs,fitness,fitnessExercises,value=>Number.isFinite(Date.parse(value))?DailyPlan.key(new Date(value)):null);el('h3','Deine Auszeichnungen');stats(panel,[[awards.filter(a=>a.earned).length+'/'+awards.length,'Erreichte Meilensteine']]);el('small','Deine Erfolge zählen langfristig. Pausen setzen sie nicht zurück. Erholung gehört zum Training. Gelöschte Trainingsdaten werden nicht berücksichtigt.');const awardGrid=el('div','');awardGrid.className='milestone-grid';for(const award of awards){const tile=el('div','',awardGrid);tile.className='card milestone-tile';awardIcon(tile,award.id,award.earned);el('strong',award.title,tile);el('p',award.description,tile);el('small',award.earned?'Erreicht':'Noch offen',tile);if(award.earned)tile.classList.add('milestone-earned')}const legacy=el('details','');el('summary','Weitere Trainingsstatistik',legacy);for(const m of Achievements.milestones(read('fitnesslab-adaptive-v1',{}).sessions||[],s.run)){el('h3',m.label,legacy);el('p','Erfasst: '+m.value.toFixed(m.label==='Laufkilometer'?1:0),legacy)}}else{
  const tests=el('details','');

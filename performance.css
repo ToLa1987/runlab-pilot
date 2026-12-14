@@ -67,7 +67,7 @@ body.guided-focus #pilotLeft{font-family:"Barlow Condensed",Inter,system-ui,sans
 #fitnessLibrary .library-detail details>summary{min-height:44px;padding-block:10px;box-sizing:border-box}
 #fitnessLibrary button:focus-visible,#fitnessLibrary input:focus-visible{outline:3px solid #1765b5;outline-offset:2px}
 /* Pocket live trace: local GPS only, no map requests. */
-#shield.on{background:#102744;place-content:center;grid-template-columns:minmax(0,420px);gap:4px;padding:12px;overflow:auto}#shield.on b,#shield.on p,#shield.on small{color:#e6f1ff;margin:3px 0}#shield .pocket-live-route{min-width:0;background:#0b1c31;border-radius:12px;padding:6px}#shield .pocket-live-route svg{display:block;width:100%;height:min(25dvh,190px)}#shield .pocket-live-route small{font-size:11px;color:#a5c5e5}#shield.on button{background:#203b55;color:white;min-height:44px}
+#shield.on{background:#000000;place-content:center;grid-template-columns:minmax(0,420px);gap:4px;padding:12px;overflow:auto}#shield.on b,#shield.on p,#shield.on small{color:#e6f1ff;margin:3px 0}#shield .pocket-live-route{min-width:0;background:#000000;border-radius:12px;padding:6px}#shield .pocket-live-route svg{display:block;width:100%;height:min(25dvh,190px)}#shield .pocket-live-route small{font-size:11px;color:#a5c5e5}#shield.on button{background:#203b55;color:white;min-height:44px}
 
 /* Live route: normal running view */
 .normal-live-route:not([hidden]){display:grid;gap:8px;margin:12px 0;padding:12px;background:#fff;border:1px solid #d4dfeb;border-radius:14px;color:#102744}
@@ -578,13 +578,13 @@ html.fitness-redesign{background:#e8eff7;color-scheme:light}
   font-size:clamp(18px,5vw,22px);box-shadow:none;
 }
 .fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run){
-  background:#155da4!important;border:1px solid #155da4!important;color:white!important;
+  background:#E5EDF2!important;border:1px solid #C4D5DF!important;color:#182836!important;
 }
 .fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run):hover{
-  background:#124f8e!important;border-color:#124f8e!important;
+  background:#D8E5ED!important;border-color:#355973!important;
 }
 .fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run):focus-visible{
-  outline:2px solid #155da4;outline-offset:3px;
+  outline:2px solid #355973;outline-offset:3px;
 }
 .fitness-redesign #adaptive-home .start-choices>details,
 .fitness-redesign #adaptive-home .start-choices .home-tiles button{
@@ -608,8 +608,8 @@ html.fitness-redesign{background:#e8eff7;color-scheme:light}
 .fitness-redesign .nav button{border-radius:12px;color:#4b6176;min-width:0}
 .fitness-redesign .nav button svg{width:24px;height:24px}
 .fitness-redesign .nav button[aria-selected=true]{background:#e2effc;color:#135bb8;font-weight:800}
-.fitness-redesign .coach-start{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3m12%200h3M8%205a2%202%200%200%200-2%202v10a2%202%200%200%200%204%200V7a2%202%200%200%200-2-2Zm8%200a2%202%200%200%200-2%202v10a2%202%200%200%200%204%200V7a2%202%200%200%200-2-2Zm-6%207h4%22%2F%3E%3C%2Fsvg%3E")}
-.fitness-redesign .coach-run{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%205a2%202%200%201%200%204%200%202%202%200%200%200-4%200ZM3%2012h5l3-4%203%202%202%204h4m-9-6-2%206%204%203-2%204m-2-7-3%205H3%22%2F%3E%3C%2Fsvg%3E")}
+.fitness-redesign .coach-start{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20M6%207v10M9%205v14M15%205v14M18%207v10%22%2F%3E%3C%2Fsvg%3E")}
+.fitness-redesign .coach-run{--home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%205h8a7%207%200%200%201%200%2014H8A7%207%200%200%201%208%205Z%20M8%208h8a4%204%200%200%201%200%208H8a4%204%200%200%201%200-8Z%20M12%2016v3%22%2F%3E%3C%2Fsvg%3E")}
 
 /* V2.25 · Navigation, Trainingsvorschau und Ergebnisse */
 .fitness-redesign main>.brand,.fitness-redesign main:has(> #home[hidden])>.brand{grid-template-columns:minmax(0,1fr) auto}
@@ -652,3 +652,18 @@ html.fitness-redesign{background:#e8eff7;color-scheme:light}
 #shield #unlockEmergency[hidden]{display:none!important}
 #shield #shieldPace,#shield #shieldSpeed,#shield #shieldGps{margin:2px 0;font-size:14px}
 #adaptive-home .exercise-visual :is(img,video),#fitnessLibrary :is(img,video){touch-action:pan-y}
+
+/* Stahlblau · Hauptaktionen und Trainingsauswahl */
+html.fitness-redesign{--steel:#355973;--steel-surface:#E5EDF2}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::before{
+  mask:none!important;-webkit-mask:none!important;background:var(--home-icon) center/26px no-repeat #fff!important;border-radius:9px;
+}
+/* Icons nutzen dieselbe Farbe wie die Startaktion. */
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::after{color:var(--steel)}
+.fitness-redesign #adaptive-home .today-plan button.local-primary,
+.fitness-redesign #adaptive-home[data-screen=exercise] .exercise-actions .local-primary:not(:disabled),
+.fitness-redesign #training.clean-free:not(.run-in-progress) #start,
+.fitness-redesign #run-finish-card>button{background:var(--steel);border-color:var(--steel);color:white}
+.fitness-redesign #adaptive-home .start-choices .home-tiles button::before{display:none!important}
+.fitness-redesign .clean-run-menu .run-goal-grid button[data-run-goal]{justify-content:flex-start;align-items:flex-start;text-align:left;padding-inline:12px!important}
+#shield.on #unlock{background:#000000;border-color:#485a69;color:#f2f4f6}

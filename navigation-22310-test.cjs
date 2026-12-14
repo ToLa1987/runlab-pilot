@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('fs');
 const nav=fs.readFileSync('redesign-nav.js','utf8'),home=fs.readFileSync('adaptive-ui.js','utf8'),css=fs.readFileSync('professional.css','utf8');
 assert(!nav.includes("extrasTitle.textContent='Tests und Reaktion'"));
-assert(home.includes('window.openLocalExtra?.()'));assert(nav.includes("window.openLocalReaction?.('library')"));
+assert(home.includes('window.openLocalExtra?.()'));assert(nav.includes("window.openLocalReaction?.('extra')"));
 assert(!home.includes("const fitness=btn('Körperfitness'"));
 assert(nav.includes("if(origin==='fitness')window.returnToFitnessMenu?.()"));
 assert(home.indexOf("el('summary','7-Tage-Plan',week)")<home.indexOf("// Training benefits are conveyed"));
