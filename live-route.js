@@ -11,14 +11,18 @@ if(typeof document!=='undefined')(()=>{
  const controls=document.getElementById('runControls'),shield=document.getElementById('shield');
  const root=document.createElement('section');root.className='normal-live-route';root.hidden=true;controls.insertBefore(root,controls.querySelector('.controls'));
  const button=document.createElement('button');button.type='button';button.textContent='Straßenkarte laden';root.append(button);
+ const title=document.createElement('strong');title.textContent='Deine Strecke';title.className='live-route-title';title.hidden=true;
  const note=document.createElement('small');note.textContent='Optional: Kartenausschnitt und IP-Adresse werden an OpenStreetMap übertragen.';root.append(note);
  const ns='http://www.w3.org/2000/svg';const make=(tag,attrs,parent)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e};
  const svg=make('svg',{viewBox:'0 0 360 260',role:'img','aria-label':'Live-Laufstrecke, Norden oben'},root),layer=make('g',{},svg),path=make('path',{fill:'none',stroke:'#1765b5','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'},svg),start=make('circle',{r:5,fill:'#16834a',stroke:'white'},svg),end=make('circle',{r:6,fill:'#1765b5',stroke:'white','stroke-width':2},svg);
- const status=document.createElement('small');root.append(status);const credit=document.createElement('a');credit.href='https://www.openstreetmap.org/copyright';credit.textContent='© OpenStreetMap-Mitwirkende';credit.target='_blank';credit.rel='noopener';root.append(credit);credit.hidden=true;
+ const status=document.createElement('small');status.className='live-route-status';root.append(status,title);const credit=document.createElement('a');credit.href='https://www.openstreetmap.org/copyright';credit.textContent='© OpenStreetMap-Mitwirkende';credit.target='_blank';credit.rel='noopener';root.append(credit);credit.hidden=true;
  let online=false,last=null,count=-1,dirty=true,tiles=new Map(),failed=false;
  function clear(){layer.replaceChildren();tiles.clear();failed=false;}
  button.onclick=()=>{online=!online;button.textContent=online?'Straßenkarte ausblenden':'Straßenkarte laden';dirty=true;if(!online)clear();tick();};
- function tick(){const active=state==='running'||state==='paused';const visible=active&&!shield.classList.contains('on')&&!document.hidden;root.hidden=!visible;if(!active){online=false;button.textContent='Straßenkarte laden';clear();last=null;count=-1;dirty=true;return;}if(!visible){dirty=true;return;}if(!dirty&&last===points&&count===points.length)return;dirty=false;last=points;count=points.length;
+ function tick(){const active=state==='running'||state==='paused';const free=!!controls.closest?.('.clean-free');
+ const visible=(active||free)&&!shield.classList.contains('on')&&!document.hidden;
+ root.hidden=!visible;title.hidden=!free;button.hidden=free&&(!active||!points.length);note.hidden=free&&!online;
+ if(!active){svg.style.display='none';credit.hidden=true;status.textContent='Die Strecke erscheint mit den ersten GPS-Punkten.';online=false;button.textContent='Straßenkarte laden';clear();last=null;count=-1;dirty=true;return;}if(!visible){dirty=true;return;}if(!dirty&&last===points&&count===points.length)return;dirty=false;last=points;count=points.length;
  const p=RouteMap.project(points),f=RouteMap.frame(p);svg.style.display=f?'':'none';credit.hidden=!online;if(!f){status.textContent='Warte auf GPS-Strecke';return;}
  const scale=256*2**f.z,xy=q=>[(q.x-f.x)*scale+180,(q.y-f.y)*scale+130];
  if(online){const wanted=new Set();for(const t of RouteMap.tiles(f)){const key=t.url;wanted.add(key);let e=tiles.get(key);if(!e){e=make('image',{width:256,height:256},layer);tiles.set(key,e);e.addEventListener('error',()=>{failed=true;status.textContent='Karte nicht vollständig verfügbar · Strecke bleibt sichtbar';});e.setAttribute('href',key);}e.setAttribute('x',t.x);e.setAttribute('y',t.y);}for(const [key,e] of tiles)if(!wanted.has(key)){e.remove();tiles.delete(key);}}
