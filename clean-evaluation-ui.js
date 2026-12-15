@@ -36,7 +36,7 @@ function stats(parent,values){
   }
 }
 function radar(parent,rows,performance=false,compact=false){
- const valid=rows.filter(r=>Number.isFinite(r.value));if(!valid.length||(!compact&&!performance&&!valid.some(r=>r.value>0))){el('p',performance?'Noch keine wiederholten vergleichbaren Messungen.':'Noch keine erfassten Trainingsschwerpunkte.',parent);return;}
+ const valid=rows.filter(r=>Number.isFinite(r.value));const empty=performance?!valid.length:!valid.some(r=>r.value>0);
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 420 340');svg.setAttribute('role','img');svg.setAttribute('aria-label',performance?'Persönliche Veränderung seit dem ersten Test':'Trainingsschwerpunkte nach Tagen');svg.setAttribute('class','evaluation-radar');parent.append(svg);
  const max=performance?Math.max(20,...valid.map(r=>Math.abs(r.value))):14;
  const point=(i,f)=>[210+100*f*Math.sin(i*2*Math.PI/rows.length),170-100*f*Math.cos(i*2*Math.PI/rows.length)];
@@ -44,9 +44,10 @@ function radar(parent,rows,performance=false,compact=false){
  for(const f of [.25,.5,.75,1])shape('polygon',{points:rows.map((r,i)=>point(i,f).join(',')).join(' '),fill:'none',stroke:performance&&f===.5?'#64748B':'#B5C9DB','stroke-dasharray':performance&&f===.5?'4 3':'none'});
  rows.forEach((r,i)=>{const [x,y]=point(i,1);shape('line',{x1:210,y1:170,x2:x,y2:y,stroke:'#B5C9DB'});const [lx,ly]=point(i,1.37);const t=shape('text',{x:lx,y:ly,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#253f54'});t.textContent=r.label;});
  const positions=rows.map((r,i)=>Number.isFinite(r.value)?point(i,performance?.5+.5*r.value/max:r.value/max):null);
- if(positions.every(Boolean))shape('polygon',{points:positions.map(p=>p.join(',')).join(' '),fill:'#1765b5','fill-opacity':.16,stroke:'#1765b5','stroke-width':2});
- else positions.forEach((p,i)=>{const q=positions[(i+1)%positions.length];if(p&&q)shape('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#174B78','stroke-width':2})});
- positions.forEach(p=>{if(p)shape('circle',{cx:p[0],cy:p[1],r:4,fill:'#174B78'})});
+ if(!empty&&positions.every(Boolean))shape('polygon',{points:positions.map(p=>p.join(',')).join(' '),fill:'#00c9cf','fill-opacity':.23,stroke:'#008b96','stroke-width':3});
+ else positions.forEach((p,i)=>{const q=positions[(i+1)%positions.length];if(p&&q)shape('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#008b96','stroke-width':3})});
+ positions.forEach(p=>{if(p&&!empty)shape('circle',{cx:p[0],cy:p[1],r:4,fill:'#008b96'})});
+ if(empty)el('p',performance?'Noch keine wiederholten vergleichbaren Messungen.':'Noch keine erfassten Trainingsschwerpunkte.',parent);
  if(compact)return;
  el('small',performance?'Gestrichelte Linie = erster Test (0 % Veränderung). Außen = +'+Math.round(max)+' %, innen = −'+Math.round(max)+' %. Fehlende Werte bleiben offen.':'Außen = 14 Trainingstage. Keine Sollverteilung, keine Leistungsmessung.',parent);
  const detail=el('details','',parent);el('summary','Werte im Detail',detail);const values=el('div','',detail);values.className='evaluation-values';for(const r of rows){const tile=el('p','',values);el('span',r.label,tile);el('strong',r.value===null?'Noch kein Vergleich':performance?(r.value>0?'+':'')+r.value.toFixed(1)+' % ('+r.count+'/'+r.total+' Tests)':r.value+' Tage',tile);}
@@ -73,9 +74,10 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
     el('small',label,tile);el('strong',active?'✓':'–',tile);
   });
   strip.classList.add('evaluation-week-strip');
-  el('h3','Was habe ich trainiert?');
-  el('small','Deine Trainingsschwerpunkte der letzten 14 Tage');
-  radar(panel,CleanEvaluation.trainingDays(db,fitnessExercises,runs,fitness,today,localDay));
+  const trainingProfile=el('section','');trainingProfile.className='radar-highlight';
+  el('h3','Was habe ich trainiert?',trainingProfile);
+  el('small','Deine Trainingsschwerpunkte der letzten 14 Tage',trainingProfile);
+  radar(trainingProfile,CleanEvaluation.trainingDays(db,fitnessExercises,runs,fitness,today,localDay));
   const focus=el('details','');
   el('summary','Gezielt trainieren',focus);
   const links=el('div','',focus);links.className='library-actions';
@@ -133,6 +135,7 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
  const day=model.days.find(d=>d.date===selected);if(day){el('h3',new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(day.date)),detail);if(!day.rows.length)el('p','Keine gespeicherten Aktivitäten.',detail);for(const r of day.rows){const tile=el('div','',detail);tile.className='calendar-activity';const line=el('div','',tile);line.className='calendar-activity-line';el('strong',r.kind,line);el('small',r.detail,line);if(r.status)el('small',r.status,tile);const extra=el('details','',tile);el('summary','Details',extra);const rec=r.record||{};if(Number.isFinite(rec.seconds))el('p','Dauer: '+Math.floor(rec.seconds/60)+':'+String(Math.floor(rec.seconds%60)).padStart(2,'0')+' Min.',extra);for(const a of (Array.isArray(rec.answers)?rec.answers:Array.isArray(rec.steps)?rec.steps:[])){if(a&&a.id)el('p',name(a.id)+(Number.isFinite(a.value)?' · '+a.value+unit(a.id):''),extra);}if(rec.guided?.id)el('p','Laufprogramm: '+rec.guided.id,extra);if(!extra.querySelector('p'))el('p','Keine weiteren Details gespeichert.',extra);}}else el('p','Tippe auf einen Tag, um die Einträge zu sehen.',detail);
  }render();
  }else if(page==='Leistungsentwicklung'){
+ const profile=el('section','');profile.className='radar-highlight';el('h3','Meine Leistungsentwicklung',profile);radar(profile,CleanEvaluation.performance(FitnessAthleticProfile.developmentAreas(s.test,'standard'),read('fitnesslab-reaction-measure-v1',[])),true);
  const running=el('section','');el('h3','Laufen',running);
  if(s.run.length){stats(running,[[(s.longest/1000).toFixed(2),'Längster Lauf (km)']]);const latest=[...s.run].sort((a,b)=>Date.parse(b.started)-Date.parse(a.started))[0];el('p','Letzter Lauf: '+(latest.meters/1000).toFixed(2)+' km',running);const link=el('button','Laufstrecken ansehen',running);link.onclick=()=>{section='Leistungsentwicklung';page='Lauftraining';draw();root.scrollIntoView?.({block:'start'})};}else el('p','Noch kein abgeschlossener Lauf.',running);
  el('h3','Meine Testergebnisse');

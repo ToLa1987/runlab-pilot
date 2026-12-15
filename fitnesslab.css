@@ -1765,3 +1765,38 @@ html.fitness-redesign #training .normal-live-route .street-map-toggle[hidden]{di
 /* V2.29.07: secondary menu tiles share the same dimensions across sections. */
 html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid) button:not(.redesign-back):not(.library-all){box-sizing:border-box;min-height:64px!important;padding:12px 14px!important;font-size:16px!important;font-weight:750;line-height:1.35;white-space:normal;overflow-wrap:break-word}
 html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid) button small{font-size:14px!important;line-height:1.35;font-weight:400}
+
+/* V2.29.09: Performance icons, home only. */
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run){grid-template-columns:52px minmax(0,1fr) 22px;}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::before{width:52px;height:52px;border-radius:12px;mask:none!important;-webkit-mask:none!important;background:var(--home-performance-icon) center/46px no-repeat #092958!important;}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-start{--home-performance-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cg%20transform%3D%22rotate%28-35%2040%2040%29%22%20fill%3D%22%2300e5e5%22%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2219%22%20width%3D%2212%22%20height%3D%2242%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%2235%22%20width%3D%2222%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%2219%22%20width%3D%2212%22%20height%3D%2242%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%2230%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");}
+.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-run{--home-performance-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cpath%20d%3D%22M7%2047H20L29%2032L37%2054L47%2015L56%2061L65%2039H74%22%20fill%3D%22none%22%20stroke%3D%22%2300e5e5%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");}
+
+/* V2.29.10: separate secondary home group. */
+.fitness-redesign #adaptive-home .start-choices>details.additional-training{margin-top:40px}
+.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin-top:12px}
+.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary{display:flex;align-items:center;gap:12px;list-style:none;min-height:52px}
+.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::-webkit-details-marker{display:none}
+.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::before{content:"";display:block;flex:0 0 52px;height:52px;border-radius:12px;background:var(--secondary-home-icon) center/46px no-repeat #092958}
+.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::after{content:"";width:8px;height:8px;border-right:2px solid #315c78;border-bottom:2px solid #315c78;transform:rotate(45deg);margin-left:auto;margin-right:5px;flex:none}
+.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)[open]>summary::after{transform:rotate(225deg)}
+.fitness-redesign #adaptive-home .start-choices>details.additional-training{--secondary-home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cpath%20d%3D%22M43%209L18%2045H37L30%2071L65%2032H44L52%209Z%22%20fill%3D%22%2300e5e5%22%2F%3E%3C%2Fsvg%3E")}
+.fitness-redesign #adaptive-home .start-choices>details.challenge-box{--secondary-home-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Cpath%20d%3D%22M23%2015H57V30Q57%2048%2044%2051V61H55V68H25V61H36V51Q23%2048%2023%2030Z%22%20fill%3D%22%2300e5e5%22%2F%3E%3Cpath%20d%3D%22M23%2022H12V30Q12%2043%2027%2043M57%2022H68V30Q68%2043%2053%2043%22%20fill%3D%22none%22%20stroke%3D%22%2300e5e5%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+
+/* V2.29.12: prominent evaluation radar cards */
+#development .radar-highlight{background:#fff;border:1px solid #cbd8e3;border-radius:16px;padding:12px;margin:12px 0 20px;color:#092958}
+#development .compact-evaluation .radar-highlight .evaluation-radar{max-height:none;max-width:420px;width:100%;height:auto;margin:8px auto}
+
+/* V2.29.13: readable home training submenu, same standard as other menus. */
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training>.home-tiles>button,
+html.fitness-redesign #adaptive-home .start-choices>details.challenge-box>button.local-quiet{box-sizing:border-box;width:100%;min-height:64px!important;padding:12px 14px!important;font-family:var(--fl-font);font-size:16px!important;font-weight:650!important;line-height:1.35!important;white-space:normal;overflow-wrap:break-word}
+
+/* V2.29.15: unified own-training selection */
+.fitness-redesign #adaptive-home .own-selection{display:grid;gap:12px;padding:12px;background:#fff;border-radius:16px}
+.fitness-redesign #adaptive-home .own-options,.fitness-redesign #adaptive-home .own-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fitness-redesign #adaptive-home .own-times{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fitness-redesign #adaptive-home .own-options button,.fitness-redesign #adaptive-home .own-times button{font-size:16px;font-weight:650;min-height:48px;padding:6px;background:#e5edf3;color:#092958;border:1px solid #cbd8e3;border-radius:10px}
+.fitness-redesign #adaptive-home .own-selection button[aria-pressed=true]{background:#092958;color:#00e5e5}
+.fitness-redesign #adaptive-home .own-times button{padding:4px;font-size:14px}
+
+#reaction-programs{display:grid;gap:12px}#reaction-programs[hidden]{display:none!important}#reaction-programs button{min-height:64px;font-size:16px;font-weight:600;white-space:normal}#reaction-programs .rp-card{text-align:left;display:grid;gap:5px;padding:14px}#reaction-programs .rp-card small{font-size:14px;font-weight:400}#reaction-programs h3{font-size:18px}#reaction-programs p{font-size:16px}#rp-field svg{width:100%;display:block}#rp-field .rp-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}#rp-cue{text-align:center}#rp-clock{text-align:center;font-size:24px}.area-combo small{display:block;font-size:14px;font-weight:400}

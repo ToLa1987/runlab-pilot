@@ -1,0 +1,2 @@
+# V2.29.15
+Ein gemeinsamer Einstieg Eigenes Training, Auswahl der Bereiche und Dauer, explizite Vorschau, Zurück unten. Passende vorbereitete Programme werden über die bestehende Circuit-Engine geöffnet, sonst dynamischer Mix. Bestehende Speicherformate unverändert. Schnelligkeit/Prävention nur bei passenden vorbereiteten Programmen. Syntax und Programmfilter-/Programmtests erfolgreich; Browser- und Smartphone-Test offen.

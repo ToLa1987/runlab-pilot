@@ -187,8 +187,8 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   el('summary','Weitere Trainings',additional);
   const trainingTiles=el('div','',additional);trainingTiles.className='home-tiles';
   const extraHome=btn('Eigenes Training',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},trainingTiles);extraHome.className='area-extra';
-  const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';
-  const reactionHome=btn('Reaktionstraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('home');},trainingTiles);reactionHome.className='area-reaction';
+  const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';const comboHint=document.createElement('small');comboHint.textContent='Laufen + Körperfitness';combo.append(comboHint);
+  const reactionHome=btn('Reaktion & Spielintelligenz',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('home');},trainingTiles);reactionHome.className='area-reaction';
   const challengeBox=el('details','',choices);challengeBox.className='challenge-box';
   el('summary','Challenges',challengeBox);
   const count=Challenges.count(db,readHistory('runlab-history'),readHistory('athletilab-fitness-history'));
@@ -376,61 +376,49 @@ function offerExtension(day,parent=root){
     btn('Zurück',show).className='local-quiet';
   },parent).className='local-quiet';
 }
-const mixAreas=['Oberkörper','Beine','Rumpf','Koordination','Mobilität','Stabilität','Regeneration'];
+const mixAreas=['Oberkörper','Beine','Rumpf & Rücken','Koordination','Mobilität','Stabilität','Regeneration','Schnelligkeit','Prävention'];
 window.openFitnessMix=(focus=null,from='progress')=>{
   if(session||previous?.()||state!=='idle')return;
-  tab('home');
-  root.dataset.screen='preview';
-  root.replaceChildren();
-  btn(from==='extra'?'‹ Eigenes Training':'‹ Fortschritt',()=>{
-    document.querySelector(from==='extra'?'[data-tab="training"]':'[data-tab="development"]').click();
-    if(from==='extra')window.openLocalExtra?.();
-  }).className='local-quiet';
-  el('h2','Dein Übungsmix');
-  const field=el('section','');field.className='mix-settings';
-  const timeLabel=el('label','Trainingsdauer',field);
-  const slider=el('input','',timeLabel);
-  slider.type='range';slider.min='5';slider.max='25';slider.step='5';slider.value='15';
-  const duration=el('output','15 Min.',timeLabel);
-  const selected=new Set(focus===null?[0,1,2,4]:[focus]);
-  const options=el('fieldset','',field);
-  el('legend','Trainingsbereiche',options);
-  mixAreas.forEach((name,index)=>{
-    const label=el('label','',options);
-    const input=el('input','',label);input.type='checkbox';input.checked=selected.has(index);
-    el('span',name,label);
-    input.onchange=()=>{if(input.checked)selected.add(index);else selected.delete(index);renderMix();};
-  });
+  tab('home');root.dataset.screen='preview';root.replaceChildren();
+  el('h2','Eigenes Training');
+  const field=el('section','');field.className='own-selection';
+  el('h3','Was möchtest du trainieren?',field);
+  const options=el('div','',field);options.className='own-options';
+  const selected=new Set(focus===null||focus<0||focus>6?[-1]:[focus]);
+  let minutes=15;
+  const choices=[[-1,'Ganzkörper'],...mixAreas.map((name,i)=>[i,name])];
+  const buttons=choices.map(([i,name])=>{const b=btn(name,()=>{if(i===-1){selected.clear();selected.add(-1)}else{selected.delete(-1);if(selected.has(i))selected.delete(i);else selected.add(i);if(!selected.size)selected.add(-1)}reset()},options);return [i,b]});
+  el('h3','Wie lange möchtest du trainieren?',field);
+  const times=el('div','',field);times.className='own-times';
+  const timeButtons=[5,10,15,20,25].map(m=>[m,btn(m+' Min.',()=>{minutes=m;reset()},times)]);
+  const choose=btn('Training zusammenstellen',prepare,field);choose.className='local-primary';
   const result=el('section','');
-  function renderMix(){
-    result.replaceChildren();
-    const minutes=Number(slider.value);
-    duration.textContent=minutes+' Min.';
-    if(!selected.size){el('p','Wähle mindestens einen Bereich.',result);return;}
-    const pools=[...selected].map(group=>fitnessExercises.filter(exercise=>{
-      const rule=Adaptive.rule(exercise[0]);return rule.g===group&&rule.eligible;
-    }).map(exercise=>exercise[0]));
-    const targets={};
-    const ids=[];
-    const warmup=60;
-    const reserve=60;
-    let seconds=0;
-    for(let i=0;pools.some(pool=>pool.length>i);i++){
-      for(const pool of pools){
-        const id=pool[i];if(!id)continue;
-        const rule=Adaptive.rule(id);
-        const target=Adaptive.value(rule,db.levels);
-        const cost=Adaptive.estimate(rule,target);
-        if(seconds+cost>minutes*60-warmup-reserve)continue;
-        targets[id]=target;ids.push(id);seconds+=cost;
-      }
+  function reset(){result.replaceChildren();for(const [i,b] of buttons)b.setAttribute('aria-pressed',String(selected.has(i)));for(const [m,b] of timeButtons)b.setAttribute('aria-pressed',String(m===minutes));}
+  function context(){let form='fit';try{const f=JSON.parse(localStorage.getItem('fitnesslab-day-form'));if(f?.date===date())form=f.form}catch{}return {readiness:window.recoveryReadiness?.()||'normal',circuits:readHistory('athletilab-fitness-history'),runs:readHistory('runlab-history'),daily:db.sessions,form};}
+  function prepare(){
+    result.replaceChildren();const ctx=context();
+    const goals=['Oberkörper','Beine','Rumpf','Koordination','Beweglichkeit','Rumpf',null,'Schnelligkeit','Prävention'];
+    const mapped=[...selected].map(i=>i===-1?'Ganzkörper':goals[i]);
+    const key=ProgramFilter.goalKey(mapped.filter(Boolean));
+    const check=ProgramFilter.adaptive(FitnessPrograms,key||'Beweglichkeit',Math.min(minutes,20),ctx);
+    if(check.reason.startsWith('Heute Erholung')){el('p',check.reason,result);return;}
+    const gentle=check.reason.startsWith('Heute lieber')||check.reason.startsWith('Wegen deiner')||check.reason.startsWith('Kurzer, locker');
+    if(gentle&&(![...selected].every(i=>i===4||i===6)||minutes>5)){el('p','Heute lieber fünf Minuten Mobilität oder Regeneration wählen.',result);return;}
+    const exact=minutes<=20&&mapped.every(Boolean)&&!selected.has(5)&&!selected.has(6)&&mapped.length<=3?ProgramFilter.recommend(FitnessPrograms,key,minutes):null;
+    if(exact&&ProgramFilter.duration(exact)===minutes*60&&!gentle){
+      // Preserve the established circuit engine and its own preview/start controls.
+      window.openPreparedOwnTraining?.(mapped,minutes);return;
     }
-    const plan={group:-1,ids,targets,seconds,warmup,cooldown:Math.max(reserve,minutes*60-seconds-warmup),focus:'Übungsmix'};
-    appendTimeline(plan,result);
-    const start=btn('Mix starten',()=>begin(plan,'extra'),result);start.className='local-primary';start.disabled=!ids.length;
+    if(selected.has(7)||selected.has(8)){el('p','Für Schnelligkeit oder Prävention bitte ein vorbereitetes Programm mit 5–20 Minuten und höchstens drei Bereichen wählen.',result);return;}
+    const groups=selected.has(-1)?[0,1,2,4,5]:[...selected];
+    const pools=groups.map(group=>fitnessExercises.filter(exercise=>{const rule=Adaptive.rule(exercise[0]);return rule.g===group&&rule.eligible}).map(exercise=>exercise[0]));
+    const targets={},ids=[];const warmup=60,reserve=60;let seconds=0;
+    for(let i=0;pools.some(pool=>pool.length>i);i++)for(const pool of pools){const id=pool[i];if(!id)continue;const rule=Adaptive.rule(id),target=Adaptive.value(rule,db.levels),cost=Adaptive.estimate(rule,target);if(seconds+cost>minutes*60-warmup-reserve)continue;targets[id]=target;ids.push(id);seconds+=cost;}
+    const plan={group:-1,ids,targets,seconds,warmup,cooldown:Math.max(reserve,minutes*60-seconds-warmup),focus:'Eigenes Training'};
+    if(!ids.length){el('p','Wähle mehr Zeit oder andere Bereiche.',result);return;}
+    appendTimeline(plan,result);const start=btn('Training starten',()=>{const current=context();if(JSON.stringify(current)!==JSON.stringify(ctx)){prepare();return;}begin(plan,'extra')},result);start.className='local-primary';
   }
-  slider.oninput=renderMix;
-  renderMix();
+  reset();btn('‹ Zurück',()=>{if(from==='progress')document.querySelector('[data-tab="development"]').click();else document.querySelector('[data-tab="home"]').click()}).className='local-quiet';window.scrollTo(0,0);
 };
 let singleExerciseReturn=null;
 window.openFitnessExercise=(id,returnToLibrary=false)=>{

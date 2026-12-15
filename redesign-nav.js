@@ -32,11 +32,12 @@ const landing=document.createElement('div');landing.className='redesign-menu';tr
 back.onclick=()=>{if(busy())return;if(selected===groups[2]&&window.fitnessLibraryBack?.())return;returnHome()};
 document.querySelector('[data-tab="training"]').addEventListener('click',()=>{origin='home';show(groups[2])});
 window.openLocalRun=()=>{origin='home';show(runGroup)};
-window.openLocalExtra=(from='home')=>{origin=from;show(groups[1])};
+window.openLocalExtra=(from='home')=>window.openFitnessMix?.(null,from==='progress'?'progress':'extra');
+window.openPreparedOwnTraining=(goals,minutes)=>{tab('training');origin='extra';show(groups[6]);trainingHeading.textContent='Eigenes Training';window.prepareOwnProgram?.(goals,minutes);};
 window.openLocalLibrary=(from='home')=>{origin=from;show(groups[2])};
 window.openLocalTrainingOverview=()=>{origin='home';show(groups[2])};
 window.openLocalTests=(from='home')=>{if(!window.testAccess?.(1).allowed)return;origin=from;show(groups[3])};
-window.openLocalReaction=(from='home')=>{reactionOrigin=from;origin=from;show(groups[4])};
+window.openLocalReaction=(from='home')=>{reactionOrigin=from;origin=from;show(groups[4]);trainingHeading.textContent='Reaktion & Spielintelligenz';window.resetReactionPrograms?.();};
 window.openLocalReactionTest=(from='home')=>{if(!window.testAccess?.(3).allowed)return;origin=from;show(groups[5])};
 show(groups[2]);
 for(const e of $('development').children)e.hidden=true;
