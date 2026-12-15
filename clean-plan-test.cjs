@@ -23,10 +23,10 @@ assert.equal(D.context('2026-12-07',['free','free','free','free','free','free','
 assert.equal(D.context('2026-12-05',[]),'free');
 for(const dayType of ['team','pre','match','recovery']){
   const gentle=A.plan(sampleDay,today,false,{},dayType);
-  assert(gentle.ids.length>0&&gentle.ids.every(id=>[4,6].includes(A.rule(id).g)));
+  assert.deepEqual(gentle,A.plan(sampleDay,today,false,{},'free'));
   assert.equal(gentle.seconds+gentle.warmup+gentle.cooldown,900);
 }
-console.log('Weekly context: team, before match, match and recovery stay low load');
+console.log('Weekly context: calendar labels do not change training');
 
 const movedMatch={'2026-12-05':'free','2026-12-06':'match'};
 assert.equal(D.context('2026-12-04',week,movedMatch),'free');

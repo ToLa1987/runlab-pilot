@@ -1,4 +1,4 @@
 const a=require('node:assert/strict'),F=require('./program-filter'),P=require('./programs');
 let s=['Ganzkörper'];for(const g of ['Beine','Rumpf','Prävention','Oberkörper'])s=F.toggleGoal(s,g);a.deepEqual(s,['Beine','Rumpf','Prävention']);a.deepEqual(F.toggleGoal(s,'Ganzkörper'),['Ganzkörper']);
-for(const p of P.filter(p=>p.id.startsWith('FOCUS-'))){a.equal(F.duration(p),p.timedMinutes*60);a.equal(F.manual(P,p.timedGoal,p.timedMinutes).program,p);a.equal(F.manual(P,p.timedGoal,p.timedMinutes,{readiness:'rest'}).program,null);}
+for(const p of P.filter(p=>p.id.startsWith('FOCUS-'))){a.equal(F.duration(p),p.timedMinutes*60);a.equal(F.manual(P,p.timedGoal,p.timedMinutes).program,p);a.equal(F.manual(P,p.timedGoal,p.timedMinutes,{readiness:'rest'}).program,p);}
 const now=new Date(2026,11,7,12).getTime();const r=F.manual(P,'Beine',15,{now,schedule:['match','free','free','free','free','free','free']});a.equal(r.program.timedMinutes,15);a.equal(r.program.timedGoal,'Beine');a.equal(r.confirmation,false);a.deepEqual(r,F.manual(P,'Beine',15,{now,schedule:Array(7).fill('free')}));console.log('Manual focus checks passed');

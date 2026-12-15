@@ -6,7 +6,7 @@ const base=A.weeklyPlan(date);
 const loadPlan=S.adapt(base,date,[],Array(7).fill('team'),A);
 for(const source of [base,loadPlan])for(const form of ['fit','tired','exhausted']){
   const selected=A.select(source,{form,space:true,quiet:true});
-  if(form==='exhausted'){assert.equal(selected.ids.length,0);continue;}
+  if(form==='exhausted')assert.deepEqual(selected.ids,A.select(source,{form:'fit',space:true,quiet:true}).ids);
   assert.equal(selected.warmup+selected.seconds+selected.cooldown,900);
   assert.ok(selected.cooldown>=75);
 }

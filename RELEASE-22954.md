@@ -1,0 +1,2 @@
+# V2.29.54
+Manual training selection no longer uses recovery advice as a gate. Prepared exact-duration plans ignore readiness, recent load and day form for manual selection. Optional extensions no longer blocked by effort. Legacy adaptive plan ignores calendar type. Exhaustion no longer empties daily plan; safety and actual program availability remain. Existing storage untouched. Not a complete audit of legacy paths or browser behavior.

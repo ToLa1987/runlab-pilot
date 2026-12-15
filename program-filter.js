@@ -25,12 +25,10 @@ function adaptive(all,goal,minutes,{readiness='normal',circuits=[],runs=[],daily
  const p=recommend(all,goal,minutes);return {program:p,reason:p?'Grundlagenstufe – saubere Technik vor Belastungssteigerung.':'Wähle mehr Zeit oder weniger Trainingsbereiche.'};
 }
 function manual(all,goal,minutes,context={}){
- const advice=adaptive(all,goal,minutes,context);
- if(advice.reason.startsWith('Heute Erholung'))return advice;
  const program=recommend(all,goal,minutes);
  if(!program||duration(program)!==minutes*60)return {program:null,reason:'Für diese Auswahl ist kein passender Plan verfügbar. Wähle mehr Zeit oder weniger Bereiche.'};
- const differs=advice.program?.id!==program.id;
- return {program,reason:differs?advice.reason:'',confirmation:differs};
+
+ return {program,reason:'',confirmation:false};
 }
 function selection(all,goal,minutes,context){const advice=adaptive(all,goal,minutes,context);return {...advice,manual:recommend(all,goal,minutes)};}
 function simple(all,goal,minutes,context={}){

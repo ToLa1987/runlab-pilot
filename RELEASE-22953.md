@@ -1,0 +1,1 @@
+V2.29.53: scoped CSS repairs for preview lists, footer clearance, adaptive result contrast, guided run metrics and reaction preview spacing. No training logic changes. SmartCoach, reaction redesign, options controls and shared result animation remain pending. Browser verification pending.

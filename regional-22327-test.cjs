@@ -11,5 +11,5 @@ assert(!plan([{...r,answers:answers.map(a=>({...a,feedback:'skip'}))}]).regional
 assert(plan([],[{started:d,seconds:900}]).regionalAdjusted);
 assert(plan([],[],[{started:d,seconds:180,steps:answers.map(a=>({id:a.id,repetitions:8}))}]).regionalAdjusted);
 assert.equal(plan([{...r,sessionEffort:5}]).context,'extraRecovery');
-assert.equal(A.readiness(p,'exhausted').ids.length,0);
+assert.deepEqual(A.readiness(p,'exhausted').ids,p.ids);
 console.log('Regional load tests passed');

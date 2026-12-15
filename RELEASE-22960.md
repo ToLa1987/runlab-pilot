@@ -1,0 +1,1 @@
+V2.29.60: Seven legacy tests updated to verify calendar independence and retention of training options when exhausted; conservative automatic recommendations remain distinct from manual selection. No training runtime changes apart from version/cache. Browser, audio, GPS and actual animation verification pending.

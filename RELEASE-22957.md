@@ -1,0 +1,1 @@
+V2.29.57: Zentraler Logo-Overlay außerhalb normaler Trainingscontainer, 1500 ms Animation, einheitliche Ergebnisfarben. Reduzierte Bewegung respektiert. Kombitraining-Abschluss und mobile Sichtprüfung noch offen.

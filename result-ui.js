@@ -1,7 +1,7 @@
 /* Shared result presentation; persistence remains owned by each training flow. */
 (function(global){
   function header(add,parent,title){
-    if(parent.id!=='reaction-programs')parent.classList?.add('shared-result-surface');
+    parent.classList?.add('shared-result-surface');
     const mark=add('img','',parent);mark.className='result-crest';mark.src='tvk-wappen.png';mark.alt='';
     const heading=add('h2',title,parent);heading.tabIndex=-1;
     add('p','Ergebnis gespeichert.',parent);return heading;
@@ -14,10 +14,11 @@
   function action(add,parent,handler){const button=add("button","Zur Startseite",parent);button.type="button";button.className="shared-result-action local-primary";button.onclick=handler;return button;}
   function celebrate(add,parent,onReveal){
     if(global.matchMedia?.('(prefers-reduced-motion: reduce)').matches){onReveal();return;}
-    const overlay=add('div','',parent);overlay.className='daily-celebration';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Ergebnis wird angezeigt');
+    const host=global.document?.body && parent.tagName!=='DIALOG' && !parent.closest?.('dialog[open]') ? global.document.body : parent;
+    const overlay=add('div','',host);overlay.className='daily-celebration';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Ergebnis wird angezeigt');
     const emblem=add('img','',overlay);emblem.src='tvk-wappen.png';emblem.alt='';
-    let finished=false;const reveal=()=>{if(finished||!overlay.isConnected)return;finished=true;overlay.remove();onReveal();};
-    emblem.addEventListener('animationend',reveal,{once:true});setTimeout(reveal,980);
+    let finished=false;const reveal=()=>{if(finished)return;finished=true;overlay.remove();onReveal();};
+    emblem.addEventListener('animationend',reveal,{once:true});setTimeout(reveal,1580);
   }
   function measurement(title,rows){
     const dialog=document.createElement('dialog');dialog.className='shared-measurement-result';

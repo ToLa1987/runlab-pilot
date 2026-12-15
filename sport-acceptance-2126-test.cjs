@@ -6,7 +6,7 @@ for(let n=0;n<2187;n++){
  const date='2026-12-'+String(7+i).padStart(2,'0'),base=A.weeklyPlan(date),p=C.adapt(base,date,[],week,A);
  assert(p.seconds+p.warmup+p.cooldown>=900);
  assert.equal(p.context,'normal');
- assert.equal(A.readiness(p,'exhausted').ids.length,0);
+ assert.deepEqual(A.readiness(p,'exhausted').ids,p.ids);
  const t=A.readiness(p,'tired');assert(t.seconds+t.warmup+t.cooldown>=900);assert(t.ids.every(id=>[4,6].includes(A.rule(id).g)));
  count++;
  }

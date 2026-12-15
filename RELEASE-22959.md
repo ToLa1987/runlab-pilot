@@ -1,0 +1,1 @@
+V2.29.59: version/cache updated. Five release tests updated to current version; manual program test now expects explicit selection even with rest readiness; animation test searches document body instead of training root. Seven other historical load tests remain unresolved; no production training logic changed. Browser verification pending.

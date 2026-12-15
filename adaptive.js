@@ -28,7 +28,7 @@ const day=Math.floor(Date.parse(date)/86400000), recent=records.filter(x=>Date.p
 const used=new Set(recent.flatMap(x=>(x.answers||[]).filter(a=>a.feedback!=='skip').map(a=>a.id)));
 const loaded=new Set([...used].map(id=>rule(id).g));
 const ids=[];let seconds=0;const max=extra?420:600;
-const gentle=['team','pre','match','recovery'].includes(dayType);
+const gentle=false;
 function add(n){n=promoted(n,levels);const id=idOf(n),r=rule(id),cost=estimate(r,value(r,levels));if(ids.includes(id)||seconds+cost>max)return false;ids.push(id);seconds+=cost;return true}
 function pick(g){const pool=groups[g],offset=((day%pool.length)+pool.length)%pool.length;const candidates=pool.map((_,i)=>pool[(i+offset)%pool.length]);for(const n of [...candidates.filter(n=>!used.has(idOf(n))),...candidates]){if(add(n))return true}return false}
 const light=extra||day%3===0||[0,1,2].every(g=>loaded.has(g));
@@ -168,7 +168,7 @@ function environment(base,{space=false,quiet=false}={}){
 }
 function readiness(base,form){
  if(!base.ids.length||!['tired','exhausted'].includes(form))return base;
- if(form==='exhausted')return {...base,ids:[],targets:{},seconds:0,warmup:0,cooldown:0,focus:'Erholung',readiness:form};
+ if(form==='exhausted')return {...base,readiness:form};
  if(base.context&&base.context!=='normal'&&base.context!=='footballRecovery')return {...base,readiness:form};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,rule(id).initial]));

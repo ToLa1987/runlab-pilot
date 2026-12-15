@@ -108,7 +108,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     },
     enableAnimation() { reducedMotion = false; },
     finishAnimation() {
-      const emblem = [...root.descendants()].find(node => node.animationend);
+      const emblem = [...elements.home.descendants()].find(node => node.animationend);
       assert.ok(emblem);
       emblem.animationend();
     },
