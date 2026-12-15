@@ -1,0 +1,2 @@
+# V2.29.07
+Laufergebnis: Karte im Kennzahlenblock, Karteneinstellungen eingeklappt, Onlinekarte standardmäßig aktiv, Quellenangabe sichtbar. Belastungsabfrage nach Zur Startseite bei Lauf, adaptivem Training und Zirkel; freiwillig, bestehende Skala. Sekundäre Menükacheln: 16 px, mindestens 64 px, Untertexte 14 px. 314 automatisierte Testdateien erfolgreich; vier Tests an neuen Ablauf angepasst, inklusive DOM-Simulation der Belastungsabfrage. Keine vollständige visuelle Browser-/Smartphone-Abnahme. CSS-Quellcodeprüfung ersetzt keine visuelle Prüfung.

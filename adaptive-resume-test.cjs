@@ -34,6 +34,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     remove() { for (const node of elements.home.descendants()) node.children = node.children.filter(child => child !== this); }
     get isConnected() { return [...elements.home.descendants()].includes(this); }
     querySelector(selector) {
+      if(selector==="h3")return [...this.descendants()].find(child=>child.tag==="h3");
       if(selector===".exercise-alternatives")return [...this.descendants()].find(child=>child.className==="exercise-alternatives");
       assert.equal(selector, "button:disabled");
       return [...this.descendants()].find(child => child.tag === "button" && child.disabled);
@@ -47,6 +48,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
   }
   const document = {
     hidden: false,
+    body: elements.home ??= new Element(),
     createElement(tag) { return Object.assign(new Element(), { tag }); },
     getElementById(id) { return elements[id] ??= new Element(); },
     querySelector() { return new Element(); },
@@ -99,7 +101,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
   }
   const root = elements.home.children[0];
   return {
-    click(label, parent = root) {
+    click(label, parent = elements.home) {
       const button = [...parent.descendants()].find(child => child.tag === 'button' && child.textContent === label);
       assert.ok(button, label);
       button.click();
@@ -123,7 +125,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     get download() { return downloaded; },
     openExercise(id) { ctx.window.openFitnessExercise(id); },
     get choices() { return root.children.find(child => child.className === 'clean-choices'); },
-    contains(label) { return [...root.descendants()].some(child => child.textContent === label); },
+    contains(label) { return [...elements.home.descendants()].some(child => child.textContent === label); },
     get nodes() { return [...root.descendants()]; },
     get display() { return [...root.descendants()].find(child => child.role === 'timer')?.textContent; }
   };
@@ -219,13 +221,12 @@ assert.ok(!app.contains('Training geschafft!'));
 app.finishAnimation();
 assert.ok(app.contains('Training geschafft!'));
 assert.ok(app.contains('Ergebnis gespeichert.'));
-assert.ok(app.contains('Wie anstrengend war dein Training?'));
-app.click('Genau richtig');
-assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
-assert.ok(app.contains('Training geschafft!'));
+assert.ok(!app.contains('Wie anstrengend war dein Training?'));
 assert.ok(app.contains('2 von 2'));
 assert.ok(app.contains('Aktive Trainingszeit'));
 app.click('Zur Startseite');
+app.click('Genau richtig');
+assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
 app = loadApp();
 assert.equal(JSON.parse(storage.get(key)).sessions.length, 1);
 assert.equal(draft(), null);
@@ -380,6 +381,7 @@ async function verifyImportedBackup(){
   app.advance(8000);
   app.click('Übung geschafft');
   app.click('Zur Startseite');
+  app.click('Überspringen');
   app.click('Weitere 5 Minuten');
   app.click('Zusatzübungen starten');
   assert.equal(draft().kind,'extension');
@@ -391,6 +393,8 @@ async function verifyImportedBackup(){
   app.advance(8000);
   app.click("Übung geschafft");
   app.click('Zur Startseite');
+  app.click('Überspringen');
+  app = loadTimed();
   assert.ok(app.contains('Hast du noch Lust weiterzutrainieren?'));
   app.click('Weitere 15 Minuten');
   app.click('Zusatzübungen starten');

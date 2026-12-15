@@ -44,10 +44,10 @@ function showRunFinish(record){
   const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?'Lauf vorzeitig beendet':completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet');
   FitnessResultUI.metrics(add,summary,[['Aktive Trainingszeit',fmt(record.seconds)],['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–'],['Ø Geschwindigkeit',record.meters>20&&record.seconds>0?(record.meters/record.seconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']]);
   if(record.points?.length>1){
-    const details=add('section','');details.className='daily-result-option run-result-route';
+    const details=add('section','',summary);details.className='daily-result-option run-result-route';
     add('h3','Deine Strecke',details);
     const map=add('div','',details);
-    try{if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan,{colors:true});else map.textContent='Strecke im Fortschritt ansehen.';}
+    try{if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan,{colors:true,onlineDefault:true});else map.textContent='Strecke im Fortschritt ansehen.';}
     catch{map.textContent='Strecke derzeit nicht verfügbar.';}
 
   }
@@ -58,16 +58,11 @@ function showRunFinish(record){
     if(home)home.disabled=false;
     home?.click();
   };
-  FitnessResultUI.action(add,card,goHome);
-  if(record.seconds>0&&(!record.guided||completed)&&typeof SessionFeedback!=='undefined'){
-    const feedback=add('details','');
-    feedback.className='daily-result-option run-result-feedback';
-    add('summary','Belastung angeben',feedback);
-    SessionFeedback.mount(feedback,record,()=>{
-      localStorage.setItem('runlab-history',JSON.stringify(history));
-      return true;
-    });
-  }
+  FitnessResultUI.action(add,card,()=>{
+    if(record.seconds>0&&(!record.guided||completed)&&typeof SessionFeedback!=='undefined'){
+      SessionFeedback.prompt(record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true;},goHome,card);
+    }else goHome();
+  });
   card.addEventListener('cancel',e=>e.preventDefault());
   document.body.append(card);card.showModal();
   if(record.seconds<=0||(record.guided&&!completed)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){

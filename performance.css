@@ -859,3 +859,8 @@ body:has(#training.clean-free:not([hidden])) .nav::before{display:none}
 .fitness-redesign #development .training-calendar button.calendar-completed{background:#dcf0e2;color:#215a40}
 .fitness-redesign #development .training-calendar button.calendar-missed{background:#f8e4e6;color:#87333a}
 .fitness-redesign #development .training-calendar button[aria-pressed=true]{outline:2px solid #355973;outline-offset:-2px}
+
+/* V2.29.05: secondary training groups */
+.fitness-redesign #adaptive-home .start-choices>details.additional-training{margin-top:20px}
+.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin-top:12px}
+#adaptive-home .start-choices button.area-reaction::before{content:""!important;display:block!important;width:64px;height:32px;flex:none;margin:0 auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 48'%3E%3Cpath d='M52 3L29 27h17l-3 18 24-26H50z' fill='%231765b5' stroke='%23102744' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:none!important;-webkit-mask:none!important}

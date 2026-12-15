@@ -183,11 +183,12 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const primaryRun=btn('Laufen',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalRun?.();if(coachMode()!=='signals')window.FitnessVoice?.say(runMessage(),true);},primaryActions);primaryRun.className='coach-run';primaryRun.replaceChildren();el('span','Laufen',primaryRun).className='home-choice-title';el('small','Ausdauer, Tempo und Lauftechnik',primaryRun);
   function runMessage(){const localDay=v=>Number.isFinite(new Date(v).getTime())?DailyPlan.key(new Date(v)):null;let form=null;try{form=JSON.parse(localStorage.getItem('fitnesslab-day-form'))}catch{}const rec=CleanRun.contextualRecommendation(readHistory('runlab-history').filter(CleanEvaluation.validRun),Date.now(),[],db.sessions,localDay,form,readHistory('athletilab-fitness-history'));return PersonalDailyCoach.greeting(localStorage.getItem('runlab-player'))+(rec.id?'Meine Empfehlung: '+CleanRun.plainTitle(rec.id)+'. ':'')+(rec.reason||'Wähle heute ein Lauftraining passend zu deiner Erholung.');}
   choices.prepend(progress);
-  const additional=el('details','',choices);
+  const additional=el('details','',choices);additional.className='additional-training';
   el('summary','Weitere Trainings',additional);
   const trainingTiles=el('div','',additional);trainingTiles.className='home-tiles';
   const extraHome=btn('Eigenes Training',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},trainingTiles);extraHome.className='area-extra';
   const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';
+  const reactionHome=btn('Reaktionstraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('home');},trainingTiles);reactionHome.className='area-reaction';
   const challengeBox=el('details','',choices);challengeBox.className='challenge-box';
   el('summary','Challenges',challengeBox);
   const count=Challenges.count(db,readHistory('runlab-history'),readHistory('athletilab-fitness-history'));
@@ -711,7 +712,7 @@ function finish(){if(!session)return;root.dataset.screen='finish';const goHome=(
     const heading=FitnessResultUI.header(el,card,complete?(single?'Übung geschafft!':'Training geschafft!'):'Teiltraining gespeichert');
     const rows=[['Aktive Trainingszeit',formatTrainingClock(record.seconds)],['Übungen abgeschlossen',s.done+' von '+s.ids.length]];
     FitnessResultUI.metrics(el,card,rows);
-    FitnessResultUI.action(el,root,goHome);
+
     let extension=null;
     function refreshExtension(){
       if(!extension)return;
@@ -722,13 +723,6 @@ function finish(){if(!session)return;root.dataset.screen='finish';const goHome=(
     if(complete&&s.kind==='daily'&&s.date===date()){
       extension=el('details','');extension.className='daily-result-option';refreshExtension();
     }
-    const feedback=el('details','');feedback.className='daily-result-option';
-    el('summary','Belastung angeben',feedback);
-    SessionFeedback.mount(feedback,record,()=>{
-      const saved=save();
-      if(saved)window.dispatchEvent(new Event('fitness-adaptive-saved'));
-      return saved;
-    },refreshExtension);
     const earned=awards().filter(a=>a.earned&&!before.has(a.id));
     if(earned.length||gains.length){
       const details=el('details','');details.className='daily-result-option';
@@ -746,6 +740,7 @@ function finish(){if(!session)return;root.dataset.screen='finish';const goHome=(
         }
       }
     }
+    FitnessResultUI.action(el,root,()=>SessionFeedback.prompt(record,()=>{const saved=save();if(saved)window.dispatchEvent(new Event('fitness-adaptive-saved'));return saved;},goHome));
     heading.focus({preventScroll:true});
     root.scrollTop=0;
     let name='';try{name=localStorage.getItem('runlab-player')||''}catch{}

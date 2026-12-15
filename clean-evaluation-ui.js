@@ -162,12 +162,7 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
  if(tests.length)el('p','Letzte Messung: '+tests.at(-1).value+' ms',reaction);
  else el('p','Noch keine Messung.',reaction);
- if(!window.testAccess(3).allowed){
-   const remaining=window.testAccess(3).remaining;
-   el('small',remaining===1?'Noch 1 abgeschlossene Einheit':'Noch '+remaining+' abgeschlossene Einheiten',reaction);
- }
- const reactionLink=el('button','Zum Reaktionstraining',reaction);
- reactionLink.onclick=()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('progress');};
+
 
 
  const measured=ids.filter(eligible);if(measured.length){const detail=el('details','');el('summary','Übungsentwicklung',detail);const pick=el('select','',detail);pick.setAttribute('aria-label','Übung auswählen');for(const id of measured){const o=el('option',name(id),pick);o.value=id;}const plot=el('div','',detail);const show=()=>{plot.replaceChildren();chart(s.exercises[pick.value],name(pick.value)+unit(pick.value),plot);};pick.onchange=show;show();el('small','Von dir bestätigt, nicht unabhängig gemessen.',detail);}else el('small','Noch keine bestätigten Trainingswerte.');
