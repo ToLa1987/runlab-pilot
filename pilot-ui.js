@@ -66,7 +66,7 @@ el('stop').onclick=()=>{
 setInterval(()=>{if(!active||!engine)return;if(state==='idle'){active=false;return}if(state!=='running'){prevTime=duration()/1000;prevMeters=meters;return}if(document.hidden){suspend();silence();return}let now=duration()/1000,dt=now-prevTime,dm=meters-prevMeters;prevTime=now;prevMeters=meters;if(dt>2){suspend();say('Training unterbrochen. Bitte anhalten und Anzeige prüfen.');return}if(engine.phase?.unit==='confirm'){suspend();draw();announcePhase();return}const good=PilotGPS.ready(lastFix,acc);if(engine.phase?.unit==='meters'&&!good){if(!gpsNotice){gpsNotice=true;say('GPS ungenau. Bleibe im lockeren Tempo. Die Distanzaufgabe wartet.');}draw();return}if(gpsNotice){gpsNotice=false;say('GPS wieder bereit. '+PilotVoice.message(engine.phase));}const index=engine.index;engine.step(dt,good?dm:0);if(engine.index!==index)checkpoint();draw();if(engine.done){el('stop').click();return}if(engine.phase?.unit==='confirm')suspend();announcePhase();const p=engine.phase;if(!warned&&p?.value){let msg=PilotVoice.warning(p,p.value-engine.progress);if(msg){warned=true;say(msg,false);}}if(p?.unit!=='confirm'&&(!p?.value||p.value-engine.progress>15)&&!window.speechSynthesis?.speaking&&!window.speechSynthesis?.pending){const cue=runCoach?.cue(now,meters,good);if(cue)say(cue,false);}},250);
 readRunPhase=()=>active&&engine&&!engine.done?engine.index:null;
 readGuidedCheckpoint=()=>active&&engine?{level:runLevel,log:engine.log,progress:engine.progress}:undefined;
-if(restoredGuided?.snapshot&&RunPrograms.list.some(p=>p.id===restoredGuided.id)){
+try{if(restoredGuided?.snapshot&&RunPrograms.list.some(p=>p.id===restoredGuided.id)){
   const {id,snapshot}=restoredGuided;
   if(Number.isInteger(snapshot.level)&&snapshot.level>=0&&snapshot.level<=3){
     const program=CleanRun.plan(RunPrograms.get(id),snapshot.level);
@@ -89,5 +89,5 @@ if(restoredGuided?.snapshot&&RunPrograms.list.some(p=>p.id===restoredGuided.id))
         :'Geführter Lauf wiederhergestellt – bitte fortsetzen.';
     }
   }
-}
+}}catch(e){console.warn("Laufprogramm-Wiederherstellung",e);active=false;engine=null;guidedProgram=null;picker.disabled=false;el("pilotStart").disabled=false;el("stop").disabled=false;el("pause").disabled=false;el("status").textContent="Lauf wiederhergestellt. Du kannst ihn beenden oder frei fortsetzen.";}
 })();

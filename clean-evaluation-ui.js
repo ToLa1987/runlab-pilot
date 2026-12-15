@@ -42,12 +42,12 @@ function radar(parent,rows,performance=false,compact=false){
  const point=(i,f)=>[210+100*f*Math.sin(i*2*Math.PI/rows.length),170-100*f*Math.cos(i*2*Math.PI/rows.length)];
  function shape(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e;}
  for(const f of [.25,.5,.75,1])shape('polygon',{points:rows.map((r,i)=>point(i,f).join(',')).join(' '),fill:'none',stroke:performance&&f===.5?'#64748B':'#B5C9DB','stroke-dasharray':performance&&f===.5?'4 3':'none'});
- rows.forEach((r,i)=>{const [x,y]=point(i,1);shape('line',{x1:210,y1:170,x2:x,y2:y,stroke:'#B5C9DB'});const [lx,ly]=point(i,1.37);const t=shape('text',{x:lx,y:ly,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#253f54'});t.textContent=r.label;});
+ rows.forEach((r,i)=>{const [x,y]=point(i,1);shape('line',{x1:210,y1:170,x2:x,y2:y,stroke:'#B5C9DB'});const [lx,ly]=point(i,1.52);const t=shape('text',{x:lx,y:ly,'text-anchor':'middle','font-size':15,'font-weight':600,fill:'#253f54'});t.textContent=r.label;});
  const positions=rows.map((r,i)=>Number.isFinite(r.value)?point(i,performance?.5+.5*r.value/max:r.value/max):null);
  if(!empty&&positions.every(Boolean))shape('polygon',{points:positions.map(p=>p.join(',')).join(' '),fill:'#00c9cf','fill-opacity':.23,stroke:'#008b96','stroke-width':3});
  else positions.forEach((p,i)=>{const q=positions[(i+1)%positions.length];if(p&&q)shape('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#008b96','stroke-width':3})});
  positions.forEach(p=>{if(p&&!empty)shape('circle',{cx:p[0],cy:p[1],r:4,fill:'#008b96'})});
- if(empty)el('p',performance?'Noch keine wiederholten vergleichbaren Messungen.':'Noch keine erfassten Trainingsschwerpunkte.',parent);
+ if(empty)el('p',performance?'Noch keine wiederholten vergleichbaren Messungen.':'Mit deinen Trainingseinheiten entwickelt sich dein persönliches Trainingsprofil.',parent);
  if(compact)return;
  el('small',performance?'Gestrichelte Linie = erster Test (0 % Veränderung). Außen = +'+Math.round(max)+' %, innen = −'+Math.round(max)+' %. Fehlende Werte bleiben offen.':'Außen = 14 Trainingstage. Keine Sollverteilung, keine Leistungsmessung.',parent);
  const detail=el('details','',parent);el('summary','Werte im Detail',detail);const values=el('div','',detail);values.className='evaluation-values';for(const r of rows){const tile=el('p','',values);el('span',r.label,tile);el('strong',r.value===null?'Noch kein Vergleich':performance?(r.value>0?'+':'')+r.value.toFixed(1)+' % ('+r.count+'/'+r.total+' Tests)':r.value+' Tage',tile);}
@@ -117,9 +117,9 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
   const missed=!complete&&d.date<today&&db.plannedDays?.[d.date]===true;
   if(complete)b.classList.add('calendar-completed');
   if(missed)b.classList.add('calendar-missed');
-  if(kinds.size)el('small',[...kinds].sort().join('·'),b);
+  if(kinds.size){const dots=el('span','',b);dots.className='calendar-dots';dots.setAttribute('aria-hidden','true');for(const kind of kinds){const dot=el('span','',dots);dot.className='calendar-dot calendar-dot-'+kind;}}
   b.setAttribute('aria-label',d.date+' · '+d.rows.length+' Einträge'+(complete?' · Training abgeschlossen':missed?' · Geplantes Training verpasst':''));b.setAttribute('aria-pressed',String(selected===d.date));b.onclick=()=>{selected=d.date;render()};}
- el('small','F = Fitness · L = Laufen · T = Test',content);content.append(detail);
+ const legend=el('div','',content);legend.className='calendar-legend';for(const [kind,label] of [['F','Fitness'],['L','Laufen'],['T','Test']]){const item=el('span','',legend);const dot=el('span','',item);dot.className='calendar-dot calendar-dot-'+kind;el('small',label,item);}content.append(detail);
  const day=model.days.find(d=>d.date===selected);if(day){el('h3',new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(day.date)),detail);if(!day.rows.length)el('p','Keine gespeicherten Aktivitäten.',detail);for(const r of day.rows){const tile=el('div','',detail);tile.className='calendar-activity';const line=el('div','',tile);line.className='calendar-activity-line';el('strong',r.kind,line);el('small',r.detail,line);if(r.status)el('small',r.status,tile);const extra=el('details','',tile);el('summary','Details',extra);const rec=r.record||{};if(Number.isFinite(rec.seconds))el('p','Dauer: '+Math.floor(rec.seconds/60)+':'+String(Math.floor(rec.seconds%60)).padStart(2,'0')+' Min.',extra);for(const a of (Array.isArray(rec.answers)?rec.answers:Array.isArray(rec.steps)?rec.steps:[])){if(a&&a.id)el('p',name(a.id)+(Number.isFinite(a.value)?' · '+a.value+unit(a.id):''),extra);}if(rec.guided?.id)el('p','Laufprogramm: '+rec.guided.id,extra);if(!extra.querySelector('p'))el('p','Keine weiteren Details gespeichert.',extra);}}else el('p','Tippe auf einen Tag, um die Einträge zu sehen.',detail);
  }render();
  }else if(page==='Leistungsentwicklung'){
