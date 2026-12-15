@@ -314,14 +314,14 @@ function showPlanExercise(exercise,trigger){
   const heading=el('h2',exercise[1],dialog);
   dialog.setAttribute('aria-label',heading.textContent);
   const close=btn('Zurück zum Trainingsplan',()=>dialog.close(),dialog);
-  close.className='local-primary';
+  close.className='redesign-back';
   const visual=el('div','',dialog);visual.className='exercise-visual';
   const image=el('img','',visual);
   setFitnessImage(image,exercise);
   const zoom=btn('Bild vergrößern',()=>image.click(),visual);zoom.className='exercise-zoom';
   if(typeof ExerciseMedia!=='undefined')ExerciseMedia.mount(visual,exercise[0],image,zoom);
   const guide=ExerciseCoaching.profile(exercise);
-  el('p',guide.execution||guide.technique,dialog);
+  el('p',guide.execution||guide.technique,dialog);dialog.append(close);
   dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();},{once:true});
   dialog.showModal();
 }
