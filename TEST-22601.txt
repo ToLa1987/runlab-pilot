@@ -1,0 +1,865 @@
+speech-coordinator-test.cjs: PASS
+speech coordinator OK
+
+radar-22365-test.cjs: PASS
+
+programs-test.cjs: PASS
+Programs OK
+
+completion-test.cjs: PASS
+Completion checks passed
+
+pocket-2225-test.cjs: PASS
+PASS pocket retry and hold
+
+home-2239-test.cjs: PASS
+Home structure checks passed
+
+personal-daily-22368-test.cjs: PASS
+
+coach-22326-test.cjs: PASS
+Coach explanation checks passed
+
+home-22438-test.cjs: PASS
+Home and setup source checks passed
+
+voice-22389-test.cjs: PASS
+Voice module interaction: passed
+
+run-speed-profile-test.cjs: PASS
+
+long-term-dose-test.cjs: PASS
+Long-term dose progression checks passed
+
+coach-report-test.cjs: PASS
+Coach report checks passed
+
+cycle-2706-test.cjs: PASS
+Development cycle checks passed
+
+persistence-checkpoint-test.cjs: PASS
+Checkpoint and retry static checks passed
+
+individual-profile-test.cjs: PASS
+Individual profile checks passed
+
+load-2103-test.cjs: PASS
+Daily load recovery checks passed
+
+guided-timer-test.cjs: PASS
+Guided timer: passed
+
+run-groups-2211-test.cjs: PASS
+18 unique programs in seven groups
+
+run-menu-22440-test.cjs: PASS
+Running menu structure passed
+
+usability-2101-test.cjs: PASS
+Usability structure checks passed
+
+mix-22362-test.cjs: PASS
+Mix selection and safety passed
+
+knowledge-2804-test.cjs: PASS
+120 distinct exercise-specific football contexts
+
+text-21812-test.cjs: PASS
+120 individual benefit texts and instructions validated
+
+diagnosis-2227-test.cjs: PASS
+Diagnosis OK
+
+football-agility-test.cjs: PASS
+Agility safety and timing checks passed
+
+finish-22334-test.cjs: PASS
+Finish wiring passed
+
+clean-run-test.cjs: PASS
+Clean run: 12 assertions passed
+
+media-release-test.cjs: PASS
+Media release checks passed
+
+cross-load-2214-test.cjs: PASS
+Cross-mode checks passed
+
+offline-budget-test.cjs: PASS
+
+design-2136-test.cjs: PASS (updated stylesheet integration assertion; rerun)
+trainer-adaptive-test.cjs: PASS
+Trainer tests OK
+
+smart-coach-test.cjs: PASS
+Smart coach tests passed
+
+clean-plan-test.cjs: PASS
+8 mixed sessions passed
+Daily extension: variable, complementary and without repeats
+Weekly context: team, before match, match and recovery stay low load
+Fixed week: stable exercise order, 7 distinct days and confirmation-based progression
+2026-12-07 estimated seconds 900 903
+2026-12-08 estimated seconds 900 925
+2026-12-09 estimated seconds 900 900
+2026-12-10 estimated seconds 900 948
+2026-12-11 estimated seconds 906 1002
+2026-12-12 estimated seconds 901 917
+2026-12-13 estimated seconds 900 900
+
+athletic-profile-test.cjs: PASS
+Athletic profile checks passed
+
+pilot-test.cjs: PASS
+Pilot engine tests passed
+
+activity-2132-test.cjs: PASS
+Activity status checks passed
+
+run-save-lifecycle-test.cjs: PASS
+Run save lifecycle passed
+
+profile-overview-test.cjs: PASS
+Profile overview passed
+
+stability-2231-test.cjs: PASS
+Pocket capture release and profile routing passed
+
+training-22346-test.cjs: PASS
+Compact training layout wiring passed
+
+alpha-test.cjs: PASS
+Alpha static integration checks passed
+
+fitness-voice-test.cjs: PASS
+fitness voice OK
+
+diagnostics-test.cjs: PASS
+Diagnostics model passed
+
+library-22356-test.cjs: PASS
+120 exercise search and category checks; static search labels
+
+navigation-2194-test.cjs: PASS
+Navigation regression OK
+
+run-quality-2905-test.cjs: PASS
+18 program descriptions and phase structure checked
+
+awards-2703-test.cjs: PASS
+Awards checks passed
+
+energy-2228-test.cjs: PASS
+Energy integration checks passed
+
+media-playback-test.cjs: PASS
+Playback interaction checks passed
+
+profile-settings-test.cjs: PASS
+Profile settings tests passed
+
+development-plans-test.cjs: PASS
+Development plans OK
+
+exercise-load-test.cjs: PASS
+Exercise load tags passed
+
+mobile-design-test.cjs: PASS
+Mobile design source checks passed
+
+package-2900-test.cjs: PASS
+357 cache entries and all HTML script/link references verified
+
+design-2232-test.cjs: PASS (updated stylesheet integration assertion; rerun)
+progression-2173-test.cjs: PASS
+66 weekly positions: missing feedback cannot authorize increase
+
+history-22332-test.cjs: PASS
+Dated history passed
+
+design-22341-test.cjs: PASS
+Design override checks passed (static, not browser rendering)
+
+voice-instructions-2906-test.cjs: PASS
+Voice instructions OK
+
+foot-week-2171-test.cjs: PASS
+Foot arch activation replaces Tuesday shake-out; other recovery slots retained
+
+speed-2223-test.cjs: PASS
+Speed OK
+
+run-context-2605-test.cjs: PASS
+Run context checks passed
+
+daily-test.cjs: PASS
+Daily OK
+Rotation OK
+
+sport-review-test.cjs: PASS
+Progression guard and 15309 schedule-day combinations passed
+
+anatomy-2168-test.cjs: PASS
+Anatomy legend checks passed
+
+transfer-2125-test.cjs: PASS
+Three football transfer explanations distinguish physical preparation from game practice
+
+history-test.cjs: PASS
+history OK
+
+voice-lifecycle-2606-test.cjs: PASS
+Voice lifecycle integration checks passed
+
+manual-224274-test.cjs: PASS
+Manual focus checks passed
+
+dose-2805-test.cjs: PASS
+Duplicate exposure, conflicting feedback, and maximum weekly duration checked
+
+achievements-test.cjs: PASS
+Achievement checks passed
+
+motivation-2104-test.cjs: PASS
+
+excel-2162-test.cjs: PASS
+120 FIT-IDs, Excel-Felder und 21 Namensänderungen abgeglichen
+
+pilot-voice-test.cjs: PASS
+Voice logic tests passed
+
+stability-2036-test.cjs: PASS
+Timer simulation and source guards OK
+
+setup-22342-test.cjs: PASS
+Weekday selection checks passed
+
+extra-22344-test.cjs: PASS
+Simple selection and recovery safeguards passed
+
+profile-plan-22425-test.cjs: PASS
+Scoped profile and plan style contracts passed
+
+training-22321-test.cjs: PASS
+Training UI source checks passed
+
+cross-readiness-test.cjs: PASS
+Cross-readiness checks passed
+
+live-route-test.cjs: PASS
+Live route geometry passed
+
+exercise-library-test.cjs: PASS
+120 library entries verified
+
+speech-2200-test.cjs: PASS
+120 IDs: short pause, no immediate repetition, commit and modes checked
+
+provisional-images-test.cjs: PASS
+
+run-personal-progress-test.cjs: PASS
+Personal run progress OK
+
+data-management-test.cjs: PASS
+Data management passed
+
+milestones-22333-test.cjs: PASS
+Milestones passed
+
+calendar-2707-test.cjs: PASS
+Calendar checks passed
+
+evaluation-22323-test.cjs: PASS
+
+gps-lifecycle-test.cjs: PASS
+GPS UI: immediate checkpoint, paused reload, monotonic timing and guided save retry passed
+GPS UI: guided progress survives a reload while paused
+Guided restart: distance, confirmation and substitute phase passed
+GPS interruption tests passed
+
+design-22319-test.cjs: PASS (updated stylesheet integration assertion; rerun)
+calendar-free-21911-test.cjs: PASS
+Calendar-aware recommendations; statistics independent
+
+run-screen-22431-test.cjs: PASS
+Run screen structure passed
+
+recovery-load-test.cjs: PASS
+Recovery load checks passed
+
+voice-preferences-test.cjs: PASS
+Voice preferences OK
+
+run-menu-22363-test.cjs: PASS
+Run menu source checks passed
+
+voice-2235-test.cjs: PASS
+Voice catalog OK
+
+dashboard-test.cjs: PASS
+Dashboard tests passed
+
+exercise-pilot-test.cjs: PASS
+Pilot checks passed
+
+program-tasks-test.cjs: PASS
+program tasks OK
+
+long-history-2145-test.cjs: PASS
+150000 sessions and 150000 runs tested independently
+
+circuit-test.cjs: PASS
+Circuit OK
+
+image-assets-test.cjs: PASS
+Image assets verified
+
+reaction-measure-test.cjs: PASS
+
+retention-22463-test.cjs: PASS
+
+adaptive-resume-test.cjs: PASS
+ve UI: free exercise and daily extension passed
+Adaptive UI: compact weekly progress and personal improvement passed
+Adaptive UI: fixed weekly plan remains available regardless of calendar settings
+Home hierarchy checks passed
+Stale confirmation cannot advance repeated exercise
+Repetition exercise explicit restart passed
+Stale rest skip cannot restart active exercise
+Manual pause and resume preserve repetitions and active time
+Plan preview returns to the same plan and preserves its Start action
+
+backup-22464-test.cjs: PASS
+
+regional-22327-test.cjs: PASS
+Regional load tests passed
+
+evaluation-2801-test.cjs: PASS
+Evaluation menu static checks passed
+
+training-groups-test.cjs: PASS
+
+success-week-test.cjs: PASS
+Planned week tests passed
+
+plan-22439-test.cjs: PASS
+Plan timing and preview checks passed
+
+unified-flow-test.cjs: PASS
+Unified flow OK
+
+consistency-2193-test.cjs: PASS
+Consistency passed
+
+feature-help-2204-test.cjs: PASS
+Feature help checks passed
+
+situational-22336-test.cjs: PASS
+Context, repetition, duration and mode verified
+
+muscle-audit-2122-test.cjs: PASS
+Nine movement-pattern groups and two light days verified
+
+session-feedback-test.cjs: PASS
+Feedback checks passed
+
+rc-test.cjs: PASS
+Release candidate cache and diagnostic backup boundaries OK
+
+navigation-22353-test.cjs: PASS
+Navigation visibility regression passed
+
+training-context-test.cjs: PASS
+Training context passed
+
+voice-finish-224261-test.cjs: PASS
+
+stress-22465-test.cjs: PASS
+
+backup-size-22357-test.cjs: PASS
+Backup export size guard passed
+
+circuit-lifecycle-test.cjs: PASS
+Circuit UI: timed and repetition reload, failed save and restart retry passed
+
+progression-2123-test.cjs: PASS
+49 weekly positions: recent confirmations, stale confirmations, heavy feedback
+
+diagnostics-22347-test.cjs: PASS
+
+retention-mute-22449-test.cjs: PASS
+Mute persistence and history cap structure OK
+
+gps-preview-22355-test.cjs: PASS
+GPS preview integration source checks passed
+
+clean-content-test.cjs: PASS
+Content: OK
+
+run-preview-22314-test.cjs: PASS
+Compact run preview source checks passed
+
+levels-test.cjs: PASS
+Levels OK 417
+
+training-start-22430-test.cjs: PASS
+Run qualification checks passed
+
+release-2230-test.cjs: PASS
+GPS readiness regression passed
+
+environment-2701-test.cjs: PASS
+Environment checks passed
+
+privacy-test.cjs: PASS
+Cloud request privacy checks OK
+
+run-phase-feedback-test.cjs: PASS
+
+diagnostics-extension-test.cjs: PASS
+
+phase-colors-test.cjs: PASS
+
+knowledge-2708-test.cjs: PASS
+Football context checks passed
+
+running-screen-22335-test.cjs: PASS
+Guided running layout integration passed
+
+navigation-22390-test.cjs: PASS
+Back navigation: library, fitness origin, home origin, active training guard passed
+
+run-accordion-22345-test.cjs: PASS
+Program accordion source and duration labels checked
+
+reaction-ui-22348-test.cjs: PASS
+Reaction UI state checks passed
+
+calendar-22443-test.cjs: PASS
+Calendar and consistent activity counts passed
+
+movement-2222-test.cjs: PASS
+Movement OK
+
+audit-2238-test.cjs: PASS
+Invalid running records excluded
+
+readiness-2702-test.cjs: PASS
+Readiness checks passed
+
+training-screen-test.cjs: PASS
+Training screen structure checks passed
+
+pocket-2241-test.cjs: PASS
+PASS pocket interruption and foreground guard
+
+malformed-2146-test.cjs: PASS
+Malformed motivation and evaluation records handled
+
+reviewed-block2-test.cjs: PASS
+Block 2 checked
+
+update-offline-22391-test.cjs: PASS
+Offline assets: 357 ; 120 images and 120 videos; interrupted install and scoped cleanup passed
+
+exercises-22435-test.cjs: PASS
+Exercise layout source checks passed
+
+dosage-test.cjs: PASS
+120 dosage rules and four side corrections passed
+
+design-22462-test.cjs: PASS
+
+football-running-test.cjs: PASS
+Football running checks passed
+
+monthly-22337-test.cjs: PASS
+
+motivation-2114-test.cjs: PASS
+
+central-plans-test.cjs: PASS
+
+run-programs-test.cjs: PASS
+Run programs OK
+
+continuous-progression-test.cjs: PASS
+120 progression rules and simplified controls passed
+
+update-test.cjs: PASS
+Update activation guard passed
+
+warmup-2224-test.cjs: PASS
+warmup OK
+
+video-range-2115-test.cjs: PASS
+Video range checks passed
+
+levels-22457-test.cjs: PASS
+
+navigation-22310-test.cjs: PASS
+Navigation and compact plan source checks passed
+
+progress-overview-test.cjs: PASS
+Progress overview passed
+
+evaluation-2216-test.cjs: PASS
+
+radar-22316-test.cjs: PASS
+
+knowledge-2186-test.cjs: PASS
+Optional pause knowledge checks passed
+
+voice-22436-test.cjs: PASS
+Safety disclosure and voice structure OK
+
+backup-day-form-2141-test.cjs: PASS
+Day form backup roundtrip, local precedence and validation passed
+
+week-audit-2121-test.cjs: PASS
+Seven baseline and capped plans: duration, recovery days, eligibility checked
+
+personal-voice-22455-test.cjs: PASS
+
+load-2191-test.cjs: PASS
+Daily load checks passed
+
+cue-2167-test.cjs: PASS
+Five coaching corrections verified
+
+consolidation-2800-test.cjs: PASS
+Cross-coach recommendation checks passed
+
+load-21912-test.cjs: PASS
+Adaptive load checks passed
+
+run-text-2237-test.cjs: PASS
+18 Texte und Startansagen geprüft
+
+evaluation-22424-test.cjs: PASS
+Evaluation navigation and disclosure static checks passed
+
+final-media-2116-test.cjs: PASS
+120 final media paths, WebP headers, approval and manifest icons verified
+
+extension-223304-test.cjs: PASS
+Extension budgets and repeat exclusion passed
+
+recommendations-test.cjs: PASS
+Recommendations passed
+
+release-22466-test.cjs: PASS
+
+training-knowledge-test.cjs: PASS
+Knowledge coverage: 120 exercises
+
+blank-images-test.cjs: PASS
+
+reviewed-block3-test.cjs: PASS
+Block 3 checked
+
+sequence-import-test.cjs: PASS
+Sequence import checks passed
+
+evaluation-chart-test.cjs: PASS
+Evaluation chart checks passed
+
+cross-load-2113-test.cjs: PASS
+Cross-training load consistency passed
+
+navigation-22360-test.cjs: PASS
+Library back priority passed
+
+library-2233-test.cjs: PASS
+120 exercises covered; goal membership and search verified
+
+usability-2607-test.cjs: PASS
+Run menu coverage and static navigation checks passed
+
+design-2402-test.cjs: PASS
+Duration and description checks passed
+
+freedom-223302-test.cjs: PASS
+Manual choice independent of recommendation; team-day tempo recommendation.
+
+adaptive-redesign-test.cjs: PASS
+120 rules and 28 daily plans passed
+
+movement-revision-2163-test.cjs: PASS
+Bewegungsrevision, Fortschritt, Entwürfe und Backup geprüft
+
+feedback-flow-22426-test.cjs: PASS
+
+run-guide-2210-test.cjs: PASS
+18 Laufprogramme geprüft
+
+exercises-test.cjs: PASS
+120 exercise records validated
+
+text-22461-test.cjs: PASS
+
+diagnostics-22456-test.cjs: PASS
+
+academy-test.cjs: PASS
+Academy reference-only checks passed
+
+daily-logic-22460-test.cjs: PASS
+
+cue-2166-test.cjs: PASS
+FIT-026 rotating cue corrected
+
+adaptive-extra-21811-test.cjs: PASS
+Adaptive extra recommendations checked
+
+favorites-22338-test.cjs: PASS
+Favorites and recent selection verified
+
+pilot-report-test.cjs: PASS
+Report OK
+
+football-planning-22330-test.cjs: PASS
+Football planning, precedence, Sunday rollover and invalid settings passed
+
+exchange-22328-test.cjs: PASS
+Conservative exchange rules passed
+
+training-quality-test.cjs: PASS
+120 exercise records, 109 fitness programs with variants, 15 runs and base-plan paths checked
+
+reviewed-block4-test.cjs: PASS
+Block 4 checked
+
+smart-voice-test.cjs: PASS
+Smart voice OK
+
+preview-2234-test.cjs: PASS
+Preview source checks passed
+
+route-map-2229-test.cjs: PASS
+Route geometry passed
+
+gps-filter-2221-test.cjs: PASS
+GPS filter OK
+
+library-22313-test.cjs: PASS
+Eight sections, eleven subcategories, all 120 exercises retained
+
+clean-run-progression-test.cjs: PASS
+Progression checks passed
+
+running-coach-test.cjs: PASS
+Running coach OK
+
+offline-test.cjs: PASS
+Offline worker mock checks passed
+
+program-filter-test.cjs: PASS
+Program filters passed
+
+live-route-lifecycle-test.cjs: PASS
+Live route lifecycle OK
+
+evaluation-2135-test.cjs: PASS
+Evaluation activity checks passed
+
+adaptive-progress-test.cjs: PASS
+adaptive progress tests passed
+
+run-knowledge-2203-test.cjs: PASS
+18 program explanations checked
+
+football-week-test.cjs: PASS
+Football week tests passed
+
+home-22343-test.cjs: PASS
+Home and separate reaction test wiring passed
+
+extra-2188-test.cjs: PASS
+24 combinations and draft restoration checked
+
+home-2131-test.cjs: PASS
+Home summary checks passed
+
+sport-acceptance-2126-test.cjs: PASS
+15309 schedule/day combinations: minimum duration, calendar-aware recommendations, reduced intensity, readiness
+
+image-display-test.cjs: PASS
+Image fallback verified
+
+season-test.cjs: PASS
+season tests passed
+
+knowledge-21813-test.cjs: PASS
+600 distinct text variants; rotation, persistence and mode checks passed
+
+exercise-media-test.cjs: PASS
+Media registry and static fallback checks passed
+
+release-test.cjs: PASS
+Release references, manifest icons and empty distribution cloud configuration OK
+
+run-duration-2134-test.cjs: PASS
+72 program/level duration labels checked
+
+design-2401-test.cjs: PASS
+Run previews preserve all original phases and repeat counts.
+
+group-recommendation-2212-test.cjs: PASS
+group recommendation OK
+
+visual-22320-test.cjs: PASS
+Local visual assets, category covers and program strip wiring verified
+
+reaction-test.cjs: PASS
+Reaction tests passed
+
+timed-quality-21810-test.cjs: PASS
+112 current and 24 legacy drafts validated
+
+integrity-test.cjs: PASS
+Offline asset integrity and 120 image slots OK
+
+flexible-football-223301-test.cjs: PASS
+Seven-day example: recommendations every day, readiness precedence and 15-minute plan
+
+training-mode-test.cjs: PASS (updated stylesheet integration assertion; rerun)
+usability-21814-test.cjs: PASS
+Mobile style and navigation static checks passed
+
+profile-2704-test.cjs: PASS
+Profile checks passed
+
+exercise-target-2133-test.cjs: PASS
+Eight target display combinations passed
+
+evaluation-22433-test.cjs: PASS
+Compact evaluation structure passed
+Test diagram: empty, baseline and comparison checked
+
+personal-motivation-test.cjs: PASS
+Personal motivation checks passed
+
+circuit-sets-22458-test.cjs: PASS
+
+evaluation-2215-test.cjs: PASS
+Evaluation 2215 passed
+
+home-22432-test.cjs: PASS
+Home silhouette and compact week source checks passed
+
+backup-test.cjs: PASS
+Backup checks passed
+Draft roundtrip, validation, merge and exact rollback passed
+Circuit backup: active roundtrip, conflict, completed record and invalid time passed
+Voice preferences backup roundtrip and validation passed
+
+usability-test.cjs: PASS
+Usability static checks passed
+
+movement-production-test.cjs: PASS
+120 production records match app source
+
+variant-progression-test.cjs: PASS
+Variant promotion and 56 plans passed
+
+balance-test.cjs: PASS
+Fixed week movement coverage and baseline duration checked
+
+shared-image-view-test.cjs: PASS
+Shared image state simulation and control wiring checks passed
+
+local-navigation-test.cjs: PASS
+Local navigation and dormant cloud modules OK
+
+pilot-gps-test.cjs: PASS
+GPS tests OK
+
+intelligent-tests-test.cjs: PASS
+Intelligent tests passed
+
+exercise-coaching-test.cjs: PASS
+120 coaching profiles validated
+
+flexible-2700-test.cjs: PASS
+Flexible daily plan checks passed
+
+personal-progress-22322-test.cjs: PASS
+
+timeline-22311-test.cjs: PASS
+Timeline checks passed
+
+focus-2504-test.cjs: PASS
+Focus phase and layout rules verified
+
+backup-protocol-test.cjs: PASS
+Protocol-aware backup merge passed
+
+player-setup-22329-test.cjs: PASS
+Player setup checks passed
+
+challenges-22452-test.cjs: PASS
+Continuous milestones passed
+
+protocol-2705-test.cjs: PASS
+
+load-22459-test.cjs: PASS
+
+finish-screen-22442-test.cjs: PASS
+Completion screen structure passed
+
+mobile-2137-test.cjs: PASS
+Mobile stylesheet contract passed
+
+evaluation-22349-test.cjs: PASS
+
+reviewed-instructions-test.cjs: PASS
+Reviewed instructions checked
+
+selection-2124-test.cjs: PASS
+Tuesday heel press and Friday hip extension, original exercise remains eligible
+
+training-22350-test.cjs: PASS
+Training surface wiring checked
+
+run-phase-analysis-test.cjs: PASS
+phase analysis passed
+
+safety-22352-test.cjs: PASS
+
+mix-2202-test.cjs: PASS
+88 combinations checked
+
+load-2174-test.cjs: PASS
+Moderate load recommendation checks passed
+
+navigation-22317-test.cjs: PASS
+Navigation source guards passed
+
+extra-22312-test.cjs: PASS
+Extra training duration and effort checks passed
+
+challenges-22434-test.cjs: PASS
+Challenge thresholds passed
+
+extra-flow-22441-test.cjs: PASS
+Extra flow structure passed
+
+recovery-test.cjs: PASS
+Recovery checks passed
+
+match-2709-test.cjs: PASS
+147 calendar-aware scenarios passed
+
+adaptive-requirements-test.cjs: PASS
+
+image-drafts-test.cjs: PASS
+Image paths and offline cache verified
+
+navigation-22351-test.cjs: PASS
+Navigation source checks passed
+
+release-2500-test.cjs: PASS
+Release assets and cache version verified
+
+visual-22358-test.cjs: PASS (updated stylesheet integration assertion; rerun)
+player-language-test.cjs: PASS
+Player language checks passed

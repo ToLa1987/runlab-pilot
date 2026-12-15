@@ -23,9 +23,8 @@ function plan(p,l){if(!p?.phases||!(p.id in caps))return p;const n=Math.max(0,Ma
 function validRun(r){return Number.isFinite(r?.seconds)&&r.seconds>0;}
 function recommend(runs,now=Date.now()){const recent=(Array.isArray(runs)?runs:[]).filter(r=>validRun(r)&&Number.isFinite(Date.parse(r.started))&&Date.parse(r.started)<=now&&now-Date.parse(r.started)<48*3600000);if(recent.length)return options[3];const last=(Array.isArray(runs)?runs:[]).filter(r=>validRun(r)&&r?.guided?.completed===true&&options.slice(0,3).some(o=>o.id===r.guided.id)&&Date.parse(r.started)<=now).sort((a,b)=>Date.parse(b.started)-Date.parse(a.started))[0];return options[last?(options.findIndex(o=>o.id===last.guided.id)+1)%3:0]}
 function contextualRecommendation(runs,now=Date.now(),schedule=[],fitness=[],localDay=x=>{const d=new Date(x);return Number.isFinite(d.getTime())?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:null;},dayForm=null,circuits=[]){
- const date=localDay(now), i=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
+ const date=localDay(now);
  if(dayForm?.date===date&&['tired','exhausted'].includes(dayForm.form))return {id:null,reason:dayForm.form==='exhausted'?'Sehr erschöpft: heute kein zusätzliches Lauftraining empfohlen.':'Etwas müde: heute lockere Mobilität statt zusätzlichem Lauftraining empfohlen.'};
- const valid=Array.isArray(schedule)&&schedule.length===7&&schedule.every(v=>['free','team','match'].includes(v));
  const recent=d=>d===date||Date.parse(date)-Date.parse(d)===86400000;
  const hard=r=>Number.isInteger(r.sessionEffort)&&r.sessionEffort>=4&&r.sessionEffort<=5;
  if((Array.isArray(fitness)?fitness:[]).some(r=>r&&r.done>0&&recent(r.date)&&hard(r))||(Array.isArray(runs)?runs:[]).some(r=>r&&r.seconds>0&&Date.parse(r.started)<=now&&recent(localDay(r.started))&&hard(r)))return {id:null,reason:'Kürzlich schwer trainiert: heute Erholung bevorzugen.'};
@@ -42,13 +41,13 @@ function contextualRecommendation(runs,now=Date.now(),schedule=[],fitness=[],loc
  const recentCircuits=(Array.isArray(circuits)?circuits:[]).filter(r=>r?.seconds>0&&Date.parse(r.ended||r.started)<=now&&recent(localDay(r.ended||r.started)));
  if(recentCircuits.some(r=>coach?.circuitEffort(r)>=4))return {id:null,reason:'Kürzlich schweres Zusatztraining: heute Erholung bevorzugen.'};
  for(const r of recentCircuits)if(coach?.circuitEffort(r)===3)moderateDays.add(localDay(r.ended||r.started));
+ const intenseIds=new Set(['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018']);
+ if((Array.isArray(runs)?runs:[]).some(r=>r?.seconds>0&&Date.parse(r.started)<=now&&recent(localDay(r.started))&&intenseIds.has(r.guided?.id)))return {id:'RL-P006',reason:'Kürzlich intensiver Lauf: lockere Erholung bevorzugen.'};
  if(moderateDays.size>=2)return {id:null,reason:'Heute und gestern bereits trainiert: zusätzliche Laufeinheit nur bei guter Erholung wählen.'};
  const todayFitness=(Array.isArray(fitness)?fitness:[]).filter(r=>r?.date===date&&r.done>0);
  const legIds=new Set([2,5,7,9,12,14,51,52,53,54,55,56,57,58,45,46,47,48,49,50,91,92,93,94,95,96,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,119]);
  const leg=id=>typeof id==='string'&&/^FIT-\d{3}$/.test(id)&&legIds.has(Number(id.slice(-3)));
  if(todayFitness.some(r=>(r.answers||[]).some(a=>a.feedback!=='skip'&&leg(a.id)))||recentCircuits.some(r=>localDay(r.ended||r.started)===date&&(r.steps||[]).some(a=>!a.skipped&&leg(a.id))))return {id:'RL-P006',reason:'Heute bereits Beine oder Schnelligkeit trainiert: lockere Erholung bevorzugen.'};
- if(valid&&(schedule[i]==='match'||schedule[(i+1)%7]==='match'))return {id:'RL-P008',reason:'Spiel heute oder morgen: kurze kontrollierte Lauftechnik als Option. Du kannst dein Programm selbst wählen.'};
- if(valid&&schedule[i]==='team')return {id:'RL-P004',reason:'Heute ist Vereinstraining geplant. Kontrollierte Tempowechsel sind bei guter Erholung möglich; berücksichtige deine Gesamtbelastung.'};
  return {...recommend(runs,now),reason:'Empfehlung anhand deiner bisherigen Laufeinheiten.'};
 }
 function groupRecommendation(ids,runs,context,now=Date.now()){
@@ -56,6 +55,7 @@ function groupRecommendation(ids,runs,context,now=Date.now()){
  if(!context?.id)return {id:null,reason:context?.reason||'Keine automatische Empfehlung verfügbar.'};
  if(context.id==='RL-P006'){
  const id=choices.find(x=>recovery.includes(x));return {id:id||null,reason:context.reason||'Heute lockere Erholung bevorzugen.'};}
+ if(context.id==='RL-P008')return {id:choices.includes('RL-P008')?'RL-P008':null,reason:context.reason||'Heute lockere Lauftechnik.'};
  const rows=(Array.isArray(runs)?runs:[]).filter(r=>r?.guided&&choices.includes(r.guided.id)&&validRun(r)&&Date.parse(r.started)<=now&&now-Date.parse(r.started)<=28*86400000);
  const stats=choices.map((id,index)=>{const own=rows.filter(r=>r.guided.id===id).sort((a,b)=>Date.parse(b.started)-Date.parse(a.started));const last=own[0];return {id,index,last,hard:Number.isInteger(last?.sessionEffort)&&last.sessionEffort>=4&&last.sessionEffort<=5,completed:own.filter(r=>r.guided.completed===true).length};});
  const eligible=stats.filter(x=>!x.hard);if(!eligible.length)return {id:null,reason:'Die zuletzt erfasste Belastung war bei diesen Programmen hoch. Erholung bevorzugen.'};

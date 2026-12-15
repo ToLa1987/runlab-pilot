@@ -56,8 +56,9 @@ const weekly = [
   {focus:'Lockere Mobilität', exercises:[16,17,19,20,22,120,117,15,65,109]}
 ];
 function weeklyPlan(date,records=[],levels={}){
-  const weekday=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
-  const day=weekly[weekday];
+  const weekday=(new Date(date+"T12:00:00Z").getUTCDay()+6)%7;
+  const completed=new Set(records.filter(r=>r.kind==='daily'&&r.finishedPlan===true&&r.done>0&&r.done===r.total&&r.date<date).map(r=>r.date));
+  const day=weekly[completed.size%weekly.length];
   const ids=day.exercises.map(idOf);
   const history={};
   const selected=new Set(ids);

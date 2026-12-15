@@ -16,15 +16,11 @@ function adaptive(all,goal,minutes,{readiness='normal',circuits=[],runs=[],daily
  const active=(Array.isArray(daily)?daily:[]).filter(x=>x&&(x.date===today||x.date===prior)&&(Number(x.done)>0||Number(x.seconds)>0));
  const hard=c.some(x=>Number(x.sessionEffort)>=4)||active.some(x=>Number(x.sessionEffort)>=4)||c.some(x=>Number(x.rpe)>=8)||r.some(x=>Number(x.sessionEffort)>=4);
  if(readiness==='rest'||hard||form==='exhausted')return {program:null,reason:'Heute Erholung bevorzugen. Kein zusätzliches Programm empfohlen.'};
- const i=(d.getDay()+6)%7;
- const valid=Array.isArray(schedule)&&schedule.length===7&&schedule.every(v=>['free','team','match'].includes(v));
  if(!goal||![5,10,15,20].includes(minutes))return {program:null,reason:'Bitte Trainingsbereich und Dauer auswählen.'};
- const football=valid&&(schedule[i]!=='free'||schedule[(i+6)%7]!=='free'||schedule[(i+1)%7]==='match'||schedule[(i+2)%7]==='match');
  const lightRun=x=>Number.isInteger(x.sessionEffort)&&x.sessionEffort>=1&&x.sessionEffort<=2;
  const runSeconds=r.reduce((n,x)=>n+x.seconds,0);
  const shortEasy=r.length>0&&r.every(lightRun)&&runSeconds<=600;
  if(readiness==='light'||form==='tired'||active.some(x=>x.date===today)||c.length||(r.length&&!shortEasy)){if(goal!=='Beweglichkeit')return {program:null,reason:'Heute lieber lockere Beweglichkeit wählen oder erholen.'};const p=recommend(all,goal,5);return {program:p,reason:'Wegen deiner aktuellen Belastung: höchstens fünf Minuten locker und beschwerdefrei.'};}
- if(football){const selected=['Oberkörper','Rumpf','Beweglichkeit'].includes(goal)?goal:'Beweglichkeit';const limit=schedule[i]==='match'||schedule[(i+1)%7]==='match'?5:10;const p=recommend(all,selected,Math.min(minutes,limit));return {program:p,selectedGoal:selected,reason:'Rund um deine Fußballtermine: optional '+selected+' auf Grundlagenstufe, locker und beschwerdefrei.'};}
  if(shortEasy){const p=recommend(all,goal,Math.min(minutes,10));return {program:p,reason:p?'Kurzer, locker bewerteter Lauf: höchstens zehn Minuten zusätzlich auf Grundlagenstufe.':'Für diese Kombination sind zehn Minuten nicht ausreichend. Wähle weniger Bereiche.'};}
  const p=recommend(all,goal,minutes);return {program:p,reason:p?'Grundlagenstufe – saubere Technik vor Belastungssteigerung.':'Wähle mehr Zeit oder weniger Trainingsbereiche.'};
 }

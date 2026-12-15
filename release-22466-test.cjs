@@ -32,7 +32,7 @@ const cacheStorage = {
 };
 const day='2026-12-15', now = Date.parse(day+'T12:00Z');
 const data = new Map(Object.entries({
-  'fitnesslab-adaptive-v1':JSON.stringify({levels:{'FIT-002':{value:12,streak:1}},sessions:[]}),
+  'fitnesslab-adaptive-v1':JSON.stringify({levels:{'FIT-002':{value:12,streak:1}},sessions:[{kind:'daily',date:'2026-12-01',finishedPlan:true,done:1,total:1,seconds:900,extra:false,answers:[]}]}),
   'runlab-history':JSON.stringify([{started:day+'T06:00Z',seconds:120,meters:200,points:[]}]),
   'athletilab-fitness-history':JSON.stringify([{started:day+'T07:00Z',id:'CIR-003',status:'completed',seconds:180}]),
   'fitnesslab-diagnostics-v1':JSON.stringify([D.record('squat',8,'standard','2026-12-01'),D.record('squat',9,'standard','2026-12-10')]),

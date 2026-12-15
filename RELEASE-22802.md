@@ -1,0 +1,2 @@
+# V2.28.02
+Systemstimmen: lokale Stimmen zuerst, Qualitätsmerkmale im Namen als Heuristik, de-DE bei gleicher Priorität. Manuelle Wahl bleibt erhalten, auch bei vorübergehend fehlender Stimme. Bestehende Hörprobe und Einstellungen bleiben. Keine Piper-Integration, keine zusätzlichen Sprachdateien. 309/309 Node-Testdateien bestanden. Fachliche Medienprüfung und Hörtest auf realen Geräten offen. Keine Änderung der Trainingsdatenstruktur.

@@ -1,10 +1,11 @@
+const {history:rotationHistory}=require('./rotation-fixture.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const R = require('./adaptive-requirements.js');
 const D = require('./diagnostics.js');
 const A = require('./adaptive.js');
 const now = Date.parse('2026-12-15T12:00Z');
-const plan = A.weeklyPlan('2026-12-15');
+const plan = A.weeklyPlan('2026-12-15',rotationHistory(1));
 const row = (date, value, variant = 'standard', protocol = 2) => D.record('squat', value, variant, date, protocol);
 const history = [row('2026-12-01', 8), row('2026-12-11', 9)];
 const snapshot = JSON.stringify({plan, history});

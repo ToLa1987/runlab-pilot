@@ -1,0 +1,2 @@
+# V2.26.10 – Unabhängige Trainingsplanung
+Aktive Smart-Coach-Empfehlungen für Körperfitness, Laufen und Zusatzprogramme ignorieren Vereinskalender. Körperfitness rotiert anhand abgeschlossener Tagestrainings statt Wochentagen. Profil fragt keine Fußballtermine mehr ab; historische Daten bleiben erhalten. Alte kalenderbezogene Tests und historische Module bleiben zur weiteren Prüfung erhalten. Keine Gerätefreigabe. Textbereinigung nur begonnen.

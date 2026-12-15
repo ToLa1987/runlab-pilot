@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),A=require('./adaptive.js'),C=require('./smart-coach.js');
-const d='2026-12-01',base=A.weeklyPlan(d),day=x=>x.slice(0,10);
+const d='2026-12-01',base=A.weeklyPlan(d,[{kind:'daily',date:'2026-11-25',finishedPlan:true,done:1,total:1}]),day=x=>x.slice(0,10);
 const answers=['FIT-002','FIT-007','FIT-009'].map(id=>({id,value:8,confirmed:true,feedback:'right'}));
 const r={date:'2026-11-30',done:3,kind:'extension',answers};
 const plan=(records=[],runs=[],circuits=[])=>C.adapt(base,d,records,null,A,runs,day,circuits);

@@ -1,0 +1,2 @@
+# V2.27.05
+Sechs sichtbare Texte gekürzt bzw. korrigiert, darunter veraltete Hinweise auf Spieltage und Wochenplan. Laufstart einheitlich beschriftet, ungenutztes doppeltes Hinweisschild im Laufmenü entfernt. Zurück-Schaltflächen und gemeinsame Ergebnis-Komponenten gegen Textüberlauf abgesichert. Keine Änderung der Navigationslogik, Trainingslogik oder Speicherung. 304/304 Node-Testdateien bestanden. Keine Browser-/Gerätefreigabe.

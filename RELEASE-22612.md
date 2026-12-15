@@ -1,0 +1,2 @@
+# V2.26.12 – Regression und Kalenderunabhängigkeit
+Laufoberfläche liest den Vereinskalender nicht mehr. Drei historische Tests wurden auf die neue Anforderung umgestellt; insbesondere vergleicht der Filtertest sämtliche Ziele und Zeitstufen bei verschiedenen Vereinskalendern. Speicherformat unverändert. Regression siehe REGRESSION-22612.txt. Keine Gerätefreigabe; verbleibende Fehler nicht ausgeblendet.

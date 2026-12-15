@@ -4,5 +4,5 @@ for(const token of ['--fl-radius:12px','--fl-touch:44px','--fl-primary:#174B78',
 assert(css.includes('#extra-times button[aria-pressed=true]'));
 assert(css.includes('box-shadow:inset 0 -3px 0 var(--fl-primary)'));
 assert(css.includes('main .coach-home button:focus-visible{outline-color:white'));
-assert(html.includes('professional.css'));
+assert(html.includes('fitnesslab.css'));
 console.log('Design token and selection rules present');

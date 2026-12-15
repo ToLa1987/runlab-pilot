@@ -39,10 +39,11 @@ assert.equal(D.validDate('2028-02-29'),true);
 assert.equal(D.validDate('2027-02-29'),false);
 
 const fixedDays=Array.from({length:7},(_,i)=>'2026-12-'+String(i+7).padStart(2,'0'));
-const programs=fixedDays.map(date=>A.weeklyPlan(date));
+const rotation=n=>Array.from({length:n},(_,i)=>({kind:'daily',date:'2026-10-'+String(i+1).padStart(2,'0'),finishedPlan:true,done:1,total:1}));
+const programs=fixedDays.map((date,i)=>A.weeklyPlan(date,rotation(i))); 
 assert.equal(new Set(programs.map(p=>p.ids.join(','))).size,7);
 for(const [i,p] of programs.entries()){
-  const following=A.weeklyPlan('2026-12-'+String(i+14).padStart(2,'0'));
+  const following=A.weeklyPlan('2026-12-'+String(i+14).padStart(2,'0'),rotation(i));
   assert.deepEqual(following.ids,p.ids);
   assert.equal(following.weekday,i);
   assert(p.ids.every(id=>A.rule(id).g<7));
@@ -83,7 +84,7 @@ for(const date of fixedDays){
   console.log(date, 'estimated seconds',baseline.seconds+baseline.warmup+baseline.cooldown,max.seconds+max.warmup+max.cooldown);
 }
 // Bilateral coordination exercises must prescribe both sides.
-const saturday=A.weeklyPlan('2026-12-12');
+const saturday=A.weeklyPlan('2026-12-12',rotation(5));
 for(const id of ['FIT-025','FIT-026','FIT-029','FIT-030'])assert(A.rule(id).side && saturday.ids.includes(id));
 assert(A.rule('FIT-025').timed);
 // Return after absence and repeated difficulty, without changing fixed plan.

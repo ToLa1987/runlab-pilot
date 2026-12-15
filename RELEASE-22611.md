@@ -1,0 +1,2 @@
+# V2.26.11 – Stabilitätsprüfung (Entwicklungsstand)
+Backup-Import prüft nun dieselbe UTF-8-Bytegrenze wie Export. Neuer Test prüft Zusammenführung, wiederholten Import ohne Duplikate und Größenlimit. Versionsprüfungen aktualisiert, Laufkontext-Test auf Kalenderunabhängigkeit angepasst. Keine Speicherformatänderung. 278 von 304 Testdateien erfolgreich; 26 offen. Keine Gerätefreigabe. Alte Kalenderfunktionen nicht vollständig entfernt. Kein echter Offline-/Update-Gerätetest.

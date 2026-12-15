@@ -44,10 +44,7 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const accumulated=load(2)>=60||load(7)>=180;
  const todayIntenseRun=runs.some(r=>r?.seconds>0&&localDay(r.started)===date&&['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018'].includes(r.guided?.id));
  const hardCircuit=circuits.some(r=>r?.seconds>0&&recent(localDay(r.ended||r.started))&&circuitEffort(r)>=4);
- const i=(new Date(date+'T12:00:00Z').getUTCDay()+6)%7;
- const valid=Array.isArray(schedule)&&schedule.length===7&&schedule.every(v=>['free','team','match'].includes(v));
- const football=valid?(schedule[i]==='match'?'Heute ist dein regulärer Spieltag.':schedule[(i+1)%7]==='match'?'Morgen ist dein regulärer Spieltag.':schedule[(i+6)%7]==='match'?'Gestern war dein regulärer Spieltag.':schedule[i]==='team'?'Heute steht regulär Vereinstraining an.':schedule[(i+6)%7]==='team'?'Gestern stand regulär Vereinstraining an.':''):'';
- const context=(extraLoad||todayIntenseRun||hardCircuit)?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':football?'footballRecovery':'normal';
+ const context=(extraLoad||todayIntenseRun||hardCircuit)?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':'normal';
  if(context==='normal'){
  const regional=regionalLoad(date,records,runs,circuits,localDay,api);
  const key=id=>({0:'upper',1:'legs',2:'core',7:'legs',8:'legs'})[api.rule(id).g];
@@ -57,7 +54,7 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
    const targets=Object.fromEntries(ids.map(id=>[id,base.targets[id]]));
    let seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
    for(const id of ['FIT-015','FIT-016','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109']){
-     if(ids.includes(id)||ids.length>=base.ids.length)continue;
+     if(ids.includes(id)||ids.length>=base.ids.length||regional[key(id)]>=3)continue;
      const r=api.rule(id),cost=api.estimate(r,r.initial);
      if(seconds+cost>base.seconds)continue;
      ids.push(id);targets[id]=r.initial;seconds+=cost;
@@ -71,23 +68,15 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  // Only restore previously tolerated doses; never exceed the established weekly target.
  if(ready){for(const id of base.ids){const rule=api.rule(id);if(rule.fixed||![0,1,2,5].includes(rule.g))continue;
  const previous=records.filter(r=>age(r.date)>0&&age(r.date)<28&&r.sessionEffort>=1&&r.sessionEffort<=3).flatMap(r=>r.answers||[]).filter(a=>a.id===id&&a.confirmed===true&&['easy','right'].includes(a.feedback)&&api.current(id,a)&&a.value>=targets[id]+(rule.timed?2:1));
- if(previous.length>=2){const next=Math.min(rule.limit,rule.initial+(rule.timed?8:3),targets[id]+(rule.timed?2:1));if(next>targets[id])targets[id]=next;break;}}}
+ if(previous.length>=2){const next=Math.min(rule.limit,rule.initial+(rule.timed?8:3),targets[id]+(rule.timed?2:1));if(next>targets[id]){const candidateSeconds=base.ids.reduce((sum,k)=>sum+api.estimate(api.rule(k),k===id?next:targets[k]),0);if(candidateSeconds+base.warmup+75<=900)targets[id]=next;}break;}}}
  const seconds=base.ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
- return {...base,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein regulärer Wochenplan.'};
+ return {...base,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein reguläres Tagestraining.'};
  }
- if(context==='footballRecovery'){
- const regional=regionalLoad(date,records,runs,circuits,localDay,api);
- const gentle=schedule[i]==='match'||schedule[(i+1)%7]==='match';
- const pool=[...(gentle?['FIT-037','FIT-040','FIT-059','FIT-060']:['FIT-037','FIT-039','FIT-040','FIT-004','FIT-059','FIT-060']), 'FIT-015','FIT-016','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
- const ids=[],targets={};let seconds=0;
- for(const id of pool){const r=api.rule(id),key=({0:'upper',2:'core'})[r.g];if(key&&regional[key]>=3)continue;const cost=api.estimate(r,r.initial);if(seconds+cost>705)continue;ids.push(id);targets[id]=r.initial;seconds+=cost;}
- return {...base,development,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Ergänzendes Training',context,footballAdjusted:true,reason:football+' Heute ergänzend und locker trainieren, ohne intensive Beinbelastung.'};
- }
- const reasons={footballRecovery:football+' Deshalb heute nur lockere Mobilität.',dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Kürzlich belastendes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
+ const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Kürzlich belastendes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,api.rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
- return {...base,development,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',context,reason:reasons[context],...(context==='footballRecovery'?{footballAdjusted:true}:{})};
+ return {...base,development,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',context,reason:reasons[context]};
 }
 return {adapt,phase,regionalLoad,circuitEffort};})();
 if(typeof module!=='undefined')module.exports=SmartCoach2;

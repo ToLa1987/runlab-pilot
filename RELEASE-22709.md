@@ -1,0 +1,2 @@
+# V2.27.09
+Failed service worker install removes only the new version cache, retaining the old cache. Zero-byte suffix range explicitly rejected. Existing storage schema unchanged. Offline inventory 357 files (plus root URL), 39,164,640 bytes, including 120 images and 120 animations. 306 tests passed in full run, one historical test updated to assert scoped failed-install cleanup and passed separately (307 total). Actual iPhone upgrade, offline browser and timing measurements remain open.

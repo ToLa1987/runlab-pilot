@@ -93,7 +93,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
     fitnessExercises: trainingPlan.ids.map(id => [id, id]),
     crypto: { randomUUID: () => 'test-session' }
   });
-  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'feature-help.js', 'challenges.js', 'adaptive-ui.js']) {
+  for (const file of ['backup-ui.js', 'guided-timer.js', 'session-feedback.js', 'training-knowledge.js', 'feature-help.js', 'challenges.js', 'result-ui.js', 'adaptive-ui.js']) {
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
     if(file==='feature-help.js')ctx.FeatureHelp=ctx.window.FeatureHelp;
   }
@@ -416,8 +416,8 @@ async function verifyImportedBackup(){
   storage.set('fitnesslab-daily-settings',JSON.stringify(['free','free','rest','free','free','free','free']));
   storage.set('fitnesslab-daily-overrides',JSON.stringify({'2026-12-02':'match'}));
   app=loadTimed();
-  assert.ok(app.contains('7-Tage-Plan'));
-  assert.ok(app.contains('Mittwoch · Beweglichkeit und Regeneration'));
+  assert.ok(!app.contains('7-Tage-Plan'));
+  assert.ok(!app.contains('Mittwoch · Beweglichkeit und Regeneration'));
   assert.ok(app.contains('Training starten'));
   assert.equal(app.contains('Ruhetag'),false);
   app.click('Training starten');

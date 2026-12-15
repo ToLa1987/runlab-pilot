@@ -1,0 +1,3 @@
+const a=require('node:assert/strict'),B=require('./backup');
+const make=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+const s=make(),t=make(),key='runlab-history',row={started:'2026-12-01T12:00:00Z',meters:100,seconds:60,points:[]};s.setItem(key,JSON.stringify([row]));t.setItem(key,JSON.stringify([{...row,started:'2026-12-02T12:00:00Z'}]));const backup=B.exportData(s);B.restore(t,backup);a.equal(JSON.parse(t.getItem(key)).length,2);B.restore(t,backup);a.equal(JSON.parse(t.getItem(key)).length,2);a.throws(()=>B.parse('ä'.repeat(5100000)),/Datei zu groß/);console.log('Backup merge, repeat import and byte limit passed');

@@ -41,18 +41,8 @@ function showRunFinish(record){
   const completed=record.guided?.completed===true;
   const reached=!record.guided&&record.target>0&&(record.targetType==='time'?record.seconds>=record.target*60:record.targetType==='distance'&&record.meters>=record.target*1000);
   const summary=add('section','');summary.className='daily-result';
-  const mark=add('img','',summary);mark.className='result-crest';mark.src='tvk-wappen.png';mark.alt='';
-  const heading=add('h2',record.guided&&!completed?'Lauf vorzeitig beendet':completed||reached?'Trainingsziel erreicht!':record.seconds>0?'Gut gelaufen'+(name?', '+name:'')+'!':'Lauf beendet',summary);
-  heading.tabIndex=-1;
-  add('p','Ergebnis gespeichert.',summary);
-  const metrics=add('div','',summary);metrics.className='run-result-values';
-  const distance=add('div','',metrics);distance.className='run-result-distance';
-  const value=add('strong',(record.meters/1000).toFixed(2).replace('.',',')+' km',distance);
-  value.className='daily-result-time';
-  add('small','Distanz',distance);
-  for(const [label,text] of [['Dauer',fmt(record.seconds)],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–']]){
-    const cell=add('div','',metrics);add('strong',text,cell);add('small',label,cell);
-  }
+  const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?'Lauf vorzeitig beendet':completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet');
+  FitnessResultUI.metrics(add,summary,[['Aktive Trainingszeit',fmt(record.seconds)],['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'],['Ø Tempo',record.meters>20&&record.seconds>0?fmt(record.seconds/(record.meters/1000))+' min/km':'–'],['Ø Geschwindigkeit',record.meters>20&&record.seconds>0?(record.meters/record.seconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']]);
   if(record.points?.length>1){
     const details=add('section','');details.className='daily-result-option run-result-route';
     add('h3','Deine Strecke',details);
@@ -68,24 +58,16 @@ function showRunFinish(record){
     if(home)home.disabled=false;
     home?.click();
   };
-  const done=add('button','Zur Startseite');done.type='button';
-  done.onclick=()=>{
-    if(record.seconds<=0||(record.guided&&!completed)||typeof SessionFeedback==='undefined'){
-      goHome();
-      return;
-    }
-    card.replaceChildren();
-    const feedback=SessionFeedback.mount(card,record,()=>{
+  FitnessResultUI.action(add,card,goHome);
+  if(record.seconds>0&&(!record.guided||completed)&&typeof SessionFeedback!=='undefined'){
+    const feedback=add('details','');
+    feedback.className='daily-result-option run-result-feedback';
+    add('summary','Belastung angeben',feedback);
+    SessionFeedback.mount(feedback,record,()=>{
       localStorage.setItem('runlab-history',JSON.stringify(history));
       return true;
-    },goHome);
-    const question=feedback.querySelector('h3');
-    question.tabIndex=-1;
-    const skip=add('button','Überspringen');skip.type='button';
-    skip.onclick=goHome;
-    card.scrollTop=0;
-    question.focus();
-  };
+    });
+  }
   card.addEventListener('cancel',e=>e.preventDefault());
   document.body.append(card);card.showModal();
   if(record.seconds<=0||(record.guided&&!completed)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
@@ -94,16 +76,7 @@ function showRunFinish(record){
   }
   const parts=[...card.children];
   for(const part of parts)part.hidden=true;
-  const overlay=add('div','');overlay.className='daily-celebration';overlay.setAttribute('role','status');overlay.setAttribute('aria-label','Ergebnis wird angezeigt');
-  const crest=add('img','',overlay);crest.src='tvk-wappen.png';crest.alt='';
-  const reveal=()=>{
-    if(!overlay.isConnected)return;
-    overlay.remove();
-    for(const part of parts)part.hidden=false;
-    heading.focus({preventScroll:true});
-  };
-  crest.addEventListener('animationend',reveal,{once:true});
-  setTimeout(reveal,980);
+  FitnessResultUI.celebrate(add,card,()=>{for(const part of parts)part.hidden=false;heading.focus({preventScroll:true});});
 }
 $('stop').onclick=()=>saveRun();
 $('lock').onclick=()=>$('shield').classList.add('on');(()=>{const button=$('unlock'),shield=$('shield');let active=null,frame=0,start=0;function reset(){const pointer=active;active=null;cancelAnimationFrame(frame);frame=0;if(typeof pointer==='number'){try{if(button.hasPointerCapture(pointer))button.releasePointerCapture(pointer)}catch{}}button.style.setProperty('--hold-progress','0%')}function closePocket(){reset();shield.classList.remove('on');button.blur?.();$('lock').focus?.({preventScroll:true})}window.closePocket=closePocket;function tick(now){if(active===null||!shield.classList.contains('on')){reset();return}const progress=Math.min(1,(now-start)/3000);button.style.setProperty('--hold-progress',`${progress*100}%`);if(progress>=1){closePocket();return}frame=requestAnimationFrame(tick)}button.addEventListener('pointerdown',e=>{if(active!==null||(e.pointerType==='mouse'&&e.button!==0)||!shield.classList.contains('on'))return;e.preventDefault();active=e.pointerId;start=performance.now();try{button.setPointerCapture(e.pointerId)}catch{}frame=requestAnimationFrame(tick)});for(const event of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(event,e=>{if(e.pointerId===active)reset()});shield.addEventListener('contextmenu',e=>e.preventDefault());window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);button.addEventListener('keydown',e=>{if(![' ','Enter'].includes(e.key))return;e.preventDefault();if(active!==null)return;active='keyboard';start=performance.now();frame=requestAnimationFrame(tick)});button.addEventListener('keyup',e=>{if(active==='keyboard')reset()});button.addEventListener('blur',reset)})();function pauseForBackground(){
@@ -130,6 +103,6 @@ function buildPlan(){let inputs=[...$('intervalInputs').querySelectorAll('input'
 function syncIntervals(){$('intervalSettings').hidden=!guided();if(state==='idle'&&guided()){if(selected[0]==='football'){$('work').value=15;$('rest').value=45}else{$('work').value=20;$('rest').value=60}previewPlan()}}
 function previewPlan(){if(state==='idle'&&guided()&&buildPlan()){$('planPreview').textContent=plan.map(p=>p.name+' '+fmt(p.seconds)).join(' · ');drawPlan(plan)}}
 for(let el of $('intervalInputs').querySelectorAll('input'))el.addEventListener('change',previewPlan);
-function initAudio(){if(!$('audio').checked)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{})}catch{}}
+function initAudio(){if(!$('audio').checked)return;if(window.SpeechCoordinator?.isMuted())return false;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{})}catch{}}
 function announce(msg){if(!$('audio').checked)return;try{if(audioCtx){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=660;g.gain.value=.12;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.18)}}catch{}try{(typeof window!=='undefined'&&window.SpeechCoordinator?window.SpeechCoordinator.cancel():speechSynthesis.cancel());let u=new SpeechSynthesisUtterance(msg);u.lang='de-DE';window.CoachVoicePreferences?.apply(u);window.SpeechCoordinator?window.SpeechCoordinator.speak(u):speechSynthesis.speak(u)}catch{}}
 function renderPhase(sec){let active=state!=='idle'&&plan.length>0&&guided();$('phaseBox').hidden=!active;for(let el of $('intervalInputs').querySelectorAll('input'))el.disabled=state!=='idle';if(!active){return}let p=phaseAt(plan,sec);$('phaseName').textContent=p.name;$('phaseLeft').textContent=fmt(p.left);$('phaseNext').textContent=plan[p.index+1]?'Danach: '+plan[p.index+1].name:'';$('shieldPhase').textContent=p.name+' · '+fmt(p.left);if(state==='running'&&p.index!==phaseIndex){phaseIndex=p.index;announce(p.name)}}

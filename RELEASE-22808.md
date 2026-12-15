@@ -1,0 +1,2 @@
+# V2.28.08
+CSS-only alignment of existing reaction and circuit result cards, metrics and actions; diagnostic save button aligned. Version/cache updated. No training or persistence logic changed. Existing adaptive and running shared result UI retained. Diagnostics and reaction measurement do not yet use the shared completion component; circuit does not use shared celebration. Reaction training action still opens setup. Browser/device visual validation pending. 312 existing Node test files passed.

@@ -1,0 +1,1 @@
+V2.27.02 – technische Fehlerbereinigung (Designprüfung zurückgestellt). Neun historische Testdateien auf kalenderunabhängige Planung angepasst; Belastungs- und Erschöpfungsprüfungen erhalten. Keine produktive Trainingslogik oder Speicherdaten geändert. 9 Testdateien weiterhin offen. Siehe REGRESSION-22702.txt. Keine Gerätefreigabe.

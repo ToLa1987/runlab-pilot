@@ -1,0 +1,2 @@
+# V2.26.08 – Smart Coach
+Team training day recommends easy recovery rather than tempo changes. Match-day technique recommendation cannot be replaced by intense group recommendations. Spoken running recommendation names the program; fitness advice acknowledges football context. Manual choice and storage schema unchanged. 301 Node test files passed. Device and youth field validation pending. Existing progression and additional-training logic not redesigned.

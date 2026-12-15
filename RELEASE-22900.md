@@ -1,0 +1,3 @@
+# Fitness-Lab V2.29.00 – Smartphone-Testkandidat
+Basis: rekonstruierter Gesamtstand V2.28.11. Versionskennung und Service-Worker-Cache auf 2.29.00 aktualisiert; fünf versionsgebundene Testdateien entsprechend angepasst. Keine fachlichen Änderungen oder Änderungen an Speicherschlüsseln beabsichtigt.
+Technische Regression: 312/312 Testdateien erfolgreich ausgeführt. Historischer Abnahmestand: 407/888 erfolgreich dokumentiert, 481 offen. Keine neuen praktischen oder visuellen Freigaben; Browserprüfung in der vorherigen Runde blockiert. Keine vollständige interne Freigabe. Smartphone-Testkandidat auf ausdrücklichen Wunsch.

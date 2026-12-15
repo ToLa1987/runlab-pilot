@@ -1,0 +1,2 @@
+# V2.28.01
+Neun widersprüchliche zweispaltige Navigationsregeln auf einspaltig umgestellt. Profilmenü behält Grid für Titel und Untertitel statt Flex-Zeile. Messwert- und Kalenderlayouts unverändert. Keine Änderung der Navigationslogik, Trainingslogik oder Speicherung. 307 bestehende Tests im Gesamtdurchlauf bestanden; neuer CSS-Test nach Korrektur seines Kommentarparsers separat bestanden. Chromium-Start selbst mit about:blank nach 12 Sekunden abgebrochen; keine visuelle Freigabe. Weitere CSS- und Navigationsprüfung offen.

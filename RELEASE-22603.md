@@ -1,0 +1,2 @@
+# V2.26.03
+Equal home choice layout: explicit title grid placement, equal row heights, same typography and controls. Fitness-specific daily summary hidden on common selection screen; individual recommendations retained. Existing navigation handlers retained. Storage untouched. 298 Node test files passed. Browser attempt blocked by environment administrator; visual and navigation device verification pending. Full CSS cleanup and result unification remain pending.

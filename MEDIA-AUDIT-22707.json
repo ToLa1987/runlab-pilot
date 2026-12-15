@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "FIT-001",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-002",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-003",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-004",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-005",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-006",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-007",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-008",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-009",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.480000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-010",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-011",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-012",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-013",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-014",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-015",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.320000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-016",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-017",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-018",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-019",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-020",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-021",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-022",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.960000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-023",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-024",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-025",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.080000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-026",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.720000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-027",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.960000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-028",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-029",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.200000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-030",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.960000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-031",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-032",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-033",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.920000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-034",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-035",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-036",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-037",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.520000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-038",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.520000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-039",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-040",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-041",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-042",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-043",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-044",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.960000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-045",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.840000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-046",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.120000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-047",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.320000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-048",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.720000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-049",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.120000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-050",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-051",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-052",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.920000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-053",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-054",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-055",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-056",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-057",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-058",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.840000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-059",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.840000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-060",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-061",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-062",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-063",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-064",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-065",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.000000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-066",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-067",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-068",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-069",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-070",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-071",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-072",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-073",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-074",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-075",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "8.920000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-076",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.600000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-077",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.600000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-078",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-079",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.600000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-080",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-081",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.400000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-082",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-083",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-084",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-085",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-086",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-087",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-088",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.880000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-089",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.240000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-090",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.760000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-091",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.440000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-092",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.000000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-093",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.640000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-094",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "2.640000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-095",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.000000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-096",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-097",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-098",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.920000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-099",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "4.480000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-100",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-101",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-102",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-103",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-104",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-105",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-106",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-107",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-108",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-109",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-110",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-111",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-112",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "5.040000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-113",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-114",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-115",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-116",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-117",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-118",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-119",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.360000"
+    },
+    "visual_review": "offen"
+  },
+  {
+    "id": "FIT-120",
+    "image": [
+      1500,
+      1500
+    ],
+    "video": {
+      "codec_name": "h264",
+      "width": 1500,
+      "height": 1500,
+      "pix_fmt": "yuv420p",
+      "duration": "3.800000"
+    },
+    "visual_review": "offen"
+  }
+]
