@@ -1,0 +1,1 @@
+V2.29.38: separate grid column for run/combo menu arrows; narrow-screen time row. Shared active palette for guided runs and active diagnostics; phase control grouping in adaptive fitness. Existing suspend action retained for safe restoration. No storage schema change. Device visual checks and full functional unification pending.

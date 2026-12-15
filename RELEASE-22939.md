@@ -1,0 +1,1 @@
+V2.29.39: shared navigation arrow spacing, dedicated run duration/arrow grid, narrow-screen wrapping. Removed legacy blanket arrow rules. No training or storage logic changes. Visual device verification pending.

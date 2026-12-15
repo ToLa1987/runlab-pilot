@@ -67,7 +67,7 @@ body.circuit-active .nav{visibility:hidden}
 #ci-completion{background:#142239;border:1px solid #355575;border-radius:20px;padding:20px;text-align:center;margin:12px 0}#ci-completion[hidden],#ci-effort-wrap[hidden]{display:none!important}#ci-completion img{object-fit:contain}#ci-completion button{width:100%;margin-top:10px}#ci-completion .summary b{font-size:22px}#ci-completion .summary div:last-child{grid-column:1/-1}#ci-completion details{text-align:left;margin:16px 0}#ci-completion label{display:block;margin:16px 0 8px}#ci-completion .completion-motto{font-weight:800;line-height:1.6;color:#68b9ff}
 
 /* Source: redesign-nav.css */
-.redesign-menu{display:grid;gap:12px;margin:16px 0}.redesign-menu button{text-align:left;background:#1b2b45;color:#f3f7ff;border:1px solid #30435e;min-height:var(--fl-menu-height)}.redesign-menu button::after{content:'›';float:right;color:#68b9ff}.redesign-back{margin:12px 0;background:#233750;color:#fff}.redesign-landing .mode,.redesign-landing #runControls,.redesign-landing #modeNotice{display:none!important}.modePicker[hidden],.redesign-menu[hidden],.redesign-back[hidden],#mode-fitness>[hidden]{display:none!important}
+.redesign-menu{display:grid;gap:12px;margin:16px 0}.redesign-menu button{text-align:left;background:#1b2b45;color:#f3f7ff;border:1px solid #30435e;min-height:var(--fl-menu-height)}.redesign-back{margin:12px 0;background:#233750;color:#fff}.redesign-landing .mode,.redesign-landing #runControls,.redesign-landing #modeNotice{display:none!important}.modePicker[hidden],.redesign-menu[hidden],.redesign-back[hidden],#mode-fitness>[hidden]{display:none!important}
 
 /* Source: inline */
 .retired-coach{display:none!important}
@@ -251,7 +251,7 @@ main input:focus,main select:focus,main textarea:focus{background:#fff!important
 /* V2.04.2 – action hierarchy */
 #adaptive-home .start-choices button,main .redesign-menu button,main .redesign-menu button:first-of-type,main #pilotStart{background:#174c80!important;color:#fff!important;border-color:#174c80!important}
 #adaptive-home .start-choices button,main .redesign-menu button{position:relative;text-align:left;padding:14px 42px 14px 16px;min-height:var(--fl-menu-height)}
-#adaptive-home .start-choices button::after,main .redesign-menu button::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:white;font-size:25px}
+
 main .redesign-menu .run-list-back{background:white!important;color:#174c80!important}.run-list-back::after{display:none}
 #training:has(.clean-run-menu:not([hidden]))>.redesign-back,#training:has(.clean-run-menu:not([hidden]))>h2,#training:has(#mode-pilot:not([hidden]))>h2,#mode-pilot>h2,#mode-pilot label:has(#runProgram){display:none!important}
 #training:has(.clean-run-menu:not([hidden])) #modeNotice{display:none!important}
@@ -326,7 +326,7 @@ main button{overflow-wrap:anywhere}
 main select,main input:not([type=checkbox]):not([type=radio]){font-size:16px;max-width:100%}
 main summary{min-height:44px;padding-block:10px;line-height:1.4}
 main .redesign-back,#adaptive-home .local-quiet{background:#fff;color:#174c80;border:1px solid #aebfd2}
-main button:disabled{opacity:.55;cursor:not-allowed}
+
 main .today-progress progress,main #ci-progress{width:100%;height:14px;accent-color:#174c80}
 main .today-progress{font-variant-numeric:tabular-nums}
 main dialog{max-width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid #aebfd2;border-radius:16px;background:#fff;color:#132943;padding:20px}
@@ -389,7 +389,7 @@ body.guided-focus #pilotCount{text-align:center;color:#435b72}
 
 .exercise-animation{display:block;width:100%;max-height:60vh;object-fit:contain;background:#fff;border-radius:12px}.exercise-media-dialog{width:min(96vw,800px);max-height:94vh;padding:12px;border:0;border-radius:12px;background:#fff;color:#174b78}.exercise-media-dialog .exercise-animation{max-height:75vh}.exercise-visual [hidden]{display:none!important}
 
-#fitnessLibrary [hidden]{display:none!important}
+
 /* Dedicated in-app focus surface, preserving the original controls and state. */
 body.fitness-focus,body.guided-focus{overflow:hidden;overscroll-behavior:none}
 body.fitness-focus .nav,body.guided-focus .nav{visibility:hidden}
@@ -627,7 +627,7 @@ body.guided-focus .run-live-phase{padding:10px;margin-bottom:6px}
 body.guided-focus #pilotNext{font-size:14px;line-height:1.35;margin:6px 0;overflow-wrap:anywhere}
 body.guided-focus #runControls button{box-shadow:none;white-space:normal}
 /* Compact diagnostic workflow */
-#mode-diagnostics label{display:block;margin:8px 0;color:#17334d}#mode-diagnostics select,#mode-diagnostics input[type=number]{background:#fff;color:#17334d;border:1px solid #9aafc1;min-height:44px}#mode-diagnostics p{margin:6px 0;line-height:1.4}#mode-diagnostics .diag-actions{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}#diag-start,#diag-save{background:#174b78;color:#fff;box-shadow:none}#diag-stop,#diag-pick{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none}#diag-time{font-size:clamp(22px,6vw,36px);color:#174b78}#diag-error{color:#a12727}#mode-diagnostics [hidden]{display:none!important}#diag-result{padding:10px;background:#fff;border-radius:10px}#diag-save{width:100%}
+#mode-diagnostics label{display:block;margin:8px 0;color:#17334d}#mode-diagnostics select,#mode-diagnostics input[type=number]{background:#fff;color:#17334d;border:1px solid #9aafc1;min-height:44px}#mode-diagnostics p{margin:6px 0;line-height:1.4}#mode-diagnostics .diag-actions{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}#diag-start,#diag-save{background:#174b78;color:#fff;box-shadow:none}#diag-stop,#diag-pick{background:#fff;color:#174b78;border:1px solid #174b78;box-shadow:none}#diag-time{font-size:clamp(22px,6vw,36px);color:#174b78}#diag-error{color:#a12727}#diag-result{padding:10px;background:#fff;border-radius:10px}#diag-save{width:100%}
 
 /* Reaktion V2.23.48 */
 #mode-reaction #rx-setup[hidden],#mode-reaction #rx-live[hidden]{display:none!important}
@@ -1769,7 +1769,7 @@ html.fitness-redesign #training .normal-live-route .street-map-toggle[hidden]{di
 .route-settings>summary::before{content:'＋';margin-right:8px}.route-settings[open]>summary::before{content:'−'}
 #run-finish-card .run-result-route{padding:8px 0 0;margin:8px 0 0;border:0;background:transparent;box-shadow:none}
 #run-finish-card .run-result-route h3{font-size:var(--fl-section-size);margin:0 0 8px}
-#run-finish-card .run-result-route a{font-size:12px;display:block;text-align:right}#run-finish-card .run-result-route a[hidden]{display:none}
+#run-finish-card .run-result-route a{font-size:12px;display:block;text-align:right}
 .session-feedback h3{font-size:var(--fl-section-size);font-weight:700}.session-feedback p{font-size:16px}.session-feedback button{min-height:48px;font-size:16px}
 /* V2.29.07: secondary menu tiles share the same dimensions across sections. */
 html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid) button:not(.redesign-back):not(.library-all){box-sizing:border-box;min-height:var(--fl-menu-height)!important;padding:var(--fl-menu-padding)!important;font-size:var(--fl-menu-size)!important;font-weight:var(--fl-menu-weight);line-height:1.35;white-space:normal;overflow-wrap:break-word}
@@ -1822,7 +1822,7 @@ html.fitness-redesign #adaptive-home .start-choices .coach-home .coach-primary-a
 html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box){box-sizing:border-box;padding:0;border-radius:var(--fl-menu-radius);margin-bottom:0}
 html.fitness-redesign #adaptive-home .start-choices>details.additional-training{margin-top:var(--fl-group-gap)}
 html.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin-top:var(--fl-menu-gap)}
-html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary{box-sizing:border-box;height:calc(var(--fl-main-height) - 2px);min-height:calc(var(--fl-main-height) - 2px);padding:8px 14px;margin:0}
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary{box-sizing:border-box;height:46px;min-height:46px;padding:4px 14px;margin:0}
 html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)[open]>:not(summary){margin-left:12px;margin-right:12px;width:calc(100% - 24px)}
 html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)[open]{padding-bottom:12px}
 #reaction-test-panel{display:none!important}
@@ -1870,7 +1870,7 @@ html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,
 html.fitness-redesign #adaptive-home .own-selection {gap:var(--fl-menu-gap)}
 html.fitness-redesign #adaptive-home .own-selection h3 {margin:var(--fl-section-gap) 0 0}
 html.fitness-redesign #adaptive-home .coach-home>p {font-size:var(--fl-description-size)!important;line-height:var(--fl-body-line)}
-html.fitness-redesign #adaptive-home .start-choices>details>summary {font-size:var(--fl-main-size);font-weight:var(--fl-menu-weight);line-height:var(--fl-heading-line)}
+html.fitness-redesign #adaptive-home .start-choices>details>summary {font-size:var(--fl-menu-size);font-weight:var(--fl-menu-weight);line-height:var(--fl-heading-line)}
 html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run) {font-size:var(--fl-main-size);font-weight:var(--fl-menu-weight);line-height:var(--fl-heading-line)}
 
 /* V2.29.25: common preview and result presentation; no session logic changes. */
@@ -1897,7 +1897,7 @@ html.fitness-redesign body main :is(button.redesign-back,button.run-list-back,bu
 /* V2.29.28: audit corrections; keep live controls outside menu contract. */
 html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run){border-radius:var(--fl-menu-radius);grid-template-columns:var(--fl-icon-size) minmax(0,1fr) 22px}
 html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::before{width:var(--fl-icon-size);height:var(--fl-icon-size)}
-html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::before{flex-basis:var(--fl-icon-size);height:var(--fl-icon-size)}
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::before{flex-basis:32px;height:32px;background-size:28px;border-radius:8px}
 
 /* V2.29.29: shared interaction and narrow-screen layout. */
 html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles,.own-options)>button {min-width:0;max-width:100%;overflow-wrap:anywhere;letter-spacing:normal}
@@ -1934,3 +1934,123 @@ html.fitness-redesign #training .clean-run-menu button.run-program-choice small{
 html.fitness-redesign #reaction-programs .daily-timeline details{background:#edf5fc;border:0;border-radius:var(--fl-menu-radius);padding:0 12px;margin-bottom:6px}
 html.fitness-redesign #reaction-programs .daily-timeline details>summary.phase-label{border:0;min-height:44px;box-sizing:border-box}
 html.fitness-redesign #reaction-programs .rp-preview{padding-inline:0}
+
+/* V2.29.36: secondary home hierarchy and dedicated free-run dashboard. */
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary{color:#405c73;font-size:16px!important}
+html.fitness-redesign #training.clean-free.run-in-progress:not([hidden]){background:#0c1728;color:#e5eff8}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics{grid-template-columns:repeat(2,minmax(0,1fr));background:#142638;border:0;border-radius:16px;padding:12px;gap:8px}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile{background:transparent;color:#c3d1dd;border:0;text-align:center;padding:6px;min-width:0}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile:has(#time){grid-column:1/-1;grid-row:1}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile:has(:is(#dist,#pace)){grid-column:auto;grid-row:2}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile b{color:#fff;font-size:clamp(24px,7vw,34px)!important}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics #time{color:#39d7ca;font-size:clamp(42px,12vw,64px)!important;line-height:1.05}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route{background:#142638;border:0;color:#e5eff8;position:relative;padding:4px;flex:1 0 220px;min-height:220px;overflow:visible}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route svg{height:auto;max-height:none;min-height:160px;flex:1 1 auto}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route .live-route-title{display:none}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route .live-route-status:not(.route-alert){display:none}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route .live-route-status{color:#e5eff8}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route .street-map-toggle{color:#b9d5e5!important;min-height:44px}
+html.fitness-redesign #training.clean-free.run-in-progress .normal-live-route a{color:#c3d1dd;font-size:11px;align-self:flex-end}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .controls button{border-radius:24px;background:#23374a;color:#fff;border:0}
+html.fitness-redesign #training.clean-free.run-in-progress #runControls .controls #pause{background:#39d7ca;color:#0c1728}
+html.fitness-redesign #training.clean-free.run-in-progress :is(#warning,#status,#activeGoal){color:#c3d1dd}
+#run-finish-card .run-result-route .route-settings{margin:0}
+#run-finish-card .run-result-route a{display:block;text-align:right;font-size:11px}
+#run-finish-card .run-result-route a[hidden]{display:none}
+
+/* V2.29.37: focused dark training surfaces, light navigation retained. */
+html.fitness-redesign #adaptive-home:is([data-screen=exercise],[data-screen=warmup],[data-screen=rest],[data-screen=cooldown],[data-screen=finish]),html.fitness-redesign :is(#run-finish-card,.shared-result-surface,#ci-completion){background:#0c1728;color:#e5eff8;border-radius:16px;padding:12px;box-sizing:border-box}
+html.fitness-redesign #adaptive-home:is([data-screen=exercise],[data-screen=warmup],[data-screen=rest],[data-screen=cooldown],[data-screen=finish]) :is(h2,h3,p,strong,summary),html.fitness-redesign :is(#run-finish-card,.shared-result-surface,#ci-completion) :is(h2,h3,p){color:#e5eff8}
+html.fitness-redesign #adaptive-home[data-screen=exercise] :is(.session-timeline,.exercise-actions,.exercise-target,.visible-exercise-cue){background:#142638;color:#e5eff8;border:0;border-radius:12px;padding:8px;box-sizing:border-box}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .exercise-target{color:#39d7ca;text-align:center;font-size:20px;font-weight:700}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .exercise-visual{background:#e9eef2;border-radius:12px;padding:6px;min-width:0}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .exercise-actions .local-primary:not(:disabled),html.fitness-redesign #adaptive-home[data-screen=exercise] .phase-pause:not(:disabled){background:#39d7ca!important;color:#0c1728!important;border:0;min-height:52px}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;padding:4px 2px;font-size:clamp(10px,3vw,13px)!important;background:#23374a;color:#e5eff8;border:0;white-space:normal;overflow-wrap:anywhere}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls button::before{flex:none;width:15px;height:15px;color:#39d7ca}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls button[data-action=skip]::before{content:'⏭';background:none;mask:none;-webkit-mask:none}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls button[data-action=end]::before{content:'■';background:none;mask:none;-webkit-mask:none;color:#ef8585}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .training-clock{color:#39d7ca;font-size:clamp(32px,10vw,52px);font-variant-numeric:tabular-nums;text-align:center}
+html.fitness-redesign #adaptive-home[data-screen=exercise] [hidden]{display:none!important}
+html.fitness-redesign :is(#adaptive-home[data-screen=finish],#run-finish-card,.shared-result-surface,#ci-completion) :is(.shared-result-metrics,#ci-completion-metrics)>div{background:#142638;color:#c3d1dd;border:0}
+html.fitness-redesign :is(#adaptive-home[data-screen=finish],#run-finish-card,.shared-result-surface,#ci-completion) :is(.shared-result-metrics,#ci-completion-metrics) :is(strong,b,span){color:#39d7ca}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-timeline .session-next{background:#23374a;color:#c3d1dd}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-segments span{background:#35495c}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-segments [data-state=done]{background:#39d7ca}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-segments [data-state=current]{background:#9df4e9;outline:0}
+html.fitness-redesign #adaptive-home[data-screen=exercise] .session-controls button{margin:0;width:100%}
+html.fitness-redesign :is(#ci-stage,#reaction-programs:has(#rp-clock),#rx-live):not([hidden]){background:#0c1728;color:#e5eff8;border-radius:16px;padding:12px;box-sizing:border-box}
+html.fitness-redesign :is(#ci-stage,#reaction-programs:has(#rp-clock),#rx-live) :is(h2,h3,p,strong){color:#e5eff8}
+html.fitness-redesign :is(#ci-count,#rp-clock,#rx-time){color:#39d7ca}
+
+/* V2.29.38: reserve a real arrow column, shared active training palette and controls. */
+:root{--fl-live-bg:#0c1728;--fl-live-panel:#142638;--fl-live-control:#23374a;--fl-live-accent:#39d7ca;--fl-live-text:#e5eff8}
+html.fitness-redesign :is(#training.run-in-progress,#mode-diagnostics:has(#diag-stop:not([hidden])),#ci-stage:not([hidden]),#reaction-programs:has(#rp-clock),#rx-live:not([hidden]),#adaptive-home:is([data-screen=warmup],[data-screen=rest],[data-screen=cooldown],[data-screen=exercise])){background:var(--fl-live-bg);color:var(--fl-live-text);border-radius:16px;box-sizing:border-box}
+html.fitness-redesign :is(#training.run-in-progress,#mode-diagnostics:has(#diag-stop:not([hidden]))) :is(h2,h3,p,label){color:var(--fl-live-text)}
+html.fitness-redesign :is(#training.run-in-progress,#mode-diagnostics:has(#diag-stop:not([hidden]))) :is(#pilotLeft,#time,#diag-time){color:var(--fl-live-accent);font-size:clamp(28px,8vw,48px);font-variant-numeric:tabular-nums}
+html.fitness-redesign #adaptive-home:is([data-screen=warmup],[data-screen=rest],[data-screen=cooldown],[data-screen=exercise]) .session-controls{display:flex;gap:4px;flex-wrap:nowrap;grid-column:1/-1;width:100%}
+html.fitness-redesign #adaptive-home:is([data-screen=warmup],[data-screen=rest],[data-screen=cooldown],[data-screen=exercise]) .session-controls button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:44px;margin:0;padding:4px 2px!important;font-size:clamp(10px,3vw,13px)!important;background:var(--fl-live-control)!important;color:var(--fl-live-text)!important;border:0;border-radius:12px;white-space:normal}
+html.fitness-redesign #adaptive-home .session-controls button::before{display:inline-block;flex:none;width:15px;height:15px;content:'';background:var(--fl-live-accent);mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=pause]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4h4v16H6zm8 0h4v16h-4z'/%3E%3C/svg%3E")}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=resume]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3l15 9-15 9z'/%3E%3C/svg%3E")}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=skip]::before{content:'⏭';background:none;mask:none;color:var(--fl-live-accent)}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=end]::before{content:'■';background:none;mask:none;color:#ef8585}
+html.fitness-redesign :is(#ci-stage,#rx-live,#reaction-programs:has(#rp-clock),#mode-diagnostics:has(#diag-stop:not([hidden]))) button:not([hidden]){min-height:44px;border-radius:12px;background:var(--fl-live-control);color:var(--fl-live-text);border:0}
+html.fitness-redesign :is(#ci-stage,#rx-live,#reaction-programs:has(#rp-clock),#mode-diagnostics:has(#diag-stop:not([hidden]))) :is(#ci-count,#rx-time,#rp-clock,#diag-time){color:var(--fl-live-accent);font-variant-numeric:tabular-nums}
+
+/* V2.29.39: shared navigation affordance; reserve space in layout, never overlay text. */
+:root{--fl-chevron-width:16px;--fl-chevron-gap:12px;--fl-chevron-color:#174b78}
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu)>button:not(:is(.redesign-back,.run-list-back,.library-detail-back,.library-all,.run-card-start,.run-plan-listen,[aria-pressed],[data-action])){position:relative;box-sizing:border-box;min-width:0;padding-inline-end:calc(12px + var(--fl-chevron-width) + var(--fl-chevron-gap))!important;white-space:normal;overflow-wrap:anywhere}
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu)>button:not(:is(.redesign-back,.run-list-back,.library-detail-back,.library-all,.run-card-start,.run-plan-listen,[aria-pressed],[data-action]))::after{content:'›';display:block;position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:var(--fl-chevron-width);text-align:center;font-size:22px;line-height:1;color:var(--fl-chevron-color);pointer-events:none;float:none}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice{display:grid!important;grid-template-columns:minmax(0,1fr) auto var(--fl-chevron-width)!important;align-items:center;gap:var(--fl-chevron-gap);padding:12px!important;text-align:left!important}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice>span{min-width:0;overflow-wrap:anywhere;grid-column:1;grid-row:1}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{margin:0;white-space:nowrap;justify-self:end;grid-column:2;grid-row:1}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice::after{display:block!important;position:static!important;inset:auto;transform:none!important;grid-column:3;grid-row:1;justify-self:center;align-self:center;content:'›';font-size:22px;line-height:1}
+@media(max-width:360px){html.fitness-redesign #training .clean-run-menu button.run-program-choice{grid-template-columns:minmax(0,1fr) var(--fl-chevron-width)!important;gap:3px var(--fl-chevron-gap)}html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{grid-column:1;grid-row:2;justify-self:start}html.fitness-redesign #training .clean-run-menu button.run-program-choice::after{grid-column:2;grid-row:1/3}}
+html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions :is(.coach-start,.coach-run)::after{content:'›'!important;position:static;transform:none;align-self:center;justify-self:center;font-size:22px;color:var(--fl-chevron-color)}
+html.fitness-redesign main :is(.redesign-back,.run-list-back,.library-detail-back,.run-card-start,.run-plan-listen)::after{content:none!important;display:none!important}
+
+/* V2.29.40: flat secondary home navigation and challenge progress. */
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary{height:48px!important;min-height:48px!important;padding:4px 12px!important;font-size:16px!important;background:#eaf2f8;border-radius:12px}
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)>summary::before{width:32px!important;height:32px!important;flex:0 0 32px!important;background-size:28px!important;border-radius:8px!important}
+html.fitness-redesign #adaptive-home .start-choices>details:is(.additional-training,.challenge-box)[open]>:not(summary){margin:12px 0 0!important;width:100%!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training>.home-tiles>button,html.fitness-redesign #adaptive-home .start-choices>details.challenge-box>button.local-quiet{display:block!important;position:relative;text-align:left!important;background:#fff!important;color:#17354d!important;border:1px solid #d4dfe8!important;min-height:64px!important;padding:12px 40px 12px 12px!important;opacity:1!important;box-shadow:none!important}
+html.fitness-redesign #adaptive-home .home-tiles>button small{display:block;text-align:left!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training>.home-tiles>button::after,html.fitness-redesign #adaptive-home .start-choices>details.challenge-box>button.local-quiet::after{content:'›'!important;display:block!important;position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;width:16px;color:#174b78;font-size:22px;line-height:1;text-align:center}
+html.fitness-redesign #adaptive-home .start-choices>details.challenge-box>button.local-quiet:disabled::after{content:''!important;height:18px;background:#7890a3;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h2v12H4V10zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+#adaptive-home .challenge-progress{box-sizing:border-box;padding:12px;background:white;border-radius:12px;color:#17354d}
+#adaptive-home .challenge-progress p{margin:0 0 6px;font-size:14px}#adaptive-home .challenge-progress progress{width:100%;height:8px;accent-color:#159b98}#adaptive-home .challenge-progress small{display:block;margin-top:6px}
+
+/* V2.29.42: common active controls, scoped to active screens only. */
+html.fitness-redesign .fl-live-controls{display:flex;gap:8px;margin-top:12px}
+html.fitness-redesign .fl-live-controls>button{flex:1;min-width:0}
+html.fitness-redesign :is(#ci-stage,#rx-live,#reaction-programs:has(#rp-clock),#mode-diagnostics:has(#diag-stop:not([hidden])),#training.run-in-progress) :is(#ci-pause,#ci-resume,#ci-skip,#ci-stop,#rx-pause,#rx-resume,#rx-stop,#rp-pause,#rp-stop,#diag-stop,#pause,#stop,#lock){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px!important;background:var(--fl-live-control)!important;color:var(--fl-live-text)!important;border:0;font-size:14px!important;white-space:normal}
+html.fitness-redesign :is(#ci-stage,#rx-live,#reaction-programs,#mode-diagnostics,#training) :is(#ci-pause,#ci-resume,#ci-skip,#ci-stop,#rx-pause,#rx-resume,#rx-stop,#rp-pause,#rp-stop,#diag-stop,#pause,#stop,#lock)::before{display:inline-block;flex:0 0 15px;width:15px;height:15px;content:'';background:var(--fl-live-accent);mask-position:center;mask-repeat:no-repeat;mask-size:contain}
+html.fitness-redesign :is(#ci-pause,#rx-pause,#rp-pause,#pause)::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4h4v16H6zm8 0h4v16h-4z'/%3E%3C/svg%3E")}
+html.fitness-redesign :is(#ci-resume,#rx-resume,#rp-pause[data-paused=true])::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3l15 9-15 9z'/%3E%3C/svg%3E")}
+html.fitness-redesign :is(#ci-stop,#rx-stop,#rp-stop,#diag-stop,#stop)::before{background:#ef8585!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14' rx='2'/%3E%3C/svg%3E")}
+html.fitness-redesign #ci-skip::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4l13 8L4 20zm14 0h3v16h-3z'/%3E%3C/svg%3E")}
+html.fitness-redesign #lock::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V7a6 6 0 0 1 12 0v3h2v12H4V10zm2 0h8V7a4 4 0 0 0-8 0z'/%3E%3C/svg%3E")}
+html.fitness-redesign :is(#ci-stage,#rx-live,#reaction-programs:has(#rp-clock),#mode-diagnostics:has(#diag-stop:not([hidden])),#training.run-in-progress) button[hidden]{display:none!important}
+html.fitness-redesign :is(#ci-count,#rp-clock,#rx-time,#diag-time){font-size:clamp(32px,10vw,52px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--fl-live-accent)}
+
+/* V2.29.43: shared light navigation surface; exclude action and selection controls. */
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles)>button:not(:is(.redesign-back,.run-list-back,.library-detail-back,.library-all,.run-card-start,.run-plan-listen,[aria-pressed],[data-action])) {
+ background:#fff!important;color:#17354d!important;border:1px solid #d4dfe8!important;box-shadow:none!important;
+ min-width:0;max-width:100%;min-height:var(--fl-menu-height)!important;height:auto!important;text-align:left!important;
+ font-size:var(--fl-menu-size)!important;font-weight:var(--fl-menu-weight)!important;border-radius:var(--fl-menu-radius)!important;
+ overflow-wrap:anywhere;white-space:normal;
+}
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles)>button:not(:is(.redesign-back,.run-list-back,.library-detail-back,.library-all,.run-card-start,.run-plan-listen,[aria-pressed],[data-action])) small {color:#526b80!important;text-align:left;font-size:var(--fl-meta-size)!important;white-space:normal;overflow-wrap:anywhere;min-width:0}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice>small {white-space:nowrap;overflow-wrap:normal}
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles)>button:focus-visible {outline:2px solid #159b98;outline-offset:2px}
+html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles)[hidden],html.fitness-redesign main :is(.redesign-menu,.own-training-menu,.library-goals,.hp-eval-main,.run-goal-grid,.diag-menu,.home-tiles)>button[hidden]{display:none!important}
+
+/* V2.29.46: phase control icons and consistent narrow-screen navigation. */
+html.fitness-redesign #adaptive-home .session-controls button[data-action=start]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3l15 9-15 9z'/%3E%3C/svg%3E")}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=end]::before{content:'';background:#ef8585;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='5' width='14' height='14' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}
+html.fitness-redesign #adaptive-home .session-controls button[data-action=skip]::before{content:'';background:var(--fl-live-accent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4l13 8L4 20zm14 0h3v16h-3z'/%3E%3C/svg%3E") center/contain no-repeat}
+html.fitness-redesign #adaptive-home[data-screen=rest] .rest-preview{background:var(--fl-live-panel);border:0;color:var(--fl-live-text)}
+html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{max-width:100%;min-width:0}
+@media(max-width:360px){html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{white-space:normal;overflow-wrap:anywhere}}

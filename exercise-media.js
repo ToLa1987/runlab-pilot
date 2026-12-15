@@ -12,12 +12,12 @@
   const close=doc.createElement('button');close.type='button';close.textContent='Schließen';dialog.append(close);container.append(video,enlarge,dialog);
   const toggle=doc.createElement('button'),speed=doc.createElement('button');
   for(const button of [toggle,speed]){button.type='button';button.className='exercise-zoom';}
-  toggle.textContent='Bewegung ansehen';speed.textContent='Zeitlupe (0,5×)';
+  toggle.textContent='Bild  ·  Animation ›';speed.textContent='Zeitlupe (0,5×)';
   speed.setAttribute('aria-pressed','false');
   container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;speed.disabled=true;toggle.disabled=false;
   let failed=false,showing=false,introTimer;
   function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
-  function show(animation){clearTimeout(introTimer);if(!animation&&dialog.open)dialog.close();showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'Übungsbild ansehen':'Bewegung ansehen';if(animation){const rejected=()=>{if(showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  function show(animation){clearTimeout(introTimer);if(!animation&&dialog.open)dialog.close();showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;speed.disabled=!animation;toggle.textContent=animation?'‹ Bild  ·  Animation':'Bild  ·  Animation ›';if(animation){const rejected=()=>{if(showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
   let gesture;
   container.addEventListener('touchstart',event=>{
     if(event.target!==video&&event.target!==img)return;
@@ -26,7 +26,7 @@
   container.addEventListener('touchend',event=>{
     if(!gesture||failed)return;
     const finger=event.changedTouches[0], dx=finger.clientX-gesture[0], dy=finger.clientY-gesture[1];
-    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(dx>0);
+    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(dx<0);
     gesture=null;
   },{passive:true});
   container.addEventListener('touchcancel',()=>{gesture=null;});

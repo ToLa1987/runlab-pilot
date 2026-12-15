@@ -38,12 +38,12 @@ function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starte
     coach.reset();
     speak("Los geht’s.");
   },parent);
-  control.className="phase-pause";
+  control.className="phase-pause";control.dataset.action=stored?"resume":"start";
   pauseTimer=()=>{
     clock.pause();
     display.textContent=formatTrainingClock(clock.remaining());
     activeStop();
-    control.textContent="Fortsetzen";control.dataset.action="resume";
+    control.textContent="Fortsetzen";control.dataset.action="resume";control.onTrainingPause?.();
     coach.reset();
   };
   let previous=stored?clock.remaining():seconds;
@@ -195,8 +195,10 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   let previous=0;try{previous=Number(localStorage.getItem('fitnesslab-challenges-unlocked')||0)}catch{}
   const unlocked=Challenges.unlocked(count,previous);try{localStorage.setItem('fitnesslab-challenges-unlocked',String(unlocked))}catch{}
   const next=Challenges.threshold(unlocked+1);
-  el('p',`Nächste Challenge: ${Math.min(count,next)} / ${next} Einheiten`,challengeBox);
-  if(unlocked<1)el('small','Leistungstests ab 5 Einheiten',challengeBox);
+  const challengeProgress=el('div','',challengeBox);challengeProgress.className='challenge-progress';
+  el('p',`Trainingsfortschritt: ${Math.min(count,next)} / ${next}`,challengeProgress);
+  const progressBar=el('progress','',challengeProgress);progressBar.max=next;progressBar.value=Math.min(count,next);progressBar.setAttribute('aria-label','Trainingsfortschritt');
+  if(unlocked<1)el('small','Freischaltung nach 5 Trainingseinheiten',challengeProgress);
   const testButton=btn('Leistungstests',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalTests?.('challenge');},challengeBox);testButton.className='local-quiet';testButton.disabled=unlocked<1;
   if(unlocked>=4)el('p',`Meilenstein: ${Challenges.threshold(unlocked)} Einheiten`,challengeBox);
   if(unlocked>=12)el('small','100 Trainingseinheiten geschafft!',challengeBox);
@@ -473,11 +475,10 @@ function warmup(resuming=false){
   ];
   const control=timerUI(session.warmup??180,draw,cues);
   if(!resuming){control.click();const name=PersonalDailyCoach.greeting((()=>{try{return localStorage.getItem('runlab-player')||''}catch{return ''}})());if(coachMode()!=='signals')speak(name+'wir starten mit dem Aufwärmen. Danach kommen '+session.ids.length+' Übungen'+(session.cooldown?' und ein lockerer Abschluss.':'.'));}
-  const next=btn('Weiter zur ersten Übung',draw);next.dataset.action='next';control.classList?.add('phase-pause');
+  const controls=el('div','');controls.className='session-controls';controls.append(control);const next=btn('Überspringen',draw,controls);next.dataset.action='skip';control.classList?.add('phase-pause');const end=btn('Training beenden',()=>confirmTrainingEnd(finish),controls);end.textContent='Beenden';end.dataset.action='end';
   appendPlan(session,root,true).open=false;
-  btn('Training beenden',()=>confirmTrainingEnd(finish));
-  addInterruptButton();
 }
+
 function draw(){
   phase('exercise');
   root.dataset.screen='exercise';
@@ -511,7 +512,8 @@ function draw(){
   setFitnessImage(img,e);
   const zoom=btn('Bild vergrößern',()=>img.click(),visual);
   zoom.className='exercise-zoom';
-  if(typeof ExerciseMedia!=='undefined')ExerciseMedia.mount(visual,id,img,zoom,3000);
+  if(typeof ExerciseMedia!=='undefined')ExerciseMedia.mount(visual,id,img,zoom,false);
+  root.append(actions,confirmArea);
   const technique=pilot?.cue||focus;
   if(technique)el('p',technique).className='exercise-cue visible-exercise-cue';
   const more=el('details','');
@@ -570,38 +572,42 @@ function draw(){
       confirmation.disabled=false;
     }
   }
-  let repPause;
+  let repPause, timedControl, timedPause;
+  const syncTimedPause=()=>{if(!timedPause||!timedControl)return;const running=timedControl.dataset.action==='pause';timedPause.disabled=!running&&timedControl.textContent!=='Fortsetzen';timedPause.textContent=running||timedPause.disabled?'Pause':'Fortsetzen';timedPause.dataset.action=running||timedPause.disabled?'pause':'resume';timedControl.hidden=running||timedControl.textContent==='Fortsetzen';};
   if(!r.timed){
     const count=targetDisplay;
-    let rep=0,side=1,last=0,pausedAt=null;
+    const savedRep=s.repProgress?.index===s.index?s.repProgress:null;
+    let rep=savedRep?.rep||0,side=savedRep?.side||1,last=0,pausedAt=null;
+    const storeRep=()=>{s.repProgress={index:s.index,rep,side};};
     repPause=btn('Pause',()=>{
       if(ticker===null)return;
-      if(pausedAt===null){pausedAt=performance.now();activeStop();coach.reset();repPause.textContent='Fortsetzen';}
-      else{last+=performance.now()-pausedAt;pausedAt=null;activeStart();repPause.textContent='Pause';}
+      if(pausedAt===null){pausedAt=performance.now();activeStop();coach.reset();repPause.textContent='Fortsetzen';repPause.dataset.action='resume';save();}
+      else{last+=performance.now()-pausedAt;pausedAt=null;activeStart();repPause.textContent='Pause';repPause.dataset.action='pause';save();}
     },actions);
     repPause.disabled=true;
-    repPause.className='local-quiet';
+    repPause.className='local-quiet';repPause.dataset.action='pause';
     const begin=btn('Übung starten',()=>{
       if(completed||ticker!==null)return;
       activeStart();
       session.exchangeStarted=session.index;
       const exchange=root.querySelector?.('.exercise-alternatives');if(exchange)exchange.hidden=true;
       begin.disabled=true;begin.textContent='Übung läuft';repPause.disabled=false;
-      count.textContent='0 / '+v+' Wiederholungen'+(r.side?' · Seite 1':'');coach.reset();
+      count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');storeRep();save();coach.reset();
       speak('Los geht’s. '+focus);last=performance.now();
       ticker=setInterval(()=>{
         if(pausedAt!==null||performance.now()-last<4000)return;
         last=performance.now();rep++;
         count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');
-        speak(String(rep));
+        speak(String(rep));storeRep();save();
         if(rep>=v){
-          if(r.side&&side===1){side=2;rep=0;last=performance.now()+4000;speak('Seite wechseln.');return;}
+          if(r.side&&side===1){side=2;rep=0;storeRep();save();last=performance.now()+4000;speak('Seite wechseln.');return;}
           clearInterval(ticker);ticker=null;repPause.disabled=true;enableConfirmation();
         }
       },200);
     },actions);
-    begin.className='local-primary';
-    pauseReps=()=>{clearInterval(ticker);ticker=null;activeStop();completed=false;rep=0;side=1;pausedAt=null;repPause.disabled=true;repPause.textContent='Pause';count.textContent=target;confirmArea.hidden=true;confirmation.hidden=true;confirmation.disabled=true;begin.disabled=false;begin.textContent='Übung erneut starten';};
+    begin.className='local-primary';begin.dataset.action='resume';
+    if(savedRep){count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');begin.textContent='Fortsetzen';if(rep>=v&&(!r.side||side===2)){begin.disabled=true;enableConfirmation();}}
+    pauseReps=()=>{if(ticker!==null&&pausedAt===null)repPause.click();};
   }else{
     const lastSide=r.side?2:1;
     let side=lastSide===2&&timerState(v,2)?2:1;
@@ -614,9 +620,9 @@ function draw(){
         completeSide();
         return;
       }
-      timerUI(v,completeSide,cues,area,{
+      timedControl=timerUI(v,completeSide,cues,area,{
         side,startLabel:side===1?'Übung starten':'Zweite Seite starten'
-      }).className='local-primary';
+      });timedControl.className='local-primary';timedControl.onTrainingPause=syncTimedPause;const original=timedControl.onclick;timedControl.onclick=()=>{original();syncTimedPause();};syncTimedPause();
     }
     function completeSide(){
       if(side<lastSide){
@@ -630,7 +636,7 @@ function draw(){
       s.timer={phase:'exercise',index:s.index,side,remainingMs:0};
       save();
       enableConfirmation();
-      area.replaceChildren();
+      area.replaceChildren();if(timedPause)timedPause.disabled=true;
       el('p','Zeit abgelaufen. Bestätige deinen Abschluss.',area);
       speak('Übung beendet. Bestätige deinen Abschluss.');
     }
@@ -645,7 +651,7 @@ function draw(){
     s.answers.push({id,value:v,feedback,confirmed:feedback==='right',...(!Adaptive.current(id)?{movementRevision:1}:{})});
     if(feedback==='right')s.done++;
     stopTimer();
-    delete s.timer;
+    delete s.timer;delete s.repProgress;
     s.index++;
     if(!save())alert('Speicherung fehlgeschlagen. Bitte Speicher prüfen.');
     if(s.index===s.ids.length){
@@ -676,15 +682,16 @@ function draw(){
   }
   const sessionControls=el('div','',actions);sessionControls.className='session-controls';
   if(!r.timed)sessionControls.append(repPause);
-  btn('Training beenden',()=>confirmTrainingEnd(finish),sessionControls).className='local-quiet';
-  const options=el('details','',actions);options.className='session-options';
-  el('summary','Weitere Optionen',options);
-  if(s.kind==='daily'&&!r.fixed)btn('Vorgabe zu schwer',()=>record('hard'),options).className='local-quiet';
-  const skip=btn('Übung überspringen',()=>record('skip'),options);skip.dataset.feedback='skip';skip.className='local-quiet session-skip';
-  addInterruptButton(options);
+  else {timedPause=btn('Pause',()=>timedControl?.click(),sessionControls);timedPause.className='local-quiet';timedPause.dataset.action='pause';syncTimedPause();}
+  const skip=btn('Überspringen',()=>record('skip'),sessionControls);skip.dataset.feedback='skip';skip.dataset.action='skip';skip.className='local-quiet session-skip';
+  const end=btn('Training beenden',()=>confirmTrainingEnd(finish),sessionControls);end.textContent='Beenden';end.dataset.action='end';end.className='local-quiet';
+  if(!r.timed)repPause.textContent='Pause';
+  actions.append(sessionControls);
+  const alternativesPanel=actions.querySelector?.('.exercise-alternatives');if(alternativesPanel)actions.append(alternativesPanel);
+
 }
-function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Erholungspause');const upcoming=fitnessExercises.find(x=>x[0]===session.ids[session.index]);if(upcoming){const preview=el('section','');preview.className='rest-preview';el('h3','Als Nächstes: '+upcoming[1],preview);const image=el('img','',preview);setFitnessImage(image,upcoming);}const previousExercise=fitnessExercises.find(x=>x[0]===session.ids[session.index-1]);const knowledge=!resuming&&previousExercise?TrainingKnowledge.nextCue(previousExercise,ExerciseCoaching.profile(previousExercise),seconds,coachMode(),localStorage,{feedback:session.answers.at(-1)?.feedback,improved:Achievements.improvements(db.sessions,session.answers.slice(-1),recordEligible).length>0}):null;const restSession=session,restIndex=session.index;const advanceRest=()=>{if(session!==restSession||session.phase!=='rest'||session.index!==restIndex)return;stopTimer();draw()};const c=timerUI(seconds,advanceRest,knowledge?[[knowledge.at,()=>{if(speak(knowledge.text,"normal"))knowledge.commit()},"normal"]]:[]);btn('Pause überspringen',advanceRest).dataset.action='next';if(!resuming)c.click();if(!resuming)speak("Erholungspause. Als Nächstes: "+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]+".");btn('Training beenden',()=>confirmTrainingEnd(finish)).className='local-quiet';addInterruptButton()}
-function cooldown(resuming=false){phase('cooldown');root.dataset.screen='cooldown';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Lockerer Abschluss');el('p','Ruhig bewegen, Schultern und Beine lockern.');const c=timerUI(session.cooldown??120,finish);if(!resuming){c.click();speak('Bewege dich zum Abschluss locker.')}btn('Training abschließen',finish).dataset.action='next';addInterruptButton()}
+function rest(seconds,resuming=false){session.restSeconds=seconds;phase('rest');root.dataset.screen='rest';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Erholungspause');const upcoming=fitnessExercises.find(x=>x[0]===session.ids[session.index]);if(upcoming){const preview=el('section','');preview.className='rest-preview';el('h3','Als Nächstes: '+upcoming[1],preview);const image=el('img','',preview);setFitnessImage(image,upcoming);}const previousExercise=fitnessExercises.find(x=>x[0]===session.ids[session.index-1]);const knowledge=!resuming&&previousExercise?TrainingKnowledge.nextCue(previousExercise,ExerciseCoaching.profile(previousExercise),seconds,coachMode(),localStorage,{feedback:session.answers.at(-1)?.feedback,improved:Achievements.improvements(db.sessions,session.answers.slice(-1),recordEligible).length>0}):null;const restSession=session,restIndex=session.index;const advanceRest=()=>{if(session!==restSession||session.phase!=='rest'||session.index!==restIndex)return;stopTimer();draw()};const c=timerUI(seconds,advanceRest,knowledge?[[knowledge.at,()=>{if(speak(knowledge.text,"normal"))knowledge.commit()},"normal"]]:[]);const controls=el('div','');controls.className='session-controls';controls.append(c);btn('Überspringen',advanceRest,controls).dataset.action='skip';if(!resuming)c.click();if(!resuming)speak("Erholungspause. Als Nächstes: "+fitnessExercises.find(x=>x[0]===session.ids[session.index])[1]+".");const end=btn('Training beenden',()=>confirmTrainingEnd(finish),controls);end.textContent='Beenden';end.dataset.action='end';}
+function cooldown(resuming=false){phase('cooldown');root.dataset.screen='cooldown';stopTimer();root.replaceChildren();trainingTimeline(session);el('h2','Lockerer Abschluss');el('p','Ruhig bewegen, Schultern und Beine lockern.');const c=timerUI(session.cooldown??120,finish);if(!resuming){c.click();speak('Bewege dich zum Abschluss locker.')}const controls=el('div','');controls.className='session-controls';controls.append(c);btn('Training abschließen',finish,controls).dataset.action='end';}
 function finish(){if(!session)return;root.dataset.screen='finish';const goHome=()=>{
  const returnToSource=singleExerciseReturn;
  singleExerciseReturn=null;
