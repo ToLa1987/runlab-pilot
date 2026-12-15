@@ -78,18 +78,6 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
   el('h3','Was habe ich trainiert?',trainingProfile);
   el('small','Deine Trainingsschwerpunkte der letzten 14 Tage',trainingProfile);
   radar(trainingProfile,CleanEvaluation.trainingDays(db,fitnessExercises,runs,fitness,today,localDay));
-  const focus=el('details','');
-  el('summary','Gezielt trainieren',focus);
-  const links=el('div','',focus);links.className='library-actions';
-  for(const [label,index,runGoal] of [['Beine',1],['Oberkörper',0],['Rumpf',2],['Beweglichkeit',4],['Ausdauer',null,2],['Schnelligkeit',null,7],['Koordination',3],['Prävention',5]]){
-    const button=el('button',label,links);
-    button.onclick=()=>{
-      if(!runGoal){window.openFitnessMix?.(index);return;}
-      document.querySelector('[data-tab="training"]').click();
-      window.openLocalRun?.(runGoal);
-    };
-  }
-
   const menu=el('div','');menu.className='redesign-menu hp-eval-main';for(const [t,hint,icon] of [['Mein Fortschritt','Werde ich besser?','trend'],['Mein Training','Was habe ich gemacht?','calendar']]){const b=el('button','',menu);b.type='button';b.setAttribute('data-eval-icon',icon);el('strong',t,b);el('small',hint,b);b.onclick=()=>{page=t==='Mein Fortschritt'?'Leistungsentwicklung':'Trainingskalender';section='';draw();root.scrollIntoView?.({block:'start'})}}
  }else if(page==='Lauftraining'){const today=DailyPlan.key(new Date());const localDay=value=>Number.isFinite(Date.parse(value))?DailyPlan.key(new Date(value)):null;
   const running=CleanEvaluation.runningWindow(runs,today,localDay);
@@ -135,10 +123,10 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
  const day=model.days.find(d=>d.date===selected);if(day){el('h3',new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(day.date)),detail);if(!day.rows.length)el('p','Keine gespeicherten Aktivitäten.',detail);for(const r of day.rows){const tile=el('div','',detail);tile.className='calendar-activity';const line=el('div','',tile);line.className='calendar-activity-line';el('strong',r.kind,line);el('small',r.detail,line);if(r.status)el('small',r.status,tile);const extra=el('details','',tile);el('summary','Details',extra);const rec=r.record||{};if(Number.isFinite(rec.seconds))el('p','Dauer: '+Math.floor(rec.seconds/60)+':'+String(Math.floor(rec.seconds%60)).padStart(2,'0')+' Min.',extra);for(const a of (Array.isArray(rec.answers)?rec.answers:Array.isArray(rec.steps)?rec.steps:[])){if(a&&a.id)el('p',name(a.id)+(Number.isFinite(a.value)?' · '+a.value+unit(a.id):''),extra);}if(rec.guided?.id)el('p','Laufprogramm: '+rec.guided.id,extra);if(!extra.querySelector('p'))el('p','Keine weiteren Details gespeichert.',extra);}}else el('p','Tippe auf einen Tag, um die Einträge zu sehen.',detail);
  }render();
  }else if(page==='Leistungsentwicklung'){
- const profile=el('section','');profile.className='radar-highlight';el('h3','Meine Leistungsentwicklung',profile);radar(profile,CleanEvaluation.performance(FitnessAthleticProfile.developmentAreas(s.test,'standard'),read('fitnesslab-reaction-measure-v1',[])),true);
+ const profile=el('section','');profile.className='radar-highlight';el('h3','Meine Leistungsentwicklung',profile);radar(profile,CleanEvaluation.performance(FitnessAthleticProfile.developmentAreas(s.test,'standard'),[]).filter(area=>area.label!=='Reaktion'),true);
  const running=el('section','');el('h3','Laufen',running);
  if(s.run.length){stats(running,[[(s.longest/1000).toFixed(2),'Längster Lauf (km)']]);const latest=[...s.run].sort((a,b)=>Date.parse(b.started)-Date.parse(a.started))[0];el('p','Letzter Lauf: '+(latest.meters/1000).toFixed(2)+' km',running);const link=el('button','Laufstrecken ansehen',running);link.onclick=()=>{section='Leistungsentwicklung';page='Lauftraining';draw();root.scrollIntoView?.({block:'start'})};}else el('p','Noch kein abgeschlossener Lauf.',running);
- el('h3','Meine Testergebnisse');
+ el('h3','Meine Testwerte');
  const comparisons=FitnessAthleticProfile.developmentAreas(s.test,'standard').flatMap(area=>area.tests);
  const testChoice=el('select','');testChoice.setAttribute('aria-label','Leistungstest für den Verlauf');
  for(const test of comparisons){const option=el('option',test.name,testChoice);option.value=test.id;}
@@ -155,19 +143,6 @@ function eligible(id){const r=Adaptive.rule(id);return r.eligible&&!r.fixed&&[0,
  testChoice.value=(comparisons.find(test=>test.last!==null)||comparisons[0]).id;
  testChoice.onchange=drawTest;drawTest();
  for(const variant of ['standard','leicht'])for(const area of FitnessAthleticProfile.developmentAreas(s.test,variant))for(const t of area.tests){if(t.last===null)continue;if(variant==='standard'&&comparisons.some(test=>test.id===t.id))continue;const tile=el('div','');tile.className='card';el('strong',t.name+(variant==='leicht'?' (leicht)':''),tile);el('p',t.last+' '+t.unit+(t.change===null?' · Erster Testwert':' · Veränderung seit dem ersten Test: '+(t.change>0?'+':'')+t.change+' '+t.unit),tile);if(t.last===t.max)el('small','Höchstwert dieses Tests erreicht. Deine maximale Leistung wurde nicht gemessen.',tile);}
- const testEntry=el('section','');testEntry.className='test-entry';
- addTestAccess(testEntry,'Leistungstest auswählen',1,()=>window.openLocalTests?.('progress'));
- const reaction=el('section','',testEntry);reaction.className='reaction-progress';
- el('h3','Reaktionstest',reaction);
- const samples=read('fitnesslab-reaction-measure-v1',[]);
- const tests=(Array.isArray(samples)?samples:[]).filter(row=>{
-   try{return row.protocol===1&&Number.isFinite(Date.parse(row.date))&&row.value===ReactionMeasure.result(row.samples);}catch{return false;}
- }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
- if(tests.length)el('p','Letzte Messung: '+tests.at(-1).value+' ms',reaction);
- else el('p','Noch keine Messung.',reaction);
-
-
-
  const measured=ids.filter(eligible);if(measured.length){const detail=el('details','');el('summary','Übungsentwicklung',detail);const pick=el('select','',detail);pick.setAttribute('aria-label','Übung auswählen');for(const id of measured){const o=el('option',name(id),pick);o.value=id;}const plot=el('div','',detail);const show=()=>{plot.replaceChildren();chart(s.exercises[pick.value],name(pick.value)+unit(pick.value),plot);};pick.onchange=show;show();el('small','Von dir bestätigt, nicht unabhängig gemessen.',detail);}else el('small','Noch keine bestätigten Trainingswerte.');
  }else if(page==='Meilensteine'){const awards=Achievements.awards(DailyPlan.key(new Date()),db.sessions,null,runs,fitness,fitnessExercises,value=>Number.isFinite(Date.parse(value))?DailyPlan.key(new Date(value)):null);el('h3','Deine Auszeichnungen');stats(panel,[[awards.filter(a=>a.earned).length+'/'+awards.length,'Erreichte Meilensteine']]);el('small','Deine Erfolge zählen langfristig. Pausen setzen sie nicht zurück. Erholung gehört zum Training. Gelöschte Trainingsdaten werden nicht berücksichtigt.');const awardGrid=el('div','');awardGrid.className='milestone-grid';for(const award of awards){const tile=el('div','',awardGrid);tile.className='card milestone-tile';awardIcon(tile,award.id,award.earned);el('strong',award.title,tile);el('p',award.description,tile);el('small',award.earned?'Erreicht':'Noch offen',tile);if(award.earned)tile.classList.add('milestone-earned')}const legacy=el('details','');el('summary','Weitere Trainingsstatistik',legacy);for(const m of Achievements.milestones(read('fitnesslab-adaptive-v1',{}).sessions||[],s.run)){el('h3',m.label,legacy);el('p','Erfasst: '+m.value.toFixed(m.label==='Laufkilometer'?1:0),legacy)}}else{
  const views=[['Trainingskalender','Trainingskalender'],['Trainingszeit und Strecke','Monatsauswertung'],['Meine Laufstrecken','Lauftraining']];

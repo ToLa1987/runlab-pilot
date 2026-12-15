@@ -3,9 +3,9 @@
  const sw=navigator.serviceWorker,anchor=document.getElementById('profile');
  if(!anchor)return;
  const panel=document.createElement('section');panel.className='card app-update-panel';panel.id='app-updates';
- const title=document.createElement('h3');title.textContent='App & Updates';const installed=document.createElement('p');installed.textContent='Installierte Version: V'+version;
+ const title=document.createElement('h3');title.textContent='Updates';const installed=document.createElement('p');installed.textContent='Installierte Version: V'+version;
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Automatische Updates aktiv.';
- const button=document.createElement('button');button.type='button';button.textContent='Nach Updates suchen';panel.append(title,installed,status,button);const destination=document.getElementById('profile-update-section');if(destination)destination.append(panel);else {panel.hidden=true;anchor.append(panel);}
+ const button=document.createElement('button');button.type='button';button.textContent='Nach Updates suchen';panel.append(status,button);const destination=document.getElementById('profile-update-section');if(destination)destination.append(panel);else {panel.hidden=true;anchor.append(panel);}
  if(!sw){status.textContent='Updates werden von diesem Browser nicht unterstützt.';button.disabled=true;return;}
  let activationTimer;let reg,checking=false,activating=false,reloadPending=false,lastCheck=0,hadController=!!sw.controller;
  const busy=()=>typeof state==='undefined'||state!=='idle'||!!window.fitnessBusy?.();

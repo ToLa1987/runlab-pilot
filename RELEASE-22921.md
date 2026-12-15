@@ -1,0 +1,2 @@
+# V2.29.21
+Eigenes Training: einspaltige Auswahlzeilen, 64px Mindesthöhe, 16px Schrift, sichtbare Auswahlmarkierung, kompakte Dauerwahl, einheitlicher Zurück-Button. Gemeinsame Menütypografie für Navigation, Laufziele, Bibliothek, Fortschritt und Profil. Laufsteuerung und Messlogik unverändert. Statische CSS-/Quellcodeprüfung; Program filters, Programs und Diagnostics model bestanden. Browsernavigation durch Umgebung blockiert; keine vollständige visuelle Abnahme.

@@ -1,0 +1,2 @@
+# V2.29.32
+Konservative CSS-Bereinigung: frühere identische Deklarationen bei exakt gleichem Selektor und gleicher Priorität entfernt; unterschiedliche Werte und Media Queries erhalten. Versionsnummer und Cache aktualisiert, fünf versionierte Tests angepasst. Acht gezielte Tests bestanden. Keine visuelle Abnahme, keine vollständige Testserie in diesem Schritt. Trainingslogik und Speicherung unverändert.

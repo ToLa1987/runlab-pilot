@@ -1,6 +1,7 @@
 /* Shared result presentation; persistence remains owned by each training flow. */
 (function(global){
   function header(add,parent,title){
+    if(parent.id!=='reaction-programs')parent.classList?.add('shared-result-surface');
     const mark=add('img','',parent);mark.className='result-crest';mark.src='tvk-wappen.png';mark.alt='';
     const heading=add('h2',title,parent);heading.tabIndex=-1;
     add('p','Ergebnis gespeichert.',parent);return heading;

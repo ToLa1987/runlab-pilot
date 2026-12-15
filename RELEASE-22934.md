@@ -1,0 +1,2 @@
+# V2.29.34
+Gezielte visuelle Vereinfachung: farblich hinterlegte Trainingsphasen ohne zusätzliche Rahmen; Reaktionsaufgabe ohne separate Kartenumrandung; Ergebniskennzahlen ohne zusätzliche Rahmen; Reaktionsphasen mit einheitlichem Radius und mindestens 44px Zusammenfassung. Auswahlbuttons, Sicherheitsfelder und Fokusmarkierungen unverändert. Nur CSS, Versionsmeta und Cachekennung geändert. Acht ausgewählte Node-Tests bestanden, Service-Worker-Syntax und CSS-Top-Level-Parser ohne Fehler. Keine visuelle Browserabnahme oder vollständige Testserie in diesem Schritt.

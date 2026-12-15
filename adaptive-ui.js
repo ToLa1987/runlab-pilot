@@ -188,7 +188,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const trainingTiles=el('div','',additional);trainingTiles.className='home-tiles';
   const extraHome=btn('Eigenes Training',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},trainingTiles);extraHome.className='area-extra';
   const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';const comboHint=document.createElement('small');comboHint.textContent='Laufen + Körperfitness';combo.append(comboHint);
-  const reactionHome=btn('Reaktion & Spielintelligenz',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('home');},trainingTiles);reactionHome.className='area-reaction';
+  const reactionHome=btn('Reaktion & Handlungsschnelligkeit',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('additional');},trainingTiles);reactionHome.className='area-reaction';
   const challengeBox=el('details','',choices);challengeBox.className='challenge-box';
   el('summary','Challenges',challengeBox);
   const count=Challenges.count(db,readHistory('runlab-history'),readHistory('athletilab-fitness-history'));
@@ -196,8 +196,8 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const unlocked=Challenges.unlocked(count,previous);try{localStorage.setItem('fitnesslab-challenges-unlocked',String(unlocked))}catch{}
   const next=Challenges.threshold(unlocked+1);
   el('p',`Nächste Challenge: ${Math.min(count,next)} / ${next} Einheiten`,challengeBox);
-  if(unlocked<1)el('p',5-count===1?'Noch 1 Einheit bis zum Leistungstest':'Noch '+(5-count)+' Einheiten bis zum Leistungstest',challengeBox);
-  btn('Mein Fortschritt',()=>window.openFitnessTestProgress?.(),challengeBox).className='local-quiet';
+  if(unlocked<1)el('small','Leistungstests ab 5 Einheiten',challengeBox);
+  const testButton=btn('Leistungstests',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalTests?.('challenge');},challengeBox);testButton.className='local-quiet';testButton.disabled=unlocked<1;
   if(unlocked>=4)el('p',`Meilenstein: ${Challenges.threshold(unlocked)} Einheiten`,challengeBox);
   if(unlocked>=12)el('small','100 Trainingseinheiten geschafft!',challengeBox);
 
@@ -383,13 +383,14 @@ window.openFitnessMix=(focus=null,from='progress')=>{
   el('h2','Eigenes Training');
   const field=el('section','');field.className='own-selection';
   el('h3','Was möchtest du trainieren?',field);
-  const options=el('div','',field);options.className='own-options';
+  el('p','Mehrere Bereiche möglich.',field).className='own-hint';
+  const options=el('div','',field);options.className='own-options';options.setAttribute('role','group');options.setAttribute('aria-label','Trainingsbereiche');
   const selected=new Set(focus===null||focus<0||focus>6?[-1]:[focus]);
   let minutes=15;
   const choices=[[-1,'Ganzkörper'],...mixAreas.map((name,i)=>[i,name])];
   const buttons=choices.map(([i,name])=>{const b=btn(name,()=>{if(i===-1){selected.clear();selected.add(-1)}else{selected.delete(-1);if(selected.has(i))selected.delete(i);else selected.add(i);if(!selected.size)selected.add(-1)}reset()},options);return [i,b]});
   el('h3','Wie lange möchtest du trainieren?',field);
-  const times=el('div','',field);times.className='own-times';
+  const times=el('div','',field);times.className='own-times';times.setAttribute('role','group');times.setAttribute('aria-label','Trainingsdauer');
   const timeButtons=[5,10,15,20,25].map(m=>[m,btn(m+' Min.',()=>{minutes=m;reset()},times)]);
   const choose=btn('Training zusammenstellen',prepare,field);choose.className='local-primary';
   const result=el('section','');
@@ -418,7 +419,7 @@ window.openFitnessMix=(focus=null,from='progress')=>{
     if(!ids.length){el('p','Wähle mehr Zeit oder andere Bereiche.',result);return;}
     appendTimeline(plan,result);const start=btn('Training starten',()=>{const current=context();if(JSON.stringify(current)!==JSON.stringify(ctx)){prepare();return;}begin(plan,'extra')},result);start.className='local-primary';
   }
-  reset();btn('‹ Zurück',()=>{if(from==='progress')document.querySelector('[data-tab="development"]').click();else document.querySelector('[data-tab="home"]').click()}).className='local-quiet';window.scrollTo(0,0);
+  reset();btn('‹ Zurück',()=>{if(from==='progress')document.querySelector('[data-tab="development"]').click();else {document.querySelector('[data-tab="home"]').click();const d=document.querySelector('#adaptive-home .additional-training');if(d)d.open=true;}}).className='redesign-back';window.scrollTo(0,0);
 };
 let singleExerciseReturn=null;
 window.openFitnessExercise=(id,returnToLibrary=false)=>{

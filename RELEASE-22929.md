@@ -1,0 +1,2 @@
+# V2.29.29
+Updated eleven historical regression tests to current menu structure and version. Navigation fixture supplies missing returnStart dependency. Removed direct training shortcuts from evaluation overview (read-only principle). Added narrow-screen wrapping, focus and press feedback. CSS parser and full test suite executed; see AUDIT-22929.txt. No storage or training engine changes. No visual acceptance or comprehensive cascade cleanup yet.

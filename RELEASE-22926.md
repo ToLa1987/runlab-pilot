@@ -1,0 +1,1 @@
+V2.29.26: Back controls share 48px minimum and master typography. Return from own training, movement reaction and combined training reopens Additional Training. Profile back labels simplified. Existing busy guards retained. Static checks only; browser navigation and all nested paths not verified.
