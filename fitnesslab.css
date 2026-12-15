@@ -2054,3 +2054,42 @@ html.fitness-redesign #adaptive-home .session-controls button[data-action=skip]:
 html.fitness-redesign #adaptive-home[data-screen=rest] .rest-preview{background:var(--fl-live-panel);border:0;color:var(--fl-live-text)}
 html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{max-width:100%;min-width:0}
 @media(max-width:360px){html.fitness-redesign #training .clean-run-menu button.run-program-choice>small{white-space:normal;overflow-wrap:anywhere}}
+
+/* V2.29.47: readable live metrics and local map styling, no new tile provider. */
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#dist){display:block!important;color:#c3d1dd!important;min-width:0;grid-column:auto;grid-row:2;text-align:center}
+html.fitness-redesign #training.run-in-progress #runControls .metrics #dist{display:block!important;color:#fff!important;font-size:clamp(24px,7vw,34px)!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics{grid-template-columns:repeat(2,minmax(0,1fr));background:#142638}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#time){grid-column:1/-1;grid-row:1}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#pace){grid-column:auto;grid-row:2;color:#c3d1dd}
+html.fitness-redesign #training.run-in-progress #runControls .metrics :is(#time,#pace){color:#fff!important}
+.normal-live-route,.fl-result-map{position:relative}
+.fl-map-light{filter:saturate(.45) contrast(.9) brightness(1.08)}
+.fl-map-dark{filter:invert(.88) hue-rotate(180deg) saturate(.55)}
+.fl-map-tools{position:absolute;right:10px;bottom:40px;display:flex;flex-direction:column;gap:3px;z-index:1}
+.fl-map-tools[hidden]{display:none!important}
+html.fitness-redesign main .fl-map-tools button{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;background:#fff!important;color:#17354d!important;border:1px solid #cbd5e1!important;border-radius:8px!important;font-size:22px!important;box-shadow:none!important;align-self:auto!important}
+html.fitness-redesign #training.run-in-progress .normal-live-route .live-route-status:not(.route-alert){display:none}
+
+/* V2.29.48: one contrast palette for every adaptive training phase. */
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]){--fl-ink:#e5eff8;--fl-line:#35495c;color:var(--fl-live-text);background:var(--fl-live-bg)}
+html.fitness-redesign body.fitness-focus #adaptive-home::before{color:var(--fl-live-accent)!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) :is(.session-timeline,.rest-preview,details,.movement-guide,.pilot-guide){background:var(--fl-live-panel)!important;color:var(--fl-live-text)!important;border:1px solid #35495c!important;box-shadow:none!important;border-radius:12px}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) :is(.session-timeline strong,details summary,details p,details li,details span,details strong){color:var(--fl-live-text)!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-next{background:var(--fl-live-control)!important;color:var(--fl-live-text)!important;border:0!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-segments span{background:#35495c!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-segments [data-state=done]{background:var(--fl-live-accent)!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-segments [data-state=current]{background:#9df4e9!important;outline:0!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) :is(.training-clock,.exercise-target){color:var(--fl-live-accent)!important;text-align:center}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-controls button{border:1px solid #35495c!important;box-shadow:none!important;min-height:44px!important;height:auto!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) details summary::marker{color:var(--fl-live-accent)}
+
+/* V2.29.49: compact media navigation */
+.media-carousel{position:relative;}
+html body .media-carousel > button.media-arrow{position:absolute;top:clamp(48px, 30vw, 150px);z-index:2;width:44px;min-width:44px;min-height:44px;height:44px;padding:0!important;margin:0!important;border:0!important;border-radius:50%;background:rgba(12,23,40,.64)!important;color:white!important;font-size:30px!important;line-height:1;display:grid;place-items:center;box-shadow:none!important;}
+.media-carousel > .media-arrow-previous{left:4px}.media-carousel > .media-arrow-next{right:4px}
+.media-carousel > .media-arrow::after,.media-carousel > .media-arrow::before{content:none!important;}
+.media-carousel > .media-position{text-align:center;font-size:12px;letter-spacing:5px;color:#159b98;margin:4px 0;}
+.media-carousel > img,.media-carousel > video{touch-action:pan-y;}
+
+/* V2.29.50: Startseitenüberschrift, unabhängig von älteren Hero-Regeln. */
+html.fitness-redesign #adaptive-home .start-choices .coach-home>h2{font-size:clamp(16px,5.6vw,22px)!important;font-weight:700!important;line-height:1.2!important;letter-spacing:normal!important;margin:0 0 12px!important;white-space:normal;overflow-wrap:normal;text-align:left!important}

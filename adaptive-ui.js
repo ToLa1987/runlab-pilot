@@ -321,7 +321,7 @@ function showPlanExercise(exercise,trigger){
   const visual=el('div','',dialog);visual.className='exercise-visual';
   const image=el('img','',visual);
   setFitnessImage(image,exercise);
-  const zoom=btn('Bild vergrößern',()=>image.click(),visual);zoom.className='exercise-zoom';
+  const zoom=btn('Vollbild',()=>image.click(),visual);zoom.className='exercise-zoom';
   if(typeof ExerciseMedia!=='undefined')ExerciseMedia.mount(visual,exercise[0],image,zoom);
   const guide=ExerciseCoaching.profile(exercise);
   el('p',guide.execution||guide.technique,dialog);dialog.append(close);
@@ -510,7 +510,7 @@ function draw(){
   visual.className='exercise-visual';
   const img=el('img','',visual);
   setFitnessImage(img,e);
-  const zoom=btn('Bild vergrößern',()=>img.click(),visual);
+  const zoom=btn('Vollbild',()=>img.click(),visual);
   zoom.className='exercise-zoom';
   if(typeof ExerciseMedia!=='undefined')ExerciseMedia.mount(visual,id,img,zoom,false);
   root.append(actions,confirmArea);
