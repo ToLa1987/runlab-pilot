@@ -1,0 +1,2 @@
+# V2.30.09 – Schritt 10.6.2
+Sechs geführte Reaktionsprogramme: lokaler Zwischenstand, Wiederaufnahme über Programmauswahl, pausierter Einstieg, keine Anrechnung der Unterbrechung, explizites Verwerfen, Löschen nach Abschluss. Signalphase startet aus Sicherheitsgründen neu. 332 Testdateien erfolgreich; Wiederaufnahmetest simuliert Neuladen für alle sechs Programme. Zwei betroffene Tests nach zusätzlicher sofortiger Speicherung erneut erfolgreich. Keine echte Browser-/Smartphone-Abnahme. Leistungstests unverändert.

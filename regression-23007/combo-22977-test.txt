@@ -1,0 +1,12 @@
+RL-P009 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6,"fitnessGroups":[1,1,1,3,3,5]}
+RL-P009 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6,"fitnessGroups":[]}
+RL-P010 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6,"fitnessGroups":[2,3,1,2,3,1]}
+RL-P010 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6,"fitnessGroups":[]}
+RL-P011 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3,"fitnessGroups":[3,3,5]}
+RL-P011 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3,"fitnessGroups":[]}
+RL-P012 normal {"fitnessSeconds":360,"runSeconds":1440,"exercises":6,"totalExercises":6,"fitnessGroups":[1,1,1,1,1,1]}
+RL-P012 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":6,"fitnessGroups":[]}
+RL-P013 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3,"fitnessGroups":[3,3,5]}
+RL-P013 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3,"fitnessGroups":[]}
+RL-P014 normal {"fitnessSeconds":540,"runSeconds":1260,"exercises":9,"totalExercises":9,"fitnessGroups":[1,1,1,2,3,1,3,3,5]}
+RL-P014 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":9,"fitnessGroups":[]}

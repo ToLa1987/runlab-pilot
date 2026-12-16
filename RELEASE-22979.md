@@ -1,0 +1,2 @@
+V2.29.79 – Teilabnahme Ergebnisdesign
+Originalwappen aus Nutzerdatei, gemeinsame Kennzahlenicons, Farben und Buttonformat, Belastungsauswahl. Lauf/Kombi: vier Hauptkennzahlen, separate Teilzeiten darunter. Keine Änderungen an Speicherung oder Trainingsengine. Fünf bestehende Ergebnis-/Feedbacktests bestanden; Syntaxprüfung app.js/result-ui.js. Kein Browser-Rendering, keine vollständige Prüfung aller Trainingsarten; weitere Soll-Ist-Abnahme offen.

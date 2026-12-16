@@ -1,0 +1,2 @@
+# V2.31.00-RC1 – Testfreigabe
+Basis V2.30.12. Versionsanzeige und Service-Worker-Cache aktualisiert. Versionsgebundene Tests inklusive RC-Suffix angepasst. Keine Änderungen an Trainingslogik, UI-Design, Vereinswappen, Animationen oder Statistik. 334/334 Node-Testdateien erfolgreich nach Anpassung zweier numerischer Versionsprüfungen. Visuelle und praktische Smartphone-Freigabe offen. Nicht als finale Produktionsversion freigegeben.

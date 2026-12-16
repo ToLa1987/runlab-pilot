@@ -2269,3 +2269,174 @@ html.fitness-redesign #profile .fl-backup [hidden],html.fitness-redesign #profil
 
 /* V2.29.71: shared vector background below GPS overlay */
 .fl-vector-parent{position:relative}.fl-vector-parent>svg{position:relative;z-index:1;display:block}.fl-vector-basemap{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:360/260;overflow:hidden;border-radius:12px;pointer-events:none;z-index:0}.fl-vector-parent>.fl-map-tools,.fl-vector-parent>a{z-index:2}.fl-vector-basemap canvas{max-width:none!important}
+
+/* V2.29.73: identical vector and SVG viewport */
+html.fitness-redesign :is(.normal-live-route,.fl-result-map).fl-vector-parent{position:relative!important;display:block!important;}
+html.fitness-redesign :is(.normal-live-route,.fl-result-map)>.fl-vector-basemap{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;height:auto!important;aspect-ratio:360/260!important;z-index:0!important;pointer-events:none!important;}
+html.fitness-redesign :is(.normal-live-route,.fl-result-map)>svg{position:relative!important;display:block;width:100%!important;height:auto!important;aspect-ratio:360/260!important;max-height:none!important;min-height:0!important;z-index:1!important;flex:none!important;}
+html.fitness-redesign :is(.normal-live-route,.fl-result-map)>.fl-map-tools{top:auto!important;bottom:auto!important;top:8px!important;right:8px!important;z-index:3!important;}
+html.fitness-redesign :is(.normal-live-route,.fl-result-map)>a{position:relative!important;background:transparent!important;color:#d4e0ea!important;font-size:10px!important;z-index:2!important;}
+html.fitness-redesign :is(.normal-live-route,.fl-result-map) .fl-map-tools button{background:#152838!important;color:white!important;}
+
+/* V2.29.74: compact shared active running dashboard */
+html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-run{--home-performance-icon:url('runner-icon.svg')}
+html.fitness-redesign #training.run-in-progress:not([hidden]){border-radius:0!important;background:#0d1927!important;box-shadow:none!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics,html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics,html.fitness-redesign #training.run-in-progress:not(.clean-free) #runControls .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;background:transparent!important;border:0!important;padding:0!important;gap:6px!important;flex:none}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){display:flex!important;flex-direction:column;justify-content:center;align-items:center;grid-column:auto!important;grid-row:auto!important;min-height:58px!important;padding:5px 3px!important;background:#152838!important;border:0!important;border-radius:10px!important;color:#d4e0ea!important;font-size:clamp(10px,2.8vw,13px)!important;line-height:1.15!important;order:0!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#time){order:-1!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#acc){display:none!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile :is(#time,#dist,#pace,#speed),html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile :is(#time,#dist,#pace,#speed){display:block!important;font-size:clamp(23px,6vw,32px)!important;color:#39d7ca!important;-webkit-text-fill-color:#39d7ca!important;line-height:1.1!important;font-weight:750!important;font-variant-numeric:tabular-nums}
+html.fitness-redesign #training.run-in-progress #runControls .controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;flex:none}
+html.fitness-redesign #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop){display:flex!important;flex-direction:column!important;gap:4px!important;min-height:64px!important;padding:6px 2px!important;background:#1c3041!important;border:0!important;border-radius:12px!important;font-size:clamp(10px,3vw,13px)!important;color:#fff!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #pause{color:#39d7ca!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #stop{color:#ef8585!important;order:3}
+html.fitness-redesign #training.run-in-progress #runControls .controls #lock{order:2}
+html.fitness-redesign #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop)::before{width:26px!important;height:26px!important;flex:0 0 26px!important;background:currentColor!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #pause:not([data-run-paused="true"])::before{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='black' stroke-width='1.8'/%3E%3Cpath d='M9 7h2v10H9zm4 0h2v10h-2z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+.fl-live-pace-legend{display:none}
+html.fitness-redesign #training.run-in-progress .fl-live-pace-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;color:#d4e0ea;font-size:11px;flex:none}
+.fl-live-pace-legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#2163a5}
+.fl-live-pace-legend span:nth-child(2)::before{background:#35bd78}.fl-live-pace-legend span:nth-child(3)::before{background:#f5c542}.fl-live-pace-legend span:nth-child(4)::before{background:transparent;border-top:2px dashed #94a3b8;border-radius:0;height:2px;vertical-align:middle}
+html.fitness-redesign :is(.shared-result-surface,#run-finish-card) h2:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+
+/* V2.29.75 shared completion presentation */
+html.fitness-redesign .result-trophy{display:block;width:40px;height:40px;margin:6px auto;color:#39d7ca}
+html.fitness-redesign .result-trophy svg{display:block;width:100%;height:100%}
+html.fitness-redesign :is(.shared-result-surface,#ci-completion,#run-finish-card,.shared-measurement-result){border-radius:0!important}
+html.fitness-redesign :is(.shared-result-surface,#ci-completion) h2:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+html.fitness-redesign .shared-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+/* V2.29.76: shared voluntary effort feedback */
+.effort-screen,.effort-screen::backdrop{background:#0d1927!important;color:#fff!important;border-radius:0!important}
+.session-feedback.card{background:#0d1927!important;color:#fff!important;border:0!important;box-shadow:none!important;padding:12px!important;margin:0!important}
+.session-feedback h3{font-size:22px!important;color:#fff!important;margin:0 0 8px!important}.session-feedback p{color:#b5c5d3!important;font-size:16px!important;margin:0 0 12px!important}.session-feedback [role=group]{gap:8px!important}
+.session-feedback button.effort-option{display:flex!important;align-items:center;gap:12px;text-align:left;background:#172638!important;color:#fff!important;border:1px solid #354456!important;border-radius:12px!important;min-height:56px!important;padding:10px 14px!important;margin:0!important;font-size:16px!important}
+.session-feedback button.effort-option[aria-pressed=true]{border:2px solid #36c9c1!important;background:#203744!important}.effort-number{font-weight:700;width:22px}.effort-label{flex:1}.effort-bars{display:flex;align-items:flex-end;gap:3px;height:24px}.effort-bars i{width:5px;border-radius:2px;background:#354456;height:8px}.effort-bars i:nth-child(2){height:12px}.effort-bars i:nth-child(3){height:16px}.effort-bars i:nth-child(4){height:20px}.effort-bars i:nth-child(5){height:24px}.effort-level-1{--effort:#64b5ed}.effort-level-2{--effort:#50cba2}.effort-level-3{--effort:#36c9c1}.effort-level-4{--effort:#efb44b}.effort-level-5{--effort:#ef7777}.effort-bars i.filled{background:var(--effort)}
+.session-feedback button.effort-next{width:100%;background:#36c9c1!important;color:#0d1927!important;border:0!important;border-radius:12px!important;min-height:48px!important;font-weight:700}.session-feedback button.effort-next:disabled{opacity:.45}.effort-screen button.effort-skip{background:transparent!important;color:#b5c5d3!important;border:0!important;width:100%;min-height:48px}.session-feedback .effort-privacy{font-size:14px!important;text-align:center;margin:12px 0 0!important}.session-feedback [role=status]:empty{display:none}
+
+/* V77 result layout audit */
+html.fitness-redesign .shared-measurement-result{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;box-sizing:border-box;overflow:auto;padding:24px 16px max(24px,env(safe-area-inset-bottom));}
+html.fitness-redesign #ci-completion-metrics:has(.shared-result-metrics){display:block;}
+
+/* V77 shared result action and motivation */
+html.fitness-redesign .shared-result-action{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px!important;font-size:16px!important}
+html.fitness-redesign .shared-result-action svg{width:20px;height:20px;flex:none}
+html.fitness-redesign .result-motivation{font-size:16px;line-height:1.45;text-align:center;margin:8px auto 16px;max-width:34ch}
+
+/* V2.29.79: supplied result design reference */
+html.fitness-redesign :is(.shared-result-surface,#run-finish-card,#ci-completion,.shared-measurement-result){background:#101b29!important;color:#edf5fa!important}
+html.fitness-redesign .shared-result-metrics>div{background:#172837!important;border-radius:10px!important;min-height:96px!important;gap:7px!important}
+html.fitness-redesign .shared-result-metrics strong{color:#32c3bd!important;font-size:clamp(19px,5vw,24px)!important}
+html.fitness-redesign .shared-result-metrics span{color:#e5eff8!important;font-size:13px!important}
+.result-metric-icon{order:-1;display:block;width:22px;height:22px;margin:0 auto}.result-metric-icon svg{width:100%;height:100%}
+html.fitness-redesign .shared-result-action{width:100%!important;max-width:none!important;background:#32c3bd!important;color:#101b29!important;border-radius:12px!important;min-height:52px!important}
+html.fitness-redesign .shared-result-surface .result-crest{width:64px;height:64px;object-fit:contain}
+.effort-option::after{content:'';width:14px;height:14px;border-radius:50%;background:#788a9b;flex:none}.effort-option[aria-pressed=true]::after{background:transparent;border:1px solid #32c3bd;box-sizing:border-box}.effort-option[aria-pressed=true] .effort-number{color:#32c3bd}
+
+/* V2.29.80: shared supplied runner symbol */
+html.fitness-redesign #adaptive-home .start-choices .coach-primary-actions .coach-run{--home-performance-icon:url('runner-reference.png')}
+html.fitness-redesign #training.run-in-progress #activeGoal{display:block!important;position:relative;min-height:44px;padding-right:60px!important;box-sizing:border-box}
+html.fitness-redesign #training.run-in-progress #activeGoal::after{content:'';position:absolute;right:0;top:0;width:52px;height:42px;background:url('runner-reference.png') center/contain no-repeat;pointer-events:none}
+
+/* V2.29.81: shared live metrics, one line including units */
+html.fitness-redesign #training.run-in-progress #runControls .metrics,html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics,html.fitness-redesign #training.run-in-progress:not(.clean-free) #runControls .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;container-type:inline-size}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)),html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){min-width:0!important;padding:5px 1px!important;min-height:64px!important;box-sizing:border-box;font-size:clamp(8px,2.7cqw,11px)!important;overflow-wrap:anywhere}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile :is(#time,#dist,#pace,#speed),html.fitness-redesign #training.clean-free.run-in-progress #runControls .metrics .tile :is(#time,#dist,#pace,#speed){font-size:clamp(8px,2.65cqw,13px)!important;white-space:nowrap!important;overflow-wrap:normal!important;color:#39d7ca!important;-webkit-text-fill-color:#39d7ca!important;letter-spacing:-.025em}
+
+/* V2.29.83: shared live metric pictograms */
+#runControls .live-metric-icon{display:none}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .live-metric-icon{display:block;width:18px;height:18px;flex:none;margin:0 auto 3px;color:#c5d5df}
+
+/* V2.29.84: live map controls inside map; compact settings below. */
+html.fitness-redesign .normal-live-route>details:not([hidden]){position:relative!important;inset:auto!important;max-height:none!important;background:transparent!important;color:#d4e0ea!important;padding:4px 8px!important;font-size:11px;z-index:2;}
+html.fitness-redesign .normal-live-route .live-route-status{padding:4px 8px;font-size:11px;}
+.fl-live-pace-legend span::before{width:18px;height:4px;border-radius:4px;vertical-align:middle;}
+
+/* V2.29.85: shared active run controls */
+html.fitness-redesign #training.run-in-progress #runControls .controls{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop){box-sizing:border-box;grid-column:auto!important;width:100%!important;height:68px!important;min-height:68px!important;justify-content:center!important;align-items:center!important;border:1px solid currentColor!important;background:transparent!important;white-space:nowrap!important;letter-spacing:0!important;font-size:clamp(10px,3vw,13px)!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #pause{color:#38c77a!important;-webkit-text-fill-color:#38c77a!important;order:0!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #lock{color:#e1e8ef!important;-webkit-text-fill-color:#e1e8ef!important;order:1!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #stop{color:#ef6262!important;-webkit-text-fill-color:#ef6262!important;order:2!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls #pause[data-run-paused="true"]::before{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l14 8-14 8z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+
+/* V2.29.86: identical active metrics across free and guided modes. */
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(.live-metric-icon)::before{content:none!important;display:none!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){grid-row:1!important;min-height:64px!important}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#time) #time,html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#dist) #dist,html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#pace) #pace,html.fitness-redesign #training.run-in-progress #runControls .metrics .tile:has(#speed) #speed{font-size:clamp(8px,2.65cqw,13px)!important}
+/* V2.29.94: free-run preview and shared active controls */
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls{display:flex!important;flex-direction:column;background:#101b29!important;color:#edf5fa!important;gap:8px}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #activeGoal{display:block!important;order:-3;min-height:44px;background:url('runner-reference.png') right center/52px 42px no-repeat;color:#edf5fa!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #activeGoal:empty::before{content:'Freier Lauf'}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .controls{order:10!important;grid-template-columns:1fr!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .controls :is(#pause,#lock,#stop){display:none!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #start{background:#39d7ca!important;color:#101b29!important;min-height:58px!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px;container-type:inline-size}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .metrics .tile:has(#acc){display:none!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .metrics .tile{grid-column:auto!important;grid-row:auto!important;background:#152838!important;color:#d4e0ea!important;min-width:0;padding:4px 1px!important;font-size:11px!important;text-align:center}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .metrics .tile b{font-size:clamp(9px,3.2cqw,14px)!important;color:#39d7ca!important;white-space:nowrap}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) .live-metric-icon{display:block;width:22px;height:22px;margin:0 auto 5px;color:#39d7ca}
+html.fitness-redesign #training:is(.clean-free,.run-in-progress) #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){min-height:96px!important;justify-content:center}
+html.fitness-redesign #training.run-in-progress #runControls .metrics .tile :is(#time,#dist,#speed){font-size:clamp(10px,3.3cqw,15px)!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop){flex-direction:row!important;gap:4px!important}
+html.fitness-redesign #training:is(.clean-free,.run-in-progress) .normal-live-route>svg{height:clamp(200px,43dvh,460px)!important;width:100%!important}
+html.fitness-redesign #training:is(.clean-free,.run-in-progress) .normal-live-route>.fl-map-tools{top:auto!important;bottom:48px!important;right:8px!important;gap:4px!important}
+html.fitness-redesign #training:is(.clean-free,.run-in-progress) .normal-live-route .fl-map-tools button{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-height:24px!important;font-size:14px!important}
+html.fitness-redesign #training:is(.clean-free,.run-in-progress) .fl-live-pace-legend{display:flex;justify-content:center;gap:4px 7px;font-size:10px;color:#d4e0ea}
+.fl-live-pace-legend span:nth-child(4)::before{background:#ef6262;border:0;height:4px;border-radius:4px}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .controls #start{grid-column:auto!important;order:1}
+html.fitness-redesign #training.clean-free:not(.run-in-progress) #runControls .controls .redesign-back{display:block!important;grid-column:auto!important;order:0;margin:0!important;min-height:58px!important;color:#edf5fa!important;border:1px solid #edf5fa!important;background:transparent!important}
+html.fitness-redesign #training.run-in-progress #runControls .controls .redesign-back{display:none!important}
+
+/* Guided preview */
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls{display:flex!important;flex-direction:column;background:#101b29!important;color:#edf5fa!important;gap:8px}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #activeGoal{display:block!important;order:-3;min-height:44px;background:url('runner-reference.png') right center/52px 42px no-repeat;color:#edf5fa!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #activeGoal:empty::before{content:'Freier Lauf'}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .controls{order:10!important;grid-template-columns:1fr!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .controls :is(#pause,#lock,#stop){display:none!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #pilotStart{background:#39d7ca!important;color:#101b29!important;min-height:58px!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px;container-type:inline-size}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .metrics .tile:has(#acc){display:none!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .metrics .tile{grid-column:auto!important;grid-row:auto!important;background:#152838!important;color:#d4e0ea!important;min-width:0;padding:4px 1px!important;font-size:11px!important;text-align:center}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .metrics .tile b{font-size:clamp(9px,3.2cqw,14px)!important;color:#39d7ca!important;white-space:nowrap}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) .live-metric-icon{display:block;width:22px;height:22px;margin:0 auto 5px;color:#39d7ca}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .controls #pilotStart{grid-column:auto!important;order:1}
+html.fitness-redesign #training.clean-guided-preview:not(.run-in-progress) #runControls .controls .redesign-back{display:block!important;grid-column:auto!important;order:0;margin:0!important;min-height:58px!important;color:#edf5fa!important;border:1px solid #edf5fa!important;background:transparent!important}
+#training.clean-guided-preview.run-in-progress #pilotStart,#training.clean-guided-preview:not(.run-in-progress) .run-live-phase{display:none!important}
+
+/* Daily fitness preview: same action order as running preview. */
+html.fitness-redesign #adaptive-home .fitness-preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+html.fitness-redesign #adaptive-home .fitness-preview-actions button{min-height:58px!important;width:100%;margin:0!important;display:flex;align-items:center;justify-content:center;gap:6px;font-size:clamp(12px,3.5vw,16px)!important}
+html.fitness-redesign #adaptive-home .fitness-preview-actions button:first-child::before{content:'←';font-size:20px}
+html.fitness-redesign #adaptive-home .fitness-preview-actions button:last-child::before{content:'▶';font-size:18px}
+html.fitness-redesign #adaptive-home .fitness-preview-actions button:disabled{opacity:.45}
+
+html.fitness-redesign #ci-start-bar:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+html.fitness-redesign #ci-start-bar button{min-height:58px!important;width:100%;margin:0!important;font-size:clamp(12px,3.5vw,16px)!important}
+html.fitness-redesign #ci-back{background:#e6edf5;color:#102744}
+
+/* Reaction preview: shared two-column start order. */
+html.fitness-redesign #reaction-programs .rp-start-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+html.fitness-redesign #reaction-programs .rp-start-bar button{min-height:58px!important;width:100%;margin:0!important;font-size:clamp(12px,3.5vw,16px)!important}
+html.fitness-redesign #reaction-programs .rp-back{background:#e6edf5;color:#102744}
+html.fitness-redesign #reaction-programs .rp-start:disabled{opacity:.45}
+html.fitness-redesign #reaction-programs .rp-preflight label{display:flex;align-items:center;gap:8px}
+
+#mode-diagnostics .rp-start-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mode-diagnostics .rp-start-bar[hidden]{display:none}#mode-diagnostics .rp-start-bar button[hidden]{display:none}#mode-diagnostics #diag-stop{grid-column:1/-1}#mode-diagnostics #diag-start-safety{display:flex;align-items:center;gap:8px}#mode-diagnostics #diag-start-safety[hidden]{display:none}
+
+/* V2.30.04: version in the shared header, separate row to avoid crest overlap. */
+html.fitness-redesign main>.brand #app-version{grid-column:2;grid-row:2;justify-self:end;align-self:start;position:static;margin:0;color:#d0e4f6;font-size:10px;line-height:1.2;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
+html.fitness-redesign main>.brand #app-version:empty{display:none!important}
+
+/* V2.30.05: diagnostic preview only, not active stop control. */
+html.fitness-redesign #mode-diagnostics .rp-start-bar :is(#diag-back,#diag-start){min-height:58px!important;width:100%;margin:0!important;font-size:clamp(12px,3.5vw,16px)!important}
+
+/* V2.30.06: shared readable metric typography; keep four columns and map controls. */
+html.fitness-redesign #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){min-height:96px!important;justify-content:center}
+html.fitness-redesign #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)) :is(#time,#dist,#pace,#speed){font-size:clamp(10px,3.3cqw,16px)!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.15;letter-spacing:-.025em}
+.combo-safety-dialog{max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;border:1px solid #355575;border-radius:20px;padding:24px;background:#102744;color:#fff}.combo-safety-dialog::backdrop{background:rgba(0,0,0,.65)}.combo-safety-dialog .controls{display:grid;gap:10px}.combo-safety-dialog button{min-height:48px;white-space:normal}
+
+/* V2.30.11: compact safety lists and consistent actions */
+.combo-safety-dialog .safety-points{list-style:disc;padding-inline-start:1.25em;margin:12px 0;line-height:1.4}.combo-safety-dialog .safety-points li{margin-block:6px}.combo-safety-dialog h3{margin-block:14px 6px}.combo-safety-dialog .safety-actions{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.combo-safety-dialog .safety-actions button[data-area="no"]{grid-column:1/-1}.combo-safety-dialog{max-height:calc(100dvh - 32px);overflow-y:auto}

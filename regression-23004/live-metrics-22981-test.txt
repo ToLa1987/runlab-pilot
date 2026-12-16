@@ -1,0 +1,1 @@
+Live metric formatting: 5 assertions passed

@@ -1,0 +1,2 @@
+# V2.29.78 – Historie und Statistik
+Kombination bleibt ein Datensatz. Monatszeit getrennt, Wochen-Gesamtzeit unverändert, Lauftrend und Laufvergleich mit Laufzeit. Historie zeigt Teilzeiten und Übungszahl; Abbruch sichtbar. Sicherheitsalternative ohne Fitnessübungen erzeugt keine entsprechenden Fitness-Radartage. Alte Daten unverändert; keine Rekonstruktion fehlender Teilzeiten. Kombi-Kilometersplits ausgeblendet, da reine Laufzeit je Kilometer nicht gespeichert ist. Radar bleibt programmbezogene Aktivitätsanzeige, keine Leistungsmessung. Keine Browser-/Geräteabnahme.

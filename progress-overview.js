@@ -13,7 +13,7 @@ function summarize(rows,days,raw,now=new Date()){
  const monthStart=new Date(now.getFullYear(),now.getMonth(),1);
  const month=rows.filter(r=>Date.parse(r.started)>=+monthStart&&Date.parse(r.started)<=+now&&['completed','recorded'].includes(r.status));
  const monthActivity={days:new Set(month.map(r=>DailyPlan.key(new Date(r.started)))).size,seconds:month.reduce((a,r)=>a+(Number.isFinite(r.seconds)&&r.seconds>=0?r.seconds:0),0),missingDuration:month.filter(r=>!Number.isFinite(r.seconds)||r.seconds<0).length};
- return {monthActivity,calendar,seconds,missingDuration,days:new Set(current.filter(r=>r.status==='completed'||r.status==='recorded').map(r=>DailyPlan.key(new Date(r.started)))).size,fitness:current.filter(r=>r.status==='completed').length,runs:current.filter(r=>r.category==='run').length,due:due.length,done:done.length,effort};
+ return {monthActivity,calendar,seconds,missingDuration,days:new Set(current.filter(r=>r.status==='completed'||r.status==='recorded').map(r=>DailyPlan.key(new Date(r.started)))).size,fitness:current.filter(r=>r.status==='completed'&&r.category!=='run').length,runs:current.filter(r=>r.category==='run').length,due:due.length,done:done.length,effort};
 }
 return {summarize};})();
 if(typeof module!=='undefined')module.exports=ProgressOverview;

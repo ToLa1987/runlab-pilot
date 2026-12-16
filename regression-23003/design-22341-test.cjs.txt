@@ -1,0 +1,1 @@
+Design override checks passed (static, not browser rendering)

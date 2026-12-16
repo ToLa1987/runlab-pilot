@@ -1,0 +1,17 @@
+evalmachine.<anonymous>:7
+};stopTimer();const s=session;if(s.done===0){session=null;if(!save()){session=s;db.draft=s;root.replaceChildren();el('h2','Speicherung fehlgeschlagen');btn('Erneut versuchen',finish);return}root.replaceChildren();const card=el('section','');card.className='daily-result';FitnessResultUI.header(el,card,'Training beendet');card.querySelector('p').hidden=false;card.querySelector('p').textContent='Keine Übung abgeschlossen. Die Einheit zählt nicht als Trainingserfolg.';FitnessResultUI.action(el,root,goHome);return}};finish()
+                                                                                                                                                                                                                                                                               ^
+
+ReferenceError: FitnessResultUI is not defined
+    at finish (evalmachine.<anonymous>:7:272)
+    at evalmachine.<anonymous>:7:518
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.<anonymous> (/tmp/fl3001/voice-finish-224261-test.cjs:3:277)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+
+Node.js v22.16.0

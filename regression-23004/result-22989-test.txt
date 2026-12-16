@@ -1,0 +1,1 @@
+Adaptive result rows and distribution passed

@@ -1,4 +1,4 @@
 const assert=require('node:assert/strict');const fs=require('node:fs');const s=fs.readFileSync('adaptive-ui.js','utf8');const f=s.slice(s.indexOf('function finish(){'),s.indexOf('setInterval(()=>{if(session&&activeSince'));
 assert.ok(f.indexOf('const before=new Set')<f.indexOf('db.sessions.unshift'));
 assert.ok(f.indexOf('if(!ok)')<f.indexOf('Neue Meilensteine'));
-assert.ok(f.includes('!before.has(a.id)'));assert.ok(f.includes('formatTrainingClock(record.seconds)'));assert.ok(!f.includes('offerExtension(s.date)'));assert.ok(f.includes("FitnessResultUI.action(el,root,"));assert.ok(f.includes('SessionFeedback.prompt'));console.log('Finish wiring passed');
+assert.ok(f.includes('!before.has(a.id)'));assert.ok(f.includes('FitnessResultUI.adaptiveRows(record,single,formatTrainingClock)'));require('./result-ui');assert.deepEqual(FitnessResultUI.adaptiveRows({seconds:65,done:1,total:1},false,s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))[0],['Aktive Trainingszeit','1:05']);assert.ok(!f.includes('offerExtension(s.date)'));assert.ok(f.includes("FitnessResultUI.action(el,root,"));assert.ok(f.includes('SessionFeedback.prompt'));console.log('Finish wiring passed');

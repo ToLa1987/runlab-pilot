@@ -1,0 +1,2 @@
+# V2.29.86 – Laufvarianten
+Gemeinsames Dashboard für freien Lauf und alle 18 Programme (davon 6 Kombinationen) im Quellcode abgeglichen. Alte Pseudo-Icons im aktiven Dashboard unterdrückt; gemeinsame Kennzahlenhöhe, Zeile und Schriftgröße explizit vereinheitlicht. Keine Änderung an GPS, Trainingslogik oder Speicherung. Versionsgebundene Tests auf aktuellen Stand aktualisiert. 10 Testdateien erfolgreich, Syntax app.js und sw.js geprüft. Kein interaktiver Browser-/Smartphone-Test; CSS-Darstellung noch offen.

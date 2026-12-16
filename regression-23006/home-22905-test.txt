@@ -1,0 +1,1 @@
+Home reaction entry, measurement retention and spacing source checks passed

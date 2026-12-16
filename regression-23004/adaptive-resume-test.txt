@@ -1,0 +1,13 @@
+Adaptive UI: phased timer persistence across reloads passed
+Adaptive UI: timed sides, reload, completion and skip passed
+Adaptive UI: download and restore of a paused second side passed
+Adaptive UI: free exercise and daily extension passed
+Adaptive UI: compact weekly progress and personal improvement passed
+Adaptive UI: fixed weekly plan remains available regardless of calendar settings
+Home hierarchy checks passed
+Stale confirmation cannot advance repeated exercise
+Repetition exercise explicit restart passed
+Stale rest skip cannot restart active exercise
+Manual pause and resume preserve repetitions and active time
+Repetition progress survives full reload
+Plan preview returns to the same plan and preserves its Start action

@@ -1,0 +1,2 @@
+# V2.29.88
+Zirkel-Ergebnis: aktive Zeit, abgeschlossene Übungsstationen, bestätigte Wiederholungen (nur abgeschlossene Stationen), Abschlussquote bezogen auf geplante Übungsstationen ohne Pausen/Aufwärmen ohne Übungs-ID. Gemeinsame Kennzahlenkomponente blendet nicht endliche Zahlen aus; echte Null bleibt sichtbar. Keine Änderung der Speicherung. Sechs Testdateien und vier Syntaxprüfungen bestanden. Adaptive Wiederholungswerte, Verteilungsbalken und visueller Gesamtvergleich bleiben offen.

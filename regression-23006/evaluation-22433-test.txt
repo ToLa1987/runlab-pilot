@@ -1,0 +1,2 @@
+Compact evaluation structure passed
+Test diagram: empty, baseline and comparison checked

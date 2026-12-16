@@ -1,0 +1,2 @@
+# V2.29.84
+Live map: yellow fast segments (same threshold as before), kilometer markers for measured segments, recenter/fit route button, accessible map settings below map, compact status and line legend. Result map fast color aligned. GPS recording and training logic unchanged. Four existing tests passed; browser and smartphone visual validation pending. Controls positioned at upper right rather than lower right to avoid footer overlap.

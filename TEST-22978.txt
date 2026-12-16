@@ -1,0 +1,31 @@
+=== history-test.cjs ===
+history OK
+=== progress-overview-test.cjs ===
+Progress overview passed
+=== progress-month-22708-test.cjs ===
+Monthly activity and comparable best values passed
+=== progress-week-22607-test.cjs ===
+Weekly activity passed
+=== evaluation-2801-test.cjs ===
+Evaluation menu static checks passed
+=== radar-22365-test.cjs ===
+=== combo-22977-test.cjs ===
+RL-P009 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6}
+RL-P009 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6}
+RL-P010 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6}
+RL-P010 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6}
+RL-P011 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3}
+RL-P011 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3}
+RL-P012 normal {"fitnessSeconds":360,"runSeconds":1440,"exercises":6,"totalExercises":6}
+RL-P012 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":6}
+RL-P013 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3}
+RL-P013 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3}
+RL-P014 normal {"fitnessSeconds":540,"runSeconds":1260,"exercises":9,"totalExercises":9}
+RL-P014 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":9}
+=== backup-test.cjs ===
+Backup checks passed
+Draft roundtrip, validation, merge and exact rollback passed
+Circuit backup: active roundtrip, conflict, completed record and invalid time passed
+Voice preferences backup roundtrip and validation passed
+=== combo-history-22978-test.cjs ===
+12 complete/alternative and 12 aborted records + legacy passed

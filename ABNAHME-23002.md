@@ -1,0 +1,4 @@
+# V2.30.02 – Schritt 9.4.2
+Basis V2.30.01. Produktivänderung: live-route.js blendet SVG ohne gültigen Kartenrahmen aus, statt eine leere Fläche zu zeigen. Versionsmetadaten und Cache aktualisiert.
+Testkorrekturen: Abschlusszeit prüft delegierte adaptiveRows-Funktion; Navigation berücksichtigt guided-preview und das Umhängen des Startbuttons; Laufaccordion prüft Öffnen ohne Autostart und Busy-Schutz; Voice-Finish erhält fehlende ResultUI/DOM-Stubs (kein Audiotest); GPS-Test erhält DOM-Stubs, aktuellen Statustext und rote Farbe für die sehr hohe simulierte Geschwindigkeit. Versionsassertionen aktualisiert.
+Alle 328 Node-Testdateien erneut ausgeführt, siehe TEST-23002.txt und regression-23002/. Keine visuelle Browser-, echte GPS- oder Audioabnahme. Quellcodeguards und DOM-Simulation sind keine vollständigen Bedienungstests.

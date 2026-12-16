@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');require('./result-ui.js');const ui=global.FitnessResultUI;
+function add(tag,text,parent){const n={tag,text,children:[],setAttribute(){}};parent.children.push(n);return n;}
+const parent={children:[]};const d=ui.circuitDistribution(add,parent,[{id:'a'},{id:'a'},{id:'b'},{id:'b',skipped:true},{name:'Pause'}],id=>id==='a'?1:2);assert.equal(d.children[2].children[0].text,'Beine · 67 %');assert.equal(d.children[3].children[0].text,'Rumpf · 33 %');assert.equal(d.children[2].children[1].max,3);assert.equal(ui.circuitDistribution(add,parent,[{id:'a',skipped:true}],()=>1),null);console.log('Circuit distribution passed');

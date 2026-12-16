@@ -21,6 +21,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       this.children = [];
       this.dataset = {};
       this.style = {};
+      this.classList = {add: (...names) => {this.className = [...new Set([...(this.className || "").split(/\s+/).filter(Boolean), ...names])].join(" ");}};
     }
     append(...children) { for(const child of children){this.children = this.children.filter(x=>x!==child); this.children.push(child);} }
     prepend(child) { this.children = this.children.filter(x=>x!==child); this.children.unshift(child); }
@@ -102,7 +103,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
   const root = elements.home.children[0];
   return {
     click(label, parent = elements.home) {
-      const button = [...parent.descendants()].find(child => child.tag === 'button' && child.textContent === label);
+      const button = [...parent.descendants()].find(child => child.tag === 'button' && (child.textContent === label || child.children.some(n => n.className === 'effort-label' && n.textContent === label)));
       assert.ok(button, label);
       button.click();
     },
@@ -222,10 +223,20 @@ app.finishAnimation();
 assert.ok(app.contains('Training geschafft!'));
 assert.ok(app.contains('Ergebnis gespeichert.'));
 assert.ok(!app.contains('Wie anstrengend war dein Training?'));
-assert.ok(app.contains('2 von 2'));
+const resultGrid = app.nodes.find(node => (node.className || '').split(' ').includes('shared-result-metrics'));
+assert.ok(resultGrid, 'Gemeinsames Kennzahlenfeld fehlt');
+function resultMetric(label) {
+  const cell = resultGrid.children.find(node => node.children.some(child => child.tag === 'span' && child.textContent === label));
+  assert.ok(cell, 'Kennzahl fehlt: ' + label);
+  return String(cell.children.find(child => child.tag === 'strong')?.textContent);
+}
+assert.equal(resultMetric('Übungen'), '2');
+assert.equal(resultMetric('Abschlussquote'), '100 %');
 assert.ok(app.contains('Aktive Trainingszeit'));
 app.click('Zur Startseite');
 app.click('Genau richtig');
+assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort, undefined);
+app.click('Weiter');
 assert.equal(JSON.parse(storage.get(key)).sessions[0].sessionEffort,3);
 app = loadApp();
 assert.equal(JSON.parse(storage.get(key)).sessions.length, 1);
@@ -359,17 +370,14 @@ async function verifyImportedBackup(){
   storage.clear();
   app = loadTimed();
   app.openExercise('FIT-003');
+  assert.equal(draft(),null);
+  assert.ok(app.contains('Zurück') && app.contains('Starten'));
+  app.click('Zurück');assert.equal(draft(),null);
+  app.openExercise('FIT-003');app.click('Starten');
   assert.equal(draft().kind,'single');
-  const startIndex=app.nodes.findIndex(node=>node.tag==='button'&&node.textContent==='Übung starten');
-  const imageIndex=app.nodes.findIndex(node=>node.tag==='img');
-  const detailsIndex=app.nodes.findIndex(node=>node.tag==='details'&&[...node.descendants()].some(n=>n.textContent==='Kurzer Technikhinweis'));
-  assert(imageIndex>=0&&imageIndex<startIndex&&startIndex<detailsIndex);
   assert.ok(app.contains('Ausführliche Anleitung'));
-  assert.ok([...app.nodes[detailsIndex].descendants()].some(node=>node.textContent==='Kurzer Technikhinweis'));
-  assert.ok(!app.nodes[detailsIndex].open);
   assert.equal(app.nodes.find(node=>node.textContent==='Übung geschafft').hidden,true);
   assert.deepEqual(draft().ids,['FIT-003']);
-  app.click('Übung starten');
   app.advance(8000);
   assert.equal(app.nodes.find(node=>node.textContent==='Übung geschafft').hidden,false);
   app.click('Übung geschafft');

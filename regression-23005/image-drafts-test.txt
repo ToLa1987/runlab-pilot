@@ -1,0 +1,1 @@
+Image paths and offline cache verified

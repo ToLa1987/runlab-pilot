@@ -1,0 +1,4 @@
+GPS UI: immediate checkpoint, paused reload, monotonic timing and guided save retry passed
+GPS UI: guided progress survives a reload while paused
+Guided restart: distance, confirmation and substitute phase passed
+GPS interruption tests passed

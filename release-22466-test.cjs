@@ -10,8 +10,8 @@ const R = require('./adaptive-requirements');
 const scope = 'https://example.test/fitness/';
 const old = 'runlab-v22453-'+encodeURIComponent(scope);
 const html=fs.readFileSync('index.html','utf8');
-const version=html.match(/name="fitnesslab-version" content="([\d.]+)"/)[1];
-const newCache = 'runlab-v'+version.replaceAll('.','')+'-'+encodeURIComponent(scope);
+const version=html.match(/name="fitnesslab-version" content="([\d.]+(?:-RC\d+)?)"/)[1];
+const newCache = 'runlab-v'+version.replaceAll('.','').toLowerCase()+'-'+encodeURIComponent(scope);
 const caches = new Map([[old,new Set()]]);
 const events = {};
 const self = {registration:{scope},location:{origin:new URL(scope).origin},

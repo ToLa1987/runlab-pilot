@@ -277,3 +277,5 @@ main .redesign-menu .run-goal-grid button{padding:12px 25px 12px 12px}main .rede
 
 #shield.on{background:#000;color:#aaa} #shield.on b,#shield.on p,#shield.on small{color:#999} #shield.on button{background:#171717;color:#bbb} #shield.on #unlockEmergency{font-size:12px;margin-top:24px;min-height:44px}
 .route-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.route-controls button{min-height:44px;padding:8px 12px}.route-controls+ p{font-size:.85rem}
+
+.result-distribution{display:grid;gap:8px;margin:16px 0;text-align:left}.result-distribution h3,.result-distribution p{margin:0}.result-distribution progress{display:block;width:100%;height:8px;accent-color:#39d7ca}.result-distribution span{font-size:.85rem}

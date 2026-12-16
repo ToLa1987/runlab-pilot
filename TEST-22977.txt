@@ -1,0 +1,30 @@
+RL-P009 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6}
+RL-P009 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6}
+RL-P010 normal {"fitnessSeconds":360,"runSeconds":1140,"exercises":6,"totalExercises":6}
+RL-P010 alternative {"fitnessSeconds":0,"runSeconds":1500,"exercises":0,"totalExercises":6}
+RL-P011 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3}
+RL-P011 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3}
+RL-P012 normal {"fitnessSeconds":360,"runSeconds":1440,"exercises":6,"totalExercises":6}
+RL-P012 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":6}
+RL-P013 normal {"fitnessSeconds":180,"runSeconds":1020,"exercises":3,"totalExercises":3}
+RL-P013 alternative {"fitnessSeconds":0,"runSeconds":1200,"exercises":0,"totalExercises":3}
+RL-P014 normal {"fitnessSeconds":540,"runSeconds":1260,"exercises":9,"totalExercises":9}
+RL-P014 alternative {"fitnessSeconds":0,"runSeconds":1800,"exercises":0,"totalExercises":9}
+pilot-report-test.cjs
+Report OK
+run-programs-test.cjs
+Run programs OK
+pilot-test.cjs
+Pilot engine tests passed
+result-ui-test.cjs
+Shared result header and exactly-once celebration passed
+Explicit completion status passed
+run-save-lifecycle-test.cjs
+Run save lifecycle passed
+gps-filter-2221-test.cjs
+GPS filter and estimated gap OK
+gps-lifecycle-test.cjs
+GPS UI: immediate checkpoint, paused reload, monotonic timing and guided save retry passed
+GPS UI: guided progress survives a reload while paused
+Guided restart: distance, confirmation and substitute phase passed
+GPS interruption tests passed

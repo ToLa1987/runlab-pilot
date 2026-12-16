@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const js=fs.readFileSync('adaptive-ui.js','utf8'),css=fs.readFileSync('clean.css','utf8');
-const draw=js.slice(js.indexOf('function draw(){'),js.indexOf('function rest('));
+const draw=js.slice(js.indexOf('function draw(autoStart=false){'),js.indexOf('function rest('));
 assert(draw.includes("zoom.className='exercise-zoom'"));
 assert(draw.includes("()=>img.click()"));
 assert(draw.indexOf('const actions=')<draw.indexOf('const visual='));

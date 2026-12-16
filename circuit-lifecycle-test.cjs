@@ -20,7 +20,8 @@ function boot(){
   const timers=new Map();
   let nextTimer=0;
   class Element {
-    constructor(){this.children=[];this.value='';}
+    constructor(){this.children=[];this.value='';const classes=new Set();this.classList={add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)};}
+    querySelector(selector){return this.children.find(c=>'.'+c.className===selector)||null;}
     append(...children){
       this.children.push(...children);
       if(this.value==='' && children[0]?.value!==undefined)this.value=children[0].value;
@@ -83,7 +84,7 @@ let app=boot();
 app.el('level').value='2';
 app.el('level').onchange();
 app.click('start');
-app.click('ready');
+assert.equal(read(draftKey).session.phase,'work');
 app.advance(2350);
 app.event('pagehide');
 assert.equal(read(draftKey).level,2);
@@ -129,7 +130,7 @@ assert.equal(read(historyKey).length,1);
 data.clear();
 app=boot();
 app.click('start');
-app.click('ready');
+assert.equal(read(draftKey).session.phase,'work');
 app.click('skip');
 app.failWrites();
 app.click('stop');

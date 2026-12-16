@@ -1,0 +1,1 @@
+Failed install cleans only new cache; retry succeeds

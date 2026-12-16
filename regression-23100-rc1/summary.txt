@@ -1,0 +1,1 @@
+334/334 Testdateien erfolgreich; 0 fehlgeschlagen. Zwei Tests nach Anpassung der RC-Versionssyntax erneut ausgeführt.

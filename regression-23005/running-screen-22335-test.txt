@@ -1,0 +1,1 @@
+Guided running layout integration passed

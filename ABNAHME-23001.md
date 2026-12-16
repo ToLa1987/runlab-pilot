@@ -1,0 +1,3 @@
+# V2.30.01 – Regression, Teil 1
+Alle 13 bekannten Fehler auf V2.30.00 reproduziert. Sechs veraltete Versionsassertionen auf 2.30.01 aktualisiert; übrige Assertions unverändert. Im isolierten restored-run-startup-Test fehlende state- und DOM-Abhängigkeit ergänzt. Keine fachliche Änderung der Trainingslogik. index.html und Service-Worker-Cache auf 2.30.01 gesetzt.
+Gesamtlauf: 328 Testdateien, 322 erfolgreich, 6 fehlgeschlagen (siehe TEST-23001.txt). Fehlerausgaben unter regression-23001/. Keine Browser- oder Smartphone-Freigabe. Die sechs verbleibenden Fehler sind noch nicht abschließend klassifiziert.

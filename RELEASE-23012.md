@@ -1,0 +1,4 @@
+# V2.30.12 – Schritt 10.6.5
+Quellcodeprüfung der gemeinsamen Ergebniswege: freier Lauf, geführter Lauf, Kombination (app.js), Körperfitness, Einzelübung, eigenes Training (adaptive-ui.js), Zirkel (circuit-ui.js), Reaktion (reaction-ui.js/reaction-programs.js), Leistungstest einschließlich Reaktionsmessung (diagnostics-ui.js/reaction-measure-ui.js).
+Korrekturen: Zirkel-Abschlussbutton verwendet zentrale action inklusive Haussymbol; Speicherstatus vor Motivation; keine Erfolgsanimation bei abgebrochenem Fußball-Reaktionstraining oder Proberunde. Originalwappen, Animationsdefinition, Messwerte, Speicherlogik und Trainingsprogramme unverändert. Versionsmetadaten und Cache aktualisiert; versionsgebundene Test-Erwartungen angepasst.
+334/334 Node-Testdateien erfolgreich, einschließlich neuer Regression. Browser-Smoke versucht, Navigation durch ERR_BLOCKED_BY_ADMINISTRATOR verhindert. Keine visuelle oder praktische Freigabe behauptet.

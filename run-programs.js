@@ -11,19 +11,19 @@ const list=[{id:'RL-P001',name:'Football Performance Run',phases:null},
 {id:'RL-P008',name:'Lauf-ABC 14',phases:[warm,{unit:'confirm',speech:'Freie ebene verkehrsfreie Fläche prüfen'},...rep(3,[{...t(20,'Kontrollierter Kniehebelauf auf der Stelle'),area:true},{...t(20,'Lockere Fußgelenkarbeit auf der Stelle'),area:true},{...t(80,'Locker gehen'),area:true}]),cool]}];
 // Combined outdoor sessions: standing exercises only, safe-area confirmation before each block.
 const confirm=()=>({unit:'confirm',speech:'Anhalten. Freie, ebene, rutschfeste und verkehrsfreie Fläche prüfen'});
-const a=(seconds,speech)=>({...t(seconds,speech),area:true});
+const a=(seconds,speech,fitnessGroup)=>({...t(seconds,speech),area:true,fitnessExercise:true,fitnessGroup});
 const block=(items)=>[confirm(),...items];
 const walk=t(60,'Locker gehen und erholen');
-const squat=a(30,'Kleine Kniebeugen: Hüfte zurück, Knie folgen Fußrichtung');
-const balance=a(30,'Einbeinstand, bei Bedarf Fuß absetzen');
-const calf=a(30,'Beidbeinig Fersen langsam heben und senken');
-const cross=a(30,'Abwechselnd Hand zum gegenüberliegenden Knie führen');
-const side=a(30,'Kleine Seitwärtsschritte mit kontrolliertem Stopp');
-const hinge=a(30,'Hüfte nach hinten schieben, Rücken neutral, langsam aufrichten');
-const rest=a(30,'Stehen oder locker auf der Stelle gehen');
+const squat=a(30,'Kleine Kniebeugen: Hüfte zurück, Knie folgen Fußrichtung',1);
+const balance=a(30,'Einbeinstand, bei Bedarf Fuß absetzen',5);
+const calf=a(30,'Beidbeinig Fersen langsam heben und senken',1);
+const cross=a(30,'Abwechselnd Hand zum gegenüberliegenden Knie führen',3);
+const side=a(30,'Kleine Seitwärtsschritte mit kontrolliertem Stopp',3);
+const hinge=a(30,'Hüfte nach hinten schieben, Rücken neutral, langsam aufrichten',1);
+const rest={...a(30,'Stehen oder locker auf der Stelle gehen'),fitnessExercise:false};
 const strength=[squat,rest,calf,rest,hinge,rest];
 const coord=[cross,rest,side,rest,balance,rest];
-const core=[a(30,'Aufrecht stehen, Bauch sanft anspannen und ruhig atmen'),rest,cross,rest,hinge,rest];
+const core=[a(30,'Aufrecht stehen, Bauch sanft anspannen und ruhig atmen',2),rest,cross,rest,hinge,rest];
 const easy=n=>t(n,'Locker laufen oder gehen, Gesprächstempo');
 const combos=[
 ['RL-P009','Football Athletic Run 25',[warm,easy(420),...block([...strength,...coord]),easy(240),cool]],
