@@ -1,0 +1,2 @@
+# RC14
+Kombitraining: gemeinsamer Laufabschluss, sichtbare Animationsebene, korrekte Überschrift, Zeit-Einheit, einheitlicher Programmname, kompakte Vorschau, GPS-Duplikat und Sicherheitsdialog. SmartCoach bei Kombitraining ab 60 Sekunden oder abgeschlossener Übung bzw. abgeschlossenem Programm; keine Bewertung bei sofortigem Abbruch. Sechs gezielte Tests bestanden. Keine vollständige visuelle Abnahme.

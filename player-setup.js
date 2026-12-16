@@ -10,7 +10,7 @@ const PlayerSetup=(()=>{
 if(typeof module!=='undefined')module.exports=PlayerSetup;
 if(typeof window!=='undefined')(()=>{
  const player=document.getElementById('player'), parent=player.parentElement;
- const edit=document.createElement('button');edit.type='button';edit.textContent='Profildaten ändern';parent.append(edit);
+ const edit=document.createElement('button');edit.type='button';edit.textContent='Name ändern';parent.append(edit);
  player.hidden=true;document.querySelector('label[for=player]').hidden=true;document.getElementById('savePlayer').hidden=true;
  const summary=document.createElement('p');summary.className='profile-personal-summary';parent.insertBefore(summary,edit);
  function refreshSummary(){summary.textContent=PlayerSetup.read(localStorage).name||'Kein Vorname angegeben';}
@@ -21,7 +21,7 @@ if(typeof window!=='undefined')(()=>{
  let week=Array(7).fill('free');const buttons=[];
  function renderWeek(){for(const {b,i,kind} of buttons)b.setAttribute('aria-pressed',String(week[i]===kind))}
  let first=false;
- function open(initial){if(dialog.open||state!=='idle'||window.fitnessBusy?.())return;first=initial;const p=PlayerSetup.read(localStorage);input.value=p.name;week=p.week.slice();renderWeek();dialog.querySelector('h2').textContent=initial?'Willkommen bei Fitness-Lab':'Profildaten';cancel.hidden=initial;form.querySelector('[type=submit]').textContent=initial?'Speichern und starten':'Speichern';status.textContent='';dialog.showModal()}
+ function open(initial){if(dialog.open||state!=='idle'||window.fitnessBusy?.())return;first=initial;const p=PlayerSetup.read(localStorage);input.value=p.name;week=p.week.slice();renderWeek();dialog.querySelector('h2').textContent=initial?'Willkommen bei Fitness-Lab':'Dein Name';cancel.hidden=initial;form.querySelector('[type=submit]').textContent=initial?'Speichern und starten':'Speichern';status.textContent='';dialog.showModal()}
  edit.onclick=()=>open(false);cancel.onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{if(first)e.preventDefault()});
  form.onsubmit=e=>{e.preventDefault();if(!PlayerSetup.save(localStorage,input.value,week)){status.textContent='Speichern fehlgeschlagen. Bitte erneut versuchen.';return}player.value=input.value.trim();dialog.close();window.dispatchEvent(new Event('football-week-saved'));if(first)document.querySelector('[data-tab="home"]').click();else edit.focus()};
  function initial(){if(PlayerSetup.read(localStorage).complete)return;if(document.getElementById('fl-intro')?.hidden===false){setTimeout(initial,250);return}open(true)}

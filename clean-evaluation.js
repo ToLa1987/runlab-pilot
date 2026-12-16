@@ -81,10 +81,11 @@ function trainingDays(db,catalog,runs,fitness,today,localDay,windowDays=14){
  const lookup=new Map(catalog.map(e=>[e[0],e[2]]));
  const groups=[['Beine','Beine & Rücken'],['Oberkörper'],['Rumpf','Rücken'],['Beweglichkeit','Regeneration'],[],['Explosivität','Antritt und Schnelligkeit'],['Koordination','Gleichgewicht','Lauftechnik'],['Prävention']];
  const add=(i,d)=>{if(i>=0&&valid(d))days[i].add(d)};
- for(const r of arr(db?.sessions))if(r.done>0)for(const a of arr(r.answers))if(a.confirmed===true&&a.feedback==='right'&&num(a.value)>0)add(groups.findIndex(g=>g.includes(lookup.get(a.id))),r.date);
+ for(const r of arr(db?.sessions))if(r.done>0)for(const a of arr(r.answers))if((a.confirmed===true||['easy','hard'].includes(a.feedback))&&['easy','right','hard'].includes(a.feedback)&&num(a.value)>0)add(groups.findIndex(g=>g.includes(lookup.get(a.id))),r.date);
+ for(const r of arr(fitness))if(['completed','aborted'].includes(r.status)&&(typeof r.program==='string'||r.method==='reaction-signals')&&num(r.seconds)>=60&&num(r.signals)>0)add(6,localDay(r.started));
  for(const r of arr(fitness))if(['completed','aborted'].includes(r.status))for(const a of arr(r.steps))if(a.skipped!==true&&(num(a.seconds)>0||num(a.repetitions)>0))add(groups.findIndex(g=>g.includes(lookup.get(a.id))),localDay(r.ended||r.started));
  const map={1:[4],2:[4],3:[4],4:[4],5:[4],6:[],7:[5],8:[6],9:[4,0,6],10:[4,2],11:[4,6],12:[4,0],13:[5,6],14:[4,0,2,6],15:[3],16:[6],17:[5,6],18:[6]};
- for(const r of arr(runs)){if(num(r.seconds)<60||!Number.isFinite(Date.parse(r.started)))continue;const d=localDay(r.started);if(r.guided){if(r.guided.completed!==true)continue;const m=/^RL-P(\d{3})$/.exec(r.guided.id);if(m){const c=combo(r),n=Number(m[1]);for(const i of map[n]||[])if(!(c&&n>=9&&n<=14&&c.exercises===0&&i!==4&&!(n===13&&i===5)))add(i,d);}}else if(r.workout==='free'&&num(r.seconds)>=300&&num(r.meters)>=200)add(4,d);}
+ for(const r of arr(runs)){if(num(r.seconds)<60||!Number.isFinite(Date.parse(r.started)))continue;const d=localDay(r.started);if(r.guided){if(r.guided.completed!==true)continue;const m=/^RL-P(\d{3})$/.exec(r.guided.id);if(m){const c=combo(r),n=Number(m[1]);for(const i of map[n]||[])if(!(c&&n>=9&&n<=14&&c.exercises===0&&i!==4&&!(n===13&&i===5)))add(i,d);}}else if(r.workout==='free'&&validRun(r))add(4,d);}
  return labels.map((label,i)=>({label,value:days[i].size}));
 }
 // Calendar month, using local training dates and confirmed exercise histories.

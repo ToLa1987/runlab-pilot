@@ -1,0 +1,2 @@
+# RC12
+Adaptive fitness: compact preview rows, scrollable detail dialog, fixed focus controls, deduplicated cues, partial-result metrics and celebration. Zero completed exercises remain excluded from training history; no SmartCoach rating for these records. Completed/partial records with confirmed exercises retain existing rating flow. Browser visual verification and circuit-specific verification outstanding.

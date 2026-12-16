@@ -42,11 +42,11 @@ function showRunFinish(record){
   const completed=record.guided?.completed===true;
   const reached=!record.guided&&record.target>0&&(record.targetType==='time'?record.seconds>=record.target*60:record.targetType==='distance'&&record.meters>=record.target*1000);
   const summary=add('section','');summary.className='daily-result';
-  const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?'Lauf vorzeitig beendet':completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet','Ergebnis gespeichert.',record.guided?completed:record.seconds>0);
+  const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?(record.guided.combination?'Training vorzeitig beendet':'Lauf vorzeitig beendet'):completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet','Ergebnis gespeichert.',record.guided?completed:record.seconds>0);
   const combo=record.guided?.combination;const paceSeconds=combo?combo.runSeconds:record.seconds;
   const distance=['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'];
   const pace=['Ø Lauftempo',record.meters>20&&paceSeconds>0?fmt(paceSeconds/(record.meters/1000))+' min/km':'–'];
-  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',record.meters>20&&paceSeconds>0?(record.meters/paceSeconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']],{showUnavailable:true});
+  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)+' Min.'],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',record.meters>20&&paceSeconds>0?(record.meters/paceSeconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']],{showUnavailable:true});
   if(combo){const split=add('p','Laufzeit: '+fmt(combo.runSeconds)+' · Fitnesszeit inkl. Übungspausen: '+fmt(combo.fitnessSeconds),summary);split.className='result-time-split';FitnessResultUI.comboDistribution(add,summary,combo);}
   if(typeof RouteMap!=='undefined'&&RouteMap.project(record.points).some(q=>q.join&&q.velocity>0)){
     const details=add('section','',summary);details.className='daily-result-option run-result-route';
@@ -68,13 +68,13 @@ function showRunFinish(record){
     home?.click();
   };
   FitnessResultUI.action(add,card,()=>{
-    if(record.seconds>0&&(!record.guided||completed)&&typeof SessionFeedback!=='undefined'){
+    if((record.guided?.combination?(completed||record.guided.combination.exercises>0||record.seconds>=60):record.seconds>0)&&typeof SessionFeedback!=='undefined'){
       SessionFeedback.prompt(record,()=>{localStorage.setItem('runlab-history',JSON.stringify(history));return true;},goHome,card);
     }else goHome();
   });
   card.addEventListener('cancel',e=>e.preventDefault());
   document.body.append(card);card.showModal();
-  if(record.seconds<=0||(record.guided&&!completed)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
     heading.focus({preventScroll:true});
     return;
   }
@@ -111,4 +111,4 @@ function initAudio(){if(!$('audio').checked)return;if(window.SpeechCoordinator?.
 function announce(msg){if(!$('audio').checked)return;try{if(audioCtx){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=660;g.gain.value=.12;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.18)}}catch{}try{(typeof window!=='undefined'&&window.SpeechCoordinator?window.SpeechCoordinator.cancel():speechSynthesis.cancel());let u=new SpeechSynthesisUtterance(msg);u.lang='de-DE';window.CoachVoicePreferences?.apply(u);window.SpeechCoordinator?window.SpeechCoordinator.speak(u):speechSynthesis.speak(u)}catch{}}
 function renderPhase(sec){let active=state!=='idle'&&plan.length>0&&guided();$('phaseBox').hidden=!active;for(let el of $('intervalInputs').querySelectorAll('input'))el.disabled=state!=='idle';if(!active){return}let p=phaseAt(plan,sec);$('phaseName').textContent=p.name;$('phaseLeft').textContent=fmt(p.left);$('phaseNext').textContent=plan[p.index+1]?'Danach: '+plan[p.index+1].name:'';$('shieldPhase').textContent=p.name+' · '+fmt(p.left);if(state==='running'&&p.index!==phaseIndex){phaseIndex=p.index;announce(p.name)}}
 
-function runGoalTitle(){const id=guidedProgram||restoredGuided?.id||(state==='idle'&&$('training')?.classList?.contains?.('clean-guided-preview')?$('runProgram').value:null);const program=id&&typeof RunPrograms!=="undefined"?RunPrograms.get(id):null;try{return program&&typeof CleanRun!=="undefined"?CleanRun.title(program):program?.name||selected[1]}catch{return program?.name||selected[1]}}
+function runGoalTitle(){const id=guidedProgram||restoredGuided?.id||(state==='idle'&&$('training')?.classList?.contains?.('clean-guided-preview')?$('runProgram').value:null);const program=id&&typeof RunPrograms!=="undefined"?RunPrograms.get(id):null;try{return program&&typeof CleanRun!=="undefined"?CleanRun.plainTitle(program.id):program?.name||selected[1]}catch{return program?.name||selected[1]}}
