@@ -1,0 +1,1 @@
+RC8: restore original RC6 menu/heading runner, separate tempo asset, override legacy four-column rules with explicit specificity, consistent run result units and icon color, preview bottom clearance and compact map, crest animation without blur and with bounded scaling. Pocket and GPS logic unchanged. 337 automated scripts passed. No live device/GPS verification.
