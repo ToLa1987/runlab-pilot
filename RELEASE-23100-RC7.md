@@ -1,0 +1,2 @@
+# RC7
+Profil-only version, cache RC7, approved filled runner, metric icon and value grouping, compact result motivation and hidden routine save status, rating spacing, map status outside map and recenter control, map privacy information in profile. Existing training logic and crest retained. 337 existing automated scripts executed; eight assertions initially failed due to changed markup/version/map controls and were updated and rerun successfully. No real device, browser visual or live GPS acceptance performed. Map provider console warnings not independently verified.

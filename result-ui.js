@@ -8,19 +8,19 @@
   }
   function motivation(completed){
     let name='';try{name=(global.localStorage?.getItem('runlab-player')||'').trim().slice(0,60);}catch{}
-    return completed===true?(name?'Stark gemacht, '+name+'!':'Stark gemacht!')+' Du hast etwas für deine Entwicklung als Fußballer getan.':(name?name+', jede Trainingseinheit zählt.':'Jede Trainingseinheit zählt.')+' Bleib dran!';
+    return completed===true?(name?'Stark gemacht, '+name+'!':'Stark gemacht!'):(name?name+', jede Trainingseinheit zählt.':'Jede Trainingseinheit zählt.')+' Bleib dran!';
   }
   function header(add,parent,title,statusText="",completed=false){
     parent.classList?.add('shared-result-surface');
     const mark=add('img','',parent);mark.className='result-crest';mark.src='tvk-wappen.png';mark.alt='';
     const heading=add('h2',title,parent);heading.tabIndex=-1;
-    const status=add('p',statusText,parent);status.hidden=!statusText;const message=add('p',motivation(completed),parent);message.className='result-motivation';return heading;
+    const status=add('p',statusText,parent);status.hidden=!statusText||/^Ergebnis gespeichert\.?$/i.test(statusText.trim());const message=add('p',motivation(completed),parent);message.className='result-motivation';return heading;
   }
   function metrics(add,parent,rows,{showUnavailable=false}={}){
     rows=(rows||[]).filter(row=>Array.isArray(row)&&row[1]!=null&&(typeof row[1]!=="number"||Number.isFinite(row[1]))&&String(row[1]).trim()!==""&&(showUnavailable||String(row[1]).trim()!=="–"));
     if(!rows.length)return null;
     const grid=add("section","",parent);grid.className="shared-result-metrics daily-result-metrics run-result-values";
-    for(const [label,value] of rows){const cell=add("div","",grid);add("strong",value,cell);add("span",label,cell);const icon=add('span','',cell);icon.className='result-metric-icon';const paths=/zeit|dauer/i.test(label)?'M12 8v5l3 2M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16':/distanz/i.test(label)?'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6':/tempo|geschwindigkeit/i.test(label)?'M4 17a8 8 0 1 1 16 0M12 13l4-5':/wiederholung/i.test(label)?'M4 11a8 8 0 0 1 14-5l2 3M20 3v6h-6M20 13a8 8 0 0 1-14 5l-2-3M4 21v-6h6':'M5 19v-5m7 5V9m7 10V4';icon.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths+'"/></svg>';}
+    for(const [label,value] of rows){const cell=add("div","",grid);const copy=add("div","",cell);copy.className="fl-metric-copy";const parts=String(value).match(/^(.*?)\s+(km\/h|min\/km|km)$/);add("strong",parts?parts[1]:value,copy);add("span",label,copy);if(parts||/laufzeit/i.test(label))add("small",parts?parts[2]:"Min.",copy);const icon=add('span','',cell);icon.className='result-metric-icon';const paths=/zeit|dauer/i.test(label)?'M12 8v5l3 2M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16':/distanz/i.test(label)?'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6':/tempo|geschwindigkeit/i.test(label)?'M4 17a8 8 0 1 1 16 0M12 13l4-5':/wiederholung/i.test(label)?'M4 11a8 8 0 0 1 14-5l2 3M20 3v6h-6M20 13a8 8 0 0 1-14 5l-2-3M4 21v-6h6':'M5 19v-5m7 5V9m7 10V4';icon.innerHTML=/tempo/i.test(label)?'<img src="runner-icon.svg" alt="">':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths+'"/></svg>';}
     return grid;
   }
   function adaptiveRows(record,single,clock){

@@ -226,9 +226,9 @@ assert.ok(!app.contains('Wie anstrengend war dein Training?'));
 const resultGrid = app.nodes.find(node => (node.className || '').split(' ').includes('shared-result-metrics'));
 assert.ok(resultGrid, 'Gemeinsames Kennzahlenfeld fehlt');
 function resultMetric(label) {
-  const cell = resultGrid.children.find(node => node.children.some(child => child.tag === 'span' && child.textContent === label));
+  const cell = resultGrid.children.find(node => node.children[0].children.some(child => child.tag === 'span' && child.textContent === label));
   assert.ok(cell, 'Kennzahl fehlt: ' + label);
-  return String(cell.children.find(child => child.tag === 'strong')?.textContent);
+  return String(cell.children[0].children.find(child => child.tag === 'strong')?.textContent);
 }
 assert.equal(resultMetric('Übungen'), '2');
 assert.equal(resultMetric('Abschlussquote'), '100 %');
