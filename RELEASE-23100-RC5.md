@@ -1,0 +1,2 @@
+# V2.31.00-RC5
+Basis RC3. RC4: larger pocket metrics and consistent label, unchanged 3-second hold. RC5: explicit unavailable run metrics, no-GPS route notice, stable result map layers. Shared result component retained; other training metrics retain filtering. No changes to GPS calculation, persistence, crest or animation. Version and cache updated. 336 test files passed (335 on initial run; player-language expectation updated for intentional label change and rerun successfully). Device visual and GPS testing pending.

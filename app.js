@@ -46,7 +46,7 @@ function showRunFinish(record){
   const combo=record.guided?.combination;const paceSeconds=combo?combo.runSeconds:record.seconds;
   const distance=['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'];
   const pace=['Ø Lauftempo',record.meters>20&&paceSeconds>0?fmt(paceSeconds/(record.meters/1000))+' min/km':'–'];
-  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',record.meters>20&&paceSeconds>0?(record.meters/paceSeconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']]);
+  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',record.meters>20&&paceSeconds>0?(record.meters/paceSeconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']],{showUnavailable:true});
   if(combo){const split=add('p','Laufzeit: '+fmt(combo.runSeconds)+' · Fitnesszeit inkl. Übungspausen: '+fmt(combo.fitnessSeconds),summary);split.className='result-time-split';FitnessResultUI.comboDistribution(add,summary,combo);}
   if(typeof RouteMap!=='undefined'&&RouteMap.project(record.points).some(q=>q.join&&q.velocity>0)){
     const details=add('section','',summary);details.className='daily-result-option run-result-route';
@@ -55,6 +55,10 @@ function showRunFinish(record){
     try{if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan,{colors:true,onlineDefault:true});else map.textContent='Strecke im Fortschritt ansehen.';}
     catch{map.textContent='Strecke derzeit nicht verfügbar.';}
 
+  }else{
+    const details=add('section','',summary);details.className='daily-result-option run-result-route';
+    add('h3','Deine Strecke',details);
+    const note=add('p','Keine gültige GPS-Strecke aufgezeichnet.',details);note.className='run-result-no-route';
   }
   const goHome=()=>{
     card.close?.();
