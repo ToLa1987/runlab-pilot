@@ -1,0 +1,2 @@
+# RC9
+RC8 baseline. Compact 60px metric cards, explicit 2x2 grid positions, viewport-bound run preview, flexible map, one-line icon buttons, three map controls (result recenter fits recorded route). Original menu icons and pocket logic retained. Version/cache updated. 337 existing Node test scripts passed. Browser navigation was blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR); visual acceptance and real GPS remain open.
