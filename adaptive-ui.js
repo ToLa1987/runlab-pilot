@@ -107,10 +107,11 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const card=el('section','');
   card.className='today-plan';
   el('h2','Körperfitness',card);
-  const planTitle=el('p',plan.focus,card);
+  const overview=el('div','',card);overview.className='fl-preview-overview';
+  const planTitle=el('p',plan.focus,overview);
   planTitle.className='plan-subtitle';
   const minutes=Math.round((plan.warmup+plan.seconds+plan.cooldown)/60);
-  const description=el('p',minutes+' Min.',card);
+  const description=el('p',minutes+' Min.',overview);
   description.className='daily-focus';
   let previewActions=null,directStart=null,coachSummary=null,coachAction=null,coachWhy=null,activePlan=plan;
   if(processedDaily||completedDaily){
@@ -273,7 +274,7 @@ function appendTimeline(plan,parent){
     .filter(([,seconds])=>Number.isFinite(seconds)&&seconds>0);
   if(!phases.length)return sections;
   const timeline=el('div','',parent);timeline.className='plan-visual daily-timeline';
-  el('h3','Ablauf',timeline).className='plan-phase-heading';
+  el('h3','Dein Trainingsablauf',timeline).className='plan-phase-heading';
   const bar=el('div','',timeline);bar.className='plan-visual-bar';bar.setAttribute('aria-hidden','true');
   const legend=el('div','',timeline);legend.className='plan-visual-legend';
   for(const [label,seconds,kind] of phases){
@@ -414,7 +415,7 @@ window.openFitnessMix=(focus=null,from='progress')=>{
     for(let i=0;pools.some(pool=>pool.length>i);i++)for(const pool of pools){const id=pool[i];if(!id)continue;const rule=Adaptive.rule(id),target=Adaptive.value(rule,db.levels),cost=Adaptive.estimate(rule,target);if(seconds+cost>minutes*60-warmup-reserve)continue;targets[id]=target;ids.push(id);seconds+=cost;}
     const plan={group:-1,ids,targets,seconds,warmup,cooldown:Math.max(reserve,minutes*60-seconds-warmup),focus:'Eigenes Fitnesstraining'};
     if(!ids.length){el('p','Wähle mehr Zeit oder andere Bereiche.',result);return;}
-    appendTimeline(plan,result);selectionBack.hidden=true;startBar(result,()=>{reset();choose.focus();},()=>begin(plan,'extra'));
+    const overview=el('div','',result);overview.className='fl-preview-overview';el('p',choices.filter(([i])=>selected.has(i)).map(([,name])=>name).join(' · '),overview).className='plan-subtitle';el('p',minutes+' Min.',overview).className='daily-focus';appendTimeline(plan,result);selectionBack.hidden=true;startBar(result,()=>{reset();choose.focus();},()=>begin(plan,'extra'));
   }
   reset();selectionBack=btn('‹ Zurück',()=>{if(from==='progress')document.querySelector('[data-tab="development"]').click();else {document.querySelector('[data-tab="home"]').click();const d=document.querySelector('#adaptive-home .additional-training');if(d)d.open=true;}});selectionBack.className='redesign-back';window.scrollTo(0,0);
 };
@@ -425,7 +426,7 @@ window.openFitnessExercise=(id,returnToLibrary=false)=>{
   const exercise=fitnessExercises.find(e=>e[0]===id);if(!exercise)return;
   tab('home');root.dataset.screen='preview';root.replaceChildren();
   el('h2',exercise[1]);const image=el('img','');image.className='exercise-illustration';setFitnessImage(image,exercise);
-  el('p',Adaptive.value(rule,db.levels)+(rule.timed?' Sekunden':' Wiederholungen')+(rule.side?' je Seite':''));
+  const overview=el('div','');overview.className='fl-preview-overview';el('p',Adaptive.value(rule,db.levels)+(rule.timed?' Sekunden':' Wiederholungen')+(rule.side?' je Seite':''),overview).className='daily-focus';
   if(rule.g===7)el('p','Nur aufgewärmt, auf freier, rutschfester Fläche und unter Aufsicht starten.');
   startBar(root,()=>{show();if(returnToLibrary)tab('training');},()=>{singleExerciseReturn=returnToLibrary?()=>tab('training'):null;begin({group:rule.g,ids:[id],warmup:0,cooldown:0},'single');});
 };

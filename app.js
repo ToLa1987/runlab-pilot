@@ -44,16 +44,16 @@ function showRunFinish(record){
   const summary=add('section','');summary.className='daily-result';
   const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?(record.guided.combination?'Training vorzeitig beendet':'Lauf vorzeitig beendet'):completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet','Ergebnis gespeichert.',record.guided?completed:record.seconds>0);
   const combo=record.guided?.combination;const paceSeconds=combo?combo.runSeconds:record.seconds;
-  const distance=['Distanz',(record.meters/1000).toFixed(2).replace('.',',')+' km'];
-  const pace=['Ø Lauftempo',record.meters>20&&paceSeconds>0?fmt(paceSeconds/(record.meters/1000))+' min/km':'–'];
-  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)+' Min.'],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',record.meters>20&&paceSeconds>0?(record.meters/paceSeconds*3.6).toFixed(1).replace('.',',')+' km/h':'–']],{showUnavailable:true});
+  const finalMetrics=liveRunMetrics(paceSeconds,record.meters);const distance=['Distanz',finalMetrics.dist];
+  const pace=['Ø Lauftempo',finalMetrics.pace];
+  FitnessResultUI.metrics(add,summary,combo?[['Trainingszeit',fmt(record.seconds)+' Min.'],distance,pace,['Übungen',combo.exercises+' / '+combo.totalExercises]]:[['Laufzeit',fmt(record.seconds)],distance,pace,['Ø Geschwindigkeit',finalMetrics.speed]],{showUnavailable:true});
   if(combo){const split=add('p','Laufzeit: '+fmt(combo.runSeconds)+' · Fitnesszeit inkl. Übungspausen: '+fmt(combo.fitnessSeconds),summary);split.className='result-time-split';FitnessResultUI.comboDistribution(add,summary,combo);}
   if(typeof RouteMap!=='undefined'&&RouteMap.project(record.points).some(q=>q.join&&q.velocity>0)){
     const details=add('section','',summary);details.className='daily-result-option run-result-route';
     add('h3','Deine Strecke',details);
     const map=add('div','',details);
     try{if(typeof RouteMap!=='undefined')RouteMap.mount(map,record.points,record.guided?.phasePlan,{colors:true,onlineDefault:true});else map.textContent='Strecke im Fortschritt ansehen.';}
-    catch{map.textContent='Strecke derzeit nicht verfügbar.';}
+    catch{map.textContent='Strecke derzeit nicht verfügbar.';}const legend=add('div','',details);legend.className='fl-live-pace-legend';legend.innerHTML='<span>Langsam</span><span>Mittel</span><span>Schnell</span><span>Sehr schnell</span>'; 
 
   }else{
     const details=add('section','',summary);details.className='daily-result-option run-result-route';
