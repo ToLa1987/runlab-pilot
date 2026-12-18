@@ -488,7 +488,6 @@ function draw(autoStart=false){
   const r=Adaptive.rule(id);
   const v=s.targets?.[id]??Adaptive.value(r,db.levels);
   trainingTimeline(s);
-  el('h2',e[1]);
 
   const past=db.sessions.slice().reverse().flatMap(record=>record.answers||[])
     .filter(answer=>answer.id===id&&Adaptive.current(id,answer)&&answer.feedback!=='skip'&&answer.confirmed===true&&Number.isFinite(answer.value));
@@ -497,7 +496,9 @@ function draw(autoStart=false){
   const pilot=typeof ExercisePilot!=='undefined'?ExercisePilot.get(id):null;
   const hint=profile.execution||profile.technique;
   const target=v+(r.timed?' Sekunden':' Wiederholungen')+(r.side?' je Seite':'');
-  const targetDisplay=el('p',target);
+  const exerciseNumber=(renderedIndex+1)+'/'+s.ids.length;
+  const compactTarget=()=>exerciseNumber+' · '+v+(r.timed?' Sek.':' Wdh.')+(r.side?' je Seite':'');
+  const targetDisplay=el('p',compactTarget());
   targetDisplay.className='exercise-target';
   const actions=el('div','');
   actions.className='exercise-actions';
@@ -574,40 +575,43 @@ function draw(autoStart=false){
     }
   }
   let repPause, timedControl, timedPause, repStart;
-  const syncTimedPause=()=>{if(!timedPause||!timedControl)return;const running=timedControl.dataset.action==='pause';timedPause.disabled=!running&&timedControl.textContent!=='Fortsetzen';timedPause.textContent=running||timedPause.disabled?'Pause':'Fortsetzen';timedPause.dataset.action=running||timedPause.disabled?'pause':'resume';timedControl.hidden=running||timedControl.textContent==='Fortsetzen';};
+  const syncTimedPause=()=>{if(!timedPause||!timedControl)return;const running=timedControl.dataset.action==='pause';const resumable=timedControl.textContent==='Fortsetzen';timedPause.disabled=false;timedPause.textContent=running?'Pause':(resumable?'Fortsetzen':'Starten');timedPause.dataset.action=running?'pause':'resume';timedControl.hidden=true;};
   if(!r.timed){
     const count=targetDisplay;
     const savedRep=s.repProgress?.index===s.index?s.repProgress:null;
     let rep=savedRep?.rep||0,side=savedRep?.side||1,last=0,pausedAt=null;
     const storeRep=()=>{s.repProgress={index:s.index,rep,side};};
-    repPause=btn('Pause',()=>{
-      if(ticker===null)return;
-      if(pausedAt===null){pausedAt=performance.now();activeStop();coach.reset();repPause.textContent='Fortsetzen';repPause.dataset.action='resume';save();}
-      else{last+=performance.now()-pausedAt;pausedAt=null;activeStart();repPause.textContent='Pause';repPause.dataset.action='pause';save();}
-    },actions);
-    repPause.disabled=true;
-    repPause.className='local-quiet';repPause.dataset.action='pause';
-    const begin=repStart=btn('Übung starten',()=>{
+    const startReps=()=>{
       if(completed||ticker!==null)return;
       activeStart();
       session.exchangeStarted=session.index;
       const exchange=root.querySelector?.('.exercise-alternatives');if(exchange)exchange.hidden=true;
-      begin.disabled=true;begin.dataset.action='running';begin.textContent='Übung läuft';repPause.disabled=false;
-      count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');storeRep();save();coach.reset();
+      repPause.textContent='Pause';repPause.dataset.action='pause';
+      count.textContent=rep+' / '+v+' Wdh.'+(r.side?' · Seite '+side:'');storeRep();save();coach.reset();
       speak('Los geht’s. '+focus);last=performance.now();
       ticker=setInterval(()=>{
         if(pausedAt!==null||performance.now()-last<4000)return;
         last=performance.now();rep++;
-        count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');
+        count.textContent=rep+' / '+v+' Wdh.'+(r.side?' · Seite '+side:'');
         speak(String(rep));storeRep();save();
         if(rep>=v){
           if(r.side&&side===1){side=2;rep=0;storeRep();save();last=performance.now()+4000;speak('Seite wechseln.');return;}
           clearInterval(ticker);ticker=null;repPause.disabled=true;enableConfirmation();
         }
       },200);
+    };
+    repPause=btn(savedRep?'Fortsetzen':'Starten',()=>{
+      if(completed)return;
+      if(ticker===null){startReps();return;}
+      if(pausedAt===null){pausedAt=performance.now();activeStop();coach.reset();repPause.textContent='Fortsetzen';repPause.dataset.action='resume';save();}
+      else{last+=performance.now()-pausedAt;pausedAt=null;activeStart();repPause.textContent='Pause';repPause.dataset.action='pause';save();}
     },actions);
-    begin.className='local-primary';begin.dataset.action='resume';
-    if(savedRep){count.textContent=rep+' / '+v+' Wiederholungen'+(r.side?' · Seite '+side:'');begin.textContent='Fortsetzen';if(rep>=v&&(!r.side||side===2)){begin.disabled=true;enableConfirmation();}}
+    repPause.className='local-primary';repPause.dataset.action='resume';
+    repStart=repPause;
+    if(savedRep){
+      count.textContent=rep+' / '+v+' Wdh.'+(r.side?' · Seite '+side:'');
+      if(rep>=v&&(!r.side||side===2)){repPause.disabled=true;enableConfirmation();}
+    }
     pauseReps=()=>{if(ticker!==null&&pausedAt===null)repPause.click();};
   }else{
     const lastSide=r.side?2:1;
@@ -683,11 +687,10 @@ function draw(autoStart=false){
   }
   const sessionControls=el('div','',actions);sessionControls.className='session-controls';
   if(!r.timed)sessionControls.append(repPause);
-  else {timedPause=btn('Pause',()=>timedControl?.click(),sessionControls);timedPause.className='local-quiet';timedPause.dataset.action='pause';syncTimedPause();}
+  else {timedPause=btn('Starten',()=>timedControl?.click(),sessionControls);timedPause.className='local-primary';timedPause.dataset.action='resume';syncTimedPause();if(timedControl){timedPause.textContent=timedControl.dataset.action==='pause'?'Pause':(timedControl.textContent==='Fortsetzen'?'Fortsetzen':'Starten');timedPause.dataset.action=timedPause.textContent==='Pause'?'pause':'resume';timedControl.hidden=true;}}
   const skip=btn('Überspringen',()=>record('skip'),sessionControls);skip.dataset.feedback='skip';skip.dataset.action='skip';skip.className='local-quiet session-skip';
   const end=btn('Training beenden',()=>confirmTrainingEnd(finish),sessionControls);end.textContent='Beenden';end.dataset.action='end';end.className='local-quiet';
   if(autoStart===true){if(r.timed)timedControl?.click();else repStart?.click();}
-  if(!r.timed)repPause.textContent='Pause';
   actions.append(sessionControls);root.append(sessionControls);root.style.setProperty?.("--rc12-controls","1");
   const alternativesPanel=actions.querySelector?.('.exercise-alternatives');if(alternativesPanel)actions.append(alternativesPanel);
 

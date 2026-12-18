@@ -2954,3 +2954,66 @@ main .redesign-menu button { border-radius:14px; }
   font:inherit;
   font-weight:700;
 }
+
+/* RC37 – iPhone running layout contract */
+@media (max-width: 600px){
+  html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+  }
+  html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics .tile:has(:is(#time,#dist,#pace,#speed)){
+    min-height:68px!important;padding:5px 4px!important;overflow:hidden!important;
+  }
+  html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics .tile :is(#time,#dist,#pace,#speed){
+    font-size:clamp(20px,6.2vw,27px)!important;line-height:1!important;white-space:nowrap!important;
+  }
+  html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics .tile{
+    font-size:11px!important;line-height:1.05!important;
+  }
+  html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview):not(.run-in-progress) #runControls .controls{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+  }
+  html.fitness-redesign body #training.run-in-progress #runControls .controls{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;
+  }
+  html.fitness-redesign body #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop):not([hidden]){
+    min-width:0!important;width:100%!important;padding:2px 3px!important;font-size:clamp(10px,3.05vw,13px)!important;gap:3px!important;
+  }
+  html.fitness-redesign body #training.run-in-progress #runControls .controls :is(#pause,#lock,#stop)::before{
+    width:15px!important;height:15px!important;flex-basis:15px!important;
+  }
+}
+html.fitness-redesign .training-dialog .training-dialog-end{
+  background:#fff!important;color:#c83e4d!important;border-color:#c83e4d!important;
+}
+
+/* RC38 – body-fitness live screen: one-screen compact control contract */
+#adaptive-home[data-screen="exercise"] .session-progress{margin-bottom:.35rem!important;padding:.45rem .65rem!important}
+#adaptive-home[data-screen="exercise"] .session-next{margin:.2rem 0!important;font-size:.82rem!important;line-height:1.15!important}
+#adaptive-home[data-screen="exercise"] .exercise-target{
+  margin:.3rem .5rem .45rem!important;padding:.48rem .7rem!important;
+  min-height:0!important;font-size:1rem!important;line-height:1.15!important
+}
+#adaptive-home[data-screen="exercise"] .exercise-visual{margin:.15rem .5rem .35rem!important}
+#adaptive-home[data-screen="exercise"] .exercise-visual img{
+  display:block!important;max-height:43vh!important;width:100%!important;object-fit:contain!important
+}
+#adaptive-home[data-screen="exercise"] .visible-exercise-cue{
+  margin:.35rem .5rem!important;font-size:.88rem!important;line-height:1.3!important;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+#adaptive-home[data-screen="exercise"] > details{margin:.35rem .5rem 4.25rem!important}
+#adaptive-home[data-screen="exercise"] > details > summary{padding:.7rem!important}
+#adaptive-home[data-screen="exercise"] .exercise-actions > .local-primary{display:none!important}
+#adaptive-home[data-screen="exercise"] .session-controls{
+  position:sticky!important;bottom:0!important;z-index:20!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:.35rem!important;padding:.4rem .5rem!important;margin:0!important
+}
+#adaptive-home[data-screen="exercise"] .session-controls button{
+  min-width:0!important;min-height:44px!important;padding:.45rem .25rem!important;
+  font-size:.82rem!important;white-space:nowrap!important
+}
+#adaptive-home[data-screen="exercise"] .session-controls button[data-action="resume"],
+#adaptive-home[data-screen="exercise"] .session-controls button[data-action="pause"]{color:#39d8c8!important;border-color:#39d8c8!important}
+#adaptive-home[data-screen="exercise"] .session-controls button[data-action="skip"]{color:#fff!important;border-color:#dbe5ed!important}
+#adaptive-home[data-screen="exercise"] .session-controls button[data-action="end"]{color:#ff7f8a!important;border-color:#ff6675!important}
