@@ -2897,3 +2897,60 @@ html.fitness-redesign .training-dialog .training-dialog-end{background:#fff!impo
 #development > .redesign-back, #profile > .redesign-back { margin-top:1rem; width:100%; }
 #development .redesign-menu > button, #profile .redesign-menu > button { min-height:52px; }
 #profile .fl-app-hub > .redesign-back { margin-top:1rem; width:100%; }
+/* RC34 – shared live action bar + deliberate home hierarchy */
+#adaptive-home .start-choices button,
+main .clean-run-menu button,
+main .redesign-menu button { border-radius:14px; }
+
+/* Live controls use one visual grammar; function-specific labels remain unchanged. */
+.focus-controls button,
+.clean-live-controls button,
+.pilot-live-controls button,
+#ci-stage .controls button,
+.rx-controls button {
+  min-height:46px;
+  border-radius:12px;
+  font-weight:700;
+}
+
+/* The two main start choices stay primary; secondary accordions remain quieter. */
+#adaptive-home .start-choices button { background:#174c80!important;color:#fff!important;border-color:#174c80!important; }
+#adaptive-home .additional-training>summary,
+#adaptive-home .challenge-box>summary { background:#fff;color:#163758;border-color:#c8d4df; }
+
+/* RC34 – confirmed iPhone consistency fixes */
+.focus-controls button,.clean-live-controls button,.pilot-live-controls button,#ci-stage .controls button,.rx-controls button{min-height:46px;border-radius:12px;font-weight:700}
+#adaptive-home .start-choices button{background:#174c80!important;color:#fff!important;border-color:#174c80!important}
+#adaptive-home .additional-training>summary,#adaptive-home .challenge-box>summary{background:#fff;color:#163758;border-color:#c8d4df}
+
+/* RC35 – compact body-fitness exercise presentation */
+.exercise-zoom,
+#ci-image-zoom { display:none !important; }
+.exercise-media,
+.exercise-media-wrap,
+.exercise-illustration,
+.exercise-animation,
+#ci-image {
+  width:100% !important;
+  max-width:none !important;
+  height:auto;
+}
+.exercise-animation { max-height:42vh; object-fit:contain; }
+.exercise-technique .compact-coaching-points {
+  margin:.35rem 0 .7rem;
+  padding-left:1.15rem;
+}
+.exercise-technique .compact-coaching-points li { margin:.18rem 0; }
+.ci-actions,
+.training-live-actions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.5rem;
+}
+.ci-actions button,
+.training-live-actions button {
+  min-height:46px;
+  border-radius:12px;
+  font:inherit;
+  font-weight:700;
+}

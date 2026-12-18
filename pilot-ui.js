@@ -39,7 +39,7 @@ el('pause').onclick=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(active&&document.hidden){if(state==='running')suspend();silence();}});
 const oldStop=el('stop').onclick;
-el('stop').onclick=()=>{
+const endPilot=()=>{
   if(!active)return oldStop();
   const completed=engine.done;
   const guided={id:engine.id,completed,level:runLevel,phasePlan:engine.plan.map(p=>({tone:CleanRun.phaseGuide(p).tone,unit:p.unit,value:p.value}))};
@@ -72,6 +72,7 @@ el('stop').onclick=()=>{
   el('pilotPhase').textContent=(completed?'Ablauf abgeschlossen':'Training beendet')
     +(reportSaved?' – Protokoll lokal gespeichert':' – Protokoll konnte nicht gespeichert werden');
 };
+el('stop').onclick=()=>{if(!active)return oldStop();if(window.TrainingMode?.confirmEnd){TrainingMode.confirmEnd(endPilot);return;}endPilot();};
 setInterval(()=>{if(!active||!engine)return;if(state==='idle'){active=false;return}if(state!=='running'){prevTime=duration()/1000;prevMeters=meters;return}if(document.hidden){suspend();silence();return}let now=duration()/1000,dt=now-prevTime,dm=meters-prevMeters;prevTime=now;prevMeters=meters;if(dt>2){suspend();say('Training unterbrochen. Bitte anhalten und Anzeige prüfen.');return}if(engine.phase?.unit==='confirm'){if(resolveComboArea())return;suspend();draw();announcePhase();return}const good=PilotGPS.ready(lastFix,acc);if(engine.phase?.unit==='meters'&&!good){if(!gpsNotice){gpsNotice=true;say('GPS ungenau. Bleibe im lockeren Tempo. Die Distanzaufgabe wartet.');}draw();return}if(gpsNotice){gpsNotice=false;say('GPS wieder bereit. '+PilotVoice.message(engine.phase));}const index=engine.index;engine.step(dt,good?dm:0);if(engine.index!==index)checkpoint();draw();if(engine.done){el('stop').click();return}if(engine.phase?.unit==='confirm'){if(resolveComboArea())return;suspend();}announcePhase();const p=engine.phase;if(!warned&&p?.value){let msg=PilotVoice.warning(p,p.value-engine.progress);if(msg){warned=true;say(msg,false);}}if(p?.unit!=='confirm'&&(!p?.value||p.value-engine.progress>15)&&!window.speechSynthesis?.speaking&&!window.speechSynthesis?.pending){const cue=runCoach?.cue(now,meters,good);if(cue)say(cue,false);}},250);
 readFitnessPhase=()=>active&&engine?.phase?.area===true;
 readRunPhase=()=>active&&engine&&!engine.done?engine.index:null;

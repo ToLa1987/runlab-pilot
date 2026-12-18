@@ -538,19 +538,17 @@ function draw(autoStart=false){
   }
   const instructions=el('details','',more);
   instructions.className='exercise-technique';
-  el('summary','Technik, Muskeln und Trainingsnutzen',instructions);
-  if(profile.technique&&profile.technique!==hint&&profile.technique!==technique&&profile.technique!==focus)el('p',profile.technique,instructions);
-  if(pilot){el('strong','Häufige Fehler vermeiden',instructions);el('p',profile.mistakes,instructions);}
-  if(focus&&focus!==hint&&focus!==technique){
-    el('strong','Darauf achten',instructions);
-    el('p',focus,instructions);
-  }
-  el('strong','Beanspruchte Muskeln',instructions);
-  el('p',profile.muscles,instructions);
-  el('strong','Trainingsnutzen',instructions);
-  el('p',pilot?pilot.benefit:profile.benefit,instructions);
+  el('summary','Muskeln & Trainingsnutzen',instructions);
+  const compactInfo=(title,text)=>{
+    if(!text)return;
+    el('strong',title,instructions);
+    const list=el('ul','',instructions);list.className='compact-coaching-points';
+    const points=String(text).split(/(?:[.;]\s+|;\s*)/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+    for(const point of (points.length?points:[String(text).trim()]))el('li',point.replace(/[.;]+$/,''),list);
+  };
+  compactInfo('Beanspruchte Muskeln',profile.muscles);
   const lesson=TrainingKnowledge.lesson(e);
-  if(lesson){el('strong','Das bringt dir die Übung im Fußball',instructions);el('p',lesson[2][1],instructions);}
+  compactInfo('Trainingsnutzen',lesson?.[2]?.[1]||pilot?.benefit||profile.benefit);
   if(confirmed.length){
     const history=el('details','',more);
     el('summary','Bisherige Werte',history);

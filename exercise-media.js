@@ -7,16 +7,15 @@
   const path=get(id);if(!path)return false;
   const doc=container.ownerDocument,video=doc.createElement('video');
   video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.controls=false;video.disablePictureInPicture=true;video.setAttribute('controlsList','nodownload noplaybackrate noremoteplayback');video.disableRemotePlayback=true;video.preload='none';video.setAttribute('aria-label','Bewegungsdemonstration');video.className='exercise-animation';
-  const enlarge=doc.createElement('button');enlarge.type='button';enlarge.textContent='Vollbild';enlarge.className='exercise-zoom';
-  const dialog=doc.createElement('dialog');dialog.className='exercise-media-dialog';dialog.setAttribute('aria-label','Bewegungsdemonstration vergrößert');
-  const close=doc.createElement('button');close.type='button';close.textContent='Schließen';dialog.append(close);container.append(video,enlarge,dialog);
+  const enlarge=zoom||doc.createElement('button');enlarge.hidden=true;enlarge.setAttribute('aria-hidden','true');
+  container.append(video);
   const toggle=doc.createElement('button'),speed=doc.createElement('button');
   for(const [button,label,cls] of [[toggle,'‹','previous'],[speed,'›','next']]){button.type='button';button.className='media-arrow media-arrow-'+cls;button.textContent=label;button.setAttribute('aria-label','Zwischen Bild und Animation wechseln');}
-  container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;
+  container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;if(enlarge.parentNode)enlarge.remove();
   const dots=doc.createElement('div');dots.className='media-position';dots.setAttribute('aria-live','polite');dots.textContent='● ○';container.append(dots);
   let failed=false,showing=false,introTimer;
   function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
-  function show(animation){clearTimeout(introTimer);if(!animation&&dialog.open)dialog.close();showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;dots.textContent=animation?'○ ●':'● ○';dots.setAttribute('aria-label',animation?'Animation':'Bild');if(animation){const rejected=()=>{if(showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  function show(animation){clearTimeout(introTimer);if(!animation)showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;dots.textContent=animation?'○ ●':'● ○';dots.setAttribute('aria-label',animation?'Animation':'Bild');if(animation){const rejected=()=>{if(showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf Play im Video.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
   let gesture;
   container.addEventListener('touchstart',event=>{
     if(event.target!==video&&event.target!==img)return;
@@ -31,12 +30,12 @@
   container.addEventListener('touchcancel',()=>{gesture=null;});
   toggle.onclick=()=>show(!showing);
   speed.onclick=()=>show(!showing);
-  close.onclick=()=>dialog.close();dialog.addEventListener('close',restore);
-  enlarge.onclick=()=>{if(!dialog.showModal||dialog.open)return;dialog.append(video);try{dialog.showModal();}catch(e){restore();}};
-  const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{clearTimeout(introTimer);failed=true;video.pause();if(dialog.open)dialog.close();for(const node of [video,enlarge,dialog,toggle,speed,dots])node.remove();img.hidden=false;zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
+  
+  
+  const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{clearTimeout(introTimer);failed=true;video.pause();for(const node of [video,toggle,speed,dots])node.remove();img.hidden=false;zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
   video.addEventListener('error',fallback,{once:true});video.addEventListener('loadeddata',()=>{toggle.disabled=false;},{once:true});
   // Stop detached videos and release their decoder/network resources.
-  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);showing=false;if(dialog.open)dialog.close();video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
+  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);showing=false;video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
   container.classList?.add('media-carousel');video.src=path;if(animationFirst===true){video.preload="metadata";show(true);}
   else if(Number.isFinite(animationFirst)&&animationFirst>0){
     img.classList.add('exercise-intro-image');
