@@ -42,7 +42,8 @@ function showRunFinish(record){
   const completed=record.guided?.completed===true;
   const reached=!record.guided&&record.target>0&&(record.targetType==='time'?record.seconds>=record.target*60:record.targetType==='distance'&&record.meters>=record.target*1000);
   const summary=add('section','');summary.className='daily-result';
-  const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?(record.guided.combination?'Training vorzeitig beendet':'Lauf vorzeitig beendet'):completed||reached?'Training geschafft!':record.seconds>0?'Training geschafft!':'Lauf beendet','Ergebnis gespeichert.',record.guided?completed:record.seconds>0);
+  const heading=FitnessResultUI.header(add,summary,record.guided&&!completed?(record.guided.combination?'Training vorzeitig beendet':'Lauf vorzeitig beendet'):completed||reached||(!record.guided&&record.target<=0&&record.seconds>=60&&record.meters>20)?'Training geschafft!':'Lauf beendet','Ergebnis gespeichert.',record.guided?completed:reached||(record.target<=0&&record.seconds>=60&&record.meters>20));
+  if(record.guided&&!completed&&record.seconds<60)summary.querySelector('.result-motivation')?.remove();
   const combo=record.guided?.combination;const paceSeconds=combo?combo.runSeconds:record.seconds;
   const finalMetrics=liveRunMetrics(paceSeconds,record.meters);const distance=['Distanz',finalMetrics.dist];
   const pace=['Ø Lauftempo',finalMetrics.pace];

@@ -2649,7 +2649,7 @@ html.fitness-redesign body #run-finish-card .run-result-route h3{font-size:17px!
 html.fitness-redesign body #run-finish-card .fl-result-map{height:clamp(120px,29dvh,250px)!important;aspect-ratio:auto!important}
 html.fitness-redesign body #run-finish-card .shared-result-action{margin:8px auto 0!important;min-height:48px!important}
 #shield.on{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;padding:12px max(12px,calc((100vw - 540px)/2)) max(12px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;overflow:hidden!important;background:#000!important;color:#fff!important}
-#shield.on>:not(.rc18-pocket-header,.rc18-pocket-grid,.normal-live-route,#unlock){display:none!important}
+#shield.on>:not(.rc18-pocket-header,.rc18-pocket-grid,.rc26-pocket-phase,.normal-live-route,#unlock){display:none!important}
 #shield .rc18-pocket-header{font-size:20px;font-weight:700;color:white;flex:none;min-height:32px}
 #shield .rc18-pocket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,60px);gap:8px;flex:none}
 #shield .rc18-pocket-grid .tile{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;height:60px;min-height:0!important;margin:0!important;padding:3px 4px!important;box-sizing:border-box;background:#171717!important;border:0;border-radius:12px;color:#ddd!important}
@@ -2730,3 +2730,75 @@ html.fitness-redesign main #reaction-programs .rp-expanded li{margin:0!important
 html.fitness-redesign main #reaction-programs .rp-expanded .rp-benefit{margin:0!important;font-size:13px;line-height:1.35;background:#edf5f7;border-radius:8px;padding:7px 9px}
 html.fitness-redesign main #reaction-programs .rp-expanded button.rp-start{background:#39d7ca!important;color:#10283e!important;border:0!important;min-height:48px!important;margin:2px 0 0!important;text-align:center;font-size:14px!important;padding:8px!important}
 html.fitness-redesign main #reaction-programs .rp-expanded button.rp-start::after{display:none!important}
+
+/* RC25: fixed two-by-two geometry, including the cloned pocket tiles. */
+html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress):not([hidden]) #runControls .metrics.metrics,
+html.fitness-redesign body #run-finish-card .run-result-values,
+html.fitness-redesign body #shield.on .rc18-pocket-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,60px)!important;grid-auto-flow:row!important;gap:8px!important;align-content:start!important;align-items:start!important;height:128px!important;min-height:128px!important;max-height:128px!important;padding:0!important;box-sizing:border-box!important;flex:0 0 128px!important}
+html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .metrics.metrics .tile:has(.fl-metric-copy),html.fitness-redesign body #run-finish-card .run-result-values>div:has(.fl-metric-copy),html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile{height:60px!important;min-height:60px!important;max-height:60px!important;box-sizing:border-box!important;margin:0!important;padding:3px 4px!important;align-self:start!important;min-width:0!important}
+html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;order:0!important}
+html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile:nth-child(1){grid-area:1/1!important}
+html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile:nth-child(2){grid-area:1/2!important}
+html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile:nth-child(3){grid-area:2/1!important}
+html.fitness-redesign body #shield.on .rc18-pocket-grid>.tile:nth-child(4){grid-area:2/2!important}
+html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls #activeGoal{min-height:48px!important;background-size:48px 40px!important;background-position:right center!important}
+html.fitness-redesign body #training.run-in-progress #runControls #activeGoal::after{top:4px;width:48px;height:40px}
+html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview,.run-in-progress) #runControls .normal-live-route:not([hidden]){margin-top:4px!important}
+html.fitness-redesign body #training:is(.clean-free,.clean-guided-preview):not(.run-in-progress) #runControls>.live-route-status:not([hidden]){margin:4px 0!important;flex:0 0 auto!important}
+#shield.on .rc18-pocket-header{text-align:left;position:relative;padding-right:54px;min-height:48px;display:flex;align-items:center}
+#shield.on .rc18-pocket-header::after{content:'';position:absolute;right:0;top:4px;width:48px;height:40px;background:url('runner-icon.svg') center/contain no-repeat;filter:grayscale(1)}
+#shield.on .rc18-pocket-grid .fl-metric-copy b{-webkit-text-fill-color:white!important}
+
+/* RC26 – shared guided program selection, overview, active phase, pocket phase.
+   No changes to the free-run metrics or to the training engine. */
+html.fitness-redesign #training .clean-run-menu>button.run-program-choice{
+ border:1px solid #d5e0e7!important;box-shadow:none!important;background:#fff!important;
+ grid-template-columns:minmax(0,1fr) var(--fl-chevron-width)!important;gap:3px 8px!important;padding:10px 12px!important;
+}
+html.fitness-redesign #training .clean-run-menu>button.run-program-choice>span:not(.run-benefit){grid-area:1/1}
+html.fitness-redesign #training .clean-run-menu>button.run-program-choice>small{grid-area:2/1!important;text-align:left!important;justify-self:start!important}
+html.fitness-redesign #training .clean-run-menu>button.run-program-choice>span.run-benefit{grid-area:3/1/4/2!important;font-size:13px!important;line-height:1.35!important}
+html.fitness-redesign #training .clean-run-menu>button.run-program-choice::after{grid-column:2!important;grid-row:1/4!important}
+#training .rc26-run-hint{margin:0 0 4px!important;border-radius:8px;background:#edf5f7;color:#435c70;padding:8px 10px;font-size:13px;line-height:1.35}
+#training .rc26-duration{display:flex;align-items:center;gap:7px}
+#training .rc26-duration::before,#training .rc26-phase-icon{content:'';display:block;width:20px;height:20px;flex:0 0 20px;background:currentColor;mask:var(--rc26-icon) center/contain no-repeat;-webkit-mask:var(--rc26-icon) center/contain no-repeat}
+#training .rc26-duration{--rc26-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E")}
+#training [data-phase-group=Aufwärmen]{--rc26-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2c2 5 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 4-7 0 3 1 4 2 4z'/%3E%3C/svg%3E")}
+#training [data-phase-group=Hauptteil]{--rc26-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='m13 2-8 12h6l-1 8 9-12h-6z'/%3E%3C/svg%3E")}
+#training [data-phase-group=Abschluss]{--rc26-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V4m0 1h14l-3 4 3 4H4'/%3E%3C/svg%3E")}
+#training .rc26-phase-icon{color:#1765ab}
+html.fitness-redesign body #training .fl-run-preview>details.fl-run-phase>summary::after{content:''!important;width:8px;height:8px;flex:0 0 8px;border-right:2px solid #174b78;border-bottom:2px solid #174b78;transform:rotate(45deg);margin:0 4px 4px 2px}
+html.fitness-redesign body #training .fl-run-preview>details.fl-run-phase[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+#training .fl-run-phase .run-plan-step{font-size:14px;line-height:1.35;padding:5px 0;gap:8px;border-top:1px solid #e6edf2}
+#training .fl-run-phase .run-plan-step small{font-size:13px}
+#training .fl-run-phase>strong{display:block;color:#1765ab;font-size:13px;margin:6px 0}
+#training .rc11-preview-actions{grid-template-columns:1fr}
+html.fitness-redesign body #training .rc11-preview-actions>button.run-card-start{width:100%;background:#39d7ca!important;border-color:#39d7ca!important;color:#10283e!important;text-align:center!important}
+#training .run-live-phase{display:none!important}
+html.fitness-redesign body.guided-focus #training.run-in-progress #runControls .run-live-phase{display:grid!important;grid-template-columns:minmax(0,1fr);gap:5px;flex:none;padding:9px 10px!important;margin:0!important;border:1px solid #35495c!important;border-radius:12px!important;text-align:left!important;min-width:0}
+#training .rc26-phase-head,#training .rc26-phase-main{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+html.fitness-redesign #training.run-in-progress .rc26-phase-head #pilotCount{font-size:12px!important;color:#b5c8d6!important;-webkit-text-fill-color:#b5c8d6!important;margin:0!important;padding:0!important;white-space:nowrap}
+#training .rc26-phase-head strong{font-size:15px;color:#e5eff8}
+html.fitness-redesign #training.run-in-progress .rc26-phase-main #pilotNow{font-size:15px!important;line-height:1.25!important;margin:0!important;padding:0!important;text-align:left!important}
+html.fitness-redesign body #training.run-in-progress .rc26-phase-main #pilotLeft{font-size:clamp(29px,8vw,40px)!important;line-height:1!important;white-space:nowrap;margin:0!important;text-align:right}
+html.fitness-redesign body #training.run-in-progress .run-live-phase #pilotPhase{font-size:14px!important;line-height:1.3!important;margin:0!important;padding:0 0 0 7px!important;text-align:left!important;border-left-width:3px}
+html.fitness-redesign body #training.run-in-progress .run-live-phase #pilotNext{font-size:12px!important;line-height:1.35!important;margin:0!important;padding:0!important;text-align:left!important}
+#training .run-live-phase #pilotProgress,#shield .rc26-pocket-phase progress{appearance:none;display:block;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;background:#35495c;accent-color:#39d7ca;margin:2px 0 0}
+#training #pilotProgress::-webkit-progress-bar{background:#35495c}#training #pilotProgress::-webkit-progress-value{background:#39d7ca}#training #pilotProgress::-moz-progress-bar{background:#39d7ca}
+#shield.on>.rc26-pocket-phase:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;flex:none;padding:9px 10px;background:#171717;border-radius:12px;color:#eee;text-align:left}
+#shield .rc26-pocket-pilotGroup{font-size:14px;font-weight:700}
+#shield .rc26-pocket-pilotCount{font-size:12px;color:#ccc;text-align:right}
+#shield .rc26-pocket-pilotNow{font-size:14px;font-weight:600;line-height:1.25}
+#shield .rc26-pocket-pilotLeft{font-size:30px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#shield .rc26-pocket-pilotPhase,#shield .rc26-pocket-pilotNext,#shield .rc26-pocket-pilotProgress{grid-column:1/-1}
+#shield .rc26-pocket-pilotPhase{font-size:13px;line-height:1.3}
+#shield .rc26-pocket-pilotNext{font-size:12px;color:#ccc;line-height:1.3}
+#shield .rc26-pocket-pilotNext:empty,#shield .rc26-pocket-pilotLeft:empty{display:none}
+#shield .rc26-pocket-phase progress{background:#444;accent-color:#eee}
+#shield .rc26-pocket-phase progress::-webkit-progress-bar{background:#444}#shield .rc26-pocket-phase progress::-webkit-progress-value{background:#eee}#shield .rc26-pocket-phase progress::-moz-progress-bar{background:#eee}
+/* Guided layouts may scroll on small screens; never clip pause/stop or safety controls. */
+html.fitness-redesign body.guided-focus #training.run-in-progress #runControls:not([hidden]){overflow:visible!important;flex:1 0 auto!important;min-height:min-content!important}
+html.fitness-redesign body.guided-focus #training.run-in-progress #runControls .normal-live-route:not([hidden]){min-height:110px!important;flex:1 1 110px!important}
+#shield.on:has(>.rc26-pocket-phase:not([hidden])){overflow-y:auto!important}
+
+#shield .rc26-pocket-phase[hidden]{display:none!important}

@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {syncPocketPhase}=require('./live-route');
+const html=fs.readFileSync('index.html','utf8'), ui=fs.readFileSync('clean-run-ui.js','utf8'),css=fs.readFileSync('fitnesslab.css','utf8'),app=fs.readFileSync('app.js','utf8');
+const card=html.match(/<section class="run-live-phase"[\s\S]*?<\/section>/)[0];
+assert(html.indexOf('id="activeGoal"')<html.indexOf(card));
+const fields=['pilotGroup','pilotCount','pilotNow','pilotLeft','pilotPhase','pilotNext','pilotProgress'];
+for(const id of fields){assert(card.includes('id="'+id+'"'));assert.equal(html.split('id="'+id+'"').length,2)}
+assert(ui.includes("start.textContent='Weiter'"));
+assert(ui.includes("actions.append(start)"));
+assert(!ui.includes("actions.append(prev,start)"));
+assert(ui.includes("(returnToPreview||returnToGroup)()"));
+assert(css.includes('.rc26-pocket-phase:not([hidden])'));
+const node=()=>({textContent:'',value:0});
+const source=Object.fromEntries(fields.map(id=>[id,node()]));
+const target=Object.fromEntries(fields.map(id=>[id,node()]));
+const pocket={hidden:true};
+source.pilotGroup.textContent='Aufwärmen';source.pilotLeft.textContent='4:59';source.pilotCount.textContent='Abschnitt 1 / 3';source.pilotProgress.value=.01;
+syncPocketPhase('RL-P002',id=>source[id],target,pocket);assert.equal(pocket.hidden,false);assert.equal(target.pilotLeft.textContent,'4:59');assert.equal(target.pilotProgress.value,.01);
+source.pilotLeft.textContent='4:58';source.pilotProgress.value=.02;syncPocketPhase('RL-P009',id=>source[id],target,pocket);assert.equal(target.pilotLeft.textContent,'4:58');assert.equal(target.pilotProgress.value,.02);
+source.pilotGroup.textContent='Hauptteil';source.pilotCount.textContent='Abschnitt 2 / 3';source.pilotLeft.textContent='100 m';syncPocketPhase('RL-P005',id=>source[id],target,pocket);assert.equal(target.pilotLeft.textContent,'100 m');assert.equal(target.pilotGroup.textContent,'Hauptteil');
+syncPocketPhase(null,id=>source[id],target,pocket);assert.equal(pocket.hidden,true);
+assert(app.includes("if(record.guided&&!completed&&record.seconds<60)summary.querySelector('.result-motivation')?.remove()"));
+console.log('RC26: shared preview, live phase, pocket mirror (time/distance and free-run exclusion), short abort message passed');
