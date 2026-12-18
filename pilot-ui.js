@@ -16,6 +16,7 @@ function announcePhase(){if(engine.index===lastIndex)return;lastIndex=engine.ind
 function startGuided(area=null){stopDemo();if(state!=='idle'||engine&&!engine.done)return;unlockAudio();runLevel=CleanRun.level(history,picker.value);const p=CleanRun.plan(RunPrograms.get(picker.value),runLevel);engine=new Pilot.Engine(p.phases||Pilot.phases,p.id);comboArea=area;active=true;runCoach=RunningCoach.create(history.length,p.id,el('player').value);pace.reset();sampleFix=0;gpsNotice=false;lastIndex=-1;selected=workouts[0];syncGoal();startRun(p.id);if(state!=='running'){engine=null;active=false;return}prevTime=duration()/1000;prevMeters=meters;draw();lastIndex=engine.index;say(RunningCoach.start(history,el('player').value,p.id)+' Bleibe auf einer verkehrsfreien Strecke mit freier Auslaufzone. Keine Maximalsprints. Bei Schmerzen oder Schwindel stoppen. '+PilotVoice.message(engine.phase));picker.disabled=true;el('pilotStart').disabled=true;el('pilotVoiceTest').disabled=true;}
 const areaAlternative=document.createElement('button');areaAlternative.type='button';areaAlternative.textContent='Sichere Alternative wählen';areaAlternative.hidden=true;el('pilotConfirm').after(areaAlternative);areaAlternative.onclick=()=>{if(!active||!Pilot.isCombo(engine.id))return;comboArea=false;checkpoint();draw();};
 const safety=document.createElement('dialog');safety.className='combo-safety-dialog';safety.innerHTML='<h2>Vor dem Training</h2><ul class="safety-points"><li>Freie, ebene, rutschfeste und verkehrsfreie Fläche</li><li>Keine Maximalsprints</li><li>Bei Schmerzen oder Schwindel stoppen</li></ul><p>Ist eine geeignete Fläche für die Körperfitness verfügbar?</p><div class="controls safety-actions"><button type="button" data-area="back">Zurück</button><button type="button" data-area="yes">Bestätigen &amp; starten</button><button type="button" data-area="no">Alternative starten</button></div>';document.body.append(safety);safety.addEventListener('click',e=>{const choice=e.target.closest('[data-area]')?.dataset.area;if(!choice)return;safety.close();if(choice!=='back')startGuided(choice==='yes');});
+const resumeSafety=document.createElement('dialog');resumeSafety.className='training-dialog';resumeSafety.innerHTML='<h2>Training fortsetzen?</h2><p class="training-dialog-copy">Prüfe kurz: Ist die Fläche weiterhin frei, eben, rutschfest und verkehrsfrei?</p><button type="button" class="training-dialog-continue" data-resume-safe="yes">Bestätigen &amp; fortsetzen</button><button type="button" class="training-dialog-end" data-resume-safe="back">Zurück</button>';document.body.append(resumeSafety);resumeSafety.addEventListener('click',e=>{const choice=e.target.closest('[data-resume-safe]')?.dataset.resumeSafe;if(!choice)return;resumeSafety.close();if(choice!=='yes')return;needsAreaConfirmation=false;el('pause').click();});
 el('pilotStart').onclick=()=>{if(state!=='idle'||engine&&!engine.done)return;if(Pilot.isCombo(picker.value)){if(!safety.open)safety.showModal();}else startGuided();};
 function choose(safe){if(!active||state!=='paused'||engine?.phase?.unit!=='confirm')return;engine.confirm(safe);needsAreaConfirmation=false;draw();el('pause').click();}
 el('pilotYes').onclick=()=>choose(true);el('pilotNo').onclick=()=>choose(false);
@@ -24,8 +25,8 @@ el('pause').onclick=()=>{
   if(active&&state==='paused'){
     if(engine.done)return;if(engine.phase?.unit==='confirm'&&!resolveComboArea())return;
     if(needsAreaConfirmation){
-      if(!window.confirm('Ist die Fläche weiterhin frei, eben, rutschfest und verkehrsfrei?'))return;
-      needsAreaConfirmation=false;
+      if(!resumeSafety.open)resumeSafety.showModal();
+      return;
     }
   }
   oldPause();

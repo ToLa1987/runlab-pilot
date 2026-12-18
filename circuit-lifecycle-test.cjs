@@ -45,7 +45,7 @@ function boot(){
     addEventListener:listen
   };
   vm.runInNewContext(fs.readFileSync('circuit-ui.js','utf8'),{
-    document,window:{confirm:()=>true,addEventListener:listen},navigator:{},state:'idle',
+    document,window:{confirm:()=>true,addEventListener:listen,TrainingMode:{clock:seconds=>Math.floor(Math.round(seconds)/60)+':'+String(Math.round(seconds)%60).padStart(2,'0'),confirmEnd:action=>action()}},navigator:{},state:'idle',
     Option:class Option { constructor(label,value){ this.value=String(value); } },
     performance:{now:()=>now},
     setInterval(callback){timers.set(++nextTimer,callback);return nextTimer;},
@@ -61,7 +61,7 @@ function boot(){
     FitnessVoice:{say(){},cancel(){}},fitnessExercises:[],setFitnessImage(){},fitnessWarning(){},
     TrainingContext:{clear(){},consume:()=>({source:'EXTRA'})},
     DailyPlan:{key:()=>'2026-12-02'},
-    FitnessCompletion:require('./completion.js')
+    FitnessCompletion:require('./completion.js'),TrainingMode:{clock:seconds=>Math.floor(Math.round(seconds)/60)+':'+String(Math.round(seconds)%60).padStart(2,'0'),confirmEnd:action=>action()}
   });
   return {
     el,
@@ -93,9 +93,9 @@ app=boot();
 assert.equal(app.el('start').disabled,true);
 app.click('restore');
 assert.equal(app.el('phase').textContent,'Unterbrochen');
-assert.equal(app.el('count').textContent,'8 s');
+assert.equal(app.el('count').textContent,'0:08');
 app.advance(900);
-assert.equal(app.el('count').textContent,'8 s');
+assert.equal(app.el('count').textContent,'0:08');
 app.click('resume');
 app.advance(7700);
 app.click('ready');

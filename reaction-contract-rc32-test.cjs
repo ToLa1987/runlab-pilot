@@ -1,0 +1,12 @@
+const fs=require('fs');
+const assert=require('assert');
+const ui=fs.readFileSync(__dirname+'/reaction-ui.js','utf8');
+const programs=fs.readFileSync(__dirname+'/reaction-programs.js','utf8');
+assert(ui.includes('FitnessResultUI.header'), 'reaction quick mode must use shared result header');
+assert(ui.includes('FitnessResultUI.metrics'), 'reaction quick mode must use shared result metric renderer');
+assert(ui.includes("TrainingMode.confirmEnd(()=>finish('aborted'))"), 'reaction quick mode must use shared end confirmation');
+assert(programs.includes('TrainingMode.confirmEnd(()=>finish(false))'), 'reaction programs must use shared end confirmation');
+assert(!ui.includes("['Distanz'"), 'reaction result must not invent running distance');
+assert(!ui.includes("['Tempo'"), 'reaction result must not invent running pace');
+assert(ui.includes("status,'method':'reaction-signals'") || ui.includes("status,method:'reaction-signals'"), 'reaction history must retain explicit completion status');
+console.log('PASS reaction RC32 shared-shell contract');

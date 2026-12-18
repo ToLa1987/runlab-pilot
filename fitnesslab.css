@@ -2802,3 +2802,98 @@ html.fitness-redesign body.guided-focus #training.run-in-progress #runControls .
 #shield.on:has(>.rc26-pocket-phase:not([hidden])){overflow-y:auto!important}
 
 #shield .rc26-pocket-phase[hidden]{display:none!important}
+
+
+/* RC27 – Körperfitness: einheitliche Vorschau, kompakte Anleitung und iOS-Medienanzeige */
+html.fitness-redesign body #adaptive-home .daily-training-options>summary::after,
+html.fitness-redesign body #adaptive-home .daily-timeline details>summary.phase-label::after{
+  content:'⌄';margin-left:auto;font-size:18px;line-height:1;color:#17627d;font-weight:700;
+}
+html.fitness-redesign body #adaptive-home .daily-training-options[open]>summary::after,
+html.fitness-redesign body #adaptive-home .daily-timeline details[open]>summary.phase-label::after{content:'⌃'}
+html.fitness-redesign body #adaptive-home .daily-training-options>summary::-webkit-details-marker,
+html.fitness-redesign body #adaptive-home .daily-timeline summary::-webkit-details-marker{display:none}
+html.fitness-redesign body #adaptive-home .daily-training-options>summary::marker,
+html.fitness-redesign body #adaptive-home .daily-timeline summary::marker{content:''}
+html.fitness-redesign body #adaptive-home .daily-training-options{padding:0 10px!important;margin-top:10px!important}
+html.fitness-redesign body #adaptive-home .daily-training-options[open]{padding-bottom:10px!important}
+html.fitness-redesign body #adaptive-home .training-preview{margin:2px 0 6px!important;padding:0!important;list-style:none!important}
+html.fitness-redesign body #adaptive-home .plan-exercise-row{min-height:36px!important;padding:4px 2px!important;gap:8px!important;border-bottom:1px solid #e6edf2}
+html.fitness-redesign body #adaptive-home .plan-exercise-row:last-child{border-bottom:0}
+html.fitness-redesign body #adaptive-home .plan-exercise-link{min-height:32px!important;padding:2px 0!important;text-align:left!important}
+html.fitness-redesign body #adaptive-home .movement-guide{display:grid;gap:6px!important}
+html.fitness-redesign body #adaptive-home .movement-guide :is(h3,p,strong,ul){margin:0!important}
+html.fitness-redesign body #adaptive-home .compact-coaching-points{margin:0!important;padding-left:20px!important;display:grid;gap:3px}
+html.fitness-redesign body #adaptive-home .compact-coaching-points li{margin:0!important;padding:0!important;line-height:1.35!important}
+html.fitness-redesign body #adaptive-home .exercise-technique{margin-top:8px!important}
+html.fitness-redesign body #adaptive-home .exercise-technique>summary{min-height:42px!important}
+html.fitness-redesign body #adaptive-home .exercise-visual video.exercise-animation{pointer-events:none!important}
+html.fitness-redesign body #adaptive-home .exercise-visual video.exercise-animation::-webkit-media-controls,
+html.fitness-redesign body #adaptive-home .exercise-visual video.exercise-animation::-webkit-media-controls-panel,
+html.fitness-redesign body #adaptive-home .exercise-visual video.exercise-animation::-webkit-media-controls-overlay-play-button,
+html.fitness-redesign body #adaptive-home .exercise-visual video.exercise-animation::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none!important;opacity:0!important}
+html.fitness-redesign body #adaptive-home:is([data-screen=warmup],[data-screen=exercise],[data-screen=rest],[data-screen=cooldown]) .session-controls button{background:transparent!important}
+html.fitness-redesign body #adaptive-home .session-controls button[data-action=skip]{color:#e5eff8!important}
+html.fitness-redesign body #adaptive-home .session-controls button[data-action=skip]::before{background-color:#39d7ca!important}
+
+/* RC28 — Eigenes Fitnesstraining: gemeinsamer Fitness-Standard */
+html.fitness-redesign #ci-setup.own-training-standard{padding-bottom:8px}
+html.fitness-redesign #ci-setup.own-training-standard>.feature-help{display:none!important}
+html.fitness-redesign #ci-setup.own-training-standard .own-plan-legacy{display:none!important}
+html.fitness-redesign #own-phase-preview{display:grid;gap:8px;margin:12px 0}
+html.fitness-redesign #own-phase-preview .own-phase-card{margin:0!important;padding:0!important;border:1px solid var(--fl-line,#d5dee7)!important;border-radius:12px!important;background:#fff!important;overflow:hidden}
+html.fitness-redesign #own-phase-preview .own-phase-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 12px!important;list-style:none;cursor:pointer;color:#102744}
+html.fitness-redesign #own-phase-preview .own-phase-card summary::-webkit-details-marker{display:none}
+html.fitness-redesign #own-phase-preview .own-phase-card summary:after{content:'⌄';font-size:18px;color:#0b7890;order:3}
+html.fitness-redesign #own-phase-preview .own-phase-card[open] summary:after{content:'⌃'}
+html.fitness-redesign #own-phase-preview .own-phase-card summary span{margin-left:auto;font-size:13px;color:#5d6b79;font-weight:500}
+html.fitness-redesign #own-phase-preview .own-phase-card ul{list-style:none;margin:0;padding:0 12px 8px}
+html.fitness-redesign #own-phase-preview .own-phase-card li{padding:7px 0;border-top:1px solid #e5ebf0;font-size:13px;line-height:1.3}
+html.fitness-redesign #training:has(#ci-start-bar:not([hidden]))>.redesign-back{display:none!important}
+html.fitness-redesign #ci-start-bar #ci-back{background:#fff!important;color:#102744!important;border:1px solid #174b78!important}
+html.fitness-redesign #ci-start-bar #ci-start{background:#39d7ca!important;color:#102337!important;border:1px solid #159c99!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions{grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;bottom:0;background:#0d1a2c;padding:8px 0;z-index:4}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions :is(#ci-pause,#ci-resume){border:1px solid #42c98a!important;color:#42c98a!important;background:transparent!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions #ci-skip{border:1px solid #e7edf4!important;color:#fff!important;background:transparent!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions #ci-stop{border:1px solid #ef6875!important;color:#ef6875!important;background:transparent!important}
+html.fitness-redesign .training-dialog{border:0;border-radius:16px;padding:20px;max-width:min(360px,calc(100vw - 28px));color:#102744}
+html.fitness-redesign .training-dialog::backdrop{background:rgba(7,22,39,.72)}
+html.fitness-redesign .training-dialog button{width:100%;min-height:48px;margin-top:8px;border-radius:12px;font-weight:650}
+\n\n/* RC29 — Legacy-Zirkeloberfläche als Adapter an gemeinsamen Fitness-Standard */
+html.fitness-redesign body.circuit-active #ci-stage{background:#0c1728!important;color:#e5eff8!important;border-radius:0!important;padding:calc(10px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important}
+html.fitness-redesign body.circuit-active #ci-stage :is(#ci-title,#ci-name,#ci-phase,#ci-next,#ci-hint){color:#e5eff8!important}
+html.fitness-redesign body.circuit-active #ci-stage #ci-count{color:#39d7ca!important;font-variant-numeric:tabular-nums}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important;position:sticky!important;bottom:0!important;padding:8px 0 calc(4px + env(safe-area-inset-bottom))!important;background:#0c1728!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions button{min-width:0!important;min-height:48px!important;margin:0!important;padding:7px 5px!important;border-radius:12px!important;font-size:12px!important;font-weight:650!important;line-height:1.15!important}
+html.fitness-redesign body.circuit-active #ci-stage :is(#ci-pause,#ci-resume){border:1px solid #42c98a!important;color:#42c98a!important;background:transparent!important}
+html.fitness-redesign body.circuit-active #ci-stage #ci-skip{border:1px solid #e7edf4!important;color:#e7edf4!important;background:transparent!important}
+html.fitness-redesign body.circuit-active #ci-stage #ci-stop{border:1px solid #ef6875!important;color:#ef6875!important;background:transparent!important}
+html.fitness-redesign .training-dialog{background:#fff!important;color:#102744!important;box-shadow:0 18px 50px rgba(0,0,0,.28)!important}
+html.fitness-redesign .training-dialog h2{margin:0 0 10px!important;font-size:20px!important;color:#102744!important}
+html.fitness-redesign .training-dialog .training-dialog-copy{margin:0 0 12px!important;color:#536579!important;line-height:1.45!important}
+html.fitness-redesign .training-dialog .training-dialog-continue{background:#1b5b8d!important;color:#fff!important;border:1px solid #1b5b8d!important}
+html.fitness-redesign .training-dialog .training-dialog-end{background:#fff!important;color:#102744!important;border:1px solid #174b78!important}
+html.fitness-redesign #ci-completion.shared-result-surface{background:#101b29!important;color:#edf5fa!important;padding:14px 12px!important;min-height:100dvh!important}
+html.fitness-redesign #ci-completion.shared-result-surface #ci-completion-motivation:empty{display:none!important}
+html.fitness-redesign #ci-completion.shared-result-surface #ci-completion-close{background:#39d7ca!important;color:#102337!important;border:0!important}
+
+
+/* RC30 — verbindliche gemeinsame Live-Oberfläche für Legacy-Circuit-Adapter.
+   Alte ci-* Selektoren bleiben aus Kompatibilitätsgründen bestehen; diese Schicht ist visuell maßgeblich. */
+html.fitness-redesign body.circuit-active #ci-stage{background:#0c1728!important;color:#e5eff8!important;border:0!important;box-shadow:none!important}
+html.fitness-redesign body.circuit-active #ci-stage :is(#ci-title,#ci-name,#ci-hint,#ci-next,#ci-step){color:#e5eff8!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-clock{background:#13263c!important;border:1px solid #294866!important;color:#e5eff8!important}
+html.fitness-redesign body.circuit-active #ci-stage #ci-count{color:#39d7ca!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;background:#0c1728!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions :is(#ci-pause,#ci-resume){background:transparent!important;border:1px solid #42c98a!important;color:#42c98a!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions #ci-skip{background:transparent!important;border:1px solid #e7edf4!important;color:#e7edf4!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions #ci-stop{background:transparent!important;border:1px solid #ef6875!important;color:#ef6875!important}
+html.fitness-redesign body.circuit-active #ci-stage .ci-actions button:disabled{opacity:.5!important}
+html.fitness-redesign .training-dialog .training-dialog-continue{background:#1b5b8d!important;color:#fff!important;border:1px solid #1b5b8d!important}
+html.fitness-redesign .training-dialog .training-dialog-end{background:#fff!important;color:#102744!important;border:1px solid #174b78!important}
+
+/* RC33 app-shell contract: visible shell only; training engines remain untouched. */
+#development > .redesign-menu, #profile > .redesign-menu { width:100%; }
+#development > .redesign-back, #profile > .redesign-back { margin-top:1rem; width:100%; }
+#development .redesign-menu > button, #profile .redesign-menu > button { min-height:52px; }
+#profile .fl-app-hub > .redesign-back { margin-top:1rem; width:100%; }

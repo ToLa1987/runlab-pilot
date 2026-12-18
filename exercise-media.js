@@ -6,7 +6,7 @@
  function mount(container,id,img,zoom,animationFirst=false){
   const path=get(id);if(!path)return false;
   const doc=container.ownerDocument,video=doc.createElement('video');
-  video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.controls=true;video.preload='none';video.setAttribute('aria-label','Bewegungsdemonstration');video.className='exercise-animation';
+  video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.controls=false;video.disablePictureInPicture=true;video.setAttribute('controlsList','nodownload noplaybackrate noremoteplayback');video.disableRemotePlayback=true;video.preload='none';video.setAttribute('aria-label','Bewegungsdemonstration');video.className='exercise-animation';
   const enlarge=doc.createElement('button');enlarge.type='button';enlarge.textContent='Vollbild';enlarge.className='exercise-zoom';
   const dialog=doc.createElement('dialog');dialog.className='exercise-media-dialog';dialog.setAttribute('aria-label','Bewegungsdemonstration vergrößert');
   const close=doc.createElement('button');close.type='button';close.textContent='Schließen';dialog.append(close);container.append(video,enlarge,dialog);

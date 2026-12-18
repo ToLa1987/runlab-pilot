@@ -13,7 +13,7 @@ for(const [title,subtitle,open] of [
   const hint=document.createElement('small');hint.textContent=subtitle;button.append(hint);
   button.onclick=open;ownMenu.append(button);
 }
-$('ci-setup').querySelector('h3').after(FeatureHelp.create('extra'));
+
 const diagnosticRoot=$('mode-diagnostics'), diagnosticHelp=FeatureHelp.create('tests');const diagnosticHeading=diagnosticRoot.querySelector('h2');if(diagnosticHeading)diagnosticHeading.after(diagnosticHelp);else diagnosticRoot.prepend(diagnosticHelp);const reactionPanel=$('mode-reaction');
 const reactionHeading=reactionPanel.querySelector('h2');
 reactionHeading.hidden=true;

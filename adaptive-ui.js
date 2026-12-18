@@ -527,9 +527,14 @@ function draw(autoStart=false){
   if(!pilot){
     const guide=el('section','',more);guide.className='movement-guide';
     el('h3','So geht’s',guide);
-    el('p',hint,guide);
+    const compactPoints=(text,parent)=>{
+      const points=String(text||'').split(/(?:[.;]\s+|;\s*)/).map(x=>x.trim()).filter(Boolean).slice(0,4);
+      if(points.length<2){el('p',text,parent);return;}
+      const list=el('ul','',parent);list.className='compact-coaching-points';for(const point of points)el('li',point.replace(/[.;]+$/,''),list);
+    };
+    compactPoints(hint,guide);
     el('strong','Vermeide diese Fehler',guide);
-    el('p',profile.mistakes,guide);
+    compactPoints(profile.mistakes,guide);
   }
   const instructions=el('details','',more);
   instructions.className='exercise-technique';
