@@ -3017,3 +3017,26 @@ html.fitness-redesign .training-dialog .training-dialog-end{
 #adaptive-home[data-screen="exercise"] .session-controls button[data-action="pause"]{color:#39d8c8!important;border-color:#39d8c8!important}
 #adaptive-home[data-screen="exercise"] .session-controls button[data-action="skip"]{color:#fff!important;border-color:#dbe5ed!important}
 #adaptive-home[data-screen="exercise"] .session-controls button[data-action="end"]{color:#ff7f8a!important;border-color:#ff6675!important}
+
+/* RC42 – Trainingstagebuch */
+.diary-run-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}
+.diary-run-metrics>div{border:1px solid rgba(15,48,74,.12);border-radius:12px;padding:.55rem .65rem;background:#fff;min-width:0}
+.diary-run-metrics strong,.diary-run-metrics small{display:block}
+.diary-run-metrics strong{font-size:1.02rem;line-height:1.15}
+.diary-run-metrics small{margin-top:.15rem;opacity:.72}
+.diary-route{margin-top:.8rem}
+.diary-route h4{margin:.2rem 0 .45rem}
+.diary-route>div:not(.fl-live-pace-legend){min-height:220px;border-radius:14px;overflow:hidden}
+@media(max-width:430px){.training-day-detail .calendar-activity details{margin-top:.35rem}.diary-route>div:not(.fl-live-pace-legend){min-height:190px}}
+
+/* RC46 – 30-15 IFT Verlauf */
+.ift-progress-card{margin:.75rem 0}.ift-progress-card .plot{margin-top:.65rem}
+.diary-ift{margin:.75rem 0;padding-top:.45rem;border-top:1px solid rgba(15,48,74,.12)}
+.diary-ift h4{margin:.15rem 0 .45rem}
+
+.football-analysis-setup{max-width:760px;margin:0 auto}.football-analysis-setup .card{margin:14px 0}.area-football-analysis{min-height:88px}
+
+.football-spatial-result{margin-top:16px}.spatial-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.spatial-tabs button{min-height:38px;padding:7px 5px;font-size:.82rem}.spatial-tabs button[aria-pressed=true]{background:#102744;color:#fff}.football-heatmap{display:block;width:100%;border-radius:14px;background:#f4f7fa}.football-spatial-result small{display:block;margin-top:7px;color:#5d6875}
+
+/* RC53 Spiel & Analyse */
+.football-performance{margin:14px 0;padding:14px;border-radius:16px;background:#f7fafc;color:#102744}.football-performance h3,.football-performance h4{margin:0 0 8px}.fa-meta{margin:0 0 12px;color:#526779}.fa-metrics,.fa-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fa-metric{display:flex;flex-direction:column;padding:10px;border-radius:12px;background:#fff;border:1px solid #dce7ef}.fa-metric strong{font-size:1.08rem}.fa-metric small{margin-top:3px;color:#526779}.fa-peaks{margin:12px 0;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #dce7ef}.fa-peaks p{margin:5px 0}.fa-note{display:block;margin-top:10px;color:#526779}.football-progress-card .fa-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.football-progress-card .fa-progress-grid>div{padding:10px;border-radius:12px;background:#f7fafc}.football-progress-card .fa-progress-grid strong,.football-progress-card .fa-progress-grid small{display:block}

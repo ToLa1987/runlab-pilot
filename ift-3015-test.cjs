@@ -1,0 +1,1 @@
+const A=require('node:assert/strict'),I=require('./ift-3015');A.equal(I.speed(1),8);A.equal(I.speed(2),8.5);A.equal(I.speed(10),12.5);A.ok(Math.abs(I.lineSeconds(1)-9)<1e-9);A.ok(Math.abs(I.lineSeconds(2)-20/(8.5/3.6))<1e-9);A.deepEqual(I.schedule(1).map(x=>x.at),[9,18,27]);A.equal(I.result(10).vift,12.5);A.equal(I.result(0).vift,null);console.log('30-15 IFT protocol PASS');

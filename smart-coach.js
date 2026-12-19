@@ -42,7 +42,7 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const load=n=>entries.filter(r=>age(r.date)<n).reduce((sum,r)=>sum+Math.min(180,Math.max(0,Number(r.seconds)||0)/60)*(r.effort>=4?1.5:1),0);
  const activeDays=new Set(entries.filter(r=>age(r.date)>0).map(r=>r.date)).size;
  const accumulated=load(2)>=60||load(7)>=180;
- const todayIntenseRun=runs.some(r=>r?.seconds>0&&localDay(r.started)===date&&['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018'].includes(r.guided?.id));
+ const todayIntenseRun=runs.some(r=>r?.seconds>0&&localDay(r.started)===date&&['RL-P001','RL-P003','RL-P004','RL-P005','RL-P007','RL-P012','RL-P013','RL-P016','RL-P017','RL-P018','RL-P019','RL-P020','RL-P021','RL-P022'].includes(r.guided?.id));
  const hardCircuit=circuits.some(r=>r?.seconds>0&&recent(localDay(r.ended||r.started))&&circuitEffort(r)>=4);
  const context=(extraLoad||todayIntenseRun||hardCircuit)?'extraRecovery':heavy?'light':recentDailyLoad?'dailyRecovery':accumulated?'light':'normal';
  if(context==='normal'){

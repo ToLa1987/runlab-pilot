@@ -192,6 +192,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
   const extraHome=btn('Eigenes Fitnesstraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalExtra?.();},trainingTiles);extraHome.className='area-extra';el('small','Schwerpunkte und Dauer selbst wählen',extraHome);
   const combo=btn('Kombitraining',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalCombo?.();},trainingTiles);combo.className='area-combo';const comboHint=document.createElement('small');comboHint.textContent='Laufen und Körperfitness kombinieren';combo.append(comboHint);
   const reactionHome=btn('Reaktion & Handlungsschnelligkeit',()=>{document.querySelector('[data-tab="training"]').click();window.openLocalReaction?.('additional');},trainingTiles);reactionHome.className='area-reaction';el('small','Wahrnehmen, entscheiden und reagieren',reactionHome);
+  const analysisHome=btn('Spiel & Analyse',()=>{window.openFootballAnalysis?.();},trainingTiles);analysisHome.className='area-football-analysis';el('small','Spiel oder Fußballtraining mit GPS aufzeichnen',analysisHome);
   const challengeBox=el('details','',choices);challengeBox.className='challenge-box';
   el('summary','Challenges',challengeBox);
   const count=Challenges.count(db,readHistory('runlab-history'),readHistory('athletilab-fitness-history'));
