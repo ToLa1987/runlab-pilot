@@ -3044,3 +3044,11 @@ html.fitness-redesign .training-dialog .training-dialog-end{
 #run-summary .football-performance,#run-summary .football-spatial-result,.run-summary .football-performance,.run-summary .football-spatial-result{position:static!important;float:none!important;clear:both;width:auto;max-width:100%;box-sizing:border-box;transform:none!important}
 .football-performance+.football-spatial-result{margin-top:16px}
 @media(max-width:520px){.spatial-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.spatial-tabs button{font-size:.82rem}}
+
+/* RC53.2 Praxis-Korrekturen */
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training{border:1px solid #c5d3dd!important;border-radius:14px!important;padding:0 10px 10px!important;background:#f7fafc!important;margin-top:20px!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training>summary{margin:0 -10px!important;border-radius:13px 13px 10px 10px!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training[open]>.home-tiles{margin:8px 0 0!important;width:100%!important;gap:7px!important}
+html.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin-top:18px!important}
+.football-analysis-setup>p:not(.eyebrow){margin:.35rem 0 .8rem;color:#526779}.football-analysis-setup label{margin:.55rem 0}.football-analysis-setup .rp-start-bar{margin-top:.8rem}
+@media(max-width:600px){.football-analysis-setup .rp-start-bar{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.football-analysis-setup .rp-start-bar button{min-width:0!important;width:100%!important;padding-left:8px!important;padding-right:8px!important}}
