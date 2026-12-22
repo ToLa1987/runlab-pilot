@@ -7,7 +7,7 @@ const easy=v=>t(v,'locker','Trabe locker. Du solltest dich unterhalten können.'
 const walk=v=>t(v,'gehen','Gehe locker weiter.');
 const brisk=v=>t(v,'zügig','Laufe kontrolliert zügig, nicht maximal.');
 const repeat=(n,...p)=>Array.from({length:n},()=>p).flat();
-const timed=(id,title,category,goal,main)=>({id,title,category,goal,environment:'Übersichtlicher, verkehrsarmer Weg',equipment:'Keine',phases:[easy(300),...main,easy(180)]});
+const timed=(id,title,category,goal,main)=>({id,title,category,goal,environment:'Übersichtlicher, verkehrsarmer Weg',equipment:'Keine',phases:[...main]});
 const distance=(id,title,goal,phases)=>({id,title,category:'Distanz-Tempowechsel',goal,environment:'Übersichtlicher, verkehrsarmer Weg',equipment:'Keine',phases});
 const md=(v,e)=>m(v,e,e==='zügig'?`Laufe ${v} Meter kontrolliert zügig.`:`Laufe ${v} Meter locker.`);
 const items=[

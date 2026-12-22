@@ -45,7 +45,7 @@ if(gentle){
   }
 }
 const g=-1;
-return {group:g,ids,seconds,light,warmup:extra?0:180,cooldown:extra?0:Math.max(120,720-seconds)};}
+return {group:g,ids,seconds,light,warmup:0,cooldown:0};}
 const weekly = [
   {focus:'Oberkörper und Rumpf', exercises:[37,40,3,4,19,66,117,109,112]},
   {focus:'Beine und Gleichgewicht', exercises:[2,33,9,13,17,20,114,21,65]},
@@ -108,8 +108,8 @@ function weeklyPlan(date,records=[],levels={}){
     return [id,Math.max(1,Math.min(limit,target))];
   }));
   const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
-  const warmup=120;
-  const cooldown=Math.max(75,900-seconds-warmup);
+  const warmup=0;
+  const cooldown=0;
   return {group:-1,ids,targets,seconds,warmup,cooldown,focus:day.focus,weekday};
 }
 const weekFocus=weekly.map(day=>day.focus);
@@ -142,7 +142,7 @@ function shorten(base,minutes){
  if(![5,10].includes(minutes)||!base.ids.length)return base;
  const budget=minutes*60;
  if(base.warmup+base.seconds+base.cooldown<=budget)return base;
- const warmup=minutes===5?60:90,cooldown=minutes===5?45:60;
+ const warmup=0,cooldown=0;
  const ids=[];let seconds=0;
  for(const id of base.ids){const cost=estimate(rule(id),base.targets[id]);if(seconds+cost<=budget-warmup-cooldown){ids.push(id);seconds+=cost;}}
  if(!ids.length)return base;
@@ -164,7 +164,7 @@ function environment(base,{space=false,quiet=false}={}){
   ids.push(id);targets[id]=target;seconds+=estimate(r,target);
   if(id!==old)changes.push({from:old,to:id});
  }
- return {...base,ids,targets,seconds,cooldown:base.requestedMinutes?base.cooldown:Math.max(base.cooldown,900-base.warmup-seconds),environment:{space,quiet},changes};
+ return {...base,ids,targets,seconds,cooldown:0,environment:{space,quiet},changes};
 }
 function readiness(base,form){
  if(!base.ids.length||!['tired','exhausted'].includes(form))return base;
@@ -173,26 +173,12 @@ function readiness(base,form){
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
- return {...base,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',readiness:form};
+ return {...base,ids,targets,seconds,warmup:0,cooldown:0,focus:'Lockere Mobilität',readiness:form};
 }
 // The same selected plan drives the preview and the session snapshot.
 function select(base,{form='fit',minutes=15,space=false,quiet=false}={}){
  const plan=environment(shorten(readiness(base,form),minutes),{space,quiet});
- if(minutes!==15||!plan.ids.length||plan.environmentUnavailable)return plan;
- const cooldownFloor=75;
- const budget=900-plan.warmup-cooldownFloor;
- const ids=[], targets={};
- let seconds=0;
- for(const id of plan.ids){
-   const cost=estimate(rule(id),plan.targets[id]);
-   if(seconds+cost>budget)continue;
-   ids.push(id);
-   targets[id]=plan.targets[id];
-   seconds+=cost;
- }
- const cooldown=900-plan.warmup-seconds;
- if(ids.length===plan.ids.length&&seconds===plan.seconds&&cooldown===plan.cooldown)return plan;
- return {...plan,ids,targets,seconds,cooldown};
+ return plan;
 }
 // Conservative, explicitly paired movement families. No generic category swaps.
 function alternatives(session,id){

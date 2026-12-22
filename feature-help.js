@@ -1,5 +1,5 @@
 (()=>{const notes={
- daily:['Tagestraining','Dein Basisprogramm dauert normalerweise etwa 15 Minuten und wechselt die Trainingsschwerpunkte. Regelmäßigkeit zählt mehr als möglichst viele Wiederholungen. Bei Schmerzen, Krankheit oder starker Erschöpfung nicht trainieren.'],
+ daily:['Tagestraining','Dein Basisprogramm konzentriert sich auf die eigentlichen Übungen und wechselt die Trainingsschwerpunkte. Regelmäßigkeit zählt mehr als möglichst viele Wiederholungen. Bei Schmerzen, Krankheit oder starker Erschöpfung nicht trainieren.'],
  load:['Warum ändert sich mein Plan?','Die App berücksichtigt gespeicherte Einheiten und deine freiwilligen Angaben zur Tagesform. Vereinstraining außerhalb der App kennt sie nicht automatisch. Wähle bei müden Beinen eine leichtere Einheit oder erhole dich.'],
  extra:['Eigenes Fitnesstraining','Wähle Trainingsbereiche und Dauer. Die App stellt eine passende Einheit zusammen. Eigenes Fitnesstraining ist freiwillig.'],
  library:['Übungen','Hier kannst du Übungen gezielt ansehen und üben. Bilder, Bewegungsablauf und Technikhinweise helfen dir. Saubere Ausführung ist wichtiger als viele Wiederholungen. Beachte die Farblegende der jeweiligen Karte.'],

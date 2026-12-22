@@ -3052,3 +3052,6 @@ html.fitness-redesign #adaptive-home .start-choices>details.additional-training[
 html.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin-top:18px!important}
 .football-analysis-setup>p:not(.eyebrow){margin:.35rem 0 .8rem;color:#526779}.football-analysis-setup label{margin:.55rem 0}.football-analysis-setup .rp-start-bar{margin-top:.8rem}
 @media(max-width:600px){.football-analysis-setup .rp-start-bar{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.football-analysis-setup .rp-start-bar button{min-width:0!important;width:100%!important;padding-left:8px!important;padding-right:8px!important}}
+
+/* RC53.3: flexible warm-up choice */
+.warmup-choice-dialog .warmup-main-actions,.warmup-choice-dialog .warmup-lengths{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.warmup-choice-dialog .warmup-lengths[hidden]{display:none}.warmup-choice-dialog .warmup-lengths p{grid-column:1/-1;margin:0 0 2px}.warmup-choice-dialog .warmup-lengths button:last-child{grid-column:1/-1}.warmup-choice-dialog button{min-height:44px}

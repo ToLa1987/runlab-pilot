@@ -38,7 +38,7 @@ const AdaptiveRequirements = (() => {
 
     if (!adjusted) return plan;
     const seconds = plan.ids.reduce((sum, id) => sum + adaptive.estimate(adaptive.rule(id), targets[id]), 0);
-    return {...plan, targets, seconds, cooldown: plan.cooldown + plan.seconds - seconds, profileAdjusted: true};
+    return {...plan, targets, seconds, cooldown: 0, profileAdjusted: true};
   }
 
   return {apply};

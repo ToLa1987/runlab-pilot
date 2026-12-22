@@ -126,7 +126,7 @@ const previous=window.fitnessBusy;window.fitnessBusy=()=>!!session||!!previous?.
     const notice=el('p','',card);notice.setAttribute('role','status');notice.hidden=true;
     previewActions=el('div','',card);previewActions.className='fitness-preview-actions';
     btn('Zurück',()=>{show();window.scrollTo?.(0,0)},previewActions).className='local-quiet';
-    const start=btn('Training starten',()=>begin(selected,'daily'),previewActions);start.className='local-primary';directStart=start;
+    const start=btn('Training starten',()=>practicalBegin(selected,'daily'),previewActions);start.className='local-primary';directStart=start;
     const breakdown=el('div','',card);breakdown.className='daily-breakdown';
     let phases=appendTimeline(selected,breakdown);
     const options=el('details','',card);el('summary','Trainingsoptionen',options);options.open=false;options.className='daily-training-options';
@@ -333,6 +333,22 @@ function showPlanExercise(exercise,trigger){
   dialog.showModal();
 }
 function startBar(parent,back,start){const bar=el("div","",parent);bar.className="fitness-preview-actions";btn("Zurück",back,bar).className="local-quiet";btn("Starten",start,bar).className="local-primary";return bar;}
+
+function practicalBegin(plan,kind){
+  const gentle=/mobil|regeneration|beweglichkeit/i.test(plan.focus||'');
+  if(kind==='single'||gentle)return begin({...plan,warmup:0,cooldown:0},kind);
+  const d=el('dialog','');d.className='training-dialog warmup-choice-dialog';
+  el('h2','Bist du bereits aufgewärmt?',d);
+  el('p','Wenn du gerade schon Sport gemacht hast, kannst du direkt starten.',d).className='training-dialog-copy';
+  const actions=el('div','',d);actions.className='warmup-main-actions';
+  btn('Ja · direkt starten',()=>{d.close();begin({...plan,warmup:0,cooldown:0},kind)},actions);
+  const no=btn('Nein',()=>{lengths.hidden=false},actions);
+  const lengths=el('div','',d);lengths.className='warmup-lengths';lengths.hidden=true;
+  el('p','Wie lange möchtest du dich vorbereiten?',lengths);
+  for(const [label,seconds] of [['Kurz · 1 Min.',60],['Mittel · 2 Min.',120],['Ordentlich · 3 Min.',180]])btn(label,()=>{d.close();begin({...plan,warmup:seconds,cooldown:0},kind)},lengths);
+  btn('Zurück',()=>d.close(),d).className='training-dialog-end';
+  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
+}
 function begin(plan,kind){
   if(state!=='idle'||previous?.()||session||!plan.ids.length)return;
   motivation=PersonalMotivation.create(Date.now());
@@ -375,7 +391,7 @@ function offerExtension(day,parent=root){
     root.replaceChildren();
     el('h2','Deine Zusatzübungen');
     el('p','Ca. '+Math.ceil(plan.seconds/60)+' Min. · '+plan.ids.length+' Übungen');
-    btn('Zusatzübungen starten',()=>begin(plan,'extension')).className='local-primary';
+    btn('Zusatzübungen starten',()=>practicalBegin(plan,'extension')).className='local-primary';
     appendPlan(plan);
     btn('Zurück',show).className='local-quiet';
   },parent).className='local-quiet';
@@ -412,11 +428,11 @@ window.openFitnessMix=(focus=null,from='progress')=>{
     if(selected.has(7)||selected.has(8)){el('p','Für Schnelligkeit oder Prävention bitte ein vorbereitetes Programm mit 5–20 Minuten und höchstens drei Bereichen wählen.',result);return;}
     const groups=selected.has(-1)?[0,1,2,4,5]:[...selected];
     const pools=groups.map(group=>fitnessExercises.filter(exercise=>{const rule=Adaptive.rule(exercise[0]);return rule.g===group&&rule.eligible}).map(exercise=>exercise[0]));
-    const targets={},ids=[];const warmup=60,reserve=60;let seconds=0;
+    const targets={},ids=[];const warmup=0,reserve=0;let seconds=0;
     for(let i=0;pools.some(pool=>pool.length>i);i++)for(const pool of pools){const id=pool[i];if(!id)continue;const rule=Adaptive.rule(id),target=Adaptive.value(rule,db.levels),cost=Adaptive.estimate(rule,target);if(seconds+cost>minutes*60-warmup-reserve)continue;targets[id]=target;ids.push(id);seconds+=cost;}
-    const plan={group:-1,ids,targets,seconds,warmup,cooldown:Math.max(reserve,minutes*60-seconds-warmup),focus:'Eigenes Fitnesstraining'};
+    const plan={group:-1,ids,targets,seconds,warmup,cooldown:reserve,focus:'Eigenes Fitnesstraining'};
     if(!ids.length){el('p','Wähle mehr Zeit oder andere Bereiche.',result);return;}
-    const overview=el('div','',result);overview.className='fl-preview-overview';el('p',choices.filter(([i])=>selected.has(i)).map(([,name])=>name).join(' · '),overview).className='plan-subtitle';el('p',minutes+' Min.',overview).className='daily-focus';appendTimeline(plan,result);selectionBack.hidden=true;startBar(result,()=>{reset();choose.focus();},()=>begin(plan,'extra'));
+    const overview=el('div','',result);overview.className='fl-preview-overview';el('p',choices.filter(([i])=>selected.has(i)).map(([,name])=>name).join(' · '),overview).className='plan-subtitle';el('p','Bis zu '+minutes+' Min.',overview).className='daily-focus';appendTimeline(plan,result);selectionBack.hidden=true;startBar(result,()=>{reset();choose.focus();},()=>practicalBegin(plan,'extra'));
   }
   reset();selectionBack=btn('‹ Zurück',()=>{if(from==='progress')document.querySelector('[data-tab="development"]').click();else {document.querySelector('[data-tab="home"]').click();const d=document.querySelector('#adaptive-home .additional-training');if(d)d.open=true;}});selectionBack.className='redesign-back';window.scrollTo(0,0);
 };
@@ -473,7 +489,7 @@ function warmup(resuming=false){
     cue(30,motivation.pick("team"))
   ];
   const control=timerUI(session.warmup??180,draw,cues);
-  if(!resuming){control.click();const name=PersonalDailyCoach.greeting((()=>{try{return localStorage.getItem('runlab-player')||''}catch{return ''}})());if(coachMode()!=='signals')speak(name+'wir starten mit dem Aufwärmen. Danach kommen '+session.ids.length+' Übungen'+(session.cooldown?' und ein lockerer Abschluss.':'.'));}
+  if(!resuming){control.click();const name=PersonalDailyCoach.greeting((()=>{try{return localStorage.getItem('runlab-player')||''}catch{return ''}})());if(coachMode()!=='signals')speak(name+(session.warmup?'wir starten mit einer kurzen Vorbereitung. Danach kommen ':'wir starten direkt. Es folgen ')+session.ids.length+' Übungen'+(session.cooldown?' und ein lockerer Abschluss.':'.'));}
   const controls=el('div','');controls.className='session-controls';controls.append(control);const next=btn('Überspringen',draw,controls);next.dataset.action='skip';control.classList?.add('phase-pause');const end=btn('Training beenden',()=>confirmTrainingEnd(finish),controls);end.textContent='Beenden';end.dataset.action='end';
   appendPlan(session,root,true).open=false;
 }

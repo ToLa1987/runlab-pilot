@@ -61,7 +61,7 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
    }
    const labels={upper:'Oberkörper',legs:'Beine',core:'Rumpf'};
    const areas=[...new Set(affected.map(key))].map(k=>labels[k]).join(', ');
-   return {...base,ids,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context:'normal',regionalAdjusted:true,focus:'Angepasstes Training',reason:'Zuletzt häufig beansprucht: '+areas+'. Heute weniger direkte Belastung dieser Bereiche.'};
+   return {...base,ids,targets,seconds,cooldown:0,development,context:'normal',regionalAdjusted:true,focus:'Angepasstes Training',reason:'Zuletzt häufig beansprucht: '+areas+'. Heute weniger direkte Belastung dieser Bereiche.'};
  }
  const ready=activeDays>=6&&entries.some(r=>age(r.date)>0&&age(r.date)<=7)&&load(2)<15&&load(7)<75;
  const targets={...base.targets};
@@ -70,13 +70,13 @@ function adapt(base,date,records=[],schedule=null,api,runs=[],localDay=x=>String
  const previous=records.filter(r=>age(r.date)>0&&age(r.date)<28&&r.sessionEffort>=1&&r.sessionEffort<=3).flatMap(r=>r.answers||[]).filter(a=>a.id===id&&a.confirmed===true&&['easy','right'].includes(a.feedback)&&api.current(id,a)&&a.value>=targets[id]+(rule.timed?2:1));
  if(previous.length>=2){const next=Math.min(rule.limit,rule.initial+(rule.timed?8:3),targets[id]+(rule.timed?2:1));if(next>targets[id]){const candidateSeconds=base.ids.reduce((sum,k)=>sum+api.estimate(api.rule(k),k===id?next:targets[k]),0);if(candidateSeconds+base.warmup+75<=900)targets[id]=next;}break;}}}
  const seconds=base.ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
- return {...base,targets,seconds,cooldown:Math.max(75,900-base.warmup-seconds),development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein reguläres Tagestraining.'};
+ return {...base,targets,seconds,cooldown:0,development,context,reason:ready?'Wenig kürzliche Belastung: reguläres Training mit bewährten Anforderungen.':'Dein reguläres Tagestraining.'};
  }
  const reasons={dailyRecovery:'Ein kürzlich als schwer bewertetes Tagestraining: heute lockere Mobilität.',cycleRecovery:'Regenerationswoche: heute lockere Mobilität.',extraRecovery:'Kürzlich belastendes Zusatz- oder Lauftraining: heute lockere Mobilität.',light:'Deine bisherige Trainingsbelastung: heute weniger Belastung.'};
  const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
  const targets=Object.fromEntries(ids.map(id=>[id,api.rule(id).initial]));
  const seconds=ids.reduce((sum,id)=>sum+api.estimate(api.rule(id),targets[id]),0);
- return {...base,development,ids,targets,seconds,warmup:120,cooldown:Math.max(75,780-seconds),focus:'Lockere Mobilität',context,reason:reasons[context]};
+ return {...base,development,ids,targets,seconds,warmup:0,cooldown:0,focus:'Lockere Mobilität',context,reason:reasons[context]};
 }
 return {adapt,phase,regionalLoad,circuitEffort};})();
 if(typeof module!=='undefined')module.exports=SmartCoach2;
