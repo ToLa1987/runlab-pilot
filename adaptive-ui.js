@@ -6,7 +6,7 @@
   return stored;
 }
 
-function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starten"}={}){
+function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starten",silentStart=false}={}){
   const stored=timerState(seconds,side);
   if(stored)clock.restore(stored.remainingMs);
   const display=el("h2",formatTrainingClock(stored?clock.remaining():seconds),parent);
@@ -36,7 +36,7 @@ function timerUI(seconds,done,cues=[],parent=root,{side,startLabel="Timer starte
     save();
     control.textContent="Pause";control.dataset.action="pause";
     coach.reset();
-    speak("Los geht’s.");
+    if(!silentStart)speak("Los geht’s.");
   },parent);
   control.className="phase-pause";control.dataset.action=stored?"resume":"start";
   pauseTimer=()=>{
@@ -612,7 +612,7 @@ function draw(autoStart=false){
         count.textContent=rep+' / '+v+' Wdh.'+(r.side?' · Seite '+side:'');
         speak(String(rep));storeRep();save();
         if(rep>=v){
-          if(r.side&&side===1){side=2;rep=0;storeRep();save();last=performance.now()+4000;speak('Seite wechseln.');return;}
+          if(r.side&&side===1){side=2;rep=0;count.textContent=rep+' / '+v+' Wdh. · Seite '+side;storeRep();save();last=performance.now();speak('Seitenwechsel!');return;}
           clearInterval(ticker);ticker=null;repPause.disabled=true;enableConfirmation();
         }
       },200);
@@ -635,7 +635,7 @@ function draw(autoStart=false){
     let side=lastSide===2&&timerState(v,2)?2:1;
     const label=r.side?el('p','Erste Seite',actions):null;
     const area=el('div','',actions);
-    function showSide(){
+    function showSide(automatic=false){
       if(r.side)label.textContent=side===1?'Erste Seite':'Zweite Seite';
       area.replaceChildren();
       if(timerState(v,side)?.remainingMs===0){
@@ -643,16 +643,16 @@ function draw(autoStart=false){
         return;
       }
       timedControl=timerUI(v,completeSide,cues,area,{
-        side,startLabel:side===1?'Übung starten':'Zweite Seite starten'
-      });timedControl.className='local-primary';timedControl.onTrainingPause=syncTimedPause;const original=timedControl.onclick;timedControl.onclick=()=>{original();syncTimedPause();};syncTimedPause();
+        side,silentStart:automatic,startLabel:side===1?'Übung starten':'Zweite Seite starten'
+      });timedControl.className='local-primary';timedControl.onTrainingPause=syncTimedPause;const original=timedControl.onclick;timedControl.onclick=()=>{original();syncTimedPause();};syncTimedPause();if(automatic)timedControl.click();
     }
     function completeSide(){
       if(side<lastSide){
         side++;
         s.timer={phase:'exercise',index:s.index,side,remainingMs:v*1000};
         save();
-        speak('Seite wechseln.');
-        showSide();
+        showSide(true);
+        speak('Seitenwechsel!');
         return;
       }
       s.timer={phase:'exercise',index:s.index,side,remainingMs:0};

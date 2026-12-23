@@ -57,9 +57,27 @@ const weekly = [
 ];
 function weeklyPlan(date,records=[],levels={}){
   const weekday=(new Date(date+"T12:00:00Z").getUTCDay()+6)%7;
-  const completed=new Set(records.filter(r=>r.kind==='daily'&&r.finishedPlan===true&&r.done>0&&r.done===r.total&&r.date<date).map(r=>r.date));
-  const day=weekly[completed.size%weekly.length];
-  const ids=day.exercises.map(idOf);
+  const day=weekly[weekday];
+  // Rebuild a deterministic rolling schedule, including the actual previous day's substitutions.
+  const epoch=Date.UTC(2020,0,6), dayNumber=Math.floor((Date.parse(date+'T12:00:00Z')-epoch)/86400000);
+  const historyByDate=new Map();
+  for(const r of records){if(r.kind!=='daily')continue;const set=historyByDate.get(r.date)||new Set();for(const a of r.answers||[])set.add(a.id);historyByDate.set(r.date,set);}
+  let ids=[];
+  for(let n=0;n<=dayNumber;n++){
+    const base=weekly[n%7].exercises.map(idOf);
+    const priorDate=new Date(epoch+(n-1)*86400000).toISOString().slice(0,10);
+    const used=new Set([...ids,...(historyByDate.get(priorDate)||[])]);
+    const next=[];
+    for(const id of base){
+      const pool=groups[rule(id).g].map(idOf);
+      const offset=Math.floor(n/7)%pool.length;
+      const rotated=pool.slice(offset).concat(pool.slice(0,offset));
+      const replacement=rotated.find(x=>!used.has(x)&&!next.includes(x)&&!base.includes(x));
+      next.push((used.has(id)||next.includes(id))&&replacement?replacement:id);
+    }
+    ids=next;
+  }
+  if(!ids.length)ids=day.exercises.map(idOf);
   const history={};
   const selected=new Set(ids);
   for(const record of records){
