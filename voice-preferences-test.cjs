@@ -1,1 +1,11 @@
-const assert=require('node:assert/strict'),create=require('./voice-preferences');let raw;const storage={getItem:()=>raw,setItem:(k,v)=>raw=v};const local={lang:'de-DE',voiceURI:'local',localService:true},other={lang:'de-AT',voiceURI:'other'},en={lang:'en-US',voiceURI:'en'};let voices=[other,en,local];const p=create(storage,{getVoices:()=>voices});assert.equal(p.apply({}).voice,local);p.save({uri:'other',rate:1.1,pitch:.9});assert.deepEqual(p.apply({}),{lang:'de-AT',rate:1.1,pitch:.9,voice:other});voices=[local];assert.equal(p.apply({}).voice,local);p.save({uri:'en',rate:99,pitch:-2});assert.equal(p.apply({}).rate,1.2);assert.equal(p.apply({}).pitch,.8);raw='bad';assert.equal(p.read().rate,.95);voices=[];assert.equal(p.apply({}).lang,'de-DE');console.log('Voice preferences OK');
+const assert=require('node:assert/strict'),create=require('./voice-preferences');let raw;
+const storage={getItem:()=>raw,setItem:(k,v)=>raw=v};
+const local={lang:'de-DE',voiceURI:'local',localService:true},other={lang:'de-AT',voiceURI:'other'},en={lang:'en-US',voiceURI:'en'};
+let voices=[other,en,local];const p=create(storage,{getVoices:()=>voices});
+assert.deepEqual(p.apply({}),{lang:'de-DE',rate:.95,pitch:1});
+assert.equal(p.apply({voice:local}).voice,null);
+p.save({uri:p.localAuto,rate:.95,pitch:1});assert.equal(p.apply({}).voice,local);
+p.save({uri:'other',rate:1.1,pitch:.9});assert.deepEqual(p.apply({}),{lang:'de-AT',rate:1.1,pitch:.9,voice:other});
+voices=[local];assert.equal(p.apply({}).voice,undefined);assert.equal(p.read().uri,'other');
+p.save({uri:'en',rate:99,pitch:-2});assert.equal(p.apply({}).rate,1.2);assert.equal(p.apply({}).pitch,.8);assert.equal(p.apply({}).voice,undefined);
+raw='bad';assert.equal(p.read().rate,.95);voices=[];assert.equal(p.apply({}).lang,'de-DE');console.log('Voice preferences OK');

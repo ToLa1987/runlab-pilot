@@ -1,7 +1,7 @@
 'use strict';
 function createFitnessVoice(synth,Utterance,enabled=()=>true){
  function cancel(){try{(typeof window!=='undefined'&&window.SpeechCoordinator?window.SpeechCoordinator.cancel():synth?.cancel())}catch{}}
- function say(text,optional=false){try{if(!enabled()||!synth||!Utterance||!text)return false;if(optional&&(synth.speaking||synth.pending))return false;if(typeof window==='undefined'||!window.SpeechCoordinator)cancel();const u=new Utterance(text);u.lang='de-DE';u.rate=.95;const voices=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith('de'));const v=voices.find(v=>v.localService)||voices[0];if(v)u.voice=v;if(typeof window!=='undefined')window.CoachVoicePreferences?.apply(u);return typeof window!=='undefined'&&window.SpeechCoordinator?window.SpeechCoordinator.speak(u,optional?'optional':'high'):(synth.speak(u),true)}catch{return false}}
+ function say(text,optional=false){try{if(!enabled()||!synth||!Utterance||!text)return false;if(optional&&(synth.speaking||synth.pending))return false;if(typeof window==='undefined'||!window.SpeechCoordinator)cancel();const u=new Utterance(text);u.lang='de-DE';u.rate=.95;if(typeof window!=='undefined'&&window.SpeechCoordinator)return window.SpeechCoordinator.speak(u,optional?'optional':'high');if(typeof window!=='undefined'&&window.CoachVoicePreferences)window.CoachVoicePreferences.apply(u);else{const voices=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith('de'));const v=voices.find(v=>v.localService)||voices[0];if(v)u.voice=v;}synth.speak(u);return true}catch{return false}}
  return {say,cancel};
 }
 function fitnessWarning(before,after,duration){return duration>=15&&before>5&&after<=5&&after>=4?'Noch fünf Sekunden.':null}
