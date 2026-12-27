@@ -5,7 +5,7 @@ const card=html.match(/<section class="run-live-phase"[\s\S]*?<\/section>/)[0];
 assert(html.indexOf('id="activeGoal"')<html.indexOf(card));
 const fields=['pilotGroup','pilotCount','pilotNow','pilotLeft','pilotPhase','pilotNext','pilotProgress'];
 for(const id of fields){assert(card.includes('id="'+id+'"'));assert.equal(html.split('id="'+id+'"').length,2)}
-assert(ui.includes("start.textContent='Weiter'"));
+assert(ui.includes("start.textContent='Weiter zur Startvorbereitung'"));
 assert(ui.includes("actions.append(start)"));
 assert(!ui.includes("actions.append(prev,start)"));
 assert(ui.includes("(returnToPreview||returnToGroup)()"));

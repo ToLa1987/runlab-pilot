@@ -74,6 +74,7 @@ for(const [index,step] of selected.steps.entries()){
   const set=sets[index], li=document.createElement('li');
   li.textContent=step.name+' · '+(step.seconds?step.seconds+' Sek.':step.reps+' Wdh.')+
     (set?' · Satz '+set.number+'/'+set.total:'');
+  li.dataset.exerciseId=step.id||'';li.dataset.stepName=step.name;li.dataset.seconds=String(step.seconds||0);li.dataset.reps=String(step.reps||0);
   $('preview').append(li);
 };c=null;for(const k of ['step','name','count','hint','saved'])$(k).textContent='';$('image').hidden=true;draw()}$('backup').onclick=()=>{
   if(!active||!paused||!checkpoint())return;

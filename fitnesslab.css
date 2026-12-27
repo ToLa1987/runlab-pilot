@@ -3272,3 +3272,213 @@ html.fitness-redesign main #reaction-programs .rp-player-switch>button[aria-pres
 html.fitness-redesign main #reaction-programs .rp-player-switch>button:focus-visible{
   outline:3px solid #087c91;outline-offset:2px;
 }
+
+/* RC57.2 – Kickplatz visual pilot, scoped to this menu and live reference only. */
+html.fitness-redesign main #reaction-programs .rp-visual-menu {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 10px;align-items:start;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card{
+  min-width:0;align-self:stretch;border:1px solid #d5e0e7;border-radius:12px;background:#fff;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button.rp-card{
+  display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(2.6em,auto) auto auto auto;
+  align-content:start;align-items:center;text-align:left!important;
+  min-height:0!important;height:auto!important;width:100%;padding:10px!important;gap:4px;
+  font-size:clamp(14px,3.8vw,16px)!important;font-weight:650!important;line-height:1.28;
+  overflow-wrap:anywhere;white-space:normal!important;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button.rp-card::after{display:none!important}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-card .rp-diagram{
+  width:100%;height:auto;aspect-ratio:360/200;display:block;margin:2px 0;border-radius:7px;pointer-events:none;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-card .rp-card-focus{
+  font-size:12px!important;font-weight:550!important;color:#526779!important;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-card .rp-card-duration{
+  font-size:12px!important;color:#355973!important;font-weight:650!important;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card:has(>button[aria-expanded=true]){
+  grid-column:1/-1;border-color:#174b78;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button[aria-expanded=true]{
+  grid-template-rows:auto auto auto;grid-template-columns:1fr auto;
+  background:#edf5f7!important;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button[aria-expanded=true]>.rp-diagram{display:none!important}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button[aria-expanded=true]>.rp-card-focus{
+  grid-column:1;grid-row:2;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button[aria-expanded=true]>.rp-card-duration{
+  grid-column:2;grid-row:2;text-align:right;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded{
+  display:flex;flex-direction:column;gap:8px;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>h3{order:0}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-diagram{
+  order:1;max-height:230px!important;margin:0!important;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-route-animation{
+  order:2;min-height:44px!important;margin:0!important;border-radius:8px;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-material{
+  order:3;margin:0!important;color:#355973;font-size:13px!important;line-height:1.4;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-solo-setup{order:4}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-visual-steps{
+  order:5;counter-reset:rp-step;padding:0!important;list-style:none!important;display:grid;gap:6px;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-visual-steps>li{
+  counter-increment:rp-step;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;
+  padding:8px!important;background:#f4f7fb;border-radius:8px;color:#102744;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-visual-steps>li::before{
+  content:counter(rp-step);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;
+  background:#174b78;color:#fff;font-size:13px;font-weight:700;
+}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-benefit{order:6}
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-start{order:7}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-field:not([hidden]) .rp-diagram{
+  max-height:clamp(120px,29vh,235px);width:100%;height:auto;
+}
+@media(max-width:350px){
+ html.fitness-redesign main #reaction-programs .rp-visual-menu{gap:7px}
+ html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-menu-card>button.rp-card{padding:7px!important;font-size:13px!important}
+}
+
+/* RC57.3 – compact, single-card preparation. */
+html.fitness-redesign main #reaction-programs .rp-visual-menu .rp-expanded>.rp-material{
+ display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px!important;font-weight:650;
+ color:#355973;line-height:1.35;
+}
+html.fitness-redesign #reaction-programs .rp-material-chip{
+ display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border-radius:8px;
+ background:#edf5f7;color:#17354d;font-size:13px;font-weight:550;min-height:32px;
+}
+html.fitness-redesign #reaction-programs .rp-material-chip::before{
+ content:"";width:20px;height:20px;flex:0 0 20px;background:#355973;
+ mask:var(--rp-mat-icon) center/contain no-repeat;-webkit-mask:var(--rp-mat-icon) center/contain no-repeat;
+}
+html.fitness-redesign #reaction-programs .rp-material-chip[data-kind=ball]{--rp-mat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' stroke='black' stroke-width='1.8' fill='none'/%3E%3Cpath d='M12 7l5 4-2 6H9l-2-6zM12 7V2M17 11l5-2M15 17l3 4M9 17l-3 4M7 11 2 9' fill='black' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E")}
+html.fitness-redesign #reaction-programs .rp-material-chip[data-kind=marker]{--rp-mat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 5 19h14zM3 19h18v3H3z' fill='black'/%3E%3C/svg%3E")}
+html.fitness-redesign #reaction-programs .rp-material-chip[data-kind=wall]{--rp-mat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3h20v18H2zM2 9h20M2 15h20M9 3v6M15 9v6M9 15v6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+html.fitness-redesign #reaction-programs .rp-material-chip[data-kind=space]{--rp-mat-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='4' width='20' height='16' rx='2' stroke='black' stroke-width='2' fill='none'/%3E%3Cpath d='M12 4v16' stroke='black' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='3' stroke='black' fill='none'/%3E%3C/svg%3E")}
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-full-guide{order:6;margin:0;padding:8px 10px;background:#f4f7fb;border-radius:8px;color:#355973}
+html.fitness-redesign main #reaction-programs .rp-full-guide summary{font-weight:550;font-size:14px;cursor:pointer}
+html.fitness-redesign main #reaction-programs .rp-full-guide p{font-size:14px!important;line-height:1.4;margin:8px 0}
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-inline-preparation{order:7;display:grid;gap:8px;margin:4px 0 0;min-width:0}
+html.fitness-redesign main #reaction-programs .rp-inline-preparation .rp-duration-options{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px}
+html.fitness-redesign main #reaction-programs .rp-inline-preparation .rp-duration-options button{font-size:13px!important;min-height:44px!important;padding:5px!important}
+html.fitness-redesign main #reaction-programs .rp-inline-preparation .rp-competition-choice{min-height:44px!important;font-size:14px!important;margin:0!important;border-radius:9px}
+html.fitness-redesign main #reaction-programs .rp-inline-preparation .rp-competition-choice[aria-pressed=true]{background:#174b78!important;color:#fff!important}
+html.fitness-redesign main #reaction-programs .rp-competition-rule{font-size:13px;color:#355973;background:#edf5f7;padding:8px;border-radius:8px}
+html.fitness-redesign main #reaction-programs .rp-competition-rule[hidden]{display:none!important}
+html.fitness-redesign main #reaction-programs .rp-competition-rule p{font-size:13px!important;margin:0 0 4px;line-height:1.4}
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-inline-actions{order:8;margin:4px 0 0!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important}
+
+/* RC57.4 – sequential exercise illustrations, no change to session cues or logic. */
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-frame-caption{order:2;margin:0!important;color:#102744;font-size:15px!important;font-weight:700;line-height:1.35}
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-frame-controls{order:2;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:stretch}
+html.fitness-redesign main #reaction-programs .rp-frame-controls>button{margin:0!important;min-height:44px!important;padding:6px!important;font-size:14px!important;border-radius:8px;white-space:normal!important}
+html.fitness-redesign main #reaction-programs .rp-frame-controls>button:first-child,html.fitness-redesign main #reaction-programs .rp-frame-controls>button:last-child{font-size:23px!important}
+html.fitness-redesign main #reaction-programs .rp-frame-controls>button:disabled{opacity:.42}
+html.fitness-redesign main #reaction-programs .rp-expanded>.rp-frame-legend{order:2;display:flex;flex-wrap:wrap;gap:9px;font-size:12px;color:#355973;align-items:center}
+html.fitness-redesign main #reaction-programs .rp-frame-legend[hidden]{display:none!important}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span{display:inline-flex;align-items:center;gap:5px}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span:before{content:"";width:22px;border-top:3px solid #097c76}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span[data-kind=pass]:before{border-top:3px dashed #956200}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span[data-kind=dribble]:before{border-top:3px dotted #956200}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span[data-kind=walk]:before{border-top:3px dashed #637588}
+html.fitness-redesign main #reaction-programs .rp-frame-legend>span[data-kind=look]:before{border-top:3px dotted #8056a3}
+
+/* RC57.5 – existing exercise image and motion first, short action list, complete guidance retained. */
+html.fitness-redesign main .fitness-quick-panel{margin:8px 0}
+html.fitness-redesign main .fitness-quick-guide{list-style:none;padding:0!important;margin:8px 0!important;display:grid;gap:5px;counter-reset:fitness-quick}
+html.fitness-redesign main .fitness-quick-guide>li{counter-increment:fitness-quick;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:8px;background:#edf4f8;color:#102744;border-radius:8px;padding:8px!important;font-size:15px!important;line-height:1.35;overflow-wrap:anywhere}
+html.fitness-redesign main .fitness-quick-guide>li:before{content:counter(fitness-quick);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;background:#174b78;color:#fff;font-size:13px;font-weight:700}
+html.fitness-redesign main .fitness-quick-safety{margin:6px 0!important;padding:8px 10px;background:#fff3dd;color:#69470d!important;border-radius:8px;font-size:14px!important;line-height:1.4;overflow-wrap:anywhere}
+html.fitness-redesign main #fitnessLibrary .library-visual{margin:0;min-width:0}
+html.fitness-redesign main #fitnessLibrary .library-visual img{margin:0;max-height:54vh;object-fit:contain}
+html.fitness-redesign main .exercise-reading>summary{min-height:44px;font-weight:650;cursor:pointer}
+html.fitness-redesign main .exercise-visual.media-carousel{display:grid!important;grid-template-columns:1fr 1fr;gap:5px;align-items:center}
+html.fitness-redesign main .exercise-visual.media-carousel>:is(img,video,.media-position,p,.exercise-zoom){grid-column:1/-1}
+html.fitness-redesign main .exercise-visual.media-carousel>:is(img,video){grid-row:1;max-width:100%;margin-inline:auto}
+html.fitness-redesign body main .media-carousel.media-carousel>button.media-arrow.media-arrow{position:static!important;inset:auto!important;grid-row:auto!important;grid-column:auto!important;display:flex!important;justify-content:center;align-items:center;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:44px!important;max-height:none!important;margin:0!important;padding:6px!important;border-radius:8px!important;background:#fff!important;color:#174b78!important;border:1px solid #174b78!important;font-size:14px!important;font-weight:650!important;line-height:1.25!important}
+html.fitness-redesign body main .media-carousel.media-carousel>button.media-arrow[aria-pressed=true]{background:#174b78!important;color:#fff!important}
+html.fitness-redesign main .media-carousel>.media-position{font-size:12px;letter-spacing:0;color:#526779;margin:0;text-align:center}
+html.fitness-redesign body main #adaptive-home[data-screen=exercise] .exercise-visual :is(img,video)[hidden],html.fitness-redesign body main .media-carousel>:is(img,video,button,p)[hidden]{display:none!important}
+html.fitness-redesign body main #adaptive-home[data-screen=exercise] .visible-exercise-cue{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;white-space:normal!important}
+html.fitness-redesign body main #adaptive-home[data-screen=exercise] .media-carousel>.media-position{display:none}
+html.fitness-redesign body main #adaptive-home[data-screen=exercise] .exercise-visual :is(img,video){max-height:36vh!important;max-height:36dvh!important}
+html.fitness-redesign body main #adaptive-home[data-screen=exercise] .fitness-quick-guide>li{background:#e7f0f7;color:#102744}
+html.fitness-redesign #fitnessLibrary .library-detail .fitness-quick-guide{margin-top:4px!important}
+/* RC57.6 – authentic exercise thumbnails in existing plans; phase cards follow actual steps. */
+html.fitness-redesign main .fitness-plan-thumb{width:48px!important;height:48px!important;object-fit:contain;border-radius:6px;background:#fff;flex:0 0 48px;display:block;margin:0!important}
+html.fitness-redesign main .plan-exercise-link:has(.fitness-plan-thumb){display:flex!important;align-items:center;gap:8px;text-align:left!important;min-width:0;overflow-wrap:anywhere;white-space:normal!important}
+html.fitness-redesign main #own-phase-preview .own-phase-row{display:flex;align-items:center;gap:8px;min-width:0}
+html.fitness-redesign main #own-phase-preview[hidden]{display:none!important}
+html.fitness-redesign main .own-phase-row span{min-width:0;overflow-wrap:anywhere}
+html.fitness-redesign main .fitness-plan-thumb[hidden]{display:none!important}
+/* RC57.7 – plan visuals are based on selected program and level, no fictitious proportional bars. */
+html.fitness-redesign main .rc579-run-visual{display:grid;gap:8px;min-width:0}
+html.fitness-redesign main .rc579-run-block{display:grid;gap:5px;border:1px solid #d5e0e7;border-radius:10px;padding:7px;background:#fff;min-width:0}
+html.fitness-redesign main .rc579-run-block>strong{font-size:13px;color:#355973}
+html.fitness-redesign main .rc579-run-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-left:5px solid var(--run-tone,#64748b);background:#f1f5f8;border-radius:6px;min-height:44px;color:#102744;min-width:0}
+html.fitness-redesign main .rc579-run-item>span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.25}
+html.fitness-redesign main .rc579-run-item>b{font-size:13px;white-space:nowrap;color:#355973}
+html.fitness-redesign main .rc579-run-prep{margin:0!important;padding:0 10px!important;border:1px solid #d5e0e7;border-radius:10px;background:#fff;color:#102744}
+html.fitness-redesign main .rc579-run-prep>summary{min-height:44px;padding-block:10px;font-weight:650}
+html.fitness-redesign main .rc579-run-prep>p,html.fitness-redesign main .rc579-run-note{font-size:13px!important;line-height:1.4!important;color:#355973!important;margin:6px 0!important}
+html.fitness-redesign main .run-plan-step>span{min-width:0;overflow-wrap:anywhere}
+/* RC57.8 – constrained controls and disclosure panels, no global changes to live/result geometry. */
+html.fitness-redesign main :is(.fitness-preview-actions,.rc11-preview-actions,.rp-frame-controls)>button{min-width:0;overflow-wrap:anywhere;white-space:normal!important}
+html.fitness-redesign main :is(.exercise-reading,.exercise-personal-progress,.own-phase-card,.fl-run-phase,.rc579-run-prep)>summary:focus-visible{outline:3px solid #087c91;outline-offset:2px}
+html.fitness-redesign main .fitness-preview-actions>button{min-height:44px!important}
+@media(max-width:350px){html.fitness-redesign main .fitness-plan-thumb{width:40px!important;height:40px!important;flex-basis:40px}html.fitness-redesign main .rc579-run-item{gap:5px;padding:6px}}
+html.fitness-redesign main #training .fl-run-preview>.rc11-preview-actions{grid-template-columns:minmax(0,1fr)}
+/* Explicitly keep all safety/technique text selectable and scrollable, including in dialogs. */
+html.fitness-redesign main :is(.plan-preview-dialog,.exercise-reading,.rc579-run-prep) p{overflow-wrap:anywhere;white-space:normal}
+
+/* RC58.1 – correct previously conflicting live-media and quick-guide declarations. */
+html.fitness-redesign body #adaptive-home[data-screen=exercise] .exercise-visual.media-carousel{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+html.fitness-redesign body main .media-carousel.media-carousel>button.media-arrow.media-arrow{
+ min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box;
+}
+html.fitness-redesign body main .media-carousel.media-carousel>button.media-arrow.media-arrow:focus-visible{
+ outline:3px solid #087c91!important;outline-offset:2px;
+}
+html.fitness-redesign body #adaptive-home[data-screen=exercise] details .fitness-quick-guide>li{
+ background:#e7f0f7!important;color:#102744!important;
+}
+html.fitness-redesign body #adaptive-home[data-screen=exercise] details .fitness-quick-safety{
+ background:#fff3dd!important;color:#69470d!important;
+}
+html.fitness-redesign body main .media-carousel>.media-status:not([hidden]){
+ display:block!important;background:#fff3dd!important;color:#69470d!important;border-radius:8px;
+ padding:8px!important;margin:0!important;font-size:14px!important;line-height:1.4;overflow-wrap:anywhere;
+}
+html.fitness-redesign body main .media-carousel>.media-status[hidden]{display:none!important}
+
+/* RC58.2–58.4: keep result tiles responsive to actual metric count; keep control text legible. */
+html.fitness-redesign body #run-finish-card .run-result-values{
+ grid-template-rows:none!important;grid-auto-rows:minmax(60px,auto)!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ flex:0 0 auto!important;align-items:stretch!important;
+}
+html.fitness-redesign body #run-finish-card .run-result-values>div:has(.fl-metric-copy){
+ height:auto!important;min-height:60px!important;max-height:none!important;
+ overflow:visible!important;align-self:stretch!important;padding:6px!important;
+}
+html.fitness-redesign body #run-finish-card .run-result-values .fl-metric-copy :is(span,small){
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html.fitness-redesign .shared-result-metrics .fl-metric-copy{min-width:0!important}
+html.fitness-redesign .shared-result-metrics .fl-metric-copy strong{overflow-wrap:anywhere}
+html.fitness-redesign main .profile-menu-item{min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+html.fitness-redesign main :is(.coach-primary-actions,.home-tiles)>button{min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+html.fitness-redesign main :is(.redesign-menu,.home-tiles,.coach-primary-actions)>button:focus-visible{
+ outline:3px solid #087c91!important;outline-offset:2px;
+}
+html.fitness-redesign main .fl-voice-controls p[role=status]{overflow-wrap:anywhere;white-space:normal}

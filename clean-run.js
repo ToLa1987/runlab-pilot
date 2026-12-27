@@ -76,6 +76,36 @@ function plainTitle(id){return plainTitles[Number(id.slice(-3))-1]||id;}
 function phaseGuide(p){if(!p)return {label:'Abgeschlossen',tone:'neutral'};const s=p.speech.toLowerCase();if(p.unit==='confirm')return {label:'Anhalten und Fläche prüfen',tone:'neutral'};if(/bereit stehen|markierungen.*aufstellen/.test(s))return {label:'Vorbereiten',tone:'neutral'};if(/^(gehen|stehen|locker erholen)/.test(s))return {label:'Gehen / erholen',tone:'walk'};if(/beschleunigen|antritt/.test(s))return {label:'Kontrolliert beschleunigen',tone:'fast'};if(/zügig/.test(s))return {label:'Zügig laufen – kein Sprint',tone:'brisk'};if(/erholen|gehen/.test(s)&&!/laufen|traben/.test(s))return {label:'Gehen / erholen',tone:'walk'};if(/einlaufen|auslaufen|locker laufen|locker traben|locker gehen oder traben|locker traben oder gehen|locker vorwärts gehen oder traben/.test(s))return {label:'Locker bewegen – Gesprächstempo',tone:'easy'};return {label:'Bewegung kontrolliert ausführen',tone:'technique'};}
 function phaseTime(p){return p.unit==='confirm'?'Bestätigen':p.unit==='meters'?p.value+' m':p.value%60===0?p.value/60+' min':p.value+' s';}
 function overview(phases){const seconds=phases.reduce((n,p)=>n+(p.unit==='seconds'?p.value:0),0),meters=phases.reduce((n,p)=>n+(p.unit==='meters'?p.value:0),0);return {seconds,meters,confirm:phases.some(p=>p.unit==='confirm'),blocks:blocks(phases)};}
+// RC57.6–7 – presentation only; never used for engine timing, distance, voice or safety decisions.
+function previewPhase(p){
+ const s=p.speech||'',key=s.toLowerCase(),sprint=/auf signal (\d+) meter.*sprinten/i.exec(s);
+ if(sprint)return {tone:'fast',label:'Sprint',dose:sprint[1]+' m',imageId:null};
+ const examples=[
+ [/^kleine kniebeugen:/,'Kniebeugen','FIT-002'],[/^beidbeinig fersen langsam heben/,'Wadenheben','FIT-009'],
+ [/^hüfte nach hinten schieben/,'Hüftknick','FIT-053'],[/^abwechselnd hand zum gegenüberliegenden knie/,'Kreuzmarsch','FIT-028'],
+ [/^kleine seitwärtsschritte mit kontrolliertem stopp/,'Seitwärtsschritt mit Stopp','FIT-030'],[/^einbeinstand/,'Einbeinstand','FIT-013'],
+ [/^schultern locker kreisen/,'Schulterkreisen','FIT-067'],[/^hüfte langsam kreisen/,'Hüftkreisen','FIT-072'],
+ [/^fersen und zehen abwechselnd leicht anheben/,'Fersen-Zehen-Wechsel','FIT-027'],
+ [/^kontrollierter kniehebelauf auf der stelle/,'Kniehebelauf am Platz','FIT-087'],[/^lockere fußgelenkarbeit auf der stelle/,'Fußgelenkarbeit am Platz','FIT-085'],
+ [/^aufrecht stehen, bauch sanft anspannen/,'Bauchspannung im Stand',null]];
+ const example=examples.find(([pattern])=>pattern.test(key));if(example)return {tone:'technique',label:example[1],dose:phaseTime(p),imageId:example[2]};
+ if(p.unit==='confirm')return {tone:'neutral',label:'Fläche / Aufbau prüfen',dose:'',imageId:null};
+ if(/vollständig erholen|^stehen oder locker auf der stelle gehen|^zurückgehen|^gehen und erholen|^locker gehen$/.test(key))return {tone:'walk',label:'Erholen / gehen',dose:phaseTime(p),imageId:null};
+ if(/locker gehen oder traben|locker traben oder gehen|locker laufen oder gehen|gesprächstempo/.test(key))return {tone:'easy',label:'Locker bewegen',dose:phaseTime(p),imageId:null};
+ if(/bereit stehen/.test(key))return {tone:'neutral',label:'Auf Signal warten',dose:phaseTime(p),imageId:null};
+ if(/links:|rechts:|vorwärts:|zurück:/.test(key))return {tone:'fast',label:s.split(':')[0]+' – Antritt & Stopp',dose:phaseTime(p),imageId:null};
+ if(/zur markierung.*wenden/.test(key))return {tone:'technique',label:'Wenden & zurück',dose:phaseTime(p),imageId:null};
+ if(/beschleunigen.*abbremsen.*anlaufen/.test(key))return {tone:'technique',label:'Beschleunigen · bremsen · neu anlaufen',dose:phaseTime(p),imageId:null};
+ if(/beschleunigen|antritt/.test(key))return {tone:'fast',label:'Kontrolliert beschleunigen',dose:phaseTime(p),imageId:null};
+ if(/zügig/.test(key))return {tone:'brisk',label:'Zügig, kein Sprint',dose:phaseTime(p),imageId:null};
+ if(/locker traben|locker laufen|einlaufen|auslaufen/.test(key))return {tone:'easy',label:'Locker laufen / traben',dose:phaseTime(p),imageId:null};
+ const g=phaseGuide(p);return {tone:g.tone,label:s,dose:phaseTime(p),imageId:null};
+}
+function previewBlocks(plan){
+ if(plan.id==='RL-P023')return [{count:null,items:[{tone:'brisk',label:'Pendellauf nach Signal',dose:'30 s',imageId:null},{tone:'walk',label:'Vorwärts gehen',dose:'15 s',imageId:null}]}];
+ const phases=plan.phases.filter(p=>p.unit!=='confirm'&&!p.optionalWarmup);
+ return blocks(phases).map(block=>({count:block.count,items:block.phases.map(previewPhase)}));
+}
 function explanation(id){return knowledge[id]||null;}
-return {groupRecommendation,plainTitle,phaseGuide,phaseTime,overview,explanation,title,duration,options,recommend,contextualRecommendation,minutes,records,progression,level,plan,blocks,description};})();
+return {groupRecommendation,plainTitle,previewPhase,previewBlocks,phaseGuide,phaseTime,overview,explanation,title,duration,options,recommend,contextualRecommendation,minutes,records,progression,level,plan,blocks,description};})();
 if(typeof module!=='undefined')module.exports=CleanRun;

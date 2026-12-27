@@ -20,7 +20,7 @@ function boot(){
   const timers=new Map();
   let nextTimer=0;
   class Element {
-    constructor(){this.children=[];this.value='';const classes=new Set();this.classList={add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)};}
+    constructor(){this.children=[];this.dataset={};this.value='';const classes=new Set();this.classList={add:(...names)=>names.forEach(n=>classes.add(n)),contains:n=>classes.has(n)};}
     querySelector(selector){return this.children.find(c=>'.'+c.className===selector)||null;}
     append(...children){
       this.children.push(...children);

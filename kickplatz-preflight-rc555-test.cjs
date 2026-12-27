@@ -32,7 +32,7 @@ function init(muted=false){
  const window={scrollTo(){},speechSynthesis:{},FitnessVoice:{say(){},cancel(){}},addEventListener(){}};
  vm.runInNewContext(source,{document,window,state:'idle',performance:{now:()=>now},setInterval:()=>++ticks,clearInterval(){},clearTimeout(){},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},Event:class{constructor(type){this.type=type}},alert(){throw Error('unexpected alert')}});
  window.resetReactionPrograms();
- const open=idx=>{find(root,names[idx]).click();assert.equal(root.querySelectorAll('.rp-expanded').length,1);const expanded=root.querySelector('.rp-expanded');assert.equal(expanded.querySelectorAll('svg').length,1);assert.equal(expanded.querySelectorAll('li').length,3);find(root,'Weiter zum Trainingsablauf →').click();assert.equal(heading.textContent,names[idx]);find(root,'▶ Starten').click();const d=body.querySelector('dialog');assert(d.open);assert.equal(d.getAttribute('aria-labelledby'),'rp-safety-title');assert(d.querySelector('h2').focused);return d;};
+ const open=idx=>{find(root,names[idx]).click();assert.equal(root.querySelectorAll('.rp-expanded').length,1);const expanded=root.querySelector('.rp-expanded');assert.equal(expanded.querySelectorAll('svg').length,1);assert.equal(expanded.querySelectorAll('li').length,3);assert.equal(heading.textContent,'Kickplatz-Training');assert(expanded.querySelector('.rp-inline-preparation'));find(root,'▶ Starten').click();const d=body.querySelector('dialog');assert(d.open);assert.equal(d.getAttribute('aria-labelledby'),'rp-safety-title');assert(d.querySelector('h2').focused);return d;};
  return {root,body,find,open,document,window,store,audio,walk};
 }
 for(let idx=0;idx<6;idx++){

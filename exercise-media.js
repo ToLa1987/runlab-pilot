@@ -7,15 +7,28 @@
   const path=get(id);if(!path)return false;
   const doc=container.ownerDocument,video=doc.createElement('video');
   video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.controls=false;video.disablePictureInPicture=true;video.setAttribute('controlsList','nodownload noplaybackrate noremoteplayback');video.disableRemotePlayback=true;video.preload='none';video.setAttribute('aria-label','Bewegungsdemonstration');video.className='exercise-animation';
-  const enlarge=zoom||doc.createElement('button');enlarge.hidden=true;enlarge.setAttribute('aria-hidden','true');
+  if(zoom){zoom.hidden=true;zoom.setAttribute('aria-hidden','true');}
   container.append(video);
   const toggle=doc.createElement('button'),speed=doc.createElement('button');
-  for(const [button,label,cls] of [[toggle,'‹','previous'],[speed,'›','next']]){button.type='button';button.className='media-arrow media-arrow-'+cls;button.textContent=label;button.setAttribute('aria-label','Zwischen Bild und Animation wechseln');}
-  container.append(toggle,speed);video.hidden=true;enlarge.hidden=true;if(enlarge.parentNode)enlarge.remove();
-  const dots=doc.createElement('div');dots.className='media-position';dots.setAttribute('aria-live','polite');dots.textContent='● ○';container.append(dots);
-  let failed=false,showing=false,introTimer;
-  function restore(){if(!failed&&enlarge.parentNode===container)container.insertBefore(video,enlarge);}
-  function show(animation){clearTimeout(introTimer);showing=animation;notice.hidden=true;img.hidden=animation;zoom.hidden=animation;video.hidden=!animation;enlarge.hidden=!animation;dots.textContent=animation?'○ ●':'● ○';dots.setAttribute('aria-label',animation?'Animation':'Bild');if(animation){const rejected=()=>{if(showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Automatischer Start nicht möglich. Tippe auf die Animation.';}};try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}}else video.pause();}
+  for(const [button,label,cls] of [[toggle,'Bild','previous'],[speed,'▶ Animation','next']]){button.type='button';button.className='media-arrow media-arrow-'+cls;button.textContent=label;button.setAttribute('aria-label',cls==='previous'?'Übungsbild anzeigen':'Bewegungsanimation abspielen');button.setAttribute('aria-pressed',String(cls==='previous'));}
+  container.append(toggle,speed);video.hidden=true;if(zoom?.parentNode)zoom.remove();
+  const dots=doc.createElement('div');dots.className='media-position';dots.setAttribute('aria-live','polite');dots.textContent='Übungsbild';container.append(dots);
+  let failed=false,showing=false,attempt=0,brokenImage=img.hidden===true,introTimer;
+  img.addEventListener('error',()=>{brokenImage=true;img.hidden=true;if(failed||!showing){notice.hidden=false;notice.textContent=failed?'Bild und Animation konnten nicht geladen werden. Nutze die Übungsanleitung.':'Übungsbild nicht verfügbar. Wähle Animation oder lies die Anleitung.';}});
+  function show(animation){
+    if(failed)return;
+    clearTimeout(introTimer);
+    const token=++attempt;showing=animation;notice.hidden=true;img.hidden=animation||brokenImage;video.hidden=!animation;
+    dots.textContent=animation?'Bewegungsanimation':'Übungsbild';
+    toggle.setAttribute('aria-pressed',String(!animation));speed.setAttribute('aria-pressed',String(animation));
+    if(animation){
+      const rejected=()=>{if(token===attempt&&showing&&!failed&&container.isConnected!==false){notice.hidden=false;notice.textContent='Start der Animation nicht möglich. Tippe erneut auf „Animation“.';}};
+      try{Promise.resolve(video.play()).catch(rejected);}catch{rejected();}
+    }else{
+      video.pause();
+      if(brokenImage){notice.hidden=false;notice.textContent='Übungsbild nicht verfügbar. Wähle Animation oder lies die Anleitung.';}
+    }
+  }
   let gesture;
   container.addEventListener('touchstart',event=>{
     if(event.target!==video&&event.target!==img)return;
@@ -28,19 +41,20 @@
     gesture=null;
   },{passive:true});
   container.addEventListener('touchcancel',()=>{gesture=null;});
-  toggle.onclick=()=>show(!showing);
-  speed.onclick=()=>show(!showing);
+  toggle.onclick=()=>show(false);
+  speed.onclick=()=>show(true);
   
   
-  const notice=doc.createElement('p');notice.setAttribute('role','status');notice.hidden=true;container.append(notice);const fallback=()=>{clearTimeout(introTimer);failed=true;video.pause();for(const node of [video,toggle,speed,dots])node.remove();img.hidden=false;if(zoom.parentNode)zoom.hidden=false;notice.hidden=false;notice.textContent='Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
+  const notice=doc.createElement('p');notice.className='media-status';notice.setAttribute('role','status');notice.hidden=true;container.append(notice);
+  const fallback=()=>{if(failed)return;clearTimeout(introTimer);attempt++;failed=true;showing=false;video.pause();for(const node of [video,toggle,speed,dots])node.remove();img.hidden=brokenImage;notice.hidden=false;notice.textContent=brokenImage?'Bild und Animation konnten nicht geladen werden. Nutze die Übungsanleitung.':'Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
   video.addEventListener('click',()=>{if(showing&&!failed)show(true);});video.addEventListener('error',fallback,{once:true});video.addEventListener('loadeddata',()=>{toggle.disabled=false;},{once:true});
   // Stop detached videos and release their decoder/network resources.
-  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);showing=false;video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
+  if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);attempt++;showing=false;video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}
   container.classList?.add('media-carousel');video.src=path;if(animationFirst===true){video.preload="metadata";show(true);}
   else if(Number.isFinite(animationFirst)&&animationFirst>0){
     img.classList.add('exercise-intro-image');
     introTimer=setTimeout(()=>{if(container.isConnected&&!failed)show(true);},animationFirst);
-  }return true;
+  }else if(brokenImage){show(false);}return true;
  }
  const api={get,valid,mount};root.ExerciseMedia=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
