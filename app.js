@@ -83,7 +83,7 @@ function showRunFinish(record){
   if(record.guided?.ift3015){const x=record.guided.ift3015;const box=add('section','',summary);box.className='daily-result-option ift-result-summary';add('h3','30-15 IFT',box);add('p',x.vift?('VIFT: '+x.vift.toFixed(1).replace('.',',')+' km/h · '+x.completedStages+' Stufen abgeschlossen'):'Keine vollständige Stufe abgeschlossen',box);add('small','Ergebnis aus dem geführten Signalprotokoll; GPS bestätigt das Erreichen der Linien nicht.',box);}
   if(record.guided?.sprintTraining){const st=record.guided.sprintTraining;const box=add('section','',summary);box.className='daily-result-option sprint-result-summary';add('h3','Sprinttraining',box);add('p',st.completedReps+' / '+st.plannedReps+' Sprints · '+st.distanceMeters+' m',box);add('small','Die App steuert Wiederholungen und Erholung. Sprintzeiten werden nicht per GPS gemessen.',box);}
   if(combo){const split=add('p','Laufzeit: '+fmt(combo.runSeconds)+' · Fitnesszeit inkl. Übungspausen: '+fmt(combo.fitnessSeconds),summary);split.className='result-time-split';FitnessResultUI.comboDistribution(add,summary,combo);}
-  if(!football&&typeof RouteMap!=='undefined'&&RouteMap.project(record.points).some(q=>q.join&&q.velocity>0)){
+  if(!football&&!record.guided?.sprintTraining&&typeof RouteMap!=='undefined'&&RouteMap.project(record.points).some(q=>q.join&&q.velocity>0)){
     const details=add('section','',summary);details.className='daily-result-option run-result-route';
     add('h3','Deine Strecke',details);
     const map=add('div','',details);

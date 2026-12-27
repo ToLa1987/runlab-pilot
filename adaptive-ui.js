@@ -341,6 +341,7 @@ function showPlanExercise(exercise,trigger){
   dialog.addEventListener('close',()=>{dialog.remove();trigger.focus();},{once:true});
   dialog.showModal();
 }
+window.openFitnessPlanExercise=showPlanExercise;
 function startBar(parent,back,start){const bar=el("div","",parent);bar.className="fitness-preview-actions";btn("Zurück",back,bar).className="local-quiet";btn("Starten",start,bar).className="local-primary";return bar;}
 
 function practicalBegin(plan,kind){

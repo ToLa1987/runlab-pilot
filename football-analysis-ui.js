@@ -5,8 +5,8 @@
  training.prepend(panel);
  const kind=panel.querySelector('#fa-kind'), grid=panel.querySelector('.fa-kind-grid');
  const choices=[['match','Spiel'],['training','Mannschaftstraining'],['small-sided','Spielform'],['other','Sonstiges']];
- function syncKind(){for(const b of grid.children)b.setAttribute('aria-pressed',String(b.dataset.kind===kind.value))}
- for(const [value,label] of choices){const b=document.createElement('button');b.type='button';b.dataset.kind=value;b.textContent=label;b.onclick=()=>{kind.value=value;syncKind()};grid.append(b)}
+ function syncKind(){for(const b of grid.children){const input=b.querySelector('input');input.checked=input.value===kind.value;}}
+ for(const [value,label] of choices){const b=document.createElement('label');b.className='fa-kind-option';const input=document.createElement('input');input.type='radio';input.name='fa-kind-choice';input.value=value;const text=document.createElement('span');text.textContent=label;if(value==='training'){text.replaceChildren(document.createTextNode('Mannschafts'),document.createElement('wbr'),document.createTextNode('training'));}input.addEventListener('change',()=>{if(input.checked){kind.value=value;syncKind()}});b.append(input,text);grid.append(b)}
  kind.addEventListener('change',syncKind);syncKind();panel.querySelector('.fa-select-label').hidden=true;
 
  function hideOthers(){for(const c of [...training.children])if(c!==panel)c.hidden=true;panel.hidden=false;training.classList.remove('clean-run-landing','clean-free','clean-guided-preview');window.scrollTo?.(0,0)}
