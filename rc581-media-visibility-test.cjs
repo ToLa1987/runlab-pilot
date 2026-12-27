@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),M=require('./ex
 function node(tag){return {tag,children:[],events:{},attrs:{},hidden:false,append(...nodes){for(const n of nodes){n.remove();n.parentNode=this;this.children.push(n)}},remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(n=>n!==this);this.parentNode=null}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){(this.events[k]??=[]).push(f)},fire(k){for(const f of this.events[k]||[])f()},play(){return Promise.resolve()},pause(){this.paused=true}}}
 function fixture(prebroken=false){
  const c=node('div'),i=node('img'),z=node('button'),v=node('video');i.hidden=prebroken;
- const rejectors=[];v.play=()=>new Promise((resolve,reject)=>rejectors.push(reject));c.ownerDocument={createElement:t=>t==='video'?v:node(t)};c.append(i,z);assert(M.mount(c,'FIT-015',i,z));return {c,i,v,first:c.children[2],second:c.children[3],status:c.children[5],rejectors};
+ const rejectors=[];v.play=()=>new Promise((resolve,reject)=>rejectors.push(reject));c.ownerDocument={createElement:t=>t==='video'?v:node(t)};c.append(i,z);assert(M.mount(c,'FIT-015',i,z));return {c,i,v,first:c.children[2],second:c.children[3],status:c.children.at(-1),rejectors};
 }
 (async()=>{
  const x=fixture();x.second.onclick();x.first.onclick();x.second.onclick();

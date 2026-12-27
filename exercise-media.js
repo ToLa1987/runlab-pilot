@@ -41,12 +41,14 @@
     gesture=null;
   },{passive:true});
   container.addEventListener('touchcancel',()=>{gesture=null;});
+  const sideButtons=[];
+  for(const [label,animation] of [['‹',false],['›',true]]){const b=doc.createElement('button');b.type='button';b.className='media-side '+(animation?'media-side-next':'media-side-prev');b.textContent=label;b.setAttribute('aria-label',animation?'Animation anzeigen':'Bild anzeigen');b.onclick=()=>show(animation);sideButtons.push(b);container.append(b);}
   toggle.onclick=()=>show(false);
   speed.onclick=()=>show(true);
   
   
   const notice=doc.createElement('p');notice.className='media-status';notice.setAttribute('role','status');notice.hidden=true;container.append(notice);
-  const fallback=()=>{if(failed)return;clearTimeout(introTimer);attempt++;failed=true;showing=false;video.pause();for(const node of [video,toggle,speed,dots])node.remove();img.hidden=brokenImage;notice.hidden=false;notice.textContent=brokenImage?'Bild und Animation konnten nicht geladen werden. Nutze die Übungsanleitung.':'Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
+  const fallback=()=>{if(failed)return;clearTimeout(introTimer);attempt++;failed=true;showing=false;video.pause();for(const node of [video,toggle,speed,dots,...sideButtons])node.remove();img.hidden=brokenImage;notice.hidden=false;notice.textContent=brokenImage?'Bild und Animation konnten nicht geladen werden. Nutze die Übungsanleitung.':'Bewegungsablauf konnte nicht geladen werden. Das Übungsbild bleibt verfügbar.';};
   video.addEventListener('click',()=>{if(showing&&!failed)show(true);});video.addEventListener('error',fallback,{once:true});video.addEventListener('loadeddata',()=>{toggle.disabled=false;},{once:true});
   // Stop detached videos and release their decoder/network resources.
   if(typeof MutationObserver!=='undefined'&&doc.documentElement){const observer=new MutationObserver(()=>{if(!container.isConnected){observer.disconnect();clearTimeout(introTimer);attempt++;showing=false;video.pause();video.removeAttribute('src');video.load();}});observer.observe(doc.documentElement,{childList:true,subtree:true});}

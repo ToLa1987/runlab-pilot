@@ -316,7 +316,8 @@ function appendExerciseList(plan,parent){
     const row=el('li','',list);
     row.className='plan-exercise-row';
     if(!session){
-      const open=btn(exercise[1],()=>showPlanExercise(exercise,open),row);
+      const open=btn('',()=>showPlanExercise(exercise,open),row);
+      el('span',exercise[1],open).className='plan-name-copy';
       open.className='plan-exercise-link';
       if(typeof mountFitnessPlanThumb==='function')mountFitnessPlanThumb(open,exercise);
     }else el('span',exercise[1],row);

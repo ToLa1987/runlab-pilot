@@ -103,7 +103,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
   const root = elements.home.children[0];
   return {
     click(label, parent = elements.home) {
-      const button = [...parent.descendants()].find(child => child.tag === 'button' && (child.textContent === label || child.children.some(n => n.className === 'effort-label' && n.textContent === label)));
+      const button = [...parent.descendants()].find(child => child.tag === 'button' && (child.textContent === label || child.children.some(n => (n.className === 'effort-label' || n.className === 'plan-name-copy') && n.textContent === label)));
       assert.ok(button, label);
       button.click();
     },
