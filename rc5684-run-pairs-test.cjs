@@ -1,0 +1,3 @@
+const a=require('node:assert/strict'),R=require('./clean-run'),P=require('./run-programs');
+for(const [id,count,run,rest,cap] of [['RL-P003',8,15,45,2],['RL-P007',6,5,55,2]])for(let l=0;l<=cap;l++){const base=P.get(id),q=R.plan(base,l);a.equal(q.phases[0].optionalWarmup,true);const work=q.phases.filter(x=>!x.optionalWarmup);a.equal(work.length,(count+l)*2);for(let i=0;i<work.length;i+=2){a.equal(work[i].value,run);a.equal(work[i+1].value,rest);a.deepEqual(work[i],base.phases[1]);a.deepEqual(work[i+1],base.phases[2]);}a.equal(base.phases.length,count*2+1);}
+console.log('Complete work/recovery pairs across progression; original programs unchanged');

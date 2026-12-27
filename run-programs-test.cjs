@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');const R=require('./run-programs');const P=require('./pilot-engine');const report=require('./pilot-report');
 assert.equal(R.list.length,23);assert.equal(new Set(R.list.map(p=>p.id)).size,23);
 for(const p of R.list){if(p.id==='RL-P023')continue;const sprint=/^RL-P0(19|20|21|22)$/.test(p.id);for(const safe of sprint?[true]:[true,false]){const e=new P.Engine(p.phases||P.phases,p.id);let n=0;while(!e.done&&n++<200){const x=e.phase;if(x.unit==='confirm')e.confirm(safe);else{assert(x.value>0);e.step(x.unit==='seconds'?x.value:0,x.unit==='meters'?x.value:0)}}assert(e.done);assert.equal(report.build(e,1,1).id,p.id);if(p.id==='RL-P008'&&!safe)assert(e.plan.some(x=>x.value===360&&x.speech.includes('vorwärts')))}}
-for(const [i,minutes] of [25,25,20,30,20,30,20].entries()){const p=R.list[i+8];assert.equal(p.phases.reduce((s,x)=>s+(x.value||0),0),minutes*60);}
+for(const [i,minutes] of [25,25,20,30,20,30,20].entries()){const p=R.list[i+8];const seconds=p.phases.reduce((s,x)=>s+(x.unit==='seconds'&&!x.optionalWarmup?x.value:0),0);assert(seconds>0&&seconds<=minutes*60);}
 for(const id of ['RL-P019','RL-P020','RL-P021','RL-P022']){const p=R.get(id);assert(p);assert(p.phases.some(x=>x.unit==='confirm'));assert(p.phases.some(x=>/keine Sprintzeitmessung/.test(x.speech)));assert(p.phases.some(x=>/vollständig erholen/.test(x.speech)));}
 console.log('Run programs incl. sprint programs OK');

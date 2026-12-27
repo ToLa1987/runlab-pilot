@@ -1,0 +1,18 @@
+/tmp/fl/live-route.js:18
+ const anchor=document.createComment("live map position");root.before(anchor);const pocketHeader=document.createElement("div");pocketHeader.className="rc18-pocket-header";const pocketGrid=controls.querySelector(".metrics").cloneNode(true);pocketGrid.className="rc18-pocket-grid";pocketGrid.querySelector("#acc").parentElement.remove();pocketGrid.querySelectorAll("[id]").forEach(e=>{e.dataset.source=e.id;e.removeAttribute("id")});const pocketPhase=document.createElement('section');pocketPhase.className='rc26-pocket-phase';pocketPhase.hidden=true;pocketPhase.setAttribute('aria-label','Aktueller Trainingsabschnitt');const pocketPhaseNodes={};for(const id of ['pilotGroup','pilotCount','pilotNow','pilotLeft','pilotPhase','pilotNext','pilotProgress']){const e=document.createElement(id==='pilotProgress'?'progress':'div');e.className='rc26-pocket-'+id;if(id==='pilotProgress'){e.max=1;e.setAttribute('aria-label','Fortschritt im Trainingsablauf');}pocketPhaseNodes[id]=e;pocketPhase.append(e);}shield.prepend(pocketHeader,pocketPhase,pocketGrid);let previewFix=null,manual=null,dark=false,mapShown=true; const tools=document.createElement("div");tools.className="fl-map-tools";root.append(tools);const tool=(label,name,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-label",name);b.onclick=fn;tools.append(b);};const changeZoom=d=>{const f=manual||RouteMap.frame(RouteMap.project(state==='idle'?(window.flPreviewPosition?[window.flPreviewPosition]:[]):points));if(!f)return;manual={...f,z:Math.max(0,Math.min(19,f.z+d))};dirty=true;tick();};tool("+","Vergrößern",()=>changeZoom(1));tool("−","Verkleinern",()=>changeZoom(-1));tool("◎","Auf Standort zentrieren",()=>{manual=null;dirty=true;tick();});layer.setAttribute("class","fl-map-light");let online=true,last=null,count=-1,dirty=true,tiles=new Map(),failed=false;
+                       ^
+
+TypeError: document.createComment is not a function
+    at /tmp/fl/live-route.js:18:24
+    at Object.<anonymous> (/tmp/fl/live-route.js:31:3)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+
+Node.js v22.16.0
+Exit: 1

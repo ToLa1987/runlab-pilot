@@ -26,9 +26,12 @@ function adaptive(all,goal,minutes,{readiness='normal',circuits=[],runs=[],daily
 }
 function manual(all,goal,minutes,context={}){
  const program=recommend(all,goal,minutes);
- if(!program||duration(program)!==minutes*60)return {program:null,reason:'Für diese Auswahl ist kein passender Plan verfügbar. Wähle mehr Zeit oder weniger Bereiche.'};
+ if(!program||!Number.isFinite(duration(program))||duration(program)<=0||duration(program)>minutes*60)return {program:null,reason:'Für diese Auswahl ist kein passender Plan verfügbar. Wähle mehr Zeit oder weniger Bereiche.'};
 
- return {program,reason:'',confirmation:false};
+ // Manual choice stays available, but a recovery warning must not disappear.
+ const advice=adaptive(all,goal,minutes,context);
+ const caution=/^(Heute|Wegen deiner aktuellen Belastung|Kurzer, locker bewerteter Lauf)/.test(advice.reason)&&advice.program!==program;
+ return {program,reason:caution?advice.reason:'',confirmation:caution};
 }
 function selection(all,goal,minutes,context){const advice=adaptive(all,goal,minutes,context);return {...advice,manual:recommend(all,goal,minutes)};}
 function simple(all,goal,minutes,context={}){

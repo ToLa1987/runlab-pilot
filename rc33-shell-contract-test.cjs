@@ -1,3 +1,4 @@
+require('./version-contract-test-helper.cjs').checkVersion();
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const src=fs.readFileSync('progress-overview.js','utf8');
 const ctx={module:{exports:{}},Date,Set,DailyPlan:{key:d=>new Date(d).toISOString().slice(0,10),completed:()=>false}};
@@ -12,6 +13,6 @@ const rows=[
 const s=Q.summarize(rows,[],[],now);
 assert.equal(s.runs,1); assert.equal(s.fitness,1); assert.equal(s.seconds,1500);
 const html=fs.readFileSync('index.html','utf8');
-assert(html.includes('content="2.31.00-RC33"'));
+
 for(const x of ['<span>Start</span>','<span>Fortschritt</span>','<span>Einstellungen</span>']) assert(html.includes(x));
 console.log('RC33 shell/progress contract PASS');

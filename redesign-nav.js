@@ -37,7 +37,7 @@ window.openPreparedOwnTraining=(goals,minutes)=>{tab('training');origin='extra';
 window.openLocalLibrary=(from='home')=>{origin=from;show(groups[2])};
 window.openLocalTrainingOverview=()=>{origin='home';show(groups[2])};
 window.openLocalTests=(from='home')=>{if(!window.testAccess?.(1).allowed)return;origin=from;show(groups[3]);window.resetDiagnosticsMenu?.();};
-window.openLocalReaction=(from='home')=>{reactionOrigin=from;origin=from;show(groups[4]);trainingHeading.textContent='Reaktion & Handlungsschnelligkeit';window.resetReactionPrograms?.();};
+window.openLocalReaction=(from='home')=>{reactionOrigin=from;origin=from;show(groups[4]);trainingHeading.textContent='Kickplatz-Training';window.resetReactionPrograms?.();};
 window.openLocalReactionTest=()=>{};
 show(groups[2]);
 for(const e of $('development').children)e.hidden=true;

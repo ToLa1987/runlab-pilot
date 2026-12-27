@@ -3055,3 +3055,220 @@ html.fitness-redesign #adaptive-home .start-choices>details.challenge-box{margin
 
 /* RC53.3: flexible warm-up choice */
 .warmup-choice-dialog .warmup-main-actions,.warmup-choice-dialog .warmup-lengths{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.warmup-choice-dialog .warmup-lengths[hidden]{display:none}.warmup-choice-dialog .warmup-lengths p{grid-column:1/-1;margin:0 0 2px}.warmup-choice-dialog .warmup-lengths button:last-child{grid-column:1/-1}.warmup-choice-dialog button{min-height:44px}
+
+/* RC54: readable, bounded reaction setup */
+html.fitness-redesign body dialog.rp-safety{background:#14293a!important;color:#fff!important;box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:85dvh;overflow:auto;padding:20px!important;margin:auto!important;}
+html.fitness-redesign body dialog.rp-safety :is(p,li,h2,h3){color:#f1f6fa!important;line-height:1.45;}
+html.fitness-redesign body dialog.rp-safety ul{padding-left:20px;margin:12px 0;}
+html.fitness-redesign body dialog.rp-safety [hidden]{display:none!important;}
+html.fitness-redesign body dialog.rp-safety button{min-height:48px!important;height:auto!important;white-space:normal!important;margin:8px 0 0!important;}
+html.fitness-redesign main #reaction-programs .rp-expanded .rp-diagram{max-height:160px;}
+
+/* RC55.1 – one outline, compact kickplatz cards */
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training:not([open]){border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training:not([open])>summary{margin:0!important;border-radius:14px!important}
+html.fitness-redesign #adaptive-home .start-choices>details.additional-training[open]>summary{border:0!important;border-bottom:1px solid #c5d3dd!important}
+html.fitness-redesign main #reaction-programs .rp-menu-card>button.rp-card{padding:12px 32px 12px 14px!important;gap:4px;min-height:76px;color:#102744!important}
+html.fitness-redesign main #reaction-programs .rp-menu-card>button.rp-card small{color:#526779!important;line-height:1.35}
+html.fitness-redesign main #reaction-programs .rp-expanded .rp-diagram{max-height:210px!important;border-radius:10px}
+
+/* RC55.2: responsive pitch diagrams */
+html.fitness-redesign main #reaction-programs .rp-expanded .rp-diagram{max-height:240px!important;width:100%;height:auto;}
+
+/* RC55.3 – Kickplatz: consistent, readable instruction and active-screen layout. */
+html.fitness-redesign main #reaction-programs .rp-expanded ol{
+  gap:6px; padding-inline-start:22px!important;
+}
+html.fitness-redesign main #reaction-programs .rp-expanded li{
+  font-size:clamp(14px,3.8vw,16px)!important;line-height:1.45;overflow-wrap:anywhere;
+}
+html.fitness-redesign main #reaction-programs .rp-expanded .rp-benefit{
+  font-size:14px;line-height:1.45;color:#17354d;
+}
+html.fitness-redesign main #reaction-programs .rp-expanded button.rp-start{
+  height:auto!important;white-space:normal!important;line-height:1.3;
+}
+html.fitness-redesign body #reaction-programs .rp-start-bar>button{
+  min-width:0;height:auto!important;min-height:48px!important;white-space:normal!important;
+  padding:8px!important;line-height:1.25;
+}
+/* Only the active exercise, never the menu, preview or shared result. */
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock){
+  border-radius:0!important;
+  padding: max(14px, env(safe-area-inset-top,0px))
+           max(12px, env(safe-area-inset-right,0px), calc((100vw - 540px)/2))
+           max(10px, env(safe-area-inset-bottom,0px))
+           max(12px, env(safe-area-inset-left,0px), calc((100vw - 540px)/2))!important;
+  gap:8px;grid-template-columns:minmax(0,1fr);align-content:start;
+  overscroll-behavior:contain;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-progress{
+  font-size:14px;line-height:1.3;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-clock{
+  font-size:clamp(40px,12vw,56px);line-height:1.05;font-variant-numeric:tabular-nums;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-cue{
+  font-size:clamp(23px,6.8vw,34px);line-height:1.15;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-instruction{
+  font-size:16px;line-height:1.4;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-field{
+  min-width:0;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) #rp-field .rp-diagram{
+  display:block;margin:0 auto;width:100%;height:auto;max-height:clamp(120px,30vh,250px);
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) .fl-live-controls{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  margin-top:4px;padding:8px 0;bottom:0;z-index:2;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) .fl-live-controls>button{
+  min-width:0;width:100%;height:auto;min-height:48px;white-space:normal!important;
+  padding:8px 5px!important;margin:0!important;
+}
+/* Shared mask icons only; remove the legacy Unicode glyph and its extra gap. */
+html.fitness-redesign body #reaction-programs.rp-fullscreen:has(#rp-clock) :is(#rp-pause,#rp-stop)::before{
+  content:'';margin-right:0;
+}
+
+/* RC55.4 – Kickplatz results: shared result vocabulary, safe fullscreen layout. */
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface{
+  background:#101b29!important;
+  color:#edf5fa!important;
+  border-radius:0!important;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  justify-items:stretch;
+  gap:8px;
+  padding:max(16px,env(safe-area-inset-top,0px))
+          max(12px,env(safe-area-inset-right,0px),calc((100vw - 480px)/2))
+          max(16px,env(safe-area-inset-bottom,0px))
+          max(12px,env(safe-area-inset-left,0px),calc((100vw - 480px)/2))!important;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .result-crest{
+  width:64px;height:64px;object-fit:contain;margin:4px auto!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface > h2{
+  margin:2px 0!important;font-size:clamp(22px,6.4vw,27px)!important;
+  line-height:1.2!important;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface > p[hidden]{
+  display:none!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface > p:not([hidden]){
+  line-height:1.4;margin:0!important;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .rp-result-program{
+  color:#b9c9d6!important;font-size:14px!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .shared-result-metrics{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+  max-width:100%;margin:8px 0!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .shared-result-metrics>div{
+  min-width:0!important;min-height:84px!important;height:auto!important;
+  padding:8px 6px!important;gap:6px!important;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .result-metric-icon{
+  width:26px!important;height:26px!important;flex-basis:26px!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .fl-metric-copy strong{
+  font-size:clamp(20px,5.6vw,26px)!important;line-height:1.15!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .fl-metric-copy :is(span,small){
+  white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important;
+}
+html.fitness-redesign body #reaction-programs.rp-fullscreen.shared-result-surface .shared-result-action{
+  min-width:0;min-height:48px!important;height:auto!important;
+  margin:6px 0 0!important;padding:10px!important;white-space:normal!important;
+}
+
+/* RC55.5 – consistent Kickplatz preflight: explicit buttons, no position-based emphasis. */
+html.fitness-redesign body dialog.rp-safety{
+  width:min(420px,calc(100vw - 28px));max-width:calc(100vw - 28px);
+  max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
+  border-radius:16px;box-shadow:0 12px 40px #0005;
+  overscroll-behavior:contain;
+}
+html.fitness-redesign body dialog.rp-safety h2{
+  margin:0 0 12px!important;font-size:clamp(20px,5.5vw,24px)!important;
+  line-height:1.25;overflow-wrap:anywhere;
+}
+html.fitness-redesign body dialog.rp-safety h2[tabindex="-1"]:focus:not(:focus-visible){
+  outline:none;
+}
+html.fitness-redesign body dialog.rp-safety p{
+  margin:8px 0!important;font-size:15px;overflow-wrap:anywhere;
+}
+html.fitness-redesign body dialog.rp-safety ul{
+  list-style:disc;padding-inline-start:22px;margin:8px 0 12px!important;
+}
+html.fitness-redesign body dialog.rp-safety li{
+  margin:5px 0;font-size:15px;
+}
+html.fitness-redesign body dialog.rp-safety .rp-audio-warning:not([hidden]){
+  color:#ffda90!important;
+}
+html.fitness-redesign body dialog.rp-safety :is(.warmup-main-actions,.warmup-lengths):not([hidden]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0;
+}
+html.fitness-redesign body dialog.rp-safety .warmup-lengths{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+html.fitness-redesign body dialog.rp-safety :is(.warmup-main-actions,.warmup-lengths)>:is(p,.rp-dialog-secondary){
+  grid-column:1/-1;
+}
+html.fitness-redesign body dialog.rp-safety button:is(.rp-dialog-primary,.rp-dialog-choice,.rp-dialog-secondary){
+  min-width:0;width:100%;min-height:48px!important;height:auto!important;
+  font-size:15px!important;font-weight:650;line-height:1.25;padding:10px 8px!important;
+  white-space:normal!important;border-radius:12px!important;
+}
+html.fitness-redesign body dialog.rp-safety button:is(.rp-dialog-primary,.rp-dialog-choice){
+  background:#39d7ca!important;color:#102337!important;border:1px solid #39d7ca!important;
+}
+html.fitness-redesign body dialog.rp-safety button.rp-dialog-secondary{
+  background:transparent!important;color:#edf5fa!important;border:1px solid #b5c7d4!important;
+}
+html.fitness-redesign body dialog.rp-safety button:disabled{
+  opacity:.45;
+}
+html.fitness-redesign body dialog.rp-safety :is(.warmup-main-actions,.warmup-lengths)>button{
+  margin:0!important;
+}
+html.fitness-redesign body dialog.rp-safety button:focus-visible{
+  outline:3px solid #fff;outline-offset:2px;
+}
+@media(max-width:350px){
+  html.fitness-redesign body dialog.rp-safety .warmup-main-actions:not([hidden]){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+/* RC56.2 development – new Solo cards keep the shared Kickplatz layout. */
+html.fitness-redesign main #reaction-programs .rp-expanded .rp-solo-setup{
+  margin:0!important;padding:8px 10px;background:#edf5f7;color:#17354d;
+  border-radius:8px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;
+}
+html.fitness-redesign body #reaction-programs #rp-field[hidden]{display:none!important}
+
+/* RC56.3 development – participant selection in the existing Kickplatz menu. */
+html.fitness-redesign main #reaction-programs .rp-player-switch{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  min-width:0;margin:0 0 4px;
+}
+html.fitness-redesign main #reaction-programs .rp-player-switch>button{
+  min-width:0;width:100%;margin:0!important;min-height:48px!important;height:auto!important;
+  padding:10px 6px!important;white-space:normal!important;border-radius:12px!important;
+  background:#fff!important;color:#174b78!important;border:1px solid #174b78!important;
+  font-size:15px!important;font-weight:650;line-height:1.25;
+}
+html.fitness-redesign main #reaction-programs .rp-player-switch>button[aria-pressed="true"]{
+  background:#174b78!important;color:#fff!important;border-color:#174b78!important;
+}
+html.fitness-redesign main #reaction-programs .rp-player-switch>button:focus-visible{
+  outline:3px solid #087c91;outline-offset:2px;
+}

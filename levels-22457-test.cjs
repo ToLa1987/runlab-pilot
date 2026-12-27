@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict');
 const L = require('./levels');
-const p = require('./programs').find(p => p.id==='CIR-010');
+const P = require('./programs');
+const p = P.find(p => p.id==='CIR-012');
 const now = Date.parse('2026-12-13');
-const record = (started, level=2) => ({id:p.id,started,level,status:'completed',steps:[{id:'FIT-002'}]});
+const record = (started, level=2) => ({id:p.id,started,level,status:'completed',steps:[{id:p.steps.find(s=>s.id).id}]});
 const a=record('2026-12-10'),b=record('2026-12-11');
+assert.deepEqual(L.available(p),[1,2,3]);
 assert.equal(L.recommended(p,[a,b],now),2);
 assert.equal(L.recommended(p,[a,{...a,started:'2026-12-10T12:00Z'}],now),1);
 assert.equal(L.recommended(p,[a,{...b,status:'aborted'}],now),1);
@@ -11,3 +13,8 @@ assert.equal(L.recommended(p,[a,{...b,steps:[{id:'FIT-002',skipped:true}]}],now)
 assert.equal(L.recommended(p,[a,record('2026-12-14')],now),1);
 assert.equal(L.recommended(p,[a,record('2026-10-10')],now),1);
 assert.equal(L.recommended(p,[a,b,record('2026-12-12',3)],now),1);
+assert.equal(L.recommended(p,[a,{...b,sessionEffort:5}],now),1);
+const blocked=P.find(p=>p.id==='CIR-010');
+assert.deepEqual(L.available(blocked),[1]);
+assert.equal(L.recommended(blocked,[a,b].map(r=>({...r,id:blocked.id})),now),1);
+console.log('Level recommendation and blocked historical level OK');

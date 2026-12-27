@@ -3,7 +3,7 @@ const R=require('./run-programs');
 assert.equal(R.list.length,23);
 for(const p of R.list){
   const warms=(p.phases||[]).filter(x=>x.optionalWarmup);
-  if(p.id==='RL-P001'||p.id==='RL-P006') assert.equal(warms.length,0);
+  if(p.id==='RL-P006') assert.equal(warms.length,0);
   else assert.equal(warms.length,1,p.id+' optional warmup');
 }
 const ift=R.get('RL-P023');

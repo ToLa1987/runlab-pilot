@@ -20,7 +20,7 @@ for(const p of F){
   assert(warm.every(s=>s.seconds<=60),p.id+' excessive program warmup');
 }
 const reaction=require('fs').readFileSync('./reaction-programs.js','utf8');
-assert(reaction.includes("warmMs=chosenWarmMs;durationMs=p[1]*60000+warmMs"));
+assert(reaction.includes("warmMs=chosenWarmMs;durationMs=(soloExercise(idx)&&solo.validMinutes(soloExercise(idx),chosenMinutes)?chosenMinutes:p[1])*60000+warmMs"));
 assert(!reaction.includes("warmMs=180000;durationMs"));
 assert(!reaction.includes("if(left<=60000){progress.textContent='Abschluss'"));
 const ui=require('fs').readFileSync('./adaptive-ui.js','utf8');

@@ -1,0 +1,4 @@
+const a=require('node:assert/strict'),A=require('./adaptive');
+const cost=p=>p.seconds+p.warmup+p.cooldown;
+for(let i=1;i<=28;i++){const p=A.weeklyPlan('2026-12-'+String(i).padStart(2,'0'));const t=A.readiness(p,'tired');a(cost(t)<=cost(p));a(t.ids.every(id=>[4,6].includes(A.rule(id).g)));for(const m of [5,10,15]){const q=A.select(p,{minutes:m});a(cost(q)<=m*60);a(q.ids.every(id=>p.ids.includes(id)&&q.targets[id]===p.targets[id]));}}
+const ids=Array.from({length:40},(_,i)=>'FIT-'+String(i+1).padStart(3,'0')),targets=Object.fromEntries(ids.map(id=>[id,A.rule(id).initial]));const p={ids,targets,warmup:0,cooldown:0,seconds:ids.reduce((n,id)=>n+A.estimate(A.rule(id),targets[id]),0)};a(cost(A.select(p,{minutes:15}))<=900);a(A.select(p,{minutes:15}).ids.length<ids.length);console.log('Readiness and selected budgets never increase prescribed duration');

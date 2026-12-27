@@ -1,0 +1,11 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+642 !== 900
+
+    at /tmp/fl56/release-22466-test.cjs:63:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 642,
+  expected: 900,
+  operator: 'strictEqual'
+}

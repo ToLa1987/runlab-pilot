@@ -1,0 +1,425 @@
+{
+  "baseline": {
+    "passed": 274,
+    "total": 356
+  },
+  "current": {
+    "passed": 275,
+    "total": 357
+  },
+  "new_failures": [],
+  "existing_nonpassing": [
+    {
+      "test": "adaptive-extra-21811-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "adaptive-redesign-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "adaptive-requirements-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "adaptive-resume-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "alpha-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "backup-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "balance-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "clean-plan-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "clean-run-progression-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "cycle-2706-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "daily-logic-22460-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "daily-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "design-2401-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "development-plans-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "dose-2805-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "evaluation-22323-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "evaluation-22424-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "evaluation-22433-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "evaluation-2801-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "exercise-target-2133-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "extra-2188-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "extra-22312-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "extra-22344-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "feature-help-2204-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "flexible-football-223301-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "foot-week-2171-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "football-agility-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "football-running-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "gps-filter-2221-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "gps-lifecycle-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "gps-preview-22355-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "header-version-23004-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "home-22905-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "independent-coach-22610-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "knowledge-2708-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "levels-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "live-controls-22985-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "live-icons-22983-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "live-route-lifecycle-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "load-2103-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "load-2191-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "load-21912-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "manual-224274-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "media-playback-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "mix-2202-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "movement-2222-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "navigation-22351-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "pilot-combo-ui-contract-rc31-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "plan-22439-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "program-filter-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "programs-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "progression-2123-test.cjs",
+      "baseline_exit": 124,
+      "current_exit": 124
+    },
+    {
+      "test": "progression-2173-test.cjs",
+      "baseline_exit": 124,
+      "current_exit": 124
+    },
+    {
+      "test": "rc-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "rc33-shell-contract-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "rc533-warmup-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "reaction-resume-23009-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "reaction-start-22999-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "readiness-2702-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "recovery-load-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "release-22466-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "release-2500-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-guide-2210-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-knowledge-2203-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-menu-22440-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-programs-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-quality-2905-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "run-text-2237-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "season-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "shared-image-view-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "sport-acceptance-2126-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "sport-review-test.cjs",
+      "baseline_exit": 124,
+      "current_exit": 124
+    },
+    {
+      "test": "stress-22465-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "timed-quality-21810-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "training-quality-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "unified-flow-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "update-install-22709-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "usability-21814-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "usability-2607-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "voice-22436-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "voice-finish-224261-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    },
+    {
+      "test": "week-audit-2121-test.cjs",
+      "baseline_exit": 1,
+      "current_exit": 1
+    }
+  ],
+  "browser": "unavailable: chromium executable missing",
+  "partner_mock_cases": 8
+}

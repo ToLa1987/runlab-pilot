@@ -11,7 +11,7 @@ resolveArea(safe){if(!isCombo(this.id)||this.phase?.unit!=='confirm')return fals
 get phase(){return this.plan[this.index]||null}
 advance(status='durchlaufen'){this.log.push({index:this.index,status,progress:this.progress});this.index++;this.progress=0;this.done=this.index>=this.plan.length;}
 step(seconds,meters){let p=this.phase;if(!p||p.unit==='confirm')return;if(p.area&&!this.safe)return;let delta=p.unit==='seconds'?seconds:meters;if(!Number.isFinite(delta)||delta<0)return;this.progress+=delta;if(this.progress>=p.value)this.advance();}
-confirm(safe){if(this.phase?.unit!=='confirm')return;this.safe=safe;this.advance(safe?'bestätigt':'Alternative');if(!safe){while(this.phase?.area)this.advance('sicherheitsbedingt ersetzt');this.plan=[...this.plan.slice(0,this.index),t(this.plan.slice(0,this.index).filter((p,i)=>this.log.some(l=>l.index===i&&l.status==='sicherheitsbedingt ersetzt')).reduce((a,p)=>a+p.value,0),'Locker vorwärts gehen oder traben'),...this.plan.slice(this.index)];}}
+confirm(safe){if(this.phase?.unit!=='confirm')return;this.safe=safe;this.advance(safe?'bestätigt':'Alternative');if(!safe){const start=this.index;while(this.phase?.area)this.advance('sicherheitsbedingt ersetzt');const seconds=this.plan.slice(start,this.index).reduce((a,p)=>a+p.value,0);if(seconds>0){this.plan=[...this.plan.slice(0,this.index),t(seconds,'Locker vorwärts gehen oder traben'),...this.plan.slice(this.index)];this.done=false;}}}
 }
 function restore(plan,id,snapshot){
   if(!snapshot||!Array.isArray(snapshot.log)||snapshot.log.length>plan.length*2

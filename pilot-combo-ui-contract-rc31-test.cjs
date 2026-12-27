@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const ui=fs.readFileSync('pilot-ui.js','utf8');
 const engine=fs.readFileSync('pilot-engine.js','utf8');
 assert.match(ui,/Pilot\.isCombo\(picker\.value\)/,'Kombi must enter through pilot start flow');
-assert.match(ui,/startGuided\(choice==='yes'\)/,'Kombi safety dialog must continue through startGuided');
+assert.match(ui,/startGuided\(choice==='yes',pendingWarmupSeconds\)/,'Kombi safety dialog must continue through startGuided');
 assert.match(ui,/resolveComboArea\(\)/,'Kombi area transition must stay in shared pilot flow');
 assert.match(ui,/Training fortsetzen\?/,'Resume safety uses app dialog');
 assert.doesNotMatch(ui,/window\.confirm\s*\(/,'Pilot/Kombi must not use native confirm');

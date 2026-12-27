@@ -1,0 +1,3 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+function checkVersion(){const html=fs.readFileSync('index.html','utf8');const matches=[...html.matchAll(/name="fitnesslab-version" content="([^"]+)"/g)];assert.equal(matches.length,1);const version=matches[0][1];assert.match(version,/^\d+\.\d+\.\d+(?:-RC\d+(?:\.\d+)*(?:-DEV)?)?$/);const prefix='runlab-v'+version.replaceAll('.','').toLowerCase()+'-';assert.ok(fs.readFileSync('sw.js','utf8').includes("const cache='"+prefix+"'+encodeURIComponent(self.registration.scope)"),'Cache version/scope mismatch');return version;}
+module.exports={checkVersion};

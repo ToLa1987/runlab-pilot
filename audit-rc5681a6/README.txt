@@ -1,0 +1,1 @@
+Basis RC56.7.2. Dateien in App-Wurzel ersetzen/ergänzen. 9/10 Versionsprüfungen bestanden; release-22466-test.cjs: 642 statt 900 Sekunden, unverändert offen. Zwei frühere Testkorrekturen enthalten. Kein Produktcode geändert. Kein vollständiger Regressionstest. Versionsformat und Cache-Präfix inklusive Scope geprüft.

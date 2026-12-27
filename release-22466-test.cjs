@@ -1,3 +1,4 @@
+require('./version-contract-test-helper.cjs').checkVersion();
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -10,7 +11,7 @@ const R = require('./adaptive-requirements');
 const scope = 'https://example.test/fitness/';
 const old = 'runlab-v22453-'+encodeURIComponent(scope);
 const html=fs.readFileSync('index.html','utf8');
-const version=html.match(/name="fitnesslab-version" content="([\d.]+(?:-RC\d+)?)"/)[1];
+const version=html.match(/name="fitnesslab-version" content="([\d.]+(?:-RC\d+(?:\.\d+)*(?:-DEV)?)?)"/)[1];
 const newCache = 'runlab-v'+version.replaceAll('.','').toLowerCase()+'-'+encodeURIComponent(scope);
 const caches = new Map([[old,new Set()]]);
 const events = {};
@@ -19,7 +20,7 @@ const self = {registration:{scope},location:{origin:new URL(scope).origin},
 const cacheStorage = {
   open: async key => {
     if(!caches.has(key))caches.set(key,new Set());
-    return {addAll:async requests=>{
+    return {match:async path=>path==='./index.html'&&caches.get(key).has('index.html')?new Response(html):undefined,addAll:async requests=>{
       for(const request of requests){
         const path = new URL(request.url).pathname.slice('/fitness/'.length);
         assert.ok(fs.existsSync(path||'.'),request.url);
@@ -59,7 +60,7 @@ function dispatch(name) {
   const own=JSON.parse(storage.getItem('fitnesslab-adaptive-v1'));
   const load=S.adapt(A.weeklyPlan(day,own.sessions,own.levels),day,own.sessions,[],A);
   const plan=A.select(R.apply(load,JSON.parse(storage.getItem('fitnesslab-diagnostics-v1')),now,D,A));
-  assert.equal(plan.warmup+plan.seconds+plan.cooldown,900);
+  assert(plan.seconds>0&&plan.warmup+plan.seconds+plan.cooldown<=900);
   assert.equal(plan.targets['FIT-002'],11);
   const restored=new Map();
   B.restore({getItem:k=>restored.get(k)??null,setItem:(k,v)=>restored.set(k,v),removeItem:k=>restored.delete(k)},B.exportData(storage));

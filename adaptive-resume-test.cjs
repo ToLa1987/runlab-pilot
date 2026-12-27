@@ -107,6 +107,13 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       assert.ok(button, label);
       button.click();
     },
+    start(warmup=0,parent=elements.home) {
+      this.click('Training starten',parent);
+      assert.ok(this.contains('Bist du bereits aufgewärmt?'));
+      assert.ok(!storage.get(key)||!JSON.parse(storage.get(key)).draft,'no draft before warmup choice');
+      if(warmup){this.click('Nein');this.click('Ordentlich · 3 Min.');}
+      else this.click('Ja · direkt starten');
+    },
     enableAnimation() { reducedMotion = false; },
     finishAnimation() {
       const emblem = [...elements.home.descendants()].find(node => node.animationend);
@@ -139,7 +146,7 @@ assert.equal(app.contains('Laufen'),true);
 assert.ok(app.contains('Was trainierst du heute?'));
 app.click('Körperfitness');
 assert.ok(!storage.get(key)||!draft());
-app.click('Training starten');
+app.start(180);
 assert.ok(app.contains('Das steht heute an'));
 assert.ok(app.contains('FIT-001') && app.contains('8 Wdh.'));
 assert.ok(app.contains('FIT-002') && app.contains('8 Wdh.'));
@@ -161,7 +168,7 @@ app.click('Pause');
 assert.equal(draft().timer.remainingMs, 166550);
 app.click('Überspringen');
 assert.equal(draft().timer, undefined);
-app.click('Übung starten');
+app.click('Starten');
 app.click('Übung geschafft');
 assert.equal(draft().phase,'exercise');
 for(let i=0;i<8;i++)app.advance(4000);
@@ -179,7 +186,10 @@ assert.equal(draft().phase, 'exercise');
 assert.equal(draft().index, 1);
 assert.equal(draft().timer, undefined);
 
-app.click('Übung starten');
+// Legacy saved plans still include a cooldown; restore that explicit old snapshot.
+const oldCooldown=JSON.parse(storage.get(key));oldCooldown.draft.cooldown=120;
+storage.set(key,JSON.stringify(oldCooldown));app=loadApp();app.click('Training fortsetzen');
+app.click('Starten');
 app.click('Übung geschafft');
 assert.equal(draft().phase,'exercise');
 for(let i=0;i<8;i++)app.advance(4000);
@@ -250,11 +260,11 @@ const timedPlan = { ...plan, ids: ['FIT-006', 'FIT-003'], warmup: 0, cooldown: 0
 const loadTimed = () => loadApp(timedPlan, adaptive.rule);
 storage.clear();
 app = loadTimed();
-app.click('Training starten');
+app.start();
 assert.ok(app.contains('Erste Seite'));
 app.click('Übung geschafft');
 assert.equal(draft().done, 0);
-app.click('Übung starten');
+app.click('Starten');
 app.advance(2100);
 app.click('Pause');
 assert.equal(draft().timer.remainingMs, 5900);
@@ -269,7 +279,7 @@ assert.deepEqual(draft().timer, {phase: 'exercise', index: 0, side: 2, remaining
 app = loadTimed();
 app.click('Training fortsetzen');
 assert.ok(app.contains('Zweite Seite'));
-app.click('Zweite Seite starten');
+app.click('Starten');
 app.advance(3250);
 app.event('visibilitychange');
 assert.equal(draft().timer.remainingMs, 4750);
@@ -303,7 +313,7 @@ assert.equal(draft().index, 1);
 assert.equal(draft().timer.phase, 'rest');
 app.advance(adaptive.rule('FIT-006').rest * 1000);
 
-app.click('Übung starten');
+app.click('Starten');
 app.advance(1200);
 app.event('pagehide');
 app = loadTimed();
@@ -322,8 +332,8 @@ assert.deepEqual(timedSaved.sessions[0].answers.map(answer => answer.id), timedP
 
 storage.clear();
 app = loadTimed();
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.advance(1300);
 app.click('Überspringen');
 assert.equal(draft().index, 1);
@@ -331,8 +341,8 @@ assert.equal(draft().timer, undefined);
 app = loadTimed();
 app.click('Training fortsetzen');
 assert.equal(app.display, '0:08');
-assert.ok(app.contains('Übung starten'));
-app.click('Übung starten');
+assert.ok(app.contains('Starten'));
+app.click('Starten');
 app.advance(5250);
 assert.deepEqual(draft().timer, {phase: 'exercise', index: 1, side: 1, remainingMs: 2750});
 app = loadTimed();
@@ -344,10 +354,10 @@ console.log('Adaptive UI: timed sides, reload, completion and skip passed');
 // Export via the adaptive UI and import into a separate empty test store.
 storage.clear();
 app = loadTimed();
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.advance(8000);
-app.click('Zweite Seite starten');
+assert.equal(draft().timer.side,2);
 app.advance(3250);
 app.click('Pause');
 app = loadTimed();
@@ -384,21 +394,21 @@ async function verifyImportedBackup(){
   assert.equal(JSON.parse(storage.get(key)).sessions[0].kind,'single');
 
   app = loadTimed();
-  app.click('Training starten');
+  app.start();
   app.click('Überspringen');
-  app.click('Übung starten');
+  app.click('Starten');
   app.advance(8000);
   app.click('Übung geschafft');
   app.click('Zur Startseite');
   app.click('Überspringen');
   app.click('Weitere 5 Minuten');
-  app.click('Zusatzübungen starten');
+  app.click('Zusatzübungen starten');app.click('Ja · direkt starten');
   assert.equal(draft().kind,'extension');
   assert.equal(draft().ids.length,1);
-  app.click("Übung starten");
+  app.click('Starten');
   app.advance(8000);
   app.click("Übung geschafft");
-  app.click("Zweite Seite starten");
+  assert.equal(draft().timer.side,2);
   app.advance(8000);
   app.click("Übung geschafft");
   app.click('Zur Startseite');
@@ -406,7 +416,7 @@ async function verifyImportedBackup(){
   app = loadTimed();
   assert.ok(app.contains('Hast du noch Lust weiterzutrainieren?'));
   app.click('Weitere 15 Minuten');
-  app.click('Zusatzübungen starten');
+  app.click('Zusatzübungen starten');app.click('Ja · direkt starten');
   assert.equal(draft().kind,'extension');
   console.log('Adaptive UI: free exercise and daily extension passed');
 
@@ -433,7 +443,7 @@ async function verifyImportedBackup(){
   assert.ok(!app.contains('Mittwoch · Beweglichkeit und Regeneration'));
   assert.ok(app.contains('Training starten'));
   assert.equal(app.contains('Ruhetag'),false);
-  app.click('Training starten');
+  app.start();
   assert.ok(!app.contains('Vorgabe zu schwer'));
   app.click('Überspringen');
   assert.equal(draft().done,0);
@@ -456,7 +466,7 @@ assert.ok(app.contains('Deine Trainingswoche'));
 assert.equal(app.nodes.find(n=>n.className==='today-plan').hidden,true);
 app.click('Körperfitness');
 assert.equal(app.nodes.find(n=>n.className==='today-plan').hidden,false);
-app.click('Training starten');
+app.start();
 app=loadApp();
 assert.ok(app.contains('Training fortsetzen'));
 const options=app.nodes.find(n=>n.tag==='details'&&n.children.some(c=>c.textContent==='Weitere Optionen'));
@@ -466,7 +476,7 @@ assert.ok([...options.descendants()].some(n=>n.textContent==='Datensicherung her
 console.log('Home hierarchy checks passed');
 storage.clear();
 app=loadApp({...plan,ids:['FIT-001','FIT-001'],warmup:0});
-app.click('Training starten');
+app.start();
 const oldSkip=app.nodes.find(n=>n.textContent==='Überspringen');
 oldSkip.click();
 assert.equal(draft().index,1);
@@ -475,8 +485,8 @@ assert.equal(draft().index,1);
 console.log('Stale confirmation cannot advance repeated exercise');
 storage.clear();
 app=loadApp({...plan,warmup:0});
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.advance(2000);
 app.event('visibilitychange');
 assert.equal(draft().activeMs,2000);
@@ -493,8 +503,8 @@ console.log('Repetition exercise explicit restart passed');
 
 storage.clear();
 app=loadApp({...plan,warmup:0});
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.click('Übung geschafft');
 assert.equal(draft().phase,'exercise');
 for(let i=0;i<8;i++)app.advance(4000);
@@ -503,21 +513,21 @@ assert.equal(draft().phase,'rest');
 const oldRest=app.nodes.find(n=>n.textContent==='Überspringen');
 oldRest.click();
 assert.equal(draft().phase,'exercise');
-app.click('Übung starten');
+app.click('Starten');
 oldRest.click();
 assert.equal(draft().index,1);
-assert.ok(app.contains('Übung läuft'));
+assert.ok(app.contains('Pause'));assert.equal(draft().repProgress.index,1);
 console.log('Stale rest skip cannot restart active exercise');
 
 storage.clear();
 app=loadApp({...plan,warmup:0});
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.advance(4000);
-assert.ok(app.contains('1 / 8 Wiederholungen'));
+assert.ok(app.contains('1 / 8 Wdh.'));
 app.click('Pause');
 app.advance(20000);
-assert.ok(app.contains('1 / 8 Wiederholungen'));
+assert.ok(app.contains('1 / 8 Wdh.'));
 app.click('Fortsetzen');
 for(let i=0;i<7;i++)app.advance(4000);
 app.click('Übung geschafft');
@@ -527,14 +537,14 @@ console.log('Manual pause and resume preserve repetitions and active time');
 
 storage.clear();
 app=loadApp({...plan,warmup:0});
-app.click('Training starten');
-app.click('Übung starten');
+app.start();
+app.click('Starten');
 app.advance(4000);
 app.click('Pause');
 assert.equal(draft().repProgress.rep,1);
 app=loadApp({...plan,warmup:0});
 app.click('Training fortsetzen');
-assert.ok(app.contains('1 / 8 Wiederholungen'));
+assert.ok(app.contains('1 / 8 Wdh.'));
 app.click('Fortsetzen');
 for(let i=0;i<7;i++)app.advance(4000);
 app.click('Übung geschafft');
@@ -551,7 +561,7 @@ assert.ok(app.nodes.some(n=>n.tag==='dialog'&&n.open));
 app.click('Zurück zum Trainingsplan');
 assert.equal(app.nodes.some(n=>n.tag==='dialog'),false);
 assert.equal(dailyCard.hidden,false);
-app.click('Training starten',dailyCard);
+app.start(180,dailyCard);
 assert.equal(draft().phase,'warmup');
 console.log('Plan preview returns to the same plan and preserves its Start action');
 

@@ -1,0 +1,18 @@
+=== adaptive-rotation-cache-test.cjs
+36 comparison cases and 36 mutation checks passed
+exit=0
+=== duration-budget-rc56813b-test.cjs
+275 timed programs checked; no added load
+exit=0
+=== duration-sport-audit-rc56813c-test.cjs
+{"daily":28,"short":56,"rec":32,"min":545,"max":596,"diagnosticBefore":646,"diagnosticAfter":642}
+exit=0
+=== max-speed-rc56814-test.cjs
+Max speed: minimum samples/distance, segments, accuracy, estimated points, implausible speed and window passed
+exit=0
+=== levels-rc56815-test.cjs
+{ programs: 360, valid: 392, blocked: 688 }
+exit=0
+=== sport-review-test.cjs
+Progression guard and 15309 schedule-day combinations passed
+exit=0

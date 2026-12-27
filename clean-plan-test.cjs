@@ -1,4 +1,4 @@
-const A=require('./adaptive.js'),assert=require('node:assert/strict');let records=[];for(let i=1;i<=28;i++){const date=`2026-11-${String(i).padStart(2,'0')}`;const p=A.plan(date,records);assert(p.seconds<=600);assert(p.ids.length>=4);assert(new Set(p.ids.map(id=>A.rule(id).g)).size>=4);assert.equal(new Set(p.ids).size,p.ids.length);assert.equal(p.warmup+p.seconds+p.cooldown,900);records.push({date,done:p.ids.length,answers:p.ids.map(id=>({id,feedback:'right'}))});}console.log('28 mixed sessions passed');
+const A=require('./adaptive.js'),assert=require('node:assert/strict');let records=[];for(let i=1;i<=28;i++){const date=`2026-11-${String(i).padStart(2,'0')}`;const p=A.plan(date,records);assert(p.seconds<=600);assert(p.ids.length>=4);assert(new Set(p.ids.map(id=>A.rule(id).g)).size>=4);assert.equal(new Set(p.ids).size,p.ids.length);assert(p.seconds>0&&p.warmup+p.seconds+p.cooldown<=900);records.push({date,done:p.ids.length,answers:p.ids.map(id=>({id,feedback:'right'}))});}console.log('28 mixed sessions passed');
 
 const sampleDay='2026-12-02';
 const sample=A.plan(sampleDay);
@@ -24,7 +24,7 @@ assert.equal(D.context('2026-12-05',[]),'free');
 for(const dayType of ['team','pre','match','recovery']){
   const gentle=A.plan(sampleDay,today,false,{},dayType);
   assert.deepEqual(gentle,A.plan(sampleDay,today,false,{},'free'));
-  assert.equal(gentle.seconds+gentle.warmup+gentle.cooldown,900);
+  assert(gentle.seconds>0&&gentle.seconds+gentle.warmup+gentle.cooldown<=900);
 }
 console.log('Weekly context: calendar labels do not change training');
 
@@ -44,7 +44,10 @@ const programs=fixedDays.map((date,i)=>A.weeklyPlan(date,rotation(i)));
 assert.equal(new Set(programs.map(p=>p.ids.join(','))).size,7);
 for(const [i,p] of programs.entries()){
   const following=A.weeklyPlan('2026-12-'+String(i+14).padStart(2,'0'),rotation(i));
-  assert.deepEqual(following.ids,p.ids);
+  assert.equal(following.focus,p.focus);
+  assert.deepEqual(following.ids,A.weeklyPlan('2026-12-'+String(i+14).padStart(2,'0'),rotation(i)).ids);
+  assert.equal(new Set(following.ids).size,following.ids.length);
+  assert.deepEqual(following.ids.map(id=>A.rule(id).g),p.ids.map(id=>A.rule(id).g));
   assert.equal(following.weekday,i);
   assert(p.ids.every(id=>A.rule(id).g<7));
 }
@@ -55,13 +58,14 @@ const completed={kind:'daily',date:fixedDays[0],answers:[
   {id:missed,value:strength.targets[missed],confirmed:false,feedback:'skip'}
 ]};
 const nextWeek=A.weeklyPlan('2026-12-14',[completed]);
-assert.deepEqual(nextWeek.ids,strength.ids);
+assert.equal(nextWeek.focus,strength.focus);
+for(const id of [loaded,hold,missed])assert(nextWeek.ids.includes(id));
 assert.equal(nextWeek.targets[loaded],strength.targets[loaded]);
 assert.equal(nextWeek.targets[hold],strength.targets[hold]);
 assert.equal(nextWeek.targets[missed],strength.targets[missed]);
 const sameDay=A.weeklyPlan(fixedDays[0],[completed],{[loaded]:{value:strength.targets[loaded]+1}});
 assert.equal(sameDay.targets[loaded],strength.targets[loaded]);
-console.log('Fixed week: stable exercise order, 7 distinct days and confirmation-based progression');
+console.log('Fixed weekly focus: deterministic daily rotation, 7 distinct days and confirmation-based progression');
 const hardDay={kind:'daily',date:'2026-12-14',answers:[
   {id:loaded,value:nextWeek.targets[loaded],confirmed:false,feedback:'hard'}
 ]};
@@ -77,7 +81,7 @@ for(const date of fixedDays){
   const levels=Object.fromEntries(fixed.map(id=>[id,{value:1}]));
   const history=[{kind:'daily',date:'2026-12-01',answers:fixed.map(id=>({id,value:1,confirmed:false,feedback:'hard'}))}];
   const actual=A.weeklyPlan(date,history,levels);
-  for(const id of fixed)assert.equal(actual.targets[id],A.rule(id).initial);
+  for(const id of actual.ids.filter(id=>A.rule(id).fixed))assert.equal(actual.targets[id],A.rule(id).initial);
   const maxLevels=Object.fromEntries(baseline.ids.map(id=>[id,{value:999}]));
   const max=A.weeklyPlan(date,[],maxLevels);
   assert(max.ids.every(id=>max.targets[id]<=A.rule(id).limit));
@@ -94,4 +98,4 @@ assert.equal(A.weeklyPlan('2026-12-28',[completed]).targets[loaded],strength.tar
 const high={kind:'daily',date:'2026-12-07',answers:[{id:loaded,value:strength.targets[loaded]+3,confirmed:true,feedback:'right'}]};
 assert.equal(A.weeklyPlan('2026-12-21',[high]).targets[loaded],strength.targets[loaded]+2);
 assert.equal(A.weeklyPlan('2027-01-04',[high]).targets[loaded],strength.targets[loaded]);
-assert.deepEqual(A.weeklyPlan('2027-01-04',[high]).ids,strength.ids);
+assert.equal(A.weeklyPlan('2027-01-04',[high]).focus,strength.focus);

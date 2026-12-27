@@ -185,7 +185,7 @@ app=boot();
 assert.equal(app.state,'paused');
 assert.match(app.el('status').textContent,/Geführter Lauf wiederhergestellt/);
 assert.equal(app.el('pilotCount').textContent,'Abschnitt 1 / 1');
-assert.equal(app.el('pilotGroup').textContent,'Aufwärmen');
+assert.equal(app.el('pilotGroup').textContent,'TRAINING');
 assert.equal(app.el('pilotProgress').value,0.4);
 assert.equal(app.el('mode-pilot').hidden,false);
 assert.equal(app.el('runControls').hidden,false);

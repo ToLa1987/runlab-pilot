@@ -1,0 +1,37 @@
+﻿ID	Name	Spieler	Schwerpunkt	Status	Material/Bedingung	Wettbewerbsart	Messgröße
+KP-001	Reaktionssprint	1	Antritt	existing_reference	5 m plus Auslauf	Bestand	Bestehende Erfassung
+KP-002	Reaktive Agilität	1	Reaktion	existing_reference	Freie Fläche, Markierungen optional	Bestand	Bestehende Erfassung
+KP-003	Abbremsen & Beschleunigen	1	Bewegung	existing_reference	Freie Laufstrecke mit Auslauf	Bestand	Bestehende Erfassung
+KP-004	Reaktion mit Ball	1	Ballführung	existing_reference	1 Ball, freie Fläche	Bestand	Bestehende Erfassung
+KP-005	Ballannahme & Mitnahme	1	Pass & Annahme	existing_reference	1 Ball, geeignete freie Wand	Bestand	Bestehende Erfassung
+KP-006	Orientierung & Bewegung	1	Orientierung	existing_reference	2 Markierungen, freie Fläche	Bestand	Bestehende Erfassung
+KP-007	Sohlensteuerung	1	Ballführung	draft_new	1 Ball/Bälle, 2 Markierungen, Freie Fläche	personal_benchmark	Saubere Wendungen
+KP-008	Dribbel-Tore	1	Ballführung	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	against_clock	Durchquerte Tore
+KP-009	Schwacher Fuß – Passziel	1	Pass & Annahme	draft_new	1 Ball/Bälle, 2 Markierungen, Geeignete Wand, Freie Fläche	personal_benchmark	Zielpässe
+KP-010	Erster Kontakt ins Tor	1	Pass & Annahme	draft_new	1 Ball/Bälle, 4 Markierungen, Geeignete Wand, Freie Fläche	against_clock	Saubere Durchgänge
+KP-011	Schulterblick mit Ball	1	Orientierung	draft_new	1 Ball/Bälle, 2 Markierungen, Freie Fläche	personal_benchmark	Gültige Richtungswechsel
+KP-012	Seitwärts koordinieren	1	Bewegung	draft_new	3 Markierungen, Freie Fläche	personal_benchmark	Kontrollierte Stopps
+KP-013	Pass durch das Tor	2	Pass & Annahme	draft_new	1 Ball/Bälle, 2 Markierungen, Freie Fläche	team_against_clock	Gültige Zielpässe
+KP-014	Zwei Kontakte	2	Pass & Annahme	draft_new	1 Ball/Bälle, Freie Fläche	team_against_clock	Zwei-Kontakt-Pässe
+KP-015	Annahme seitlich öffnen	2	Pass & Annahme	draft_new	1 Ball/Bälle, 2 Markierungen, Freie Fläche	team_against_clock	Saubere Annahmen
+KP-016	Spiegelbewegung	2	Reaktion	draft_new	4 Markierungen, Freie Fläche	team_benchmark	Synchron durchgeführte Folgen
+KP-017	Zieltor-Duell ohne Kontakt	2	Ballführung	draft_new	2 Ball/Bälle, 8 Markierungen, Freie Fläche	head_to_head	Gültige Torpassagen je Spieler
+KP-018	Pass und Freilaufen	2	Zusammenspiel	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_against_clock	Pass-Freilauf-Folgen
+KP-019	Zuruf vor der Annahme	2	Orientierung	draft_new	1 Ball/Bälle, 2 Markierungen, Freie Fläche	team_benchmark	Korrekte Annahmen
+KP-020	Passziel-Wechsel	2	Reaktion	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_against_clock	Korrekte Zielpässe
+KP-021	Passdreieck	3	Zusammenspiel	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_against_clock	Erfolgreiche Umläufe
+KP-022	Dreieck – Klatschen lassen	3	Pass & Annahme	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_benchmark	Saubere Dreierfolgen
+KP-023	Zwei Optionen erkennen	3	Orientierung	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_against_clock	Richtige Zielentscheidungen
+KP-024	Passkette mit Positionswechsel	3	Zusammenspiel	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_against_clock	Pass-Freilauf-Folgen
+KP-025	Abspiel unter Wahlkommando	3	Reaktion	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_benchmark	Korrekte Zielpässe
+KP-026	Dribbeln und abgeben	3	Ballführung	draft_new	1 Ball/Bälle, 3 Markierungen, Freie Fläche	team_against_clock	Kontrollierte Übergaben
+KP-027	Orientierung vor dem Pass	3	Orientierung	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_benchmark	Gültige Folgen
+KP-028	Drei Stationen – Koordination	3	Bewegung	draft_new	6 Markierungen, Freie Fläche	team_against_clock	Gemeinsame gültige Durchgänge
+KP-029	Passquadrat	4	Zusammenspiel	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_against_clock	Vollständige Umläufe
+KP-030	Diagonale erkennen	4	Orientierung	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_benchmark	Korrekte Passentscheidungen
+KP-031	Zwei Passtore – Teamduell	4	Pass & Annahme	draft_new	2 Ball/Bälle, 4 Markierungen, Freie Fläche	team_vs_team	Gültige Zielpässe pro Team
+KP-032	Zwei Dribbelbahnen – Staffel	4	Ballführung	draft_new	2 Ball/Bälle, 8 Markierungen, Freie Fläche	team_vs_team	Vollständige Staffelrunden pro Team
+KP-033	Vier Ecken – freie Station	4	Zusammenspiel	draft_new	1 Ball/Bälle, 5 Markierungen, Freie Fläche	team_against_clock	Pass-Freilauf-Folgen
+KP-034	Doppelpass in zwei Paaren	4	Pass & Annahme	draft_new	2 Ball/Bälle, 4 Markierungen, Freie Fläche	team_vs_team	Vollständige Doppelpässe je Paar
+KP-035	Drei Zieloptionen	4	Reaktion	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_against_clock	Korrekte Zielpässe
+KP-036	Gemeinsamer Passrekord	4	Zusammenspiel	draft_new	1 Ball/Bälle, 4 Markierungen, Freie Fläche	team_benchmark	Längste fehlerfreie Passserie

@@ -1,0 +1,2 @@
+# RC56.7 DEV – Spielfeldgrafiken
+Basis RC56.6. 30 neue schematische SVG-Aufbauzeichnungen in der Übungsvorschau, Spieler A–D, Markierungen und exemplarische Wege. Bestehende sechs Grafiken und Trainingslogik unverändert. Grafiken sind nicht maßstabsgetreu, keine Animationen. Sprachcoach unverändert. Live-Grafiken bleiben ausgeblendet. Acht gezielte Kickplatz-Testdateien bestanden; Erwartungen an SVG-Anzahl und Versionskennung angepasst. Keine visuelle Browser-/Smartphone-Abnahme oder vollständige Regression. Fachliche Kontrolle der Zeichnungen erforderlich.

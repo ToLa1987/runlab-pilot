@@ -55,6 +55,8 @@ const weekly = [
   {focus:'Koordination und Gleichgewicht', exercises:[25,26,27,28,29,30,118,17,19,102]},
   {focus:'Lockere Mobilität', exercises:[16,17,19,20,22,120,117,15,65,109]}
 ];
+// Cache only deterministic rotation, never individual training targets.
+const rotationCache=new Map();
 function weeklyPlan(date,records=[],levels={}){
   const weekday=(new Date(date+"T12:00:00Z").getUTCDay()+6)%7;
   const day=weekly[weekday];
@@ -62,8 +64,13 @@ function weeklyPlan(date,records=[],levels={}){
   const epoch=Date.UTC(2020,0,6), dayNumber=Math.floor((Date.parse(date+'T12:00:00Z')-epoch)/86400000);
   const historyByDate=new Map();
   for(const r of records){if(r.kind!=='daily')continue;const set=historyByDate.get(r.date)||new Set();for(const a of r.answers||[])set.add(a.id);historyByDate.set(r.date,set);}
-  let ids=[];
-  for(let n=0;n<=dayNumber;n++){
+  const key=JSON.stringify([...historyByDate].filter(([d])=>d<date).sort(([a],[b])=>a.localeCompare(b)).map(([d,set])=>[d,[...set].sort()]));
+  let cache=rotationCache.get(key);
+  if(!cache){cache=new Map();rotationCache.set(key,cache);if(rotationCache.size>4)rotationCache.delete(rotationCache.keys().next().value);}
+  let ids=[],start=0;
+  if(cache.has(dayNumber)){ids=cache.get(dayNumber).slice();start=dayNumber+1;}
+  else if(cache.size){for(const [n,previous] of cache){if(n<dayNumber&&n>=start){start=n+1;ids=previous.slice();}}}
+  for(let n=start;n<=dayNumber;n++){
     const base=weekly[n%7].exercises.map(idOf);
     const priorDate=new Date(epoch+(n-1)*86400000).toISOString().slice(0,10);
     const used=new Set([...ids,...(historyByDate.get(priorDate)||[])]);
@@ -77,6 +84,7 @@ function weeklyPlan(date,records=[],levels={}){
     }
     ids=next;
   }
+  if(ids.length&&Number.isFinite(dayNumber)){cache.set(dayNumber,ids.slice());if(cache.size>64)cache.delete(cache.keys().next().value);}
   if(!ids.length)ids=day.exercises.map(idOf);
   const history={};
   const selected=new Set(ids);
@@ -157,13 +165,12 @@ function extension(records,date,levels,random=Math.random,minutes=6){
   return {group:-1,ids,seconds,warmup:0,cooldown:0,requestedMinutes:minutes};
 }
 function shorten(base,minutes){
- if(![5,10].includes(minutes)||!base.ids.length)return base;
+ if(![5,10,15].includes(minutes)||!base.ids.length)return base;
  const budget=minutes*60;
  if(base.warmup+base.seconds+base.cooldown<=budget)return base;
  const warmup=0,cooldown=0;
  const ids=[];let seconds=0;
  for(const id of base.ids){const cost=estimate(rule(id),base.targets[id]);if(seconds+cost<=budget-warmup-cooldown){ids.push(id);seconds+=cost;}}
- if(!ids.length)return base;
  return {...base,ids,targets:Object.fromEntries(ids.map(id=>[id,base.targets[id]])),seconds,warmup,cooldown,requestedMinutes:minutes};
 }
 // Conservative substitutions for the existing daily plan; never increase estimated dose.
@@ -188,9 +195,9 @@ function readiness(base,form){
  if(!base.ids.length||!['tired','exhausted'].includes(form))return base;
  if(form==='exhausted')return {...base,readiness:form};
  if(base.context&&base.context!=='normal'&&base.context!=='footballRecovery')return {...base,readiness:form};
- const ids=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
- const targets=Object.fromEntries(ids.map(id=>[id,rule(id).initial]));
- const seconds=ids.reduce((sum,id)=>sum+estimate(rule(id),targets[id]),0);
+ const pool=['FIT-015','FIT-016','FIT-017','FIT-019','FIT-020','FIT-022','FIT-065','FIT-117','FIT-120','FIT-109'];
+ const budget=base.seconds+base.warmup+base.cooldown,ids=[],targets={};let seconds=0;
+ for(const id of pool){const r=rule(id),cost=estimate(r,r.initial);if(seconds+cost<=budget){ids.push(id);targets[id]=r.initial;seconds+=cost;}}
  return {...base,ids,targets,seconds,warmup:0,cooldown:0,focus:'Lockere Mobilität',readiness:form};
 }
 // The same selected plan drives the preview and the session snapshot.

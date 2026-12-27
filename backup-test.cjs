@@ -61,7 +61,7 @@ const circuitDraft={
 const circuitBackup=B.exportData(store({[circuitKey]:JSON.stringify(circuitDraft)}));
 const newDevice=store();
 assert.equal(B.restore(newDevice,circuitBackup),1);
-assert.equal(JSON.parse(newDevice.getItem(circuitKey)).session.remaining,118.75);
+assert.equal(JSON.parse(newDevice.getItem(circuitKey)).session.remaining,circuitSession.remaining);assert.equal(circuitSession.remaining,circuitProgram.steps[0].seconds-1.25);
 assert.equal(B.restore(newDevice,circuitBackup),0);
 const ownCircuit={...circuitDraft,started:'2026-12-02T19:00:00Z'};
 const ownDevice=store({[circuitKey]:JSON.stringify(ownCircuit)});

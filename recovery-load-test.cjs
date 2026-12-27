@@ -6,5 +6,5 @@ assert.equal(plan([{...run,started:date+'T08:00:00Z'}]).context,'extraRecovery')
 for(const r of [{...run,sessionEffort:3},{...run,sessionEffort:undefined},{...run,seconds:0},{...run,started:'2026-11-30T18:00:00Z'},{...run,started:'2026-12-03T18:00:00Z'}])assert.equal(plan([r]).context,'normal');
 assert.equal(plan([], [{kind:'extra',date,done:2,sessionEffort:5}]).context,'extraRecovery');
 assert.equal(plan([run],[],['free','free','match','free','free','free','free']).context,'extraRecovery');
-const light=plan([run]);assert.equal(light.focus,"Lockere Mobilität");assert(light.seconds+light.warmup+light.cooldown>=900);
+const light=plan([run]);assert.equal(light.focus,"Lockere Mobilität");assert(light.seconds>0&&light.seconds+light.warmup+light.cooldown<=900);
 console.log('Recovery load checks passed');

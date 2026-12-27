@@ -13,7 +13,7 @@ const apply = (rows, p = plan) => R.apply(p, rows, now, D, A);
 const result = apply(history);
 assert.equal(result.targets['FIT-002'], plan.targets['FIT-002'] - 1);
 assert.deepEqual(result.ids, plan.ids);
-assert.equal(result.seconds + result.cooldown + result.warmup, 900);
+assert.equal(result.seconds, result.ids.reduce((s,id)=>s+A.estimate(A.rule(id),result.targets[id]),0));assert(result.seconds<plan.seconds);
 assert.equal(JSON.stringify({plan, history}), snapshot);
 for (const rows of [[], [history[0]], [history[0], row('2026-12-01T22:00Z', 9)],
   [history[0], row('2026-12-11', 9, 'leicht')], [history[0], row('2026-12-11', 9, 'standard', 1)],

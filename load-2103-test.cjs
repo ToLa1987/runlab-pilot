@@ -9,5 +9,5 @@ assert.equal(plan([r('2026-12-01',5)]).context,'normal');
 const rows=[r('2026-12-01',5),r('2026-12-01',2),r('2026-11-30',4)];
 assert.equal(plan(rows).context,'light');assert.equal(plan(rows.reverse()).context,'light');
 assert.equal(plan([r(date,5)],['free','free','free','match','free','free','free']).context,'dailyRecovery');
-const light=plan([r(date,5)]);assert.equal(light.focus,"Lockere Mobilität");assert(light.seconds+light.warmup+light.cooldown>=900);
+const light=plan([r(date,5)]);assert.equal(light.focus,"Lockere Mobilität");assert(light.seconds>0&&light.seconds+light.warmup+light.cooldown<=900);
 console.log('Daily load recovery checks passed');

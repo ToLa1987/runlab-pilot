@@ -1,0 +1,4 @@
+Basis RC56.7.2 + kumulatives Paket a.5
+Ersetzt: live-controls-22985-test.cjs, usability-21814-test.cjs, voice-finish-224261-test.cjs, reaction-resume-23009-test.cjs, update-install-22709-test.cjs, release-22466-test.cjs, gps-filter-2221-test.cjs, rc-test.cjs, program-filter-ui.js, live-icons-22983-test.cjs, practical-flow-rc535-test.cjs, exercise-target-2133-test.cjs, app.js, alpha-test.cjs, rc33-shell-contract-test.cjs, header-version-23004-test.cjs, movement-2222-test.cjs, release-2500-test.cjs, adaptive.js, program-filter.js, levels.js, reaction-start-22999-test.cjs
+Neu: max-speed-rc56814-test.cjs, adaptive-rotation-cache-test.cjs, duration-budget-rc56813b-test.cjs, version-contract-test-helper.cjs, levels-rc56815-test.cjs, adaptive-reference.cjs, duration-sport-audit-rc56813c-test.cjs
+Versionskennung unverändert; nicht veröffentlichen.
