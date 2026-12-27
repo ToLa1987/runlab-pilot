@@ -412,7 +412,7 @@ window.openFitnessMix=(focus=null,from='progress')=>{
   el('h2','Eigenes Fitnesstraining');
   const field=el('section','');field.className='own-selection';
   el('h3','Was möchtest du trainieren?',field);
-  el('p','Mehrere Bereiche möglich.',field).className='own-hint';
+  el('p','Mehrere Bereiche möglich. Erneut antippen zum Abwählen.',field).className='own-hint';
   const options=el('div','',field);options.className='own-options';options.setAttribute('role','group');options.setAttribute('aria-label','Trainingsbereiche');
   const selected=new Set(focus===null||focus<0||focus>8?[-1]:[focus]);
   let minutes=15;
@@ -421,20 +421,24 @@ window.openFitnessMix=(focus=null,from='progress')=>{
   el('h3','Wie lange möchtest du trainieren?',field);
   const times=el('div','',field);times.className='own-times';times.setAttribute('role','group');times.setAttribute('aria-label','Trainingsdauer');
   const timeButtons=[5,10,15,20,25].map(m=>[m,btn(m+' Min.',()=>{minutes=m;reset()},times)]);
+  const selectionSummary=el('p','',field);selectionSummary.className='own-hint';selectionSummary.setAttribute('aria-live','polite');
+  btn('Auswahl zurücksetzen',()=>{selected.clear();selected.add(-1);reset();},field).className='local-quiet';
   const choose=btn('Training zusammenstellen',prepare,field);choose.className='local-primary';
   const result=el('section','');let selectionBack;
-  function reset(){result.replaceChildren();if(selectionBack)selectionBack.hidden=false;for(const [i,b] of buttons)b.setAttribute('aria-pressed',String(selected.has(i)));for(const [m,b] of timeButtons)b.setAttribute('aria-pressed',String(m===minutes));}
+  function reset(){selectionSummary.textContent='Ausgewählt: '+choices.filter(([i])=>selected.has(i)).map(([,name])=>name).join(' · ');result.replaceChildren();if(selectionBack)selectionBack.hidden=false;for(const [i,b] of buttons)b.setAttribute('aria-pressed',String(selected.has(i)));for(const [m,b] of timeButtons)b.setAttribute('aria-pressed',String(m===minutes));}
   function prepare(){
     result.replaceChildren();
     const goals=['Oberkörper','Beine','Rumpf','Koordination','Beweglichkeit','Rumpf',null,'Schnelligkeit','Prävention'];
     const mapped=[...selected].map(i=>i===-1?'Ganzkörper':goals[i]);
     const key=ProgramFilter.goalKey(mapped.filter(Boolean));
     const exact=minutes<=20&&mapped.every(Boolean)&&!selected.has(5)&&!selected.has(6)&&mapped.length<=3?ProgramFilter.recommend(FitnessPrograms,key,minutes):null;
-    if(exact&&ProgramFilter.duration(exact)===minutes*60){
+    const special=selected.has(7)||selected.has(8);
+    const duration=exact?ProgramFilter.duration(exact):null;
+    if(exact&&Number.isFinite(duration)&&duration>0&&(duration===minutes*60||(special&&duration<=minutes*60))){
       // Preserve the established circuit engine and its own preview/start controls.
       window.openPreparedOwnTraining?.(mapped,minutes,()=>{tab('home');choose.focus();window.scrollTo(0,0)});return;
     }
-    if(selected.has(7)||selected.has(8)){el('p','Für Schnelligkeit oder Prävention bitte ein vorbereitetes Programm mit 5–20 Minuten und höchstens drei Bereichen wählen.',result);return;}
+    if(special){const names=[selected.has(7)?'Schnelligkeit':'',selected.has(8)?'Prävention':''].filter(Boolean).join(' und ');el('p',names+' ausgewählt. '+(minutes>20?'Wähle höchstens 20 Minuten.':selected.has(5)||selected.has(6)?'Wähle Stabilität und Regeneration ab oder trainiere sie separat.':mapped.length>3?'Wähle höchstens drei Bereiche.':'Für diese Kombination gibt es keinen sicheren vorbereiteten Plan. Wähle weniger oder andere Bereiche.'),result);return;}
     const groups=selected.has(-1)?[0,1,2,4,5]:[...selected];
     const pools=groups.map(group=>fitnessExercises.filter(exercise=>{const rule=Adaptive.rule(exercise[0]);return rule.g===group&&rule.eligible}).map(exercise=>exercise[0]));
     const targets={},ids=[];const warmup=0,reserve=0;let seconds=0;

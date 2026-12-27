@@ -3482,3 +3482,6 @@ html.fitness-redesign main :is(.redesign-menu,.home-tiles,.coach-primary-actions
  outline:3px solid #087c91!important;outline-offset:2px;
 }
 html.fitness-redesign main .fl-voice-controls p[role=status]{overflow-wrap:anywhere;white-space:normal}
+
+/* RC59.2 – football preparation */
+.football-analysis-setup .fa-choice{border:0;padding:0;margin:1rem 0;min-width:0}.football-analysis-setup .fa-choice legend{font-weight:700;margin-bottom:.5rem}.football-analysis-setup .fa-kind-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.football-analysis-setup .fa-kind-grid button{min-height:54px;white-space:normal;overflow-wrap:anywhere;padding:8px;background:#fff;color:#18344c;border:1px solid #a6bac9;border-radius:12px;font-size:inherit}.football-analysis-setup .fa-kind-grid button[aria-pressed="true"]{background:#d7f3f1;border:2px solid #147d82;color:#103c43;font-weight:700}.football-analysis-setup .fa-info{margin:1rem 0;padding:12px;border:1px solid #a6bac9;border-radius:12px}.football-analysis-setup .fa-info summary{cursor:pointer;font-weight:600}.football-analysis-setup .fa-select-label[hidden]{display:none!important}
