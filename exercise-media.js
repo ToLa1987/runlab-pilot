@@ -37,12 +37,12 @@
   container.addEventListener('touchend',event=>{
     if(!gesture||failed)return;
     const finger=event.changedTouches[0], dx=finger.clientX-gesture[0], dy=finger.clientY-gesture[1];
-    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(dx<0);
+    if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(!showing);
     gesture=null;
   },{passive:true});
   container.addEventListener('touchcancel',()=>{gesture=null;});
   const sideButtons=[];
-  for(const [label,animation] of [['‹',false],['›',true]]){const b=doc.createElement('button');b.type='button';b.className='media-side '+(animation?'media-side-next':'media-side-prev');b.textContent=label;b.setAttribute('aria-label',animation?'Animation anzeigen':'Bild anzeigen');b.onclick=()=>show(animation);sideButtons.push(b);container.append(b);}
+  for(const [label,animation] of [['‹',false],['›',true]]){const b=doc.createElement('button');b.type='button';b.className='media-side '+(animation?'media-side-next':'media-side-prev');b.textContent=label;b.setAttribute('aria-label',animation?'Nächste Medienansicht':'Vorherige Medienansicht');b.onclick=()=>show(!showing);sideButtons.push(b);container.append(b);}
   toggle.onclick=()=>show(false);
   speed.onclick=()=>show(true);
   

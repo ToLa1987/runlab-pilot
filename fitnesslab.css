@@ -3545,3 +3545,34 @@ html.fitness-redesign body #run-finish-card .football-performance :is(h3,h4,p,sm
 html.fitness-redesign body #run-finish-card .football-performance :is(.fa-metric,.fa-peaks){background:#102744!important;border-color:#31516c!important;min-width:0!important;}
 html.fitness-redesign body .rp-task-goal{margin:8px 0!important;line-height:1.4!important;overflow-wrap:anywhere!important;}
 html.fitness-redesign body .rp-overview-back{min-height:44px!important;}
+
+/* RC62: shared preview cards, based on the combination programme. */
+html.fitness-redesign body #adaptive-home:not([data-screen=warmup]):not([data-screen=exercise]):not([data-screen=rest]):not([data-screen=cooldown]) .training-preview .plan-exercise-row,html.fitness-redesign body main #own-phase-preview .own-phase-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(64px,25%)!important;grid-template-rows:auto!important;align-items:center!important;gap:8px!important;background:#f0f3f6!important;color:#17354d!important;border:1px solid #d5dee7!important;border-left:4px solid #3979b5!important;border-radius:10px!important;padding:8px!important;margin:6px 0!important;height:auto!important;min-height:56px!important;box-sizing:border-box!important;}
+html.fitness-redesign body #adaptive-home:not([data-screen=warmup]):not([data-screen=exercise]):not([data-screen=rest]):not([data-screen=cooldown]) .training-preview .plan-exercise-row>.plan-dose,html.fitness-redesign body main #own-phase-preview .own-phase-row>.plan-dose{grid-column:2!important;grid-row:1!important;position:static!important;align-self:center!important;font-size:13px!important;color:#17354d!important;white-space:normal!important;text-align:right!important;}
+html.fitness-redesign body main #own-phase-preview .own-exercise-name{display:flex!important;min-width:0!important;gap:6px!important;align-items:center!important;font-size:15px!important;line-height:1.3!important;}
+html.fitness-redesign body main #own-phase-preview .plan-name-copy{min-width:0;overflow-wrap:anywhere;white-space:normal;}
+html.fitness-redesign body #adaptive-home .training-preview .plan-exercise-row>.plan-exercise-link{font-size:15px!important;color:#17354d!important;line-height:1.3!important;}
+/* Explicit contrast for nested text and buttons, including older important rules. */
+html.fitness-redesign body dialog:is(.training-dialog,.rp-safety) :is(.training-dialog-copy,h2,h3,p,li,label,small,span,strong){color:#f4f8fc!important;background:transparent!important;text-shadow:none!important;}
+html.fitness-redesign body dialog:is(.training-dialog,.rp-safety) button{font-size:16px!important;font-weight:650!important;text-shadow:none!important;opacity:1!important;}
+html.fitness-redesign body dialog:is(.training-dialog,.rp-safety) button :is(span,strong,small){color:inherit!important;}
+html.fitness-redesign body .media-carousel.media-carousel>button.media-side{width:44px!important;height:44px!important;font-size:20px!important;background:transparent!important;border:0!important;color:#17354d!important;box-shadow:none!important;text-shadow:0 0 3px #fff,0 0 5px #fff!important;}
+html.fitness-redesign body .media-carousel.media-carousel>button.media-side:focus-visible{outline:2px solid #147d82!important;}
+html.fitness-redesign body :is(.session-skip,#ci-skip){white-space:nowrap!important;font-size:clamp(11px,3.2vw,15px)!important;padding-inline:4px!important;min-width:0!important;}
+html.fitness-redesign body #ci-stage :is(#ci-title,#ci-step,#ci-hint,#ci-next){font-size:14px!important;line-height:1.35!important;overflow-wrap:anywhere!important;}
+html.fitness-redesign body #ci-stage #ci-name{font-size:20px!important;line-height:1.3!important;}
+html.fitness-redesign body #ci-stage .ci-exercise-visual{max-width:420px;margin-inline:auto;}
+html.fitness-redesign body main .football-analysis-setup{gap:8px!important;padding:12px!important;min-height:0!important;}
+html.fitness-redesign body main .football-analysis-setup :is(h2,.eyebrow){margin:0 0 4px!important;}
+html.fitness-redesign body main .football-analysis-setup .fa-choice{margin:4px 0!important;}
+html.fitness-redesign body main .football-analysis-setup .fa-kind-option{min-height:48px!important;padding:6px!important;}
+html.fitness-redesign body main .football-analysis-setup .fa-info{margin:4px 0!important;padding:8px!important;font-size:14px!important;}
+html.fitness-redesign body main .football-analysis-setup .rp-start-bar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)!important;gap:8px!important;margin:8px 0!important;}
+html.fitness-redesign body main .football-analysis-setup .rp-start-bar button{font-size:14px!important;min-height:48px!important;line-height:1.2!important;}
+html.fitness-redesign body main .rp-overview-back{border-radius:12px!important;min-height:48px!important;font:inherit!important;}
+html.fitness-redesign body #pilotConfirm{border:2px solid #3979b5!important;border-radius:12px!important;padding:12px!important;}
+html.fitness-redesign body #pilotConfirm button{min-height:48px!important;white-space:normal!important;}
+html.fitness-redesign body #ci-stage .ci-instructions{margin:8px 0;padding:8px 12px;border:1px solid #52758b;border-radius:10px;text-align:left;color:#e5eff8!important;font-size:14px!important;}
+html.fitness-redesign body #ci-stage #ci-cue{font-size:14px!important;line-height:1.35!important;color:#e5eff8!important;}
+html.fitness-redesign body .rp-first-action{font-size:15px!important;line-height:1.35!important;margin:4px 0 8px!important;}
+html.fitness-redesign body .run-plan-step{font-size:14px!important;line-height:1.35!important;gap:8px!important;}
