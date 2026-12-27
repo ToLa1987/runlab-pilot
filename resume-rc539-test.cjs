@@ -138,7 +138,7 @@ const timedPlan={...plan,ids:['FIT-006','FIT-003'],warmup:0,cooldown:0};
 const load=()=>loadApp(timedPlan,adaptive.rule);
 let app=load();
 app.click('Training starten');
-app.click('Ja · direkt starten');
+app.click('Ja\nDirekt starten');
 app.click('Übung starten');
 app.advance(2100);app.event('pagehide');
 assert.equal(draft().timer.remainingMs,5900);
@@ -151,7 +151,7 @@ app.click('Fortsetzen');app.advance(4750);assert.equal(draft().timer.remainingMs
 console.log('Timed automatic side switch and reload PASS');
 storage.clear();
 const repPlan={...timedPlan,ids:['FIT-004']};const loadRep=()=>loadApp(repPlan,adaptive.rule);
-app=loadRep();app.click('Training starten');app.click('Ja · direkt starten');app.click('Starten');
+app=loadRep();app.click('Training starten');app.click('Ja\nDirekt starten');app.click('Starten');
 for(let i=0;i<8;i++)app.advance(4000);
 assert.equal(draft().repProgress.side,2);assert.equal(draft().repProgress.rep,0);
 app.advance(4000);app.event('pagehide');assert.equal(draft().repProgress.rep,1);

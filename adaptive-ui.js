@@ -348,11 +348,12 @@ function startBar(parent,back,start){const bar=el("div","",parent);bar.className
 function practicalBegin(plan,kind){
   const gentle=/mobil|regeneration|beweglichkeit/i.test(plan.focus||'');
   if(kind==='single'||gentle)return begin({...plan,warmup:0,cooldown:0},kind);
+  if(document.querySelector('dialog.training-dialog[open]')?.open)return;
   const d=el('dialog','');d.className='training-dialog warmup-choice-dialog';
   el('h2','Bist du bereits aufgewärmt?',d);
-  el('p','Wenn du gerade schon Sport gemacht hast, kannst du direkt starten.',d).className='training-dialog-copy';
+  el('p','Schon warm? Dann kannst du starten.',d).className='training-dialog-copy';
   const actions=el('div','',d);actions.className='warmup-main-actions';
-  btn('Ja · direkt starten',()=>{d.close();begin({...plan,warmup:0,cooldown:0},kind)},actions);
+  btn('Ja\nDirekt starten',()=>{d.close();begin({...plan,warmup:0,cooldown:0},kind)},actions);
   const no=btn('Nein',()=>{lengths.hidden=false},actions);
   const lengths=el('div','',d);lengths.className='warmup-lengths';lengths.hidden=true;
   el('p','Wie lange möchtest du dich vorbereiten?',lengths);

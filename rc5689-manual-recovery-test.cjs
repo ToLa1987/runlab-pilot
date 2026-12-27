@@ -12,7 +12,7 @@ a.match(extra,/original\(a.confirmation\?a.reason:''\)/);a.doesNotMatch(extra,/w
 console.log('Manual selections retained; recovery warning visible and uses existing safety dialog.');
 const vm=require('node:vm');let dialog,starts=0;
 function element(tag){return {tag,children:[],append(...children){this.children.push(...children);},setAttribute(){},addEventListener(n,f){this[n]=f;},showModal(){this.open=true;},close(){this.open=false;this.closeHandler?.();},remove(){this.removed=true;},focus(){this.focused=true;}}}
-const document={createElement(tag){const e=element(tag);e.addEventListener=(n,f)=>{if(n==='close')e.closeHandler=f;};return e;},body:{append(d){dialog=d;},classList:{toggle(){}}},getElementById(){return null;}};
+const document={querySelector(selector){a.equal(selector,"dialog.training-dialog[open]");return dialog?.open?dialog:null;},createElement(tag){const e=element(tag);e.addEventListener=(n,f)=>{if(n==='close')e.closeHandler=f;};return e;},body:{append(d){dialog=d;},classList:{toggle(){}}},getElementById(){return null;}};
 const window={};vm.runInNewContext(fs.readFileSync('training-mode.js','utf8'),{document,window,setInterval:()=>0});
 const warning=F.manual(P,'Beine',15,{now,form:'exhausted'}).reason;
 window.TrainingMode.confirmSafety(warning,()=>starts++);

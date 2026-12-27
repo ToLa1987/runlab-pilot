@@ -112,7 +112,7 @@ function loadApp(trainingPlan = plan, rule = () => ({rest: 30})) {
       assert.ok(this.contains('Bist du bereits aufgewärmt?'));
       assert.ok(!storage.get(key)||!JSON.parse(storage.get(key)).draft,'no draft before warmup choice');
       if(warmup){this.click('Nein');this.click('Ordentlich · 3 Min.');}
-      else this.click('Ja · direkt starten');
+      else this.click('Ja\nDirekt starten');
     },
     enableAnimation() { reducedMotion = false; },
     finishAnimation() {
@@ -402,7 +402,7 @@ async function verifyImportedBackup(){
   app.click('Zur Startseite');
   app.click('Überspringen');
   app.click('Weitere 5 Minuten');
-  app.click('Zusatzübungen starten');app.click('Ja · direkt starten');
+  app.click('Zusatzübungen starten');app.click('Ja\nDirekt starten');
   assert.equal(draft().kind,'extension');
   assert.equal(draft().ids.length,1);
   app.click('Starten');
@@ -416,7 +416,7 @@ async function verifyImportedBackup(){
   app = loadTimed();
   assert.ok(app.contains('Hast du noch Lust weiterzutrainieren?'));
   app.click('Weitere 15 Minuten');
-  app.click('Zusatzübungen starten');app.click('Ja · direkt starten');
+  app.click('Zusatzübungen starten');app.click('Ja\nDirekt starten');
   assert.equal(draft().kind,'extension');
   console.log('Adaptive UI: free exercise and daily extension passed');
 
